@@ -407,7 +407,7 @@
       lease: Math.min(sc.tenure === "rent" ? 24 : 30, Math.max(2, Math.ceil(u / (sc.tenure === "rent" ? d.leasePerMonth : d.salesPerMonth)))),
       ...rangeDefaults(D, ctx.snap.ev, sc), ...demandDefaults(D),
       hold: d.hold, growth: R && R.five != null ? Math.round(R.five * 1000) / 1000 : d.growth, margin: d.margin,
-      ...(D.parking ? { parkSurface: D.parking.surface, parkTuck: D.parking.tuck, parkPodium: D.parking.podium, parkUnder: D.parking.under, parkPad: D.parking.pad,
+      ...(D.parking ? { parkSurface: D.parking.surface, parkInside: D.parking.inside, parkUnder: D.parking.under, parkPad: D.parking.pad,
         parkGarage: D.parking.garagePerSqFt, parkFee: D.parking.fee, parkTake: 1, parkSale: D.parking.sale } : {}),
       ...(D.taxes ? { salesTax: rateOn(D.taxes.sales, addMonths(ctx.snap.today || D.taxes.sales[0].from, t.predev + Math.round(Math.round(buildMonths(sc.type, ctx).months) / 2))) } : {}),
       ...(D.retail && retailOk(sc, ctx) ? { retailRent: P.fam === "dt" ? D.retail.rentDowntown : D.retail.rent, retailVac: D.retail.vac, retailTi: D.retail.ti, retailMonths: D.retail.months } : {}),
@@ -451,16 +451,13 @@
   // district's rate isn't read yet, and the default (Spokane Public Schools) stands in.
   const levyOf = (ctx) => { const L = ctx.snap.D.levy, sd = ctx.site.P && ctx.site.P.sd; return (L && sd && (L.rates || []).find((x) => String(x.sd) === sd)) || null; };
 
-  // ---- parking (issue 320, step C; layouts issue 329) --------------------------------------------
+  // ---- parking (issue 320, step C) -------------------------------------------------------------
   // sc.park: { per, count, where }. per is spaces per home, count a total (one or the other, or neither:
-  // "none set", no spaces and no cost). where: "surface" (a lot beside the building), "tuck" (tuck-under: open stalls
-  // in a row under the back of the building), "podium" (the whole ground floor in concrete, the homes above), or
-  // "under" (one or two levels below the lot, down a ramp); "inside", saved before issue 329, reads as "podium". For
-  // townhomes "none", "pad", "garage1", "garage2" (a garage on the ground floor of each home). A rough fit on lot
-  // areas and the building code's accessible spaces, not a site plan.
-  const TOWN_PARK = ["none", "pad", "garage1", "garage2"], LAYOUTS = ["surface", "tuck", "podium", "under"];
+  // "none set", no spaces and no cost). where: "surface", "inside" (a garage in the building: tuck-under on
+  // small buildings, a podium on big ones), or "under" (underground); for townhomes "none", "pad", "garage1",
+  // "garage2" (a garage on the ground floor of each home). A rough fit on lot areas, not a site plan.
+  const TOWN_PARK = ["none", "pad", "garage1", "garage2"];
   const isTown = (sc) => sc.type === "town";
-  const whereOf = (sc) => { const w = sc.park ? sc.park.where : "none"; return w === "inside" ? "podium" : w; };
   const parkSet = (sc) => !!sc.park && (isTown(sc) ? sc.park.where !== "none" && TOWN_PARK.includes(sc.park.where) : sc.park.per != null || sc.park.count != null);
   function wanted(sc) {   // spaces the reader asked for: a ratio rounds up to whole spaces (13 homes × 0.75 → 10)
     const k = sc.park;
@@ -469,102 +466,44 @@
     if (k.count != null) return Math.max(0, Math.round(k.count));
     return Math.max(0, Math.ceil(Math.round(k.per * sc.units * 1e6) / 1e6));
   }
-  // Accessible spaces (IBC 1106.2 and 1106.5, as Washington adopts them): 2% of the spaces, at least one, for a
-  // building with Type B homes (4 or more, not townhomes); one in six of them van-sized. Each is wider than an
-  // ordinary space, so together they take `extra` ordinary spaces' room.
-  function accessible(sc, n, K) {
-    const A = K && K.accessible;
-    if (!A || !n || isTown(sc) || sc.units < A.fromHomes) return { acc: 0, van: 0, extra: 0 };
-    const acc = Math.max(1, Math.ceil(Math.round(n * A.share * 1e6) / 1e6)), van = Math.ceil(acc / A.vanEvery);
-    return { acc, van, extra: Math.ceil(((acc - van) * (A.carFt - A.stallFt) + van * (A.vanFt - A.stallFt)) / A.stallFt - 1e-9) };
-  }
   function parking(sc, ctx) {
-    const K = ctx.snap.D.parking, P = ctx.site.P, t = typeOf(ctx, sc.type), fl = Math.max(1, sc.floors);
-    const gfa = sc.units * sc.size / t.eff, want = wanted(sc), where = whereOf(sc);
-    const out = { set: parkSet(sc) && !!K, where, want, fit: 0, have: 0, short: 0, inN: 0, inSqFt: 0, landSqFt: 0, lotSqFt: P.lotSqFt || 0, buildSqFt: gfa / fl,
-      acc: 0, van: 0, levels: 0, perLevel: 0, deck: 0 };
+    const K = ctx.snap.D.parking, P = ctx.site.P, t = typeOf(ctx, sc.type);
+    const gfa = sc.units * sc.size / t.eff, want = wanted(sc), where = sc.park ? sc.park.where : "none";
+    const out = { set: parkSet(sc) && !!K, where, want, fit: 0, have: 0, short: 0, inSqFt: 0, landSqFt: 0, lotSqFt: P.lotSqFt || 0, buildSqFt: gfa / Math.max(1, sc.floors) };
     if (!out.set) return Object.assign(out, { want: 0 });
-    const lot = P.lotSqFt || 0, open = lot * K.openShare, Q = K.sqFt, A = accessible(sc, want, K), need = want + A.extra;
-    const done = (fit) => {   // fit in ordinary spaces' room: the most spaces whose accessible ones fit with them
-      let f = Math.max(0, fit);
-      while (f > 0 && f + accessible(sc, f, K).extra > fit) f--;
-      out.fit = f;
-      out.have = Math.min(want, out.fit);
-      out.short = want - out.have;
-      if (out.have) Object.assign(out, accessible(sc, out.have, K));
-      return out;
-    };
+    const lot = P.lotSqFt || 0, open = lot * K.openShare;
     if (where === "garage1" || where === "garage2") {   // inside each townhome, on the ground floor
-      const g = K.garageSqFt[where] * sc.units, foot = (gfa + g) / fl;
+      const g = K.garageSqFt[where] * sc.units, foot = (gfa + g) / Math.max(1, sc.floors);
       out.fit = foot <= (P.footprintSqFt || 0) && gfa + g <= gfaMax(P, sc.floors) + 1 ? want : 0;
       out.inSqFt = out.fit ? g : 0;
       out.buildSqFt = foot;
-      out.have = Math.min(want, out.fit);
-      out.short = want - out.have;
-      return out;
+    } else if (where === "inside") {   // a garage in the building takes floor area the homes can't use; the rest park outside
+      // Only as many inside as the lot needs: each one inside makes the building bigger, leaving less land outside.
+      const room = Math.min(P.footprintSqFt || 0, gfaMax(P, sc.floors) - gfa), inCap = Math.max(0, Math.floor(room / K.sqFt.inside));
+      const surf = (n) => Math.floor(Math.max(0, lot - open - (gfa + n * K.sqFt.inside) / Math.max(1, sc.floors)) / K.sqFt.surface);
+      let n = 0, best = 0;
+      for (let i = 0; i <= inCap; i++) best = Math.max(best, i + surf(i));
+      while (n < inCap && n + surf(n) < want) n++;
+      out.fit = best;
+      out.inN = n;
+      out.inSqFt = n * K.sqFt.inside;
+      out.buildSqFt = (gfa + out.inSqFt) / Math.max(1, sc.floors);
+      out.landSqFt = Math.min(want - n, surf(n)) * K.sqFt.surface;
+    } else if (where === "under") {
+      out.fit = Math.max(0, Math.floor(lot * K.underShare / K.sqFt.under));
+    } else {   // surface or driveway pads: the land the building and some open space leave
+      const free = Math.max(0, lot - open - out.buildSqFt), per = where === "pad" ? K.sqFt.pad : K.sqFt.surface;
+      out.fit = Math.floor(free / per);
+      out.landSqFt = Math.min(want, out.fit) * per;
     }
-    if (where === "tuck") {   // a row of open stalls under the back of the building, off a driveway outside
-      // Each one takes floor area the homes can't use and needs its stretch of driveway; surface spaces can face them
-      // across it. Only as many under the building as the lot needs.
-      const foot0 = gfa / fl, row = Math.floor(foot0 / Math.min(K.tuckDepth, Math.sqrt(foot0)) / 9);
-      const room = Math.min(P.footprintSqFt || 0, (P.footprintSqFt || 0) * fl - gfa, gfaMax(P, sc.floors) - gfa);
-      const inCap = Math.max(0, Math.min(row, Math.floor(room / Q.tuck)));
-      const outside = (n) => {   // surface spaces beside n tuck-under ones: { n, facing, rest }, or null if their driveway won't fit
-        let F = lot - open - (gfa + n * Q.tuck) / fl - n * Q.tuckAisle;
-        if (F < 0) return null;
-        const facing = Math.min(n, Math.floor(F / Q.tuckFacing));
-        F -= facing * Q.tuckFacing;
-        return { facing, rest: Math.floor(F / Q.surface) };
-      };
-      const tot = (i) => { const o = outside(i); return o ? i + o.facing + o.rest : -1; };
-      let n = 0, best = -1, bestN = 0;
-      for (let i = 0; i <= inCap; i++) if (tot(i) > best) { best = tot(i); bestN = i; }
-      if (best < 0) return done(0);   // the building leaves no land for a driveway
-      while (n < inCap && tot(n) < need) n++;
-      if (tot(n) < need) n = bestN;
-      const o = outside(n);
-      done(best);
-      const outN = Math.max(0, Math.min(out.have + (out.extra || 0), n + o.facing + o.rest) - n), f = Math.min(outN, o.facing);
-      out.inN = Math.min(n, out.have);
-      out.inSqFt = n * Q.tuck;
-      out.buildSqFt = (gfa + out.inSqFt) / fl;
-      out.landSqFt = n * Q.tuckAisle + f * Q.tuckFacing + (outN - f) * Q.surface;
-      return out;
-    }
-    if (where === "podium") {   // the ground floor is all parking (less the lobby and stairs); the homes start a floor up
-      const foot = sc.floors >= 2 ? gfa / (sc.floors - 1) : Infinity;
-      if (foot > (P.footprintSqFt || 0) + 1 || gfa + foot > gfaMax(P, sc.floors) + 1) return done(0);   // no room for the extra floor
-      const deck = Math.floor(foot * (1 - K.podiumCore) / Q.podium), free = Math.max(0, lot - open - foot), outCap = Math.floor(free / Q.surface);
-      done(deck + outCap);
-      out.deck = deck;
-      out.inN = Math.min(deck, out.have);   // the deck fills first: it's built whether or not every space is used
-      out.inSqFt = foot;
-      out.buildSqFt = foot;
-      out.landSqFt = Math.max(0, Math.min(out.have + (out.extra || 0), deck + outCap) - deck) * Q.surface;
-      return out;
-    }
-    if (where === "under") {   // levels below the lot, each less the ramp; the ramp's mouth takes some of the ground floor
-      const per = Math.max(0, Math.floor((lot * K.underShare - K.rampSqFt) / Q.under)), ok = per >= K.rampMin;
-      out.perLevel = ok ? per : 0;
-      done(ok ? per * K.maxLevels : 0);
-      out.levels = out.have ? Math.min(K.maxLevels, Math.ceil((out.have + (out.extra || 0)) / per)) : 0;
-      out.inN = out.have;
-      out.inSqFt = out.have ? K.rampGround : 0;
-      out.buildSqFt = (gfa + out.inSqFt) / fl;
-      return out;
-    }
-    // surface or driveway pads: the land the building and some open space leave
-    const free = Math.max(0, lot - open - out.buildSqFt), per = where === "pad" ? Q.pad : Q.surface;
-    if (where === "pad") { out.fit = Math.floor(free / per); out.have = Math.min(want, out.fit); out.short = want - out.have; out.landSqFt = out.have * per; return out; }
-    done(Math.floor(free / per));
-    out.landSqFt = (out.have + (out.extra || 0)) * per;
+    out.have = Math.min(want, out.fit);
+    out.short = want - out.have;
     return out;
   }
   function parkCost(k, sc, ctx, a) {
     if (!k.set || !k.have) return 0;
     if (k.where === "garage1" || k.where === "garage2") return k.inSqFt * a.parkGarage;
-    if (k.where === "tuck") return k.inN * a.parkTuck + (k.have - k.inN) * a.parkSurface;
-    if (k.where === "podium") return k.deck * a.parkPodium + (k.have - k.inN) * a.parkSurface;   // the whole deck, used or not
+    if (k.where === "inside") return k.inN * a.parkInside + (k.have - k.inN) * a.parkSurface;
     return k.have * (k.where === "under" ? a.parkUnder : k.where === "pad" ? a.parkPad : a.parkSurface);
   }
   // A reader's parking carries to other buildings: townhome garages become a ratio elsewhere, and back.
@@ -576,7 +515,7 @@
       const per = park.count != null ? null : park.per;
       return { per: null, count: null, where: per == null && park.count == null ? "none" : per === 0 ? "none" : per >= 2 ? "garage2" : "garage1" };
     }
-    return { per: park.where === "none" ? null : park.where === "garage2" ? 2 : 1, count: null, where: park.where === "pad" || park.where === "none" ? "surface" : "tuck" };
+    return { per: park.where === "none" ? null : park.where === "garage2" ? 2 : 1, count: null, where: park.where === "pad" || park.where === "none" ? "surface" : "inside" };
   }
 
   // ---- Washington condo rules (issue 320, step D) --------------------------------------------------
@@ -629,7 +568,7 @@
     const K = ctx.snap.D.condo;
     if (!K) return null;
     const k = parking(sc, ctx), town = sc.type === "town";
-    return Object.assign(waRules({ tenure: sc.tenure, units: sc.units, stories: sc.floors, parkingStory: k.where === "podium" && k.inN > 0 || (k.where === "garage1" || k.where === "garage2") && k.have > 0,
+    return Object.assign(waRules({ tenure: sc.tenure, units: sc.units, stories: sc.floors, parkingStory: !!(k.inN && k.inN > 0) || (k.where === "garage1" || k.where === "garage2") && k.have > 0,
       retailStory: sc.ground === "retail", stacked: !town, platted: town && sc.tenure === "sell" && !townCondo(sc), covenant: sc.covenant !== false,
       created: ctx.snap.today ? addMonths(ctx.snap.today, months) : K.fourStoryFrom }, K), { created: ctx.snap.today ? addMonths(ctx.snap.today, months) : null });
   }
@@ -751,7 +690,7 @@
   function model(sc, ctx, a) {
     const D = ctx.snap.D, t = typeOf(ctx, sc.type), rent = sc.tenure === "rent";
     const units = sc.units, gfa = units * sc.size / t.eff, pk = parking(sc, ctx), park = parkCost(pk, sc, ctx, a);
-    const underM = pk.have && pk.where === "under" ? D.parking.underMonths * pk.levels : 0;
+    const underM = pk.have && pk.where === "under" ? D.parking.underMonths : 0;
     const lots = sc.type === "town" && sc.tenure === "sell" && !townCondo(sc) && D.plat;   // a unit lot subdivision
     const lihtc = has(sc, "lihtc"), p2p = has(sc, "p2p") && D.p2p, m12 = has(sc, "mfte12"), m8 = has(sc, "mfte8");
     const land = a.land, P0 = Math.max(1, Math.round(a.predev) + (lots ? Math.round(a.platMonths || 0) : 0) + (lihtc ? Math.round(a.bondMonths || 0) : 0)), C = Math.max(1, Math.round(a.build) + underM), L = Math.max(1, Math.round(a.lease));
@@ -929,14 +868,13 @@
       const sc = settle(Object.assign(copy(sc0), { floors: f }), ctx);
       if (sc.units === sc0.units && !parking(sc, ctx).short) { add("taller", sc, false); break; }
     }
-    for (const w of isTown(sc0) ? [] : ["tuck", "podium"]) {   // spaces in the building, adding a floor if it needs one
-      if (k0.where === w) continue;
+    if (!isTown(sc0) && sc0.park.where !== "inside") {   // a garage in the building, adding a floor if it needs one
       for (let f = sc0.floors; f <= bounds(sc0, ctx).floors[1]; f++) {
-        const sc = settle(Object.assign(copy(sc0), { floors: f, park: Object.assign({}, sc0.park, { where: w }) }), ctx), k = parking(sc, ctx);
-        if (sc.units === sc0.units && !k.short) { if (k.inN) add(w, sc, false); break; }   // none inside: the same as "taller"
+        const sc = settle(Object.assign(copy(sc0), { floors: f, park: Object.assign({}, sc0.park, { where: "inside" }) }), ctx), k = parking(sc, ctx);
+        if (sc.units === sc0.units && !k.short) { if (k.inN) add("inside", sc, false); break; }   // none inside: the same as "taller"
       }
     }
-    if (!isTown(sc0) && k0.where !== "under") {
+    if (!isTown(sc0) && sc0.park.where !== "under") {
       const sc = Object.assign(copy(sc0), { park: Object.assign({}, sc0.park, { where: "under" }) });
       if (!parking(sc, ctx).short) add("under", sc, false);
     }
@@ -946,25 +884,6 @@
       if (per != null) add("lower", Object.assign(copy(sc0), { park: Object.assign({}, sc0.park, { per }) }), true);
     } else add("lower", Object.assign(copy(sc0), { park: Object.assign({}, sc0.park, { count: k0.fit }) }), true);
     return out;
-  }
-
-  // The four layouts (issue 329) for the same homes and spaces, each as it would be built: a tuck-under row or a podium
-  // adds a floor when the one it has can't hold them. Returns one row per layout: { where, scenario, floors, want,
-  // have, short, park, each, months (added to construction), margin }.
-  function parkLayouts(sc0, ctx) {
-    if (isTown(sc0) || !parkSet(sc0)) return [];
-    const base = evaluate(Object.assign(copy(sc0), { park: { per: null, count: null, where: "surface" } }), ctx);
-    return LAYOUTS.map((where) => {
-      let sc = settle(Object.assign(copy(sc0), { park: Object.assign({}, sc0.park, { where }) }), ctx), k = parking(sc, ctx);
-      if (k.short && (where === "tuck" || where === "podium")) {
-        for (let f = sc0.floors + 1; f <= bounds(sc0, ctx).floors[1]; f++) {
-          const s2 = settle(Object.assign(copy(sc), { floors: f }), ctx), k2 = parking(s2, ctx);
-          if (s2.units === sc0.units && s2.floors === f && !k2.short) { sc = s2; k = k2; break; }
-        }
-      }
-      const m = evaluate(sc, ctx);
-      return { where, scenario: sc, floors: sc.floors, want: k.want, have: k.have, short: k.short, park: m.park, each: k.have ? m.park / k.have : 0, months: m.C - base.C, margin: m.margin, pk: k };
-    });
   }
 
   // The most the operating costs could be (all lines scaled together) and still meet a target: { scale, total },
@@ -1226,7 +1145,7 @@
       let floors = [];
       for (let f = t.floors[0]; f <= top; f++) floors.push(f);
       if (floors.length > 6) floors = [...new Set([t.floors[0], t.floorsStart || t.floors[0], Math.round((t.floors[0] + top) / 2), top].filter((f) => f <= top))];
-      const parks = !locks.park && parkSet(sc0) && t.id !== "town" ? LAYOUTS.map((w) => Object.assign(carryPark(sc0.park, t.id), { where: w }))
+      const parks = !locks.park && parkSet(sc0) && t.id !== "town" ? ["surface", "inside", "under"].map((w) => Object.assign(carryPark(sc0.park, t.id), { where: w }))
         : !locks.park && t.id === "town" ? ["none", "pad", "garage1"].map((w) => ({ where: w })) : [carryPark(sc0.park, t.id)];
       for (const tenure of locks.tenure ? [locks.tenure] : ["rent", "sell"]) for (const prog of PROG_IDS) {
         if (tenure === "sell" && prog !== "market") continue;
@@ -1267,12 +1186,12 @@
         if (done.has(k)) continue;
         done.add(k);
         const t = typeOf(ctx, o.id);
-        for (const per of PARK_TRY) for (const where of ["surface", "tuck", "podium"]) {
+        for (const per of PARK_TRY) for (const where of ["surface", "inside"]) {
           const sc = settle(Object.assign({}, o.scenario, { park: { per, count: null, where }, units: locks.units || 1e6, ...(o.mix ? { mix: null } : {}) }), ctx);
           if (sc.floors !== o.floors) continue;
           if (o.mix) sc.mix = localMix(ctx, sc.units);
           const got = push(sc, t);
-          if (got && !got.short) break;   // the cheaper layout holds them: no need to try a dearer one
+          if (got && !got.short) break;   // the surface holds them: no garage needed
           if (got && got.short && !locks.units) {   // the most homes whose parking fits
             for (let u = sc.units - 1; u >= t.units[0]; u--) { const s2 = settle(Object.assign({}, sc, { units: u }), ctx); if (!parking(s2, ctx).short) { if (o.mix) s2.mix = localMix(ctx, u); push(s2, t); break; } }
           }
@@ -1319,7 +1238,7 @@
   // size, mix, parking as built, ground floor, plat), each counted once; priced versions add tenure and program;
   // eligible ones can be priced and park what they ask for; hits are layouts with an eligible version at the target.
   const EXPLORE = { layouts: 900, variants: 12, refine: 4 };
-  const PARK_PER = [0.5, 1, 1.5, 2], PARK_WHERE = LAYOUTS;
+  const PARK_PER = [0.5, 1, 1.5, 2], PARK_WHERE = ["surface", "inside", "under"];
   function thin(xs, n, keep) {   // n values spread evenly over xs, always keeping `keep`
     if (xs.length <= n) return xs;
     const out = new Set(keep.filter((x) => xs.includes(x)));
@@ -1643,7 +1562,7 @@
     return Object.assign(base, { lo, hi, says: allin < lo * 0.85 ? "below" : allin > hi * 1.15 ? "above" : "near" });
   }
 
-  const E = { LAYOUTS, accessible, parkLayouts, fit, withFit, limitsOn, tenantUtil, explore, physKey, EXPLORE, costCheck, measured, MEASURED, demand, renterBeds, localMix, fitList, UKIND, unc, swings, scenario, draws, simulate, simStart, simRun, simEnd, order, rank, levyOf, assess, LEVEL, hasProg: has, mix, groups, newRatio, costTune, costGroup, tuned, COST_EV, resolveRent, buildMonths, mixRent, rentBenchmark, rentNeeded, bedSizes, capRent, beds, marginOf, retailOk, retailGross, townCondo, zipRent, snapshot, building, lotMode, propertyPrice, reet, rateOn, stress, verdict, flip, search, pick, compare, waRules, rules, quoteCeiling, parking, parkFixes, parkBreakEven, cars, parkSteps, parts, restPerSqFt, siteWork, maxSite, runCosts, constant, maxRunCosts, refiRent, nearby, priceNeeded, buyerRate, buyerCost, households, buyers, carryPark, TOWN_PARK, site, settle, bounds, pickType, why, noLimit, zFloors, PROGRAMS, progNo, cond, target, zipRatio, saleKey, defaults, assumptions, evaluate, options, maxLand, FOLLOW };
+  const E = { fit, withFit, limitsOn, tenantUtil, explore, physKey, EXPLORE, costCheck, measured, MEASURED, demand, renterBeds, localMix, fitList, UKIND, unc, swings, scenario, draws, simulate, simStart, simRun, simEnd, order, rank, levyOf, assess, LEVEL, hasProg: has, mix, groups, newRatio, costTune, costGroup, tuned, COST_EV, resolveRent, buildMonths, mixRent, rentBenchmark, rentNeeded, bedSizes, capRent, beds, marginOf, retailOk, retailGross, townCondo, zipRent, snapshot, building, lotMode, propertyPrice, reet, rateOn, stress, verdict, flip, search, pick, compare, waRules, rules, quoteCeiling, parking, parkFixes, parkBreakEven, cars, parkSteps, parts, restPerSqFt, siteWork, maxSite, runCosts, constant, maxRunCosts, refiRent, nearby, priceNeeded, buyerRate, buyerCost, households, buyers, carryPark, TOWN_PARK, site, settle, bounds, pickType, why, noLimit, zFloors, PROGRAMS, progNo, cond, target, zipRatio, saleKey, defaults, assumptions, evaluate, options, maxLand, FOLLOW };
   if (typeof module !== "undefined" && module.exports) module.exports = E;
   else root.ProFormaEngine = E;
 })(this);

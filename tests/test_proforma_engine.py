@@ -113,8 +113,7 @@ const s2 = E.settle(Object.assign({}, sc, { ov: {} }), { snap: full, site: noLay
 check(E.defaults(s2, { snap: full, site: noLayers }).tif > 0, "no fee map: the fee is still charged");
 check(noLayers.mfte === null && !noLayers.qct && noLayers.zip === null, "no layers: no MFTE area, tract, or ZIP claimed");
 
-// 7. Parking (step C). The worked case from issue 320: room for 18 surface spaces beside 24 walk-up homes, one of them
-// van-accessible, which takes a second space's room (issue 329), so 17 fit.
+// 7. Parking (step C). The worked case from issue 320: room for 18 surface spaces beside 24 walk-up homes.
 {
   const snap = E.snapshot({ proforma: RAW, rates, market: null, benefits: null }, today), K = RAW.parking;
   const ctx = { snap, site: { P: { id: "x", fam: "cc", floors: 4, footprintSqFt: 7400, floorAreaSqFt: 29600, lotSqFt: 14000 }, mfte: null, qct: false, tif: "South", tifMapped: true, zip: null } };
@@ -122,61 +121,40 @@ check(noLayers.mfte === null && !noLayers.qct && noLayers.zip === null, "no laye
   const ev = (sc) => E.evaluate(sc, ctx);
   const none = ev(S({ per: null, count: null, where: "surface" })), zero = ev(S({ per: 0, count: null, where: "surface" }));
   check(!none.pk.set && none.park === 0 && zero.pk.set && zero.pk.want === 0 && zero.park === 0 && zero.margin === none.margin, "none set and an explicit zero: no spaces, no cost, same result");
-  const a75 = ev(S({ per: 0.5, count: null, where: "surface" })), a1 = ev(S({ per: 1, count: null, where: "surface" }));
-  check(a75.pk.want === 12 && a75.pk.have === 12 && !a75.pk.short && a75.pk.acc === 1 && a75.pk.van === 1, `24 homes × 0.5 = 12 spaces, all fit, one van-accessible: ${JSON.stringify(a75.pk)}`);
-  check(a1.pk.want === 24 && a1.pk.fit === 17 && a1.pk.short === 7, `at 1 per home, 7 short (the van space takes two spaces' room): ${JSON.stringify(a1.pk)}`);
-  check(ev(S({ per: 0.75, count: null, where: "surface" })).pk.short === 1, "at 0.75, 18 asked and 17 fit");
+  const a75 = ev(S({ per: 0.75, count: null, where: "surface" })), a1 = ev(S({ per: 1, count: null, where: "surface" }));
+  check(a75.pk.want === 18 && a75.pk.have === 18 && !a75.pk.short, `24 homes × 0.75 = 18 spaces, all fit: ${JSON.stringify(a75.pk)}`);
+  check(a1.pk.want === 24 && a1.pk.fit === 18 && a1.pk.short === 6, `at 1 per home, 6 short: ${JSON.stringify(a1.pk)}`);
   check(ev(S({ per: 0.75, count: null, where: "surface" }, { units: 13 })).pk.want === 10, "13 homes × 0.75 rounds up to 10 spaces");
   check(ev(S({ per: 0.1 * 3, count: null, where: "surface" }, { units: 10 })).pk.want === 3, "decimal-safe: 10 × 0.30000000000000004 is 3, not 4");
   check(ev(S({ per: null, count: 7, where: "surface" })).pk.want === 7, "a total count is used as typed");
   const over = ev(S({ per: null, count: a75.pk.fit + 1, where: "surface" }));
   check(over.pk.short === 1, "one space past what fits: 1 short");
-  check(close(a75.park, 12 * K.surface, 1e-12), `12 surface spaces cost 12 × $${K.surface}: ${a75.park}`);
-  const dear = ev(S({ per: 0.5, count: null, where: "surface" }, { ov: { parkSurface: K.surface * 3 } }));
+  check(close(a75.park, 18 * K.surface, 1e-12), `18 surface spaces cost 18 × $${K.surface}: ${a75.park}`);
+  const dear = ev(S({ per: 0.75, count: null, where: "surface" }, { ov: { parkSurface: K.surface * 3 } }));
   check(dear.profit < a75.profit, "a dearer space can't raise profit");
-  check(close(dear.tdc - a75.tdc, 12 * K.surface * 2 * (1 + RAW.defaults.soft + (a75.a.salesTax || 0)), 0.05), `parking cost counted once in total cost (plus design fees, sales tax and interest): ${dear.tdc - a75.tdc}`);
-  const fee0 = ev(S({ per: 0.5, count: null, where: "surface" }, { ov: { parkFee: 0 } })), fee120 = ev(S({ per: 0.5, count: null, where: "surface" }, { ov: { parkFee: 120 } }));
+  check(close(dear.tdc - a75.tdc, 18 * K.surface * 2 * (1 + RAW.defaults.soft + (a75.a.salesTax || 0)), 0.05), `parking cost counted once in total cost (plus design fees, sales tax and interest): ${dear.tdc - a75.tdc}`);
+  const fee0 = ev(S({ per: 0.75, count: null, where: "surface" }, { ov: { parkFee: 0 } })), fee120 = ev(S({ per: 0.75, count: null, where: "surface" }, { ov: { parkFee: 120 } }));
   check(fee120.worth > a75.worth && a75.worth > fee0.worth, "a higher parking fee raises the value");
-  const sc75 = S({ per: 0.5, count: null, where: "surface" }), keep75 = JSON.stringify(sc75), be = E.parkBreakEven(sc75, ctx);
+  const sc75 = S({ per: 0.75, count: null, where: "surface" }), keep75 = JSON.stringify(sc75), be = E.parkBreakEven(sc75, ctx);
   const atBe = ev(Object.assign({}, sc75, { ov: { parkFee: be.value } })), noPark = ev(S({ per: null, count: null, where: "surface" }));
   check(be && Math.abs(atBe.profit - noPark.profit) < 50, `the break-even fee ($${be && be.value.toFixed(2)}) leaves profit where no parking would: ${atBe.profit} vs ${noPark.profit}`);
   check(JSON.stringify(sc75) === keep75, "break-even leaves the scenario alone");
   // Ways to get there: each one fits, scores as shown, and says whether it relaxes the ratio.
   const sc1 = S({ per: 1, count: null, where: "surface" }), keep1 = JSON.stringify(sc1), fx = E.parkFixes(sc1, ctx);
   check(JSON.stringify(sc1) === keep1, "parkFixes leaves the plan as set");
-  check(fx.some((f) => f.kind === "fewer" && !f.relaxes && f.units < 24) && fx.some((f) => f.kind === "lower" && f.relaxes && f.scenario.park.per === 0.5), `fewer homes and 0.5 per home are offered: ${fx.map((f) => f.kind)}`);
+  check(fx.some((f) => f.kind === "fewer" && !f.relaxes && f.units < 24) && fx.some((f) => f.kind === "lower" && f.relaxes && f.scenario.park.per === 0.75), `fewer homes and 0.75 per home are offered: ${fx.map((f) => f.kind)}`);
   for (const f of fx) {
     const m = ev(E.settle(f.scenario, ctx));
     check(!m.pk.short && close(m.margin, f.margin, 1e-12) && m.pk.have === f.spaces, `${f.kind}: fits, and shows what it says (${f.margin})`);
     check(f.relaxes || f.scenario.park.per === 1, `${f.kind}: keeps 1 per home unless it says it relaxes it`);
   }
-  // Layouts (issue 329). Tuck-under: only as many under the building as needed, each taking floor area and a stretch of
-  // driveway, with a surface space facing it across the driveway.
-  const tk = ev(S({ per: 1, count: null, where: "tuck" }, { floors: 4 }));
-  check(tk.pk.have === 24 && tk.pk.inN === 1 && close(tk.pk.inSqFt, K.sqFt.tuck, 1e-12) && close(tk.pk.buildSqFt * 4, 24 * 750 / 0.82 + K.sqFt.tuck, 1e-9), `24 on 4 floors: 1 tucked under, the rest outside: ${JSON.stringify(tk.pk)}`);
-  check(close(tk.pk.landSqFt, K.sqFt.tuckAisle + K.sqFt.tuckFacing + 23 * K.sqFt.surface, 1e-9) && close(tk.park, K.tuck + 23 * K.surface, 1e-12), "its driveway, the space facing it and the rest of the lot; priced at the tuck-under and surface rates");
-  check(ev(S({ per: 0.5, count: null, where: "tuck" }, { floors: 4 })).pk.inN === 0, "none go under the building when the surface holds them");
-  const tk3 = ev(S({ per: 1, count: null, where: "tuck" }));
-  check(tk3.pk.short > 0 && tk3.pk.inN <= 1, `3 floors fill the footprint: little room to tuck under: ${JSON.stringify(tk3.pk)}`);
-  // Podium: the whole ground floor in concrete, filled first, the homes on the floors above.
-  const pd = ev(S({ per: 1, count: null, where: "podium" }, { floors: 4 })), foot = 24 * 750 / 0.82 / 3;
-  check(close(pd.pk.inSqFt, foot, 1e-9) && pd.pk.deck === Math.floor(foot * (1 - K.podiumCore) / K.sqFt.podium) && pd.pk.inN === Math.min(pd.pk.deck, 24) && !pd.pk.short, `a podium under 3 floors of homes: ${JSON.stringify(pd.pk)}`);
-  check(close(pd.park, pd.pk.deck * K.podium + (24 - pd.pk.inN) * K.surface, 1e-12), "the whole deck is paid for, the rest at surface cost");
-  check(ev(S({ per: 1, count: null, where: "inside" }, { floors: 4 })).margin === pd.margin, "a plan saved as \"inside\" reads as a podium");
-  const pd3 = ev(S({ per: null, count: 24, where: "podium" }, { units: 20 }));
-  check(pd3.pk.fit === 0 && pd3.pk.short === 24 && pd3.park === 0, `20 homes on 2 floors over a podium need a footprint the lot doesn't allow: ${JSON.stringify(pd3.pk)}`);
-  // Underground: levels below the lot, each less the ramp; two months a level.
-  const und = ev(S({ per: 1, count: null, where: "under" })), per = Math.floor((14000 * K.underShare - K.rampSqFt) / K.sqFt.under);
-  check(und.pk.perLevel === per && und.pk.levels === 1 && und.C === a75.C + K.underMonths && close(und.park, 24 * K.under, 1e-12) && und.pk.inSqFt === K.rampGround, `one level of ${per}, less the ramp: its own cost and two more months: ${JSON.stringify(und.pk)}`);
-  const und2 = ev(S({ per: 1.5, count: null, where: "under" }));
-  check(und2.pk.levels === 2 && und2.pk.have === 36 && und2.C === a75.C + 2 * K.underMonths, `36 spaces take a second level: ${JSON.stringify(und2.pk)}`);
-  const small = { snap, site: { P: Object.assign({}, ctx.site.P, { lotSqFt: 5000, footprintSqFt: 3000, floorAreaSqFt: 12000 }) } };
-  check(E.parking(E.settle(Object.assign({ type: "walk", tenure: "rent", prog: "market", size: 750, units: 12, floors: 4, ov: {}, park: { per: 1, count: null, where: "under" } }), small), small).fit === 0, "a lot too small for a ramp and ten spaces can't go underground");
-  // Accessible spaces: 2%, at least one, one in six van-sized; none for townhomes or fewer than 4 homes.
-  const AC = (n, o = {}) => E.accessible(Object.assign({ type: "walk", units: 24 }, o), n, K);
-  check(JSON.stringify(AC(1)) === JSON.stringify({ acc: 1, van: 1, extra: 1 }) && AC(50).acc === 1 && AC(51).acc === 2 && AC(51).van === 1 && AC(51).extra === 2, `1, 50 and 51 spaces: ${JSON.stringify([AC(1), AC(50), AC(51)])}`);
-  check(AC(300).acc === 6 && AC(300).van === 1 && AC(301).acc === 7 && AC(301).van === 2, "300 spaces: 6, one a van; 301: 7, two vans");
-  check(AC(10, { units: 3 }).acc === 0 && AC(10, { type: "town" }).acc === 0 && AC(0).acc === 0, "triplexes, townhomes and no parking: none");
+  // A garage in the building: only as many inside as needed, and the building grows by their floor area.
+  const ins = ev(S({ per: 1, count: null, where: "inside" }, { floors: 4 }));
+  check(ins.pk.inN === 0 && !ins.pk.short, `4 floors leave room outside for all 24, so none go inside: ${JSON.stringify(ins.pk)}`);
+  const ins3 = ev(S({ per: null, count: 24, where: "inside" }, { units: 20 }));
+  check(ins3.pk.inN > 0 && close(ins3.pk.buildSqFt * 3, 20 * 750 / 0.82 + ins3.pk.inN * K.sqFt.inside, 1e-9) && close(ins3.park, ins3.pk.inN * K.inside + (ins3.pk.have - ins3.pk.inN) * K.surface, 1e-12), `inside spaces take floor area and cost the garage rate: ${JSON.stringify(ins3.pk)}`);
+  const und = ev(S({ per: 1, count: null, where: "under" }));
+  check(und.C === a75.C + K.underMonths && close(und.park, 24 * K.under, 1e-12), "underground: its own cost and two more months to build");
   // Townhomes: a garage on the ground floor of each, at garage cost; break-even sale premium.
   const T = (where) => E.settle({ type: "town", tenure: "sell", prog: "market", size: 1400, units: 8, floors: 3, ov: {}, park: { where } }, ctx);
   const g1 = ev(T("garage1")), g2 = ev(T("garage2")), pad = ev(T("pad")), tn = ev(T("none"));
@@ -243,7 +221,7 @@ check(noLayers.mfte === null && !noLayers.qct && noLayers.zip === null, "no laye
   check(JSON.stringify(sc0) === keep, "search leaves the scenario alone");
   check(all.length > locked.length && locked.length > 0, `the search tries more designs than any locked one: ${all.length} vs ${locked.length}`);
   check(locked.every((o) => o.tenure === "rent" && o.units === 12 && (o.id === "town" || o.scenario.park.per === 0.75)), "locks hold for every candidate: rent, 12 homes, 0.75 a home");
-  check(["tuck", "podium", "under"].every((w) => all.some((o) => o.where === w)), "unlocked parking tries tuck-under, a podium and underground");
+  check(all.some((o) => o.where === "inside") && all.some((o) => o.where === "under"), "unlocked parking tries a garage and underground");
   check(all.some((o) => o.id === "walk" && o.floors === 3) && all.some((o) => o.id === "walk" && o.floors === 4), "it tries every floor count zoning allows");
   for (const o of all.filter((_, i) => i % 7 === 0)) check(close(E.evaluate(o.scenario, ctx).margin, o.margin, 1e-12), `${o.id}/${o.tenure}/${o.floors}: scored as shown`);
   const ord = all.map((o) => [!!o.short, !!o.cond]);

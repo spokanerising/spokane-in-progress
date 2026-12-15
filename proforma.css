@@ -170,31 +170,6 @@
 .pk-open { fill: var(--map-park); } .pk-k-open { background: var(--map-park); }
 .pk-lot { fill: none; stroke: var(--ink); stroke-width: .8; }
 .pk-miss { fill: none; stroke: var(--alert); stroke-width: .6; stroke-dasharray: 1.6 1.2; }
-/* Parking layouts (issue 329): plan and side views, accessible spaces, decks and ramps, the four-layout table */
-.pk__figs { display: grid; grid-template-columns: 3fr 2fr; gap: 12px; align-items: start; }
-.pk__figs > div { min-width: 0; }
-.pk__ft { margin: 0 0 4px; font-size: var(--fs-2xs); font-weight: 600; text-transform: uppercase; letter-spacing: var(--ls-caps); color: var(--muted); }
-.pk__side { display: block; width: 100%; height: auto; max-height: 200px; }
-@media (max-width: 500px) { .pk__figs { grid-template-columns: 1fr; } .pk__side { max-width: 62%; } }
-.pk-ada { stroke: var(--link); stroke-width: .7; } .pk-k-ada { background: var(--paper-3); box-shadow: inset 0 0 0 1px var(--link); }
-.pk-hatch { fill: url(#pk-hatch); stroke: var(--link); stroke-width: .35; } .pk-hl { stroke: var(--link); stroke-width: .7; }
-.pk-in { stroke: var(--ink-2); }
-.pk-spare { fill: none; stroke: var(--surface); stroke-width: .4; stroke-dasharray: 1.4 1; }
-.pk-tuck { fill: var(--paper-3); stroke: var(--ink-2); stroke-width: .35; }
-.pk-deck { fill: var(--muted); } .pk-k-deck { background: var(--muted); }
-.pk-under { fill: none; stroke: var(--ink-2); stroke-width: .6; stroke-dasharray: 2 1.5; }
-.pk-ramp { fill: var(--paper-2); stroke: var(--ink-2); stroke-width: .5; stroke-dasharray: 3 1; } .pk-k-ramp { background: var(--paper-2); box-shadow: inset 0 0 0 1px var(--ink-2); }
-.pk-rampl { stroke: var(--ink); stroke-width: .7; fill: none; }
-.pk-ground { stroke: var(--ink); stroke-width: .8; }
-.pk-earth { fill: var(--paper-2); }
-.pk-flr { stroke: var(--surface); stroke-width: .5; }
-.pk__lay-h { margin-top: 16px; }
-.pk__lw { display: flex; gap: 8px; align-items: flex-start; }
-.pk__icon { flex: none; width: 46px; height: 24px; }
-.pk__lay td em { white-space: nowrap; }
-.pk__lay .is-mine th, .pk__lay .is-mine td { font-weight: 600; }
-.pk__ok { color: var(--verdict-good); font-weight: 600; }
-.pk__no { color: var(--alert); }
 .pk-t { font-family: var(--sans); fill: var(--ink); }
 .pk-t--w { fill: var(--surface); font-weight: 600; }
 .pk-t--alert { fill: var(--alert); }
@@ -389,8 +364,7 @@
 .pk__steps .is-mine th, .pk__steps .is-mine td { font-weight: 700; }
 .pk__fine { margin: 6px 0 0; font-size: var(--fs-xs); color: var(--muted); }
 .pk__say { margin: 10px 0 0; padding: 10px 12px; background: var(--paper-2); color: var(--ink-2); line-height: 1.45; }
-.pk__say b, .pk__lsay b { color: var(--ink); }
-.pk__lsay { margin: 10px 0 0; padding: 10px 12px; background: var(--paper-2); color: var(--ink-2); line-height: 1.45; }
+.pk__say b { color: var(--ink); }
 .pk__res + .pk__row { margin-top: 12px; }
 /* Who could buy it (issue 336, step 3) */
 .by__lab { margin: 14px 0 6px; font-size: var(--fs-xs); font-weight: 600; text-transform: uppercase; letter-spacing: var(--ls-caps); color: var(--muted); }

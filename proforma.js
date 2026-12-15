@@ -118,7 +118,7 @@
   // ---- step E: the answer, its range, and what would flip it -----------------------------------
   const VERD = { meets: ["Meets the target", "is-good"], depends: ["Depends on assumptions", "is-close"], below: ["Below target", "is-bad"],
     needs: ["Needs more information", "is-close"], short: ["Can’t be built as drawn", "is-bad"] };
-  const WHERE_SHORT = { surface: "surface", tuck: "tuck-under", podium: "podium", inside: "garage", under: "underground", garage1: "garage", garage2: "two-car garage", pad: "driveway" };
+  const WHERE_SHORT = { surface: "surface", inside: "garage", under: "underground", garage1: "garage", garage2: "two-car garage", pad: "driveway" };
   const TYPE_NOUN = { tri: "triplex", four: "fourplex", town: "townhomes", walk: "walk-up apartments", pod: "5-over-1", mid: "mid-rise", high: "high-rise" };
   function describe(o) {   // "20 walk-up apartments to rent: 750 sq. ft. homes on 3 floors, 15 surface spaces"
     const town = o.id === "town", homes = ["tri", "four"].includes(o.id) ? plexName(o) : o.id === "walk" ? walkName(o.units) : `${o.units} ${town ? "townhomes" : `homes in a ${TYPE_NOUN[o.id]}`}`;
@@ -674,16 +674,15 @@
 
   // ---- parking (issue 320, step C) -----------------------------------------------------------
   const PER = [0, 0.5, 0.75, 1, 1.5];
-  const WHERE = { surface: "Surface lot", tuck: "Tuck-under", podium: "Podium", under: "Underground" };
+  const WHERE = { surface: "Surface lot", inside: "Garage in the building", under: "Underground" };
   const TOWNW = { none: ["None", "Cars on the street"], pad: ["Driveway pad", "A paved space beside each home"], garage1: ["1-car garage, ground floor", "Built into each home, below the rooms"], garage2: ["2-car garage, ground floor", "Takes most of the ground floor"] };
   const spaces = (n) => `${n0(n)} ${n === 1 ? "space" : "spaces"}`;
   const perTxt = (v) => String(+v.toFixed(2));
 
-  // A rough plan of the lot (issue 329): the building, spaces in rows along driveways (outside, tucked under the back,
-  // or on a podium's deck), the ramp down to underground levels, and the accessible spaces. Drawn from areas, not a survey.
+  // A rough plan of the lot: the building, rows of spaces along a driveway, open land. Drawn from areas, not a survey.
   function sketch(m) {
-    const k = m.pk, lot = k.lotSqFt, foot = k.buildSqFt, w0 = k.where;
-    if (!lot || !foot) return "";
+    const k = m.pk, lot = k.lotSqFt, foot = k.buildSqFt, outN = k.have - (k.inN || 0);
+    if (!lot || !foot || k.where === "under") return "";
     const ring = RING || [];
     let w = 140, h = 100;
     if (ring.length > 2) {   // the lot's own proportions, from its outline
@@ -692,143 +691,41 @@
       if (h > w) [w, h] = [h, w];   // drawn wide, the building on the left and the spaces on the right
     }
     const sc = Math.sqrt(lot / (w * h)); w *= sc; h *= sc;
-    const per = Math.max(1, Math.floor((h - 10) / 9)), bh = h - 2, bw = Math.max(10, Math.min(w - 2, foot / bh));
-    const under = w0 === "under", inside = w0 === "tuck" || w0 === "podium" ? k.inN : 0, outN = under ? 0 : k.have - inside;
-    // Slots in order: accessible spaces and their wider aisles first, then the rest. Outside if any park outside.
-    const A = E.accessible(st, k.have, D.parking), slots = [];
-    for (let i = 0; i < A.acc; i++) slots.push("ada");
-    for (let i = 0; i < A.extra; i++) slots.push("hatch");
-    const rect = (c, x, y, ww, hh) => `<rect class="${c}" x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${ww.toFixed(1)}" height="${hh.toFixed(1)}"/>`;
-    const slot = (t, x, y) => t === "hatch" ? rect("pk-hatch", x, y, 18, 9) : rect(t === "ada" ? "pk-stall pk-ada" : t === "in" ? "pk-stall pk-in" : t === "spare" ? "pk-spare" : "pk-stall", x, y, 18, 9);
-    const parts = [], cols = (list, x, perCol) => {   // columns of spaces along driveways: stall, aisle, stall, gap
-      let i = 0;
-      while (i < list.length) {
-        for (const side of [0, 1]) {
-          const n = Math.min(perCol, list.length - i);
-          for (let j = 0; j < n; j++) parts.push(slot(list[i + j], x + side * 42, 8 + j * 9));
-          i += n;
-          if (i >= list.length) break;
-        }
-        parts.unshift(rect("pk-aisle", x + 18, 2, 24, h - 2));
-        x += 60;
+    const per = Math.max(1, Math.floor((h - 10) / 9));
+    const bh = h - 2, bw = Math.max(10, Math.min(w - 2, foot / bh));
+    if (outN && w - bw - 4 < 42) return "";   // too narrow to draw rows; the words above say it
+    const st2 = [], miss = [];
+    let x = bw + 4, left = outN;
+    while (left > 0) {
+      for (const side of [0, 1]) {
+        const n = Math.min(per, left); left -= n;
+        for (let i = 0; i < n; i++) st2.push(`<rect class="pk-stall" x="${(x + side * 42).toFixed(1)}" y="${(8 + i * 9).toFixed(1)}" width="18" height="9"/>`);
+        if (!left) break;
       }
-      return x;
-    };
-    const outList = [...(outN ? slots : []), ...Array(Math.max(0, outN - (outN ? A.acc : 0))).fill("out")];
-    if (!under && outN && w - bw - 4 < 42) return "";   // too narrow to draw rows; the words above say it
-    let bldExtra = "";
-    if (w0 === "tuck" && inside) {   // a column under the back of the building, its driveway, and spaces facing it
-      const inPer = Math.max(1, Math.floor((bh - 4) / 9)), inList = Array(inside).fill("in");
-      if (!outN) for (let i = 0; i < slots.length && i < inList.length; i++) inList[i] = slots[i] === "ada" ? "ada" : "in";
-      inList.forEach((t, i) => { bldExtra += slot(t, 1 + bw - 18 * (1 + Math.floor(i / inPer)), 4 + (i % inPer) * 9); });
-      parts.push(rect("pk-aisle", bw + 1, 2, 24, h - 2));
-      const face = outList.splice(0, Math.min(inPer, outList.length));
-      face.forEach((t, i) => parts.push(slot(t, bw + 25, 4 + i * 9)));
-      cols(outList, bw + 47, per);
-    } else if (w0 === "podium") {   // the deck: rows on the ground floor, the lobby and stairs on the left
-      const inPer = Math.max(1, Math.floor((bh - 4) / 9)), deck = Array(k.deck).fill("spare").map((t, i) => (i < inside ? "in" : t));
-      if (!outN) for (let i = 0; i < Math.min(A.acc, inside); i++) deck[i] = "ada";
-      const right = 1 + bw, core = 1 + bw * D.parking.podiumCore;   // modules of stall, driveway, stall from the right; the core on the left
-      let aisles = "";
-      for (let c = 0, i = 0; i < deck.length; c++) {
-        const m2 = Math.floor(c / 2), x = right - 18 - m2 * 60 - (c % 2) * 42;
-        if (x < core) break;
-        if (c % 2 === 0) aisles += rect("pk-aisle", Math.max(core, x - 24), 2, Math.min(24, x - core), bh - 2);
-        for (let j = 0; j < inPer && i < deck.length; j++, i++) bldExtra += slot(deck[i], x, 4 + j * 9);
-      }
-      bldExtra = rect("pk-deck", 1, h - bh - 1, bw, bh) + aisles + bldExtra;
-      cols(outList, bw + 4, per);
-    } else if (under) {   // a ramp down beside the building; the levels below take most of the lot
-      const len = Math.min(h - 6, 100), rw = 12;
-      parts.push(rect("pk-under", 3, 3, w - 6, h - 6), rect("pk-ramp", bw + 3, h - len - 1, rw, len));
-    } else cols(outList, bw + 4, per);
-    const miss = [];
-    for (let i = 0; i < Math.min(k.short, 12); i++) miss.push(`<rect class="pk-miss" x="${(w + 4 + (i % 3) * 19).toFixed(1)}" y="${(6 + Math.floor(i / 3) * 10).toFixed(1)}" width="18" height="9"/>`);
+      st2.unshift(`<rect class="pk-aisle" x="${(x + 18).toFixed(1)}" y="2" width="24" height="${(h - 2).toFixed(1)}"/>`);
+      x += 60;
+    }
+    for (let i = 0; i < k.short; i++) miss.push(`<rect class="pk-miss" x="${(w + 4 + (i % 3) * 19).toFixed(1)}" y="${(6 + Math.floor(i / 3) * 10).toFixed(1)}" width="18" height="9"/>`);
     const extra = k.short ? 62 : 0, fs = Math.max(4, w / 30);
-    const tuckW = w0 === "tuck" && inside ? 18 * Math.ceil(inside / Math.max(1, Math.floor((bh - 4) / 9))) : 0, lw = Math.max(0, bw - tuckW);   // room left of a tuck-under row
-    const label = (txt, dy, c = "pk-t pk-t--w") => {   // across the building if it fits, up its side if not, or not at all
-      const need = txt.length * fs * 0.56, cx = 1 + lw / 2, cy = h - bh / 2 - 1 + dy, bw = lw;
-      if (need < bw - 4) return `<text class="${c}" x="${cx.toFixed(1)}" y="${cy.toFixed(1)}" text-anchor="middle" style="font-size:${fs}px">${txt}</text>`;
-      if (need < bh - 4 && bw > fs * 2.6) return `<text class="${c}" x="${(cx + dy).toFixed(1)}" y="${(h - bh / 2 - 1).toFixed(1)}" text-anchor="middle" transform="rotate(-90 ${(cx + dy).toFixed(1)} ${(h - bh / 2 - 1).toFixed(1)})" style="font-size:${fs}px">${txt}</text>`;
+    const label = (txt, dy) => {   // across the building if it fits, up its side if not, or not at all
+      const need = txt.length * fs * 0.56, cx = 1 + bw / 2, cy = h - bh / 2 - 1 + dy;
+      if (need < bw - 4) return `<text class="pk-t pk-t--w" x="${cx.toFixed(1)}" y="${cy.toFixed(1)}" text-anchor="middle" style="font-size:${fs}px">${txt}</text>`;
+      if (need < bh - 4 && bw > fs * 2.6) return `<text class="pk-t pk-t--w" x="${(cx + dy).toFixed(1)}" y="${(h - bh / 2 - 1).toFixed(1)}" text-anchor="middle" transform="rotate(-90 ${(cx + dy).toFixed(1)} ${(h - bh / 2 - 1).toFixed(1)})" style="font-size:${fs}px">${txt}</text>`;
       return "";
     };
-    const homesTxt = w0 === "podium" ? "" : label(`${n0(m.units)} homes, ${st.floors} floors`, 0);
-    const inTxt = w0 === "podium" ? label(`${spaces(inside)} on the ground floor`, 0, "pk-t pk-t--w") : under ? label(`${spaces(k.have)}, ${k.levels} ${k.levels === 1 ? "level" : "levels"} down`, fs * 1.3) : "";
+    const inTxt = k.inN ? label(`${spaces(k.inN)} on the ground floor`, fs * 1.3) : "";
     const area = (v) => `${n0(Math.round(v / 100) * 100)} sq. ft. (${Math.round(v / lot * 100)}%)`;
-    const open = Math.max(0, lot - foot - k.landSqFt), keyIn = w0 === "podium" ? `<span><i class="pk-k-deck"></i>Concrete floor</span>` : "";
-    const about = w0 === "tuck" ? `Tuck-under spaces sit in a row under the back of the building, open to a 24-foot driveway outside (${n0(D.parking.sqFt.tuck)} sq. ft. of the ground floor each); surface spaces can face them across it.`
-      : w0 === "podium" ? `A podium makes the whole ground floor parking in concrete, less ${Math.round(D.parking.podiumCore * 100)}% for the lobby, stairs, and trash (about ${n0(D.parking.sqFt.podium)} sq. ft. a space); the homes start a floor up. The whole deck is paid for, used or not.`
-      : under ? `Each level below takes ${Math.round(D.parking.underShare * 100)}% of the lot, less about ${n0(D.parking.rampSqFt)} sq. ft. for the ramp (12%, about 100 feet of run), at about ${n0(D.parking.sqFt.under)} sq. ft. a space; the ramp’s mouth takes ${n0(D.parking.rampGround)} sq. ft. of the ground floor. A level must hold at least ${D.parking.rampMin} spaces to be worth a ramp; at most ${D.parking.maxLevels} levels.`
-      : `We fit 9-by-18-foot spaces along 24-foot driveways on the land the building and some open space leave (about ${n0(D.parking.sqFt.surface)} sq. ft. a space).`;
-    const acc = A.acc ? ` The building code asks for ${spaces(A.acc)} that ${A.acc === 1 ? "is" : "are"} accessible (2% of them, at least one), ${A.van === A.acc ? (A.acc === 1 ? "van-sized" : "all van-sized") : `${A.van} van-sized`}, with a wider aisle beside ${A.acc === 1 ? "it" : "each"} (IBC 1106).` : "";
-    return `<figure class="pk__sketch"><div class="pk__figs"><div><p class="pk__ft">From above</p><svg class="pk__plan" viewBox="-2 -2 ${(w + 4 + extra).toFixed(1)} ${(h + 4).toFixed(1)}" role="img" aria-label="A rough plan of the lot: the building, ${under ? `a ramp to ${spaces(k.have)} underground` : `${spaces(outN)} outside${inside ? ` and ${inside} in the building` : ""}`}${A.acc ? `, ${A.acc} accessible` : ""}${k.short ? `, and ${k.short} that don’t fit` : ""}">
-        <defs><pattern id="pk-hatch" width="2.4" height="2.4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="2.4" class="pk-hl"/></pattern></defs>
+    const open = Math.max(0, lot - foot - k.landSqFt);
+    return `<figure class="pk__sketch"><svg viewBox="-2 -2 ${(w + 4 + extra).toFixed(1)} ${(h + 4).toFixed(1)}" role="img" aria-label="A rough sketch of the lot: the building, ${spaces(outN)} outside${k.inN ? ` and ${k.inN} inside` : ""}${k.short ? `, and ${k.short} that don’t fit` : ""}">
         <rect class="pk-open" x="0" y="0" width="${w.toFixed(1)}" height="${h.toFixed(1)}"/>
         <rect class="pk-bld" x="1" y="${(h - bh - 1).toFixed(1)}" width="${bw.toFixed(1)}" height="${bh.toFixed(1)}"/>
-        ${bldExtra}${homesTxt}${inTxt}
-        ${parts.join("")}${miss.join("")}
-        ${k.short ? `<text class="pk-t pk-t--alert" x="${(w + 33).toFixed(1)}" y="${(Math.ceil(Math.min(k.short, 12) / 3) * 10 + 14).toFixed(1)}" text-anchor="middle" style="font-size:${fs}px">${k.short} short</text>` : ""}
+        ${label(`${n0(m.units)} homes, ${st.floors} floors`, 0)}${inTxt}
+        ${st2.join("")}${miss.join("")}
+        ${k.short ? `<text class="pk-t pk-t--alert" x="${(w + 33).toFixed(1)}" y="${(Math.ceil(k.short / 3) * 10 + 14).toFixed(1)}" text-anchor="middle" style="font-size:${fs}px">${k.short} short</text>` : ""}
         <rect class="pk-lot" x="0" y="0" width="${w.toFixed(1)}" height="${h.toFixed(1)}"/>
-      </svg></div><div><p class="pk__ft">From the side</p>${side(m)}</div></div>
-      <figcaption class="pk__key"><span><i class="pk-k-bld"></i>Homes</span>${keyIn}${k.have ? `<span><i class="pk-k-stall"></i>Parking</span>` : ""}${A.acc && !under ? `<span><i class="pk-k-ada"></i>Accessible</span>` : ""}${under ? `<span><i class="pk-k-ramp"></i>Ramp</span>` : `<span><i class="pk-k-aisle"></i>Driveway</span>`}<span><i class="pk-k-open"></i>Open land</span></figcaption>
-      <details class="pk__cap"><summary>A rough sketch, not a site plan</summary>${about}${acc} We don’t check storm water, fire access, or soil. Building ${area(foot)}; parking and driveways outside ${area(k.landSqFt)}; open land ${area(open)}.</details></figure>`;
-  }
-  // The same building from the side: its floors, and where the cars go.
-  function side(m) {
-    const k = m.pk, w0 = k.where, F = Math.max(1, st.floors), fl = Math.min(8, 44 / F), G = 50, W = 100, bw = 62;
-    const flo = (y0, n, x = 6) => Array.from({ length: n }, (_, i) => `<rect class="pk-bld" x="${x}" y="${(y0 - (i + 1) * fl).toFixed(1)}" width="${bw}" height="${fl.toFixed(1)}"/><line class="pk-flr" x1="${x}" x2="${x + bw}" y1="${(y0 - (i + 1) * fl).toFixed(1)}" y2="${(y0 - (i + 1) * fl).toFixed(1)}"/>`).join("");
-    const car = (x, y) => `<rect class="pk-stall" x="${x}" y="${y.toFixed(1)}" width="11" height="4.2" rx="1.2"/>`, ch = Math.min(4.2, fl - 1.5);
-    const t = (txt) => `<text class="pk-t" x="6" y="${G + (w0 === "under" ? 6 + 11 * Math.max(1, k.levels) : 7)}" style="font-size:4.4px">${txt}</text>`;
-    let s = "", depth = 0;
-    if (w0 === "under" && k.have) {
-      depth = 11 * k.levels;
-      s += `<rect class="pk-earth" x="0" y="${G}" width="${W}" height="${depth + 10}"/>` + flo(G, F);
-      for (let l = 0; l < k.levels; l++) s += `<rect class="pk-deck" x="3" y="${G + 1 + l * 11}" width="80" height="10"/>` + car(10, G + 5 + l * 11) + car(30, G + 5 + l * 11) + car(50, G + 5 + l * 11);
-      s += `<path class="pk-rampl" d="M83 ${G} L97 ${G + 11}"/>` + t(`${k.levels === 1 ? "One level" : "Two levels"} down a ramp`);
-    } else if (w0 === "podium" && k.have) {
-      s += `<rect class="pk-deck" x="6" y="${(G - fl).toFixed(1)}" width="${bw}" height="${fl.toFixed(1)}"/>` + flo(G - fl, F - 1) + car(12, G - ch - 0.5) + car(28, G - ch - 0.5) + car(44, G - ch - 0.5)
-        + (k.have > k.inN ? car(76, G - 4.7) : "") + t("Parking in concrete, homes above");
-    } else if (w0 === "tuck" && k.have) {
-      s += flo(G, F) + (k.inN ? `<rect class="pk-tuck" x="${6 + bw - 22}" y="${(G - fl).toFixed(1)}" width="22" height="${fl.toFixed(1)}"/>` + car(6 + bw - 16, G - ch - 0.5) : "") + car(76, G - 4.7)
-        + t(k.inN ? "Stalls open to a driveway at the back" : "All fit outside");
-    } else s += flo(G, F) + (k.have ? car(76, G - 4.7) + t("Cars beside the building") : "");
-    s += `<line class="pk-ground" x1="0" y1="${G}" x2="${W}" y2="${G}"/>`;
-    const top = G - F * fl - 4, bot = G + (w0 === "under" && k.have ? depth + 10 : 10);
-    return `<svg class="pk__side" viewBox="0 ${top.toFixed(1)} ${W} ${(bot - top).toFixed(1)}" role="img" aria-label="The building from the side: ${F} floors${w0 === "podium" ? ", the first parking" : w0 === "under" && k.have ? `, over ${k.levels} ${k.levels === 1 ? "level" : "levels"} of parking` : ""}">${s}</svg>`;
-  }
-
-  // Four ways to park the same cars (issue 329): each layout as it would be built, cheapest that fits named first.
-  const LAYOUT_SUB = { surface: "Paved, beside the building", tuck: "Open stalls under the back of the building", podium: "A concrete ground floor; the homes start a floor up", under: "Below the lot, down a ramp" };
-  function layoutIcon(w) {
-    const g = `<line class="pk-ground" x1="0" y1="18" x2="46" y2="18"/>`, car = (x, y) => `<rect class="pk-stall" x="${x}" y="${y}" width="7" height="3.2" rx=".8"/>`;
-    const fl = (x, y0, ww, n) => Array.from({ length: n }, (_, i) => `<rect class="pk-bld" x="${x}" y="${y0 - (i + 1) * 3.6}" width="${ww}" height="3.6"/><line class="pk-flr" x1="${x}" x2="${x + ww}" y1="${y0 - (i + 1) * 3.6}" y2="${y0 - (i + 1) * 3.6}"/>`).join("");
-    const body = w === "surface" ? `${fl(2, 18, 24, 4)}${car(29, 14.8)}${car(37, 14.8)}`
-      : w === "tuck" ? `${fl(2, 18, 28, 4)}<rect class="pk-tuck" x="19" y="14.4" width="11" height="3.6"/>${car(21, 14.8)}${car(36, 14.8)}`
-      : w === "podium" ? `${fl(2, 14.4, 28, 4)}<rect class="pk-deck" x="2" y="14.4" width="28" height="3.6"/>${car(6, 14.8)}${car(16, 14.8)}${car(36, 14.8)}`
-      : `<rect class="pk-earth" x="0" y="18" width="46" height="6"/>${fl(2, 18, 28, 4)}<rect class="pk-deck" x="2" y="18.6" width="40" height="4.6"/>${car(8, 19.6)}${car(18, 19.6)}<path class="pk-rampl" d="M33 18 L42 23"/>`;
-    return `<svg class="pk__icon" viewBox="0 0 46 24" aria-hidden="true">${body}${g}</svg>`;
-  }
-  function layoutsHtml(m) {
-    const L = E.parkLayouts(st, ctx()), cur = m.pk.where, goal = m.a.margin;
-    if (L.length < 2 || !m.pk.want) return "";
-    const fits = L.filter((r) => !r.short).sort((x, y) => x.park - y.park), cheap = fits[0], best = fits.slice().sort((x, y) => y.margin - x.margin)[0];
-    const name = (w) => WHERE[w].toLowerCase();
-    let say = "";
-    if (!fits.length) say = `<b>None of the four layouts fits all ${spaces(m.pk.want)} here.</b> Fewer homes or fewer spaces would.`;
-    else {
-      const meets = fits.filter((r) => r.margin >= goal);
-      say = (fits.length === 1 ? `<b>Only ${name(cheap.where)} parking fits everyone here</b>` : `<b>${WHERE[cheap.where]} is the cheapest way to park everyone here</b>`) + `, at about ${usd(Math.round(cheap.each / 500) * 500)} a space.`
-        + (best !== cheap ? ` ${WHERE[best.where]} earns the most${best.margin >= goal ? ", and meets your target" : ""}.` : meets.length ? " It meets your target." : "")
-        + (!meets.length ? ` None of them meets your ${pct(goal)} target with this many spaces.` : meets.length === 1 && best === cheap ? ` It is the only one that meets your ${pct(goal)} target.` : "");
-    }
-    return `<p class="pk__lab2 pk__lay-h">Four ways to park ${spaces(m.pk.want).replace("spaces", "cars").replace("space", "car")} here</p>
-      <table class="pk__alts pk__lay"><thead><tr><th scope="col">Layout</th><th scope="col">Spaces</th><th scope="col">A space</th><th scope="col">Floors</th><th scope="col">Profit</th></tr></thead><tbody>
-      ${L.map((r, i) => { const mine = r.where === cur && r.floors === st.floors;
-        return `<tr${mine ? ` class="is-mine"` : ""}><th scope="row"><div class="pk__lw">${layoutIcon(r.where)}<span>${WHERE[r.where]}${(r.where === "tuck" || r.where === "podium") && r.pk.inN && r.pk.have > r.pk.inN ? ", plus a lot" : ""}<em>${mine ? "Shown here" : r.where === "tuck" && !r.pk.inN && r.have ? "None needed: all fit outside" : LAYOUT_SUB[r.where]}</em>${mine ? "" : `<button type="button" class="pf__link" data-playout="${i}" aria-label="Show ${name(r.where)} parking">Show it</button>`}</span></div></th>
-          <td${r.short ? ` class="pk__no"` : ""}>${r.short ? `${n0(r.have)} of ${n0(r.want)}` : `all ${n0(r.want)}`}</td><td>${r.have ? usd(Math.round(r.each / 100) * 100) : "—"}</td><td>${r.floors}${r.months > 0 ? `<em>+${r.months} mo.</em>` : ""}</td>
-          <td${!r.short && r.margin >= goal ? ` class="pk__ok"` : ""}>${r.short ? "can’t be built" : pct(r.margin, 1)}</td></tr>`; }).join("")}
-      </tbody></table>
-      <p class="pk__lsay">${say}</p>`;
+      </svg>
+      <figcaption class="pk__key"><span><i class="pk-k-bld"></i>Building</span>${outN ? `<span><i class="pk-k-stall"></i>Parking</span><span><i class="pk-k-aisle"></i>Driveway</span>` : ""}<span><i class="pk-k-open"></i>Open land</span></figcaption>
+      <details class="pk__cap"><summary>A rough sketch, not a site plan</summary>We fit 9-by-18-foot spaces along 24-foot driveways on the land the building and some open space leave (about ${n0(D.parking.sqFt.surface)} sq. ft. a space), before checking stormwater, fire access, or accessible spaces. Building ${area(foot)}; parking and driveways ${area(k.landSqFt)}; open land ${area(open)}.</details></figure>`;
   }
 
   // ---- cars nearby and what parking earns (issue 336, step 2) ---------------------------------
@@ -893,23 +790,21 @@
     const res = !set ? `No parking set. Spokane sets <b>no minimum</b> in most zones (SMC 17C.230.110); pick a number to see what fits and what it costs.`
       : !k.want ? "No parking: no spaces and no cost."
       : `${mode === "per" ? `${n0(st.units)} homes × ${perTxt(p.per)} = <strong>${spaces(k.want)}</strong>.` : `<strong>${spaces(k.want)}</strong> for ${n0(st.units)} homes, ${perTxt(k.want / st.units)} a home.`} `
-        + (k.short ? (k.where === "podium" && !k.fit ? `A podium needs a floor of parking under the homes, and this building has no room for one: <span class="pk__short">${spaces(k.short)} short</span>. Below are ways to get there.`
-            : k.where === "under" && !k.fit ? `This lot is too small for a ramp and ${D.parking.rampMin} spaces a level: <span class="pk__short">${spaces(k.short)} short</span>. Below are ways to get there.`
-            : `${k.where === "tuck" ? "Tuck-under spaces and the land beside them fit" : k.where === "podium" ? "A podium and the land beside it fit" : k.where === "under" ? `${D.parking.maxLevels} levels underground fit` : "A surface lot here fits"} ${n0(k.fit)}: <span class="pk__short">${spaces(k.short)} short</span>. Your plan stays as you set it; below are ways to get there.`)
-          : k.where === "tuck" ? (k.inN ? `A row of <b>${n0(k.inN)}</b> tucked under the back of the building and <b>${n0(k.have - k.inN)}</b> in a lot beside it.` : `All ${n0(k.have)} fit in a lot beside the building, so none need tucking under.`)
-          : k.where === "podium" ? `The concrete ground floor holds <b>${n0(k.deck)}</b>${k.have > k.inN ? `, the lot beside it the other ${n0(k.have - k.inN)}` : k.deck > k.have ? `, ${n0(k.deck - k.have)} more than you asked for` : ""}. The homes are on the ${st.floors - 1} ${st.floors - 1 === 1 ? "floor" : "floors"} above.`
-          : k.where === "under" ? `All ${n0(k.have)} fit on <b>${k.levels === 1 ? "one level" : `${k.levels} levels`}</b> underground (${n0(k.perLevel)} a level, after the ramp), which adds <b>${k.levels * D.parking.underMonths} months</b> to construction.`
-          : `All ${n0(k.have)} fit in a surface lot beside the building.`)
-        + (k.acc ? ` ${k.acc === 1 ? "One is" : `${n0(k.acc)} are`} accessible${k.van ? `, ${k.van === k.acc ? (k.acc === 1 ? "wide enough for a van" : "all van-sized") : `${n0(k.van)} van-sized`}` : ""}.` : "");
+        + (k.short ? `${k.where === "inside" ? "A garage in the building and the land beside it fit" : k.where === "under" ? "One level underground fits" : "A surface lot here fits"} ${n0(k.fit)}: <span class="pk__short">${spaces(k.short)} short</span>. Your plan stays as you set it; below are ways to get there.`
+          : k.where === "inside" ? (k.inN ? `${n0(k.inN)} in a garage on the ground floor, ${n0(k.have - k.inN)} outside.` : `All ${n0(k.have)} fit outside, so none need to go inside.`)
+          : k.where === "under" ? `All ${n0(k.have)} fit on one level underground, which adds ${D.parking.underMonths} months to construction.`
+          : `All ${n0(k.have)} fit in a surface lot beside the building.`);
     let fixes = "";
     if (k.short) {
-      const f = E.parkFixes(st, ctx()).map((x, i) => Object.assign({ i }, x)).filter((x) => !E.LAYOUTS.includes(x.kind)), mine = mode === "per" ? `${perTxt(p.per)} per home` : `${spaces(p.count)}`;
+      const f = E.parkFixes(st, ctx()), mine = mode === "per" ? `${perTxt(p.per)} per home` : `${spaces(p.count)}`;
       const lab = (x) => x.kind === "fewer" ? ["Fewer homes", `A smaller building leaves room. Keeps your ${mine}.`]
         : x.kind === "taller" ? ["A taller building", `${x.floors} floors on a smaller footprint leaves more land. Keeps your ${mine}.`]
+        : x.kind === "inside" ? ["A garage in the building", `${spaces(E.parking(x.scenario, ctx()).inN)} on the ground floor${x.floors > st.floors ? `, adding a floor` : ""}. Keeps your ${mine}.`]
+        : x.kind === "under" ? ["Underground", `One level under the lot. Keeps your ${mine}.`]
         : [x.scenario.park.per != null ? `${perTxt(x.scenario.park.per)} per home` : `${spaces(x.spaces)}`, `Fits, but relaxes your ${mine}.`];
       fixes = `<table class="pk__alts"><thead><tr><th scope="col">Ways to get there</th><th scope="col">Homes</th><th scope="col">Spaces</th><th scope="col">Parking cost</th><th scope="col">Profit</th></tr></thead><tbody>
         <tr class="is-mine"><th scope="row">Your plan as set<em>${spaces(k.short)} short; can’t be built as drawn</em></th><td>${n0(st.units)}</td><td>${n0(k.have)} of ${n0(k.want)}</td><td>—</td><td>—</td></tr>
-        ${f.map((x) => { const [a1, a2] = lab(x); return `<tr><th scope="row">${a1}<em>${a2}</em><button type="button" class="pf__link" data-pfix="${x.i}">Show it</button></th><td>${n0(x.units)}</td><td>${n0(x.spaces)}</td><td>${usd(x.park)}</td><td>${pct(x.margin, 1)}</td></tr>`; }).join("")}
+        ${f.map((x, i) => { const [a1, a2] = lab(x); return `<tr><th scope="row">${a1}<em>${a2}</em><button type="button" class="pf__link" data-pfix="${i}">Show it</button></th><td>${n0(x.units)}</td><td>${n0(x.spaces)}</td><td>${usd(x.park)}</td><td>${pct(x.margin, 1)}</td></tr>`; }).join("")}
         </tbody></table>`;
     }
     return `<div class="pk"><p class="pk__h">Parking${set ? ` <button type="button" class="pf__link pk__undo" data-preset>Clear</button>` : ""}</p>
@@ -918,12 +813,11 @@
         ${mode === "per" ? `<div class="pf__chips" role="group" aria-labelledby="pk-per">${PER.map((v) => `<button type="button" class="pf__chip" data-pper="${v}" aria-pressed="${!custom && p.per === v}">${v === 0 ? "None" : perTxt(v)}</button>`).join("")}<button type="button" class="pf__chip" data-pcustom aria-pressed="${custom}">Custom</button></div>` : ""}
         ${mode === "count" || custom ? `<span class="pf__inw"><input class="pf__in pk__num" id="pf-pnum" type="number" inputmode="decimal" min="0" step="${mode === "per" ? 0.05 : 1}" value="${mode === "per" ? (p.per ?? "") : p.count}" data-pnum aria-labelledby="pk-per"><span class="pf__u">${mode === "per" ? "a home" : "spaces"}</span></span>` : ""}</div>
       <div class="pk__row"><span class="pk__lab" id="pk-where">Where cars go</span>
-        <div class="pf__chips" role="group" aria-labelledby="pk-where">${Object.entries(WHERE).map(([w, l]) => `<button type="button" class="pf__chip" data-pwhere="${w}" aria-pressed="${w === k.where}">${l}</button>`).join("")}</div>
+        <label class="pf__selw"><span class="visually-hidden">Where cars go</span><select class="pf__sel" data-pwhere-sel>${Object.entries(WHERE).map(([w, l]) => `<option value="${w}"${w === k.where ? " selected" : ""}>${l}</option>`).join("")}</select></label>
         <div class="pf__seg2" role="group" aria-label="Count parking"><button type="button" data-pmode="per" aria-pressed="${mode === "per"}">Per home</button><button type="button" data-pmode="count" aria-pressed="${mode === "count"}">Total spaces</button></div></div>
       <p class="pk__res">${res}</p>
       ${m.rent && set && k.want ? paidHtml(m) : ""}
       ${set && k.want ? sketch(m) : ""}${fixes}
-      ${set && k.want ? layoutsHtml(m) : ""}
       ${stepsHtml(m)}
       ${parkSay(m)}
     </div>`;
@@ -1367,7 +1261,7 @@
       ["siteSidewalk", "Sidewalk and curb", "$ a foot", 5, "siteWork"], ["siteExtra", "Your allowance for other site work", "$", 1000, "siteWork"]]],
     ["Income", [["rentHome", "Rent", "$ a month a home", 5, "rent", "rent"], ["vac", "Vacancy", "%", 0.5, "vac", "rent"], ["opex", "Upkeep, insurance, management", "$ a home a year", 50, "opex", "rent"],
       ["tax", "Property tax", "% of value", 0.01, "tax", "rent"], ["cap", "Cap rate", "%", 0.05, "cap", "rent"], ["saleHome", "Sale price", "$ a home", 1000, "sale", "sell"], ["sellCost", "Selling costs", "%", 0.5, "sellcost", "sell"]]],
-    ["Parking", [["parkSurface", "A surface space", "$", 100, "parkSurface"], ["parkTuck", "A tuck-under space", "$", 100, "parkTuck"], ["parkPodium", "A podium space", "$", 100, "parkPodium"], ["parkUnder", "An underground space", "$", 100, "parkUnder"],
+    ["Parking", [["parkSurface", "A surface space", "$", 100, "parkSurface"], ["parkInside", "A space in a garage in the building", "$", 100, "parkInside"], ["parkUnder", "An underground space", "$", 100, "parkUnder"],
       ["parkPad", "A townhome driveway pad", "$", 100, "parkPad"], ["parkGarage", "A townhome garage", "$ a sq. ft.", 1, "parkGarage"],
       ["parkFee", "Parking fee", "$ a space a month", 5, "parkFee", "rent"], ["parkSale", "Parking adds to each sale", "$ a home", 1000, "parkSale", "sell"]]],
     ["Retail on the ground floor", [["retailRent", "Retail rent", "$ a sq. ft. a year", 0.5, "retailRent"], ["retailVac", "Retail vacancy", "%", 0.5, "retailVac"], ["retailTi", "Fit-out allowance", "$ a sq. ft.", 1, "retailTi"], ["retailMonths", "Time to fill", "months", 1, "retailMonths"]]],
@@ -1609,7 +1503,7 @@
     body.querySelectorAll("[data-bdown]").forEach((x) => x.addEventListener("click", () => { BDOWN = Number(x.dataset.bdown); draw(); }));
     body.querySelectorAll("[data-ppaid]").forEach((x) => x.addEventListener("click", () => { if (x.dataset.ppaid === "1") { if (st.ov.parkFee === 0) delete st.ov.parkFee; if (!(E.assumptions(st, ctx()).parkFee > 0)) st.ov.parkFee = D.parking.fee || 60; } else st.ov.parkFee = 0; draw(); }));
     body.querySelectorAll("[data-ptake]").forEach((x) => x.addEventListener("click", () => { const v = Number(x.dataset.ptake); if (v === 1) delete st.ov.parkTake; else st.ov.parkTake = v; draw(); }));
-    body.querySelectorAll("[data-playout]").forEach((x) => x.addEventListener("click", () => { Object.assign(st, E.settle(E.parkLayouts(st, ctx())[+x.dataset.playout].scenario, ctx())); parkCustom = false; draw(); }));
+    body.querySelectorAll("select[data-pwhere-sel]").forEach((x) => x.addEventListener("change", () => park({ where: x.value })));
     body.querySelectorAll("[data-pwhere]").forEach((x) => x.addEventListener("click", () => park({ where: x.dataset.pwhere })));
     body.querySelectorAll("[data-preset]").forEach((x) => x.addEventListener("click", () => { parkCustom = false; park(st.type === "town" ? { where: "none" } : { per: null, count: null }); }));
     body.querySelectorAll("[data-pfix]").forEach((x) => x.addEventListener("click", () => { Object.assign(st, E.settle(E.parkFixes(st, ctx())[+x.dataset.pfix].scenario, ctx())); parkCustom = false; draw(); }));
