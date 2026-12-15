@@ -5,7 +5,7 @@ rents recent movers paid there. The pro forma uses each ZIP code's figure agains
 Rent as its location adjustment, bedroom by bedroom, in place of Zillow's rent index, which mostly follows rented
 houses and made small apartments in pricey ZIP codes look far too rich (a South Hill studio at $1,944).
 
-Written into data/proforma.json "rentZip": { year, from, source, metro: [0..3], zips: { "99203": [0..4], ... } };
+Written into data/proforma.json "rentZip": { year, from, source, metro: [0..3], zips: [["99203", studio, .., four], ...] };
 metro is the metro's own Fair Market Rent for the same year (rentLimits.fmr), when that year is there.
 HUD publishes once a year (October 1); an unchanged table is left alone. A new one is applied only if it covers
 at least 15 Spokane ZIP codes with every value between half and double the last year's.
@@ -166,10 +166,11 @@ def main(argv):
     pf = json.load(open(PF))
     old = pf.get("rentZip") or {}
     y, url, t = fetch()
-    if old.get("year") == y and old.get("zips") == t:
+    was = {r[0]: r[1:] for r in old.get("zips") or []}
+    if old.get("year") == y and was == t:
         print(f"Small Area FMR {y}: unchanged ({len(t)} ZIP codes)")
         return 0
-    bad = check(t, old.get("zips"))
+    bad = check(t, was)
     if bad:
         print("Held, not applied: " + "; ".join(bad[:10]))
         return 1
@@ -178,7 +179,7 @@ def main(argv):
         "_about": "Rent by ZIP code and bedrooms (studio to four): HUD's Small Area Fair Market Rents for the Spokane metro, "
                   "written by safmr.py (issue 381). The pro forma's location adjustment is a ZIP code's figure over the metro's "
                   "own Fair Market Rent for the same year (metro, from rentLimits.fmr; studio to three), bedroom by bedroom.",
-        "year": y, "from": f"{y - 1}-10-01", "source": url, **({"metro": fmr} if fmr else {}), "zips": dict(sorted(t.items())),
+        "year": y, "from": f"{y - 1}-10-01", "source": url, **({"metro": fmr} if fmr else {}), "zips": [[z] + v for z, v in sorted(t.items())],
     }
     print(f"Small Area FMR {y}: {len(t)} ZIP codes from {url}")
     for z in ("99201", "99202", "99203", "99205", "99208"):
