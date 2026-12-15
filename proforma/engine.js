@@ -15,7 +15,17 @@
   const days = (a, b) => (Date.parse(b) - Date.parse(a)) / 864e5;
   const months = (ym, today) => { const [y, m] = ym.split("-").map(Number), [ty, tm] = today.split("-").map(Number); return (ty - y) * 12 + tm - m; };
   // How old a figure may get before we say so: rates refresh weekly, Zillow monthly (a month or two behind).
-  const STALE = { rates: 21, market: 4, growth: 4, sales: 120, income: 900 };
+  const STALE = { rates: 21, market: 4, growth: 4, sales: 120, income: 900, limits: 410 };   // limits: a year, plus six weeks for the city to post the new chart
+  // Program limits and utility allowances by date (issue 324, step 4): each list's newest entry on or before `today`
+  // (the oldest before the first). rentLimits comes out flat, as every reader of it expects: { from, mfte80, lihtc60,
+  // mod115, fmr, fmrFrom }; utilities as { from, elec, wsg }. Older files with flat limits pass through unchanged.
+  const onDate = (list, today) => (today && list.filter((r) => r.from <= today).pop()) || list[0];
+  function limitsOn(D, today) {
+    const R = D.rentLimits;
+    if (!R || !Array.isArray(R.years)) return null;
+    const y = onDate(R.years, today), f = R.fmr && R.fmr.length ? onDate(R.fmr, today) : null, U = D.utilities && D.utilities.years;
+    return { from: y.from, rentLimits: Object.assign({}, y, f ? { fmr: f.rents, fmrFrom: f.from } : {}), utilities: U && U.length ? onDate(U, today) : null };
+  }
 
   function rentTrend(b) {   // Zillow's city rent index (benefits.py): yearly change over 5 and 10 years
     const rows = (b && b.rentMonthly && b.rentMonthly.rows) || [];
@@ -52,7 +62,10 @@
     const ev = files.evidence && files.evidence.version === 1 && files.evidence.items ? files.evidence.items : null;
     prov.evidence = { live: !!ev, observed: ev ? files.evidence.built : null, stale: !ev };
     const perf = files.performance && files.performance.submarkets ? files.performance.submarkets : null;   // performance.py (issue 336): pipeline and renters by ZIP
-    return { D: Object.assign({}, D0, { rates }), market: mk, rents, prov, today, uw, ev, perf,
+    const lim = limitsOn(D0, today);
+    if (lim) prov.limits = { live: true, observed: lim.from, stale: !!today && days(lim.from, today) > STALE.limits };
+    if (lim && lim.utilities) prov.utilities = { live: true, observed: lim.utilities.from, stale: !!today && days(lim.utilities.from, today) > STALE.limits };
+    return { D: Object.assign({}, D0, { rates }, lim ? { rentLimits: lim.rentLimits, utilities: lim.utilities } : {}), market: mk, rents, prov, today, uw, ev, perf,
       sales: sl ? { from: sl.from, to: sl.to, newSince: sl.newSince, rows: sl.sales } : null, mortgage: mo, income: inc };
   }
   // uw_rents.py's file: the newest quarter's Spokane County rents and vacancy for one- and two-bedroom apartments.
@@ -365,9 +378,10 @@
       rentHome: Math.round(D.rentPerSqFt750 * Math.pow(750 / sc.size, 0.35) * sc.size * ((zipRatio("rent", ctx) || {}).ratio || 1) / 5) * 5,
       saleHome: Math.round(D.salePerSqFt1400 * Math.pow(1400 / sc.size, 0.2) * sc.size * ((zipRatio(saleKey(sc), ctx) || {}).ratio || 1) / 1000) * 1000,
       vac: d.vac, opex: u <= 6 ? d.opexSmall : d.opexLarge, tax: (levyOf(ctx) || {}).rate ?? d.tax, sellCost: d.sellCost,
-      ...(D.operations ? ((O) => ({ opMgmt: O.mgmt, opWsg: O.wsg, opRepairs: O.repairs, opTurnRate: O.turnRate, opTurnCost: O.turnCost, opIns: O.ins,
-        opElecFixed: O.elecFixed, opElecHome: O.elecHome, opAdmin: O.admin, opLand: O.land, opReserve: O.reserve, opScale: kT, wsgBy: "owner", elecBy: "owner",
-        permLtv: O.perm.ltv, permDscr: O.perm.dscr, permClose: O.perm.closing, permYears: O.perm.years }))(D.operations) : {}),
+      ...(D.operations ? ((O, U) => ({ opMgmt: O.mgmt, opWsg: U ? 12 * U.wsg[beds(sc.size)] : O.wsg, opRepairs: O.repairs, opTurnRate: O.turnRate, opTurnCost: O.turnCost, opIns: O.ins,
+        opElecFixed: O.elecFixed, opElecHome: U ? 12 * U.elec[sc.floors >= 3 ? "apt" : "low"][beds(sc.size)] : O.elecHome, opStorm: O.storm || 0,
+        opAdmin: O.admin, opLand: O.land, opReserve: O.reserve, opScale: kT, wsgBy: "owner", elecBy: U ? "tenant" : "owner",
+        permLtv: O.perm.ltv, permDscr: O.perm.dscr, permClose: O.perm.closing, permYears: O.perm.years }))(D.operations, D.utilities) : {}),
       ...(D.build && D.build.types[sc.type] ? ((B, P) => ({ bStart: P.start, bBldg: P.bldg, bKitchen: B.kitchen, bBath: B.bath, bWall: P.wall, bRoof: P.roof,
         bRest: restPerSqFt(D, sc.type) }))(D.build, D.build.types[sc.type]) : {}),
       ...(D.site ? ((S) => ({ siteSurvey: S.survey, siteSurveyHome: S.surveyHome, siteGrade: S.grade, siteService: S.service, siteExtend: S.extend,
@@ -403,6 +417,10 @@
     const ps = D.affordableRentPerSqFt;   // older snapshots priced the limit per sq. ft.
     return ps && (k === "lihtc60" ? ps.lihtc60 : ps.mfte80) * sc.size;
   }
+  // The city's limits exclude utilities, but rent plus utilities may not pass 30% of income, so an affordable home
+  // rents for the limit less what its tenant pays for utilities: the housing authority's allowance, the same monthly
+  // figure the owner would pay (opWsg, opElecHome are a year). Nothing comes off where the owner pays.
+  const tenantUtil = (a) => ((a.wsgBy === "tenant" ? a.opWsg || 0 : 0) + (a.elecBy === "tenant" ? a.opElecHome || 0 : 0)) / 12;
   const assumptions = (sc, ctx) => Object.assign(defaults(sc, ctx), sc.ov);
   // Property tax: the lot's own tax code area, found by its school district (issue 324, step 3); null where the
   // district's rate isn't read yet, and the default (Spokane Public Schools) stands in.
@@ -635,8 +653,9 @@
       ["elec", a.elecBy === "tenant" ? a.opElecFixed : a.opElecFixed + a.opElecHome * u],
       ["admin", a.opAdmin],
       ["land", a.opLand * Math.max(0, x.open)],
+      ["storm", (a.opStorm || 0) * Math.max(0, x.paved || 0) / 43560],   // the city's charge is per acre of roof and paving
     ].map(([key, v]) => [key, v * k]);
-    return { lines, total: lines.reduce((t, l) => t + l[1], 0), reserve: (a.opReserve || 0) * u };
+    return { lines, total: lines.reduce((t, l) => t + l[1], 0), reserve: (a.opReserve || 0) * u, paved: Math.max(0, x.paved || 0) };
   }
   // Annual payments on $1 of a loan: the monthly payment times 12; interest-free loans repay evenly.
   const constant = (rate, years) => { const r = rate / 12, n = years * 12; return 12 * (r > 0 ? r / (1 - Math.pow(1 + r, -n)) : 1 / n); };
@@ -673,7 +692,7 @@
     const mAff = M && m12 ? Math.ceil(mShare * units - 1e-9) / units : mShare;
     const pAff = p2p ? Math.max(2, Math.ceil(D.p2p.share * units - 1e-9)) / units : 0;
     const afford = lihtc ? 1 : Math.max(mAff, pAff), both = m12 && p2p ? Math.min(mAff, pAff) : afford;
-    const cap0 = a.capRent != null ? a.capRent : a.rentHome, cap1 = a.capRentP2p != null ? a.capRentP2p : cap0;
+    const ua = tenantUtil(a), cap0 = a.capRent != null ? a.capRent - ua : a.rentHome, cap1 = a.capRentP2p != null ? a.capRentP2p - ua : cap0;
     const rentHome = a.rentHome * (1 - afford) + Math.min(a.rentHome, cap0) * both + Math.min(a.rentHome, cap1) * (afford - both);
     const B = ctx.site.B, mode = ctx.site.mode, homesNow = B ? B.homes : 0;
     // Clearing the lot: closing on the purchase, tearing down, asbestos and lead, helping tenants move, and
@@ -694,7 +713,8 @@
     if (rent) {
       const parkIn = pk.have * (a.parkFee || 0) * 12 * (1 - a.vac) * (a.parkTake ?? 1);   // spaces rented separately, the share that rent
       const collected = units * rentHome * 12 * (1 - a.vac) + parkIn;
-      ops = runCosts(sc, a, { units, collected, rebuild: hard - retailCost - siteCost + park, open: (pk.lotSqFt || 0) - (pk.buildSqFt || 0) - (pk.landSqFt || 0) });
+      ops = runCosts(sc, a, { units, collected, rebuild: hard - retailCost - siteCost + park, open: (pk.lotSqFt || 0) - (pk.buildSqFt || 0) - (pk.landSqFt || 0),
+        paved: (pk.buildSqFt || 0) + (pk.landSqFt || 0) });
       const pre = collected - ops.total;
       noiFull = pre / (1 + a.tax / a.cap);             // the tax follows the value, which follows the income
       noiEx = pre - land * a.tax;                      // MFTE: only the land is taxed
@@ -1328,7 +1348,7 @@
     return { allin, building, rows, g, lo, hi, says: allin < lo * 0.85 ? "below" : allin > hi * 1.15 ? "above" : "near" };
   }
 
-  const E = { costCheck, measured, MEASURED, demand, renterBeds, localMix, fitList, UKIND, unc, swings, scenario, draws, simulate, simStart, simRun, simEnd, order, rank, levyOf, assess, LEVEL, hasProg: has, mix, groups, newRatio, costTune, tuned, COST_EV, resolveRent, buildMonths, mixRent, rentBenchmark, rentNeeded, bedSizes, capRent, beds, marginOf, retailOk, retailGross, townCondo, snapshot, building, lotMode, propertyPrice, reet, rateOn, stress, verdict, flip, search, pick, compare, waRules, rules, quoteCeiling, parking, parkFixes, parkBreakEven, cars, parkSteps, parts, restPerSqFt, siteWork, maxSite, runCosts, constant, maxRunCosts, refiRent, nearby, priceNeeded, buyerRate, buyerCost, households, buyers, carryPark, TOWN_PARK, site, settle, bounds, pickType, why, noLimit, zFloors, PROGRAMS, progNo, cond, target, zipRatio, saleKey, defaults, assumptions, evaluate, options, maxLand, FOLLOW };
+  const E = { limitsOn, tenantUtil, costCheck, measured, MEASURED, demand, renterBeds, localMix, fitList, UKIND, unc, swings, scenario, draws, simulate, simStart, simRun, simEnd, order, rank, levyOf, assess, LEVEL, hasProg: has, mix, groups, newRatio, costTune, tuned, COST_EV, resolveRent, buildMonths, mixRent, rentBenchmark, rentNeeded, bedSizes, capRent, beds, marginOf, retailOk, retailGross, townCondo, snapshot, building, lotMode, propertyPrice, reet, rateOn, stress, verdict, flip, search, pick, compare, waRules, rules, quoteCeiling, parking, parkFixes, parkBreakEven, cars, parkSteps, parts, restPerSqFt, siteWork, maxSite, runCosts, constant, maxRunCosts, refiRent, nearby, priceNeeded, buyerRate, buyerCost, households, buyers, carryPark, TOWN_PARK, site, settle, bounds, pickType, why, noLimit, zFloors, PROGRAMS, progNo, cond, target, zipRatio, saleKey, defaults, assumptions, evaluate, options, maxLand, FOLLOW };
   if (typeof module !== "undefined" && module.exports) module.exports = E;
   else root.ProFormaEngine = E;
 })(this);

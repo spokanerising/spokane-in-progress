@@ -50,12 +50,21 @@ def item(what, status, source, observed, **kw):
     return dict(what=what, status=status, source=source, observed=observed, **kw)
 
 
+def fmr_on(D, today=None):
+    """HUD's Fair Market Rents in force on `today`: proforma.json keeps them by date (issue 324, step 4)."""
+    f = (D.get("rentLimits") or {}).get("fmr")
+    if not f or not isinstance(f[0], dict):
+        return f
+    day = (today or date.today()).isoformat()
+    return ([r for r in f if r["from"] <= day] or f[:1])[-1]["rents"]
+
+
 def rents(uw, D):
     """Rent and vacancy by bedroom: UW for one- and two-bedrooms; studios and three-beds carried over by HUD's ratio."""
     out = {}
     q = uw and uw.get("history", {}).get(uw.get("latest"))
     g = q and q.get("groups") or {}
-    fmr = (D.get("rentLimits") or {}).get("fmr")
+    fmr = fmr_on(D)
     scope = "existing apartments in Spokane County complexes of 20+ homes, at least two years old"
     for b, key in ((1, "1br"), (2, "2br")):
         r = g.get(key)

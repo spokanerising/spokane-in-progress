@@ -23,7 +23,7 @@ check(all(v["status"] in ev.STATUSES for v in I.values()), "every item has a sta
 
 # Rents: one- and two-beds measured; studios and three-beds carried over by HUD's ratio, and say so.
 UW = json.load(open(F["uw"])); U = UW["history"][UW["latest"]]["groups"]
-fmr = json.load(open(os.path.join(REPO, "data", "proforma.json")))["rentLimits"]["fmr"]
+fmr = ev.fmr_on(json.load(open(os.path.join(REPO, "data", "proforma.json"))))
 check(I["rent.1"]["status"] == "observed" and I["rent.1"]["value"] == U["1br"]["rent"] and I["rent.1"]["n"] == U["1br"]["units"], "one-beds: the survey's own figure and count")
 check("new construction" in I["rent.2"]["notFor"] and I["rent.2"]["expires"], "the survey says what it can't stand for, and when it goes stale")
 check(I["rent.3"]["status"] == "proxy" and I["rent.3"]["n"] == 0 and abs(I["rent.3"]["value"] - U["2br"]["rent"] * fmr[3] / fmr[2]) < 0.01, "three-beds: a proxy, measured by no one")

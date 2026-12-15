@@ -78,7 +78,7 @@
  ],
  "bedrooms": {"_about": "Usual size of a new apartment by bedrooms (studio, 1, 2, 3), in sq. ft., for the bedroom mix (issue 336). One- and two-bedroom sizes are close to the UW survey's Spokane averages (684 and 975 sq. ft.).", "sizes": [450, 675, 925, 1150]},
  "buyers": {"_about": "Who could buy (issue 336, step 3): a buyer's monthly cost at a price, and the income that takes at 30% of income. Illustrative cases, not loan eligibility. Rate from data/buyers.json (Freddie Mac weekly survey); without it, the 10-year Treasury plus rateSpread, labeled an estimate. Insurance, mortgage insurance (under 20% down), closing costs, and condo dues are placeholders.", "share": 0.3, "downs": [0.05, 0.1, 0.2], "down": 0.1, "insurance": 120, "pmi": 0.005, "closing": 0.03, "condoDues": 300, "rateSpread": 0.017, "radiusMi": 0.5, "minSales": 5},
- "operations": {"_about": "Operating costs line by line (issue 336, step 4), replacing one figure a home that jumped at seven homes. A year unless noted. Management is a share of rent collected; insurance a share of what the building would cost to rebuild; landscaping and snow by the lot's open area. Reserves for replacements are set aside after net operating income, as lenders count them. Placeholders until local figures arrive. perm: a typical permanent loan when the building is full: the smaller of a share of value (ltv) and what the net income covers (dscr times the payments, 30 years at the long-term rate).", "mgmt": 0.08, "wsg": 960, "repairs": 650, "turnRate": 0.4, "turnCost": 1500, "ins": 0.0035, "elecFixed": 1200, "elecHome": 150, "admin": 2500, "land": 0.25, "reserve": 300, "perm": {"ltv": 0.75, "dscr": 1.25, "years": 30, "closing": 0.01}},
+ "operations": {"_about": "Operating costs line by line (issue 336, step 4; sources, issue 324, step 6). A year unless noted. Water, sewer and garbage, and electricity in each home, come from the housing authority's utility allowances (see utilities) when the owner pays them. Stormwater: the City of Spokane's 2026 charge per acre of roof and paving, which the owner always pays. Management is a share of rent collected; insurance a share of what the building would cost to rebuild; landscaping and snow by the lot's open area. Reserves for replacements are set aside after net operating income, as lenders count them. The rest have no free Spokane source: each is a scenario with a range (proforma/assumptions.json). perm: a typical permanent loan when the building is full: the smaller of a share of value (ltv) and what the net income covers (dscr times the payments, 30 years at the long-term rate).", "mgmt": 0.08, "repairs": 650, "turnRate": 0.4, "turnCost": 1500, "ins": 0.0035, "storm": 1343.01, "elecFixed": 1200, "admin": 2500, "land": 0.25, "reserve": 300, "perm": {"ltv": 0.75, "dscr": 1.25, "years": 30, "closing": 0.01}},
  "build": {"_about": "Construction cost by part (issue 336, step 5), in place of one price a sq. ft. The parts left over (everything else) are set so each type's typical design, ref [homes, sq. ft. each, floors], adds up to its cost a sq. ft. above; moving that cost scales every part. All placeholders until a local cost book arrives.", "kitchen": 18000, "bath": 14000, "baths": [1, 1, 2, 2], "floorH": 10, "stairSqFt": 200, "townDepth": 40, "townRow": 6,
   "types": {"tri": {"start": 30000, "bldg": 15000, "wall": 55, "roof": 45, "aspect": 1.5, "stairs": 1, "ref": [3, 1000, 2]},
     "four": {"start": 30000, "bldg": 15000, "wall": 55, "roof": 45, "aspect": 1.5, "stairs": 1, "ref": [4, 950, 2]},
@@ -88,7 +88,8 @@
     "mid": {"start": 700000, "bldg": 1200000, "wall": 90, "roof": 75, "aspect": 2.5, "stairs": 2, "ref": [200, 720, 9]},
     "high": {"start": 1500000, "bldg": 3000000, "wall": 140, "roof": 120, "aspect": 1.5, "stairs": 2, "ref": [300, 750, 20]}}},
  "site": {"_about": "Getting the lot ready (issue 336, step 5b). Measured per lot by capacity.py (lot_site.py): sidewalk gaps, distance to water and sewer mains, flood zone, how far the ground falls. Prices are placeholders.", "survey": 10000, "surveyHome": 150, "flatFt": 2, "grade": 1.25, "steep": 0.1, "service": 120, "toBuilding": 20, "farFt": 150, "extend": 450, "storm": 4, "sidewalk": 110},
- "rentLimits": {"_about": "Most an affordable home may rent for, a month, by bedrooms (0 = studio). mfte80, lihtc60 and mod115: City of Spokane 2026-27 maximum rents at 80%, 60% and 115% of median income, effective June 15, 2026 (utilities not included); 115% (moderate income, RCW 82.92.010) is the Parking 2 People limit. fmr: HUD Fair Market Rents, Spokane metro, FY2027 (Oct. 1, 2026), used only to scale studio and three-bedroom rents.", "mfte80": [1547, 1658, 1768, 1980], "lihtc60": [1160, 1243, 1325, 1485], "mod115": [2223, 2382, 2541, 2846], "fmr": [1116, 1173, 1494, 2047]},
+ "rentLimits": {"_about": "Most an affordable home may rent for, a month, by bedrooms (0 = studio), from the date each year's limits take effect (issue 324, step 4). City of Spokane maximum rents for MFTE (80% of median income), tax credits (60%) and Parking 2 People (115%, moderate income, RCW 82.92.010), each June 15. The 2025-26 chart has no 60% row: it is 60% of that year's median-income row, which matches the 2026-27 chart to $1. The limits exclude utilities: rent plus utilities may not exceed 30% of income, so an affordable home's rent is the limit less what its tenant pays for utilities (the housing authority's allowance; see utilities). fmr: HUD Fair Market Rents, Spokane metro, each Oct. 1, used only to scale studio and three-bedroom rents. The newest entry on or before the day the page opens is used; a year past it with no newer one, the card says the limits are old.", "years": [{"from": "2025-06-15", "mfte80": [1412, 1513, 1613, 1807], "lihtc60": [1058, 1134, 1209, 1354], "mod115": [2028, 2173, 2317, 2596]}, {"from": "2026-06-15", "mfte80": [1547, 1658, 1768, 1980], "lihtc60": [1160, 1243, 1325, 1485], "mod115": [2223, 2382, 2541, 2846]}], "fmr": [{"from": "2025-10-01", "rents": [1103, 1193, 1531, 2088]}, {"from": "2026-10-01", "rents": [1116, 1173, 1494, 2047]}]},
+ "utilities": {"_about": "What a tenant's utilities cost a month, by bedrooms (0 = studio): the Spokane Housing Authority's utility allowances for Spokane County (HUD form 52667, The Nelrod Company), effective each Jan. 1. elec: an all-electric home (heat pump, electric cooking and water heating, other electric, air conditioning, and the $26.68 electric charge), for buildings of three or more floors (apt) or fewer (low: walk-ups, townhomes, fourplexes). wsg: water, sewer and trash. These set two things: what the owner pays when it pays a home's utilities, and how much less an affordable home may charge in rent when its tenant pays them.", "years": [{"from": "2026-01-01", "elec": {"apt": [70, 78, 93, 107], "low": [79, 88, 107, 125]}, "wsg": [120, 120, 120, 121]}]},
  "lihtc": {"_about": "4% credits with tax-exempt bonds (WSHFC). Credit = 4% a year for 10 years of eligible basis (90% of building, parking and design costs), 130% in a Qualified Census Tract. Price per $1 of credit: 84 cents nationally, Q4 2025 (AHF survey via HousingFinance). Bond and agency costs and months added: rules of thumb.", "price": 0.85, "basis": 0.9, "boost": 1.3, "rate": 0.04, "bondCost": 0.03, "months": 6},
  "p2p": {"_about": "City of Spokane Parking 2 People (RCW 82.92, SMC 08.07D): sales and use tax deferred on the homes, never repaid after 10 years in compliance, for lots that were public surface parking on or before June 9, 2022. At least half the homes (and at least two) rent at or below 115% of median income (the city's moderate-income limit). $1,000 conditional plus $2,000 final per building. Applications close June 30, 2032.", "share": 0.5, "fees": 3000, "years": 10},
  "affordableRentPerSqFt": {
@@ -289,7 +290,7 @@
  "sources": {
   "demand": ["est", "Demand check limit: a chosen placeholder, until Spokane’s record of what filled and how fast measures it (issue 336)"],
   "range": ["est", "Illustrative range: chosen limits. Where Spokane’s record measures a driver (construction time, rents and prices, loan rates: evidence range.*, performance.py), the measured range is used instead and this is the fallback (issue 336)"],
-  "capRent": ["Spokane", "City of Spokane 2026–27 maximum rents by bedroom count (60% of median income for tax credits, 80% for MFTE, 115% for Parking 2 People); the bedrooms are guessed from the home’s size"],
+  "capRent": ["Spokane", "City of Spokane maximum rents by bedroom count (60% of median income for tax credits, 80% for MFTE, 115% for Parking 2 People), less what the tenant pays for utilities; the bedrooms are guessed from the home’s size"],
   "creditPrice": ["U.S.", "What investors pay per $1 of tax credit: 84 cents on average for 9% credits in late 2025 (Affordable Housing Finance survey)"],
   "bondCost": ["est", "Rule of thumb for issuer, bond counsel, lender, and Housing Finance Commission fees, as a share of cost"],
   "bondMonths": ["est", "Rule of thumb for the bond allocation and Housing Finance Commission review"],
@@ -331,11 +332,11 @@
   ],
   "rate": [
    "U.S.",
-   "SOFR plus 3 points"
+   "SOFR plus 3 points. The spread is a scenario set in December 2026, not a loan offer; the futures test (Advanced) also tries higher rates"
   ],
   "perm": [
    "U.S.",
-   "10-year Treasury plus 1.75 points"
+   "10-year Treasury plus 1.75 points. The spread is a scenario set in December 2026, not a loan offer; the futures test (Advanced) also tries higher rates"
   ],
   "time": [
    "U.S.",
@@ -343,7 +344,18 @@
   ],
   "parts": ["est", "Placeholder parts, set so a typical design matches the 2026 Spokane range; set your own"],
   "siteWork": ["est", "Placeholder prices; the lot’s measurements come from city maps and 2022 lidar"],
-  "ops": ["est", "Placeholder until local figures arrive; set your own"],
+  "ops": ["est", "A scenario: no free Spokane source yet; set your own"],
+  "opWsg": ["Spokane", "Spokane Housing Authority utility allowances, Jan. 1, 2026: water $37, sewer $48 and trash $35 a month for a home (Spokane County)"],
+  "opElecHome": ["Spokane", "Spokane Housing Authority utility allowances, Jan. 1, 2026, for an all-electric home with a heat pump, by bedrooms and building height, including the $26.68 monthly electric charge"],
+  "opStorm": ["Spokane", "City of Spokane 2026 stormwater charge: $1,343.01 an acre of roof and paving a year"],
+  "opMgmt": ["est", "A scenario, not a Spokane source: managers usually charge 6% to 10% of rent collected"],
+  "opRepairs": ["est", "A scenario, not a Spokane source: $500 to $1,000 a home a year is the usual range for a new building"],
+  "opTurn": ["est", "A scenario, not a Spokane source: 30% to 50% of homes turn over a year, at $1,000 to $2,500 each"],
+  "opIns": ["est", "A scenario, not a Spokane source: 0.25% to 0.5% of rebuilding cost. Across the U.S., apartment insurance averaged $68 a home a month in 2024, in 2023 dollars (Federal Reserve, from loan records)"],
+  "opElecFixed": ["est", "A scenario, not a Spokane source: $600 to $2,400 a year for halls and outside lights"],
+  "opAdmin": ["est", "A scenario, not a Spokane source: $1,500 to $5,000 a year"],
+  "opLand": ["est", "A scenario, not a Spokane source: $0.15 to $0.40 a sq. ft. of open land a year"],
+  "opReserve": ["est", "A scenario, not a Spokane source: lenders usually ask for $250 to $350 a home a year"],
   "lender": ["U.S.", "Typical lender terms for a permanent apartment loan, not a loan offer"],
   "opex": [
    "U.S.",

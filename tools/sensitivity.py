@@ -58,7 +58,9 @@ function apply(x, toks, f) {
   if (k === "*") return Array.isArray(x) ? x.map((v) => apply(v, rest, f)) : x;
   return Object.assign(Array.isArray(x) ? [...x] : Object.assign({}, x), { [k]: apply(x[k], rest, f) });
 }
-const scaled = (D, path, f) => apply(D, path.replace(/\[\]$/, "").replace(/\[\*\]/g, ".*").split("."), f);
+// Dated lists (rent limits, utility allowances) reach the engine already resolved to today's entry (snapshot).
+const resolved = (path) => path.replace(/^(rentLimits|utilities)\.years\[\*\]\./, "$1.").replace(/^rentLimits\.fmr\[\*\]\.rents/, "rentLimits.fmr");
+const scaled = (D, path, f) => apply(D, resolved(path).replace(/\[\]$/, "").replace(/\[\*\]/g, ".*").split("."), f);
 const rows = [];
 const swingOf = (run, range) => {
   let sum = 0; const per = [];

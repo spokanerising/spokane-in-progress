@@ -73,6 +73,16 @@ for r in rows:
         lo, hi = r["range"]
         check(0 < lo < 1 < hi, f"{p}: a sensitivity range brackets today's value")
 
+# Issue 324, step 6: every operating line is sourced, or a scenario with its range (low, high) around today's value.
+for r in rows:
+    if r["path"].startswith("operations.") and not r["path"].startswith("operations.perm"):
+        if r["status"] == "placeholder":
+            lo, hi = r.get("scenario") or (None, None)
+            v = D["operations"][r["path"].split(".")[1]]
+            check(lo is not None and lo <= v <= hi and lo < hi, f"{r['path']}: a scenario needs its range around {v}")
+        else:
+            check(r["tier"] == "Spokane" and r["status"] == "observed", f"{r['path']}: sourced in Spokane, or a scenario")
+
 # The ratchet: numbers a reader can't change yet. Lower MOST_GAPS as Advanced mode (issue 363) adds fields.
 MOST_GAPS = 74   # Dec 14: +4 for the five assessments' thresholds (assess.*), backend only until Advanced mode (#363)
 gaps = [r["path"] for r in rows if "gap" in r]

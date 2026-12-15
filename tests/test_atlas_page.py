@@ -505,7 +505,7 @@ with sync_playwright() as pw:
         check(sum(x["count"] for x in g) == st0["units"], f"{width}px: the mix adds up to the homes: {g}")
         check(g[1]["rent"] == round(1172 * 1600 / 1400 / 5) * 5 and g[2]["rent"] == round(1389 * 1600 / 1400 / 5) * 5 and g[1]["src"] == "uw",
               f"{width}px: UW rents, adjusted once for the ZIP code: {g[1]['rent']}, {g[2]['rent']}")
-        mx = pg.inner_text(".pf__mix")
+        mx = pg.text_content(".pf__mix")   # the source notes are folded behind Source; their text is still there
         check("Spokane County apartments average" in mx and "July to Sept. 2026" in mx, f"{width}px: each rent shows its source and quarter")
         pg.click("[data-mixp='2']")   # family-sized: a three-bedroom the survey doesn't cover
         st1 = pg.evaluate("ProForma._state().st")
@@ -539,7 +539,7 @@ with sync_playwright() as pw:
         pg.click(".pk .pf__chip[data-pper='0.5']")
         pg.wait_for_selector(".pk__cars")
         cars = pg.evaluate("(() => { const s = ProForma._state(); return ProFormaEngine.cars(s.st, { snap: s.snap, site: s.lot }); })()")
-        ct = pg.inner_text(".pk__cars")
+        ct = pg.text_content(".pk__cars")
         check(cars and cars["homes"] == 1219 and f"{cars['perHome']:.1f} cars" in ct and "tract 31" in ct and f"between {cars['lo']} and {cars['hi']}" in ct,
               f"{width}px: renters' cars in this tract, and a range for these homes: {ct[:160]}")
         rows = pg.locator(".pk__steps tbody tr")
@@ -894,7 +894,7 @@ with sync_playwright() as pw:
     pg.wait_for_selector(".pf__tabs [data-tab=p]")
     pg.click(".pf__tabs [data-tab=p]")
     pg.click(".pf__acts [data-tab-go=a]")
-    adv = pg.inner_text("#card .pf")
+    adv = pg.text_content("#card .pf")   # source notes sit behind each Source button
     check("rates didn’t load" in adv and "estimated from the lot’s location" in adv, f"missing files: the card says so: {adv[:400]}")
     check(pg.evaluate("ProForma._state().model().a.tif") > 0, "missing fee map: the fee is still charged")
     check(not errs, f"missing files: {errs}")

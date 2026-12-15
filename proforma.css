@@ -482,6 +482,7 @@
 .pf__srcbtn { padding: 0; border: 0; background: none; font: inherit; font-size: var(--fs-xs); color: var(--muted); text-decoration: underline dotted; cursor: pointer; }
 .pf__srcbtn[aria-expanded="true"] { color: var(--ink-2); }
 .pf__srct { display: block; margin-top: 4px; }
+.pf__srct[hidden] { display: none; }
 
 /* Issue 329: what moves it most, named scenarios, and the futures test (Advanced only). Spacing 4/8/12/16/24. */
 .pf__mv { margin: 16px 0 0; }

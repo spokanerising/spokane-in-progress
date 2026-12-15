@@ -47,7 +47,7 @@ for (const [name, id, sc0] of CASES) {
   // Raising any cost never raises profit: each cost the reader can type, 10% higher, the rest held.
   const COSTS = ["land", "cost", "soft", "permits", "tif", "hookups", "rate", "perm", "tax", "sellCost", "salesTax", "condoSetup", "enclosure", "quote", "platCost",
     "bStart", "bBldg", "bKitchen", "bBath", "bWall", "bRoof", "bRest", "siteSurvey", "siteSurveyHome", "siteStorm", "siteExtra", "parkSurface",
-    "opMgmt", "opWsg", "opRepairs", "opTurnCost", "opIns", "opElecFixed", "opElecHome", "opAdmin", "opLand", "opReserve", "permClose", "vac", "cap", "exit", "predev", "build", "lease"];   // costs, and what works like one
+    "opMgmt", "opWsg", "opRepairs", "opTurnCost", "opIns", "opElecFixed", "opElecHome", "opStorm", "opAdmin", "opLand", "opReserve", "permClose", "vac", "cap", "exit", "predev", "build", "lease"];   // costs, and what works like one
   for (const k of COSTS) {
     if (!(k in a) || a[k] == null) continue;
     const small = a[k] < 1 && !["predev", "build", "lease"].includes(k);   // a rate or share
@@ -227,7 +227,8 @@ def worksheet(case):
         kS = a.get("opScale", 1)
         open_ = P["lotSqFt"] - foot - paved
         ops = kS * (collected * a["opMgmt"] + a["opWsg"] * units + a["opRepairs"] * units + a["opTurnRate"] * a["opTurnCost"] * units
-                    + a["opIns"] * (build + park) + a["opElecFixed"] + a["opElecHome"] * units + a["opAdmin"] + a["opLand"] * max(0, open_))
+                    + a["opIns"] * (build + park) + a["opElecFixed"] + (a["opElecHome"] * units if a.get("elecBy") != "tenant" else 0)
+                    + a["opAdmin"] + a["opLand"] * max(0, open_) + a.get("opStorm", 0) * (foot + paved) / 43560)   # stormwater: per acre of roof and paving
         reserve = a["opReserve"] * units
         noi = (collected - ops) / (1 + a["tax"] / a["cap"])   # the tax is on the value, and the value on the income
         value = noi / a["cap"]

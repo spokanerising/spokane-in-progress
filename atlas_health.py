@@ -25,7 +25,9 @@ UA = {"User-Agent": "spokane-in-progress (projects.spokanerising.com)"}
 NAMES = {"rates": "Loan rates (market.py, weekly)", "market": "Zillow rents and prices by ZIP code (market.py, monthly)",
          "growth": "Zillow's city rent index for rent growth (benefits.py)", "uw": "UW apartment survey (uw_rents.py, quarterly)",
          "sales": "County home sales (sales.py, monthly)", "mortgage": "Weekly mortgage rate (sales.py --buyers)",
-         "income": "Census household incomes (sales.py --buyers)", "evidence": "The evidence file (evidence.py)"}
+         "income": "Census household incomes (sales.py --buyers)", "evidence": "The evidence file (evidence.py)",
+         "limits": "City affordable rent limits (data/proforma.json rentLimits; the city posts each year's chart for June 15)",
+         "utilities": "Housing authority utility allowances (data/proforma.json utilities; posted each Jan. 1)"}
 FILES = {"proforma": "data/proforma.json", "rates": "data/rates.json", "market": "data/market.json", "benefits": "data/benefits.json",
          "uw": "data/uw-rents.json", "sales": "data/sales.json", "buyers": "data/buyers.json", "evidence": "data/evidence.json"}
 
