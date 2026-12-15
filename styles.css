@@ -4632,3 +4632,23 @@ body.is-textediting .textedit__on { outline: 2px solid var(--link) !important; o
 @media (min-width: 900px) and (max-width: 1179px) { .toc__where { flex-basis: 100%; margin-left: 0; margin-right: 0; padding: 0 12px; } }
 @media (max-width: 600px) { .toc__where { min-height: 28px; } }
 @media print { .toc, .toc__where, .tocbar { display: none !important; } .statspage .section .chart { border: 0; } }
+
+/* ---- The Atlas methods page (/atlas-methods, issue 324, step 9) ---- */
+.amethods__key { margin: 8px 0; font-family: var(--sans); font-size: var(--fs-xs); color: var(--muted); }
+.amethods__key i { display: inline-block; width: 10px; height: 10px; margin: 0 4px 0 12px; vertical-align: -1px; }
+.amethods__key i:first-child { margin-left: 0; }
+.amethods__t { width: 100%; border-collapse: collapse; font-family: var(--sans); font-size: var(--fs-sm); }
+.amethods__t th, .amethods__t td { padding: 8px 8px 8px 0; border-top: 1px solid var(--rule); text-align: left; vertical-align: top; }
+.amethods__t th { font-weight: 600; }
+.amethods__t small { display: block; color: var(--muted); font-weight: 400; font-size: var(--fs-xs); }
+.amethods__n { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.amethods__bar { display: flex; width: 140px; height: 10px; margin-top: 4px; background: var(--paper-2); }
+.amethods__bar i { display: block; height: 100%; }
+.amethods .is-o { background: var(--verdict-good); }
+.amethods .is-p { background: var(--ink-2); }
+.amethods .is-e { background: var(--rule); }
+.amethods__fine { font-family: var(--sans); font-size: var(--fs-xs); color: var(--muted); }
+.amethods__link { padding: 0; border: 0; background: none; font: inherit; color: var(--link); text-decoration: underline; cursor: pointer; }
+.amethods__list { font-family: var(--sans); font-size: var(--fs-sm); }
+.amethods__list li { margin: 0 0 8px; }
+@media (max-width: 600px) { .amethods__bar { width: 80px; } }

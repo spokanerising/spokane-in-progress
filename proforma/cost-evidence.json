@@ -1,0 +1,39 @@
+{
+  "_about": "Public construction cost evidence for the Atlas pro forma (issue 324, step 5): the only Spokane-area buildings whose full costs are public, and published prototypes. Shown beside each estimate in See the math; never used as an input. Hand-checked from each source, since these are yearly reports; atlas_health.py flags a figure past its staleAfter date on issue 324. Each figure is in its own year's dollars and is moved to today's at the escalation rate. basis: allin = total development cost (land, building, design, fees, financing) a sq. ft. of residential floor; building = construction alone, a gross sq. ft.",
+  "checked": "2026-12-15",
+  "escalation": {
+    "rate": 0.0465,
+    "observed": "2026-06",
+    "staleAfter": "2027-09-30",
+    "tier": "Wash.",
+    "what": "Seattle construction costs, the year to mid-2026",
+    "source": "Rider Levett Bucknall, Construction Cost Report West, Q2 2026 (June 24, 2026); Spokane has no published index, so the nearest Washington one stands in",
+    "url": "https://www.rlb.com/americas/insight/rlb-construction-cost-report-west-q2-2026/"
+  },
+  "items": [
+    {
+      "id": "wshfc-mother-teresa", "basis": "allin", "value": 304, "perHome": 315258, "homes": 48, "observed": "2025-01", "staleAfter": "2027-03-31", "tier": "Spokane",
+      "label": "Spokane, 48 homes", "what": "Mother Teresa Haven, Spokane: 48 homes, new construction, for people leaving homelessness",
+      "source": "Washington State Housing Finance Commission, Cost Data Report FY2024-25 (Dec. 2025), Attachment A",
+      "url": "https://wshfc.org/admin/20251219BlacklineWSHFCCostDataReportFY2024-25.pdf"
+    },
+    {
+      "id": "wshfc-highland-village-2", "basis": "allin", "value": 278, "perHome": 413776, "homes": 51, "observed": "2025-01", "staleAfter": "2027-03-31", "tier": "Spokane",
+      "label": "Airway Heights, 51 homes", "what": "Highland Village II, Airway Heights: 51 homes, new construction, for large households and people with disabilities",
+      "source": "Washington State Housing Finance Commission, Cost Data Report FY2024-25 (Dec. 2025), Attachment A",
+      "url": "https://wshfc.org/admin/20251219BlacklineWSHFCCostDataReportFY2024-25.pdf"
+    },
+    {
+      "id": "wshfc-washington-median", "basis": "allin", "value": 451, "perHome": 413776, "observed": "2025-01", "staleAfter": "2027-03-31", "tier": "Wash.",
+      "label": "Washington, median", "what": "All new affordable projects in Washington, median",
+      "source": "Washington State Housing Finance Commission, Cost Data Report FY2024-25 (Dec. 2025), costs by county",
+      "url": "https://wshfc.org/admin/20251219BlacklineWSHFCCostDataReportFY2024-25.pdf"
+    },
+    {
+      "id": "dsp-cai-prototypes", "basis": "building", "value": 275, "observed": "2025-08", "staleAfter": "2028-08-31", "tier": "Spokane",
+      "label": "Downtown prototypes", "what": "Downtown prototypes of 7 and 15 floors (141 and 155 homes): the building alone, before design (about 25% more) and land",
+      "source": "Downtown Spokane Partnership and CAI, Housing Report and Action Plan (Aug. 2025), Exhibit 38",
+      "url": "https://downtownspokane.org/wp-content/uploads/2026/01/CAI.DSP-Housing-Report-and-Action-Plan-2025-0806.pdf"
+    }
+  ]
+}
