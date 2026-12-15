@@ -411,6 +411,20 @@ def buyers(bf):
     return out
 
 
+def cost_checks(cf):
+    """costs.py's BLS checks (issue 324, step 5), for the card's What public figures say; never a model input. Without
+    the file the page uses the hand-checked values in proforma/cost-evidence.json."""
+    m, lab = (cf or {}).get("materials"), (cf or {}).get("labor")
+    out = {}
+    out["cost.materials"] = item("Prices of materials for new apartment buildings (index; labor not included)", "observed",
+                                 f"BLS Producer Price Index {m['series']}", m["observed"], value=m["value"], yearAgo=m["yearAgo"], unit="index",
+                                 geo="United States") if m else item("Materials price index", "unsupported", None, None, why="costs.py hasn't run")
+    out["cost.labor"] = item("Average hourly pay in construction and extraction jobs", "observed", "BLS Occupational Employment and Wage Statistics",
+                             lab["observed"], value=lab["spokane"], spokane=lab["spokane"], seattle=lab["seattle"], us=lab["us"], unit="dollars an hour",
+                             geo="Spokane-Spokane Valley, with Seattle and the U.S.") if lab else item("Construction pay", "unsupported", None, None, why="costs.py hasn't run")
+    return out
+
+
 def scenarios(D):
     """The pro forma's own placeholder blocks: listed so nothing passes for evidence. Each is a 'scenario'."""
     blocks = {"operations": "Operating costs line by line", "build": "Construction by part", "site": "Site prep prices",
@@ -424,7 +438,7 @@ def build(today=None, files=None):
     """files: paths to use in place of data/ (tests); keys proforma, uw, market, sales, buyers."""
     f = dict(proforma=os.path.join("data", "proforma.json"), uw=os.path.join("data", "uw-rents.json"), market=os.path.join("data", "market.json"),
              sales=os.path.join("data", "sales.json"), buyers=os.path.join("data", "buyers.json"), forecast=os.path.join("data", "forecast.json"), history=os.path.join("data", "sales-history.json"),
-             performance=os.path.join("data", "performance.json"))
+             performance=os.path.join("data", "performance.json"), costs=os.path.join("data", "costs.json"))
     f.update(files or {})
     D = read(f["proforma"]) or {}
     items = {}
@@ -439,6 +453,7 @@ def build(today=None, files=None):
     items.update(backtest(read(f["performance"])))
     items.update(ranges(read(f["performance"])))
     items.update(buyers(read(f["buyers"])))
+    items.update(cost_checks(read(f["costs"])))
     items.update(scenarios(D))
     return {"version": VERSION, "built": (today or date.today()).isoformat(),
             "about": "Market evidence for the Development Atlas (evidence.py). status: observed, proxy, scenario, or unsupported.",

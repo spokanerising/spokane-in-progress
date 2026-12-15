@@ -32,6 +32,9 @@ check(st == {"from": "2026-10-01", "rate": 0.091}, f"Spokane's combined sales ta
 _, reet = C.parse_reet_state(raw("reet-page.html"))
 check([r["from"] for r in reet] == ["2023-01-01", "2027-01-01"] and reet[1]["brackets"][0] == [551000, 0.011] and reet[1]["brackets"][3] == [None, 0.03],
       "both bracket tables, with the thresholds that reset Jan. 1, 2027")
+_page = raw("reet-page.html").decode().replace("Sale price thresholds", "Sale price thresholds (a $5 fee applies)", 1)   # Dec. 2026: the live page names a $5 fee near the table
+_, reet5 = C.parse_reet_state(_page.encode())
+check(reet5 == reet, "a small fee near the brackets isn't read as a threshold")
 check(C.reet_list_url(raw("reet-page.html")).endswith("/2026-03/84-0013-May26_REET.pdf"), "the newest local REET list, by upload folder")
 _, loc = C.parse_reet_local(raw("reet-local.txt").decode())
 check(loc == {"from": "2026-05-01", "rate": 0.005}, "Spokane (City), not the county or Spokane Valley")

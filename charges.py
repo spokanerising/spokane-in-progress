@@ -163,7 +163,7 @@ def parse_reet_state(page_raw):
     for m in re.finditer(r"(?i)(?:for sales beginning|structure effective)\s+([A-Za-z]+\.?\s+\d{1,2},\s*\d{4})", t):
         when, seg = iso(m.group(1)), t[m.end():m.end() + 600]
         tops = [money(x) for x in re.findall(r"\$[\d,]+(?:\.\d\d)?", seg)]
-        tops = sorted({x for x in tops if x == int(x)})[:3]
+        tops = sorted({x for x in tops if x == int(x) and x >= 10000})[:3]   # thresholds only: the live page also names small fees (a $5 one broke this in Dec. 2026)
         rates = [round(float(x) / 100, 6) for x in re.findall(r"(\d+(?:\.\d+)?)%", seg)][:4]
         if when and len(tops) == 3 and len(rates) == 4:
             out[when] = [[int(tops[0]), rates[0]], [int(tops[1]), rates[1]], [int(tops[2]), rates[2]], [None, rates[3]]]
