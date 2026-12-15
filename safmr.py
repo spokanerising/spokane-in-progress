@@ -132,6 +132,9 @@ def from_arcgis():
     q = urllib.parse.urlencode({"where": f"UPPER({af}) LIKE '%{AREA.upper()}%'", "outFields": ",".join([zf, af] + bf), "returnGeometry": "false", "f": "json"})
     got = json.loads(get(ARCGIS + "/query?" + q))
     feats = got.get("features") or []
+    full = json.loads(get(ARCGIS + "/query?" + urllib.parse.urlencode({"where": f"UPPER({af}) LIKE '%{AREA.upper()}%'", "outFields": "*", "resultRecordCount": 3, "f": "json"})))
+    print("full rows:", [f["attributes"] for f in full.get("features", [])])
+    print("descriptions:", str(meta.get("description"))[:400], "|", str(json.loads(get(SERVICE + "?f=json")).get("serviceDescription"))[:400])
     print(f"{len(feats)} rows; first: {feats[0]['attributes'] if feats else got}"[:600])
     t = {str(f["attributes"][zf]).zfill(5): [int(round(float(f["attributes"][b]))) for b in bf] for f in feats if all(f["attributes"].get(b) for b in bf)}
     m = re.search(r"(20\d\d)", json.dumps(meta.get("description", "")) + meta.get("name", ""))
