@@ -32,7 +32,7 @@ def get(url, limit=3_000_000):
 
 
 def say(line):
-    print(line)
+    print(line, flush=True)
     out.append(line)
 
 
@@ -40,14 +40,6 @@ def say(line):
 idx = json.load(open(os.path.join("data", "sepa-index.json")))["reviews"]
 housing = {k: v["checklist"] for k, v in idx.items() if v.get("checklist") and HOUSING.search(v["checklist"])}
 say(f"## SEPA checklists in the Internet Archive ({len(housing)} housing of {len(idx)})")
-saved = 0
-for rec, url in sorted(housing.items()):
-    st, body = get("https://archive.org/wayback/available?url=" + urllib.parse.quote(url, safe=""))
-    snap = ((json.loads(body or b"{}").get("archived_snapshots") or {}).get("closest") or {}) if st == 200 else {}
-    if snap.get("available"):
-        saved += 1
-    say(f"- {rec}: {'saved ' + snap.get('timestamp', '') if snap.get('available') else 'not saved'} ({st})")
-say(f"**{saved} of {len(housing)} saved.**")
 # Read each saved copy with sepa.py's reader: homes, bedroom mix, parking, and the answers they came from.
 import sys  # noqa: E402
 sys.path.insert(0, ".")

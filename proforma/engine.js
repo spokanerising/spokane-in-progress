@@ -379,7 +379,7 @@
         abate: keep || (B.built && B.built >= I.abateBefore) ? 0 : Math.max(I.abateMin, Math.round(B.sqft * I.abatePerSqFt / 100) * 100),
         reloc: keep ? 0 : B.homes * I.relocPerHome, oldRent: Math.round(oldRent / 5) * 5, empty: keep ? 0 : I.emptyMonths };
     })() : null;
-    return {
+    const o = {
       ...(lot || {}),
       ...(lot ? {} : { land: P.landValue || Math.round((P.lotSqFt || 0) * (D.landPerLotSqFt[P.fam] || 12) / 1000) * 1000 }),
       cost: Math.round(t.cost * kT), soft: d.soft * kT, permits: permitFee(D, u * sc.size / t.eff * (sc.ov.cost || Math.round(t.cost * kT))),
@@ -413,6 +413,15 @@
       ...(D.plat && sc.type === "town" && sc.tenure === "sell" ? { platCost: D.plat.fees + D.plat.perLot * u, platMonths: D.plat.months } : {}),
       ...(D.condo ? { condoSetup: D.condo.setupFixed + D.condo.setupPerHome * u, enclosure: D.condo.enclosureFixed + D.condo.enclosurePerHome * u, quote: 0 } : {}),
     };
+    return withFit(o, sc, ctx);
+  }
+  // The demand fit (issue 381) on the base numbers: slower lease-up or sales, more vacancy, a lower rent or price.
+  function withFit(o, sc, ctx) {
+    const f = fit(sc, ctx);
+    if (!f || !f.gap) return o;
+    return Object.assign(o, { lease: Math.min(sc.tenure === "rent" ? 24 : 30, Math.max(2, Math.round(o.lease * f.lease))),
+      vac: Math.round(Math.min(0.5, o.vac + f.vac) * 10000) / 10000, rentHome: Math.round(o.rentHome * f.price / 5) * 5,
+      saleHome: Math.round(o.saleHome * f.price / 1000) * 1000, fitScore: Math.round(f.fit * 1000) / 1000 });
   }
   // The most an affordable home may rent for: the city's limits by bedroom count (rents at 80% of median income for
   // MFTE, 60% for tax credits, 115% for Parking 2 People), the bedrooms guessed from the home's size. With MFTE and
@@ -1158,6 +1167,13 @@
     // a garage in the building where the surface can't hold them. Only the best few, to keep the search quick.
     if (!locks.park && !parkSet(sc0)) {
       const byMargin = out.filter((o) => !o.short && !o.cond && o.id !== "town").sort((x, y) => y.margin - x.margin), done = new Set();
+      // Townhomes: a driveway pad or a one-car garage in each home (PR B: the fit counts the cars owners keep).
+      for (const o of out.filter((x) => !x.short && !x.cond && x.id === "town").sort((x, y) => y.margin - x.margin).slice(0, 2)) {
+        for (const where of ["pad", "garage1"]) {
+          const sc = settle(Object.assign({}, o.scenario, { park: { per: null, count: null, where }, units: locks.units || 1e6 }), ctx);
+          if (sc.floors === o.floors && sc.units > 0) push(sc, typeOf(ctx, o.id));
+        }
+      }
       for (const o of byMargin) {
         if (done.size >= PARK_TOP) break;
         const k = JSON.stringify([o.id, o.tenure, o.size, o.floors, o.mix]);
@@ -1304,6 +1320,25 @@
   // by the pick (rankFit). Thresholds: data/proforma.json "demand", the reader's to change.
   const DEM0 = { bedsWatch: 0.25, bedsMiss: 0.15, pipelineWatch: 0.1, pipelineMiss: 0.25 };
   const demandDefaults = (D) => { const K = Object.assign({}, DEM0, D.demand || {}); return { dmBedsWatch: K.bedsWatch, dmBedsMiss: K.bedsMiss, dmPipeWatch: K.pipelineWatch, dmPipeMiss: K.pipelineMiss }; };
+  // Demand fit (issue 381, PR B): one score from 0 to 1 for how well a design suits the people who live nearby.
+  // Bedrooms (rentals): one less half the gap between the building's mix and the tract's renter homes (B25042), so
+  // the same mix scores 1 and one with no overlap 0. Parking: spaces against the cars the tract's renters (or owners,
+  // for homes for sale) own on average (B25044), capped at 1. The weighted mean of the parts that have data; null
+  // with none. A shortfall (1 - fit) slows lease-up or sales, adds vacancy and trims the rent or price a home gets,
+  // each by its own weight: data/proforma.json "demand.fit" (calibrated on SEPA checklists and the pick backtest).
+  const FIT0 = { beds: 0.5, park: 0.5, lease: 1, vac: 0.05, price: 0.1 };
+  function fit(sc, ctx) {
+    const K = Object.assign({}, FIT0, (ctx.snap.D.demand || {}).fit), u = Math.max(0, Math.round(sc.units || 0)), parts = {};
+    if (!u) return null;
+    const R = sc.tenure === "rent" && renterBeds(ctx);
+    if (R) { const n = mix(sc, ctx); parts.beds = 1 - 0.5 * n.reduce((s, x, i) => s + Math.abs(x / u - R.shares[i]), 0); }
+    const c = cars(sc, ctx);
+    if (c && c.cars > 0) parts.park = Math.min(1, parking(sc, ctx).have / c.cars);
+    const w = { beds: K.beds, park: K.park }, keys = Object.keys(parts).filter((k) => w[k] > 0), tw = keys.reduce((s, k) => s + w[k], 0);
+    if (!tw) return null;
+    const f = keys.reduce((s, k) => s + w[k] * parts[k], 0) / tw;
+    return { fit: f, parts, gap: 1 - f, lease: 1 + K.lease * (1 - f), vac: K.vac * (1 - f), price: 1 - K.price * (1 - f) };
+  }
   function renterBeds(ctx) {   // renter homes in the tract: shares of studios, 1, 2, and 3 or more bedrooms; null if thin
     const T = ctx.site && ctx.site.tract, n = T && T.bedsRent;
     if (!Array.isArray(n) || n.length !== 6) return null;
@@ -1491,7 +1526,7 @@
     return { allin, building, rows, g, lo, hi, says: allin < lo * 0.85 ? "below" : allin > hi * 1.15 ? "above" : "near" };
   }
 
-  const E = { limitsOn, tenantUtil, explore, physKey, EXPLORE, costCheck, measured, MEASURED, demand, renterBeds, localMix, fitList, UKIND, unc, swings, scenario, draws, simulate, simStart, simRun, simEnd, order, rank, levyOf, assess, LEVEL, hasProg: has, mix, groups, newRatio, costTune, tuned, COST_EV, resolveRent, buildMonths, mixRent, rentBenchmark, rentNeeded, bedSizes, capRent, beds, marginOf, retailOk, retailGross, townCondo, zipRent, snapshot, building, lotMode, propertyPrice, reet, rateOn, stress, verdict, flip, search, pick, compare, waRules, rules, quoteCeiling, parking, parkFixes, parkBreakEven, cars, parkSteps, parts, restPerSqFt, siteWork, maxSite, runCosts, constant, maxRunCosts, refiRent, nearby, priceNeeded, buyerRate, buyerCost, households, buyers, carryPark, TOWN_PARK, site, settle, bounds, pickType, why, noLimit, zFloors, PROGRAMS, progNo, cond, target, zipRatio, saleKey, defaults, assumptions, evaluate, options, maxLand, FOLLOW };
+  const E = { fit, withFit, limitsOn, tenantUtil, explore, physKey, EXPLORE, costCheck, measured, MEASURED, demand, renterBeds, localMix, fitList, UKIND, unc, swings, scenario, draws, simulate, simStart, simRun, simEnd, order, rank, levyOf, assess, LEVEL, hasProg: has, mix, groups, newRatio, costTune, tuned, COST_EV, resolveRent, buildMonths, mixRent, rentBenchmark, rentNeeded, bedSizes, capRent, beds, marginOf, retailOk, retailGross, townCondo, zipRent, snapshot, building, lotMode, propertyPrice, reet, rateOn, stress, verdict, flip, search, pick, compare, waRules, rules, quoteCeiling, parking, parkFixes, parkBreakEven, cars, parkSteps, parts, restPerSqFt, siteWork, maxSite, runCosts, constant, maxRunCosts, refiRent, nearby, priceNeeded, buyerRate, buyerCost, households, buyers, carryPark, TOWN_PARK, site, settle, bounds, pickType, why, noLimit, zFloors, PROGRAMS, progNo, cond, target, zipRatio, saleKey, defaults, assumptions, evaluate, options, maxLand, FOLLOW };
   if (typeof module !== "undefined" && module.exports) module.exports = E;
   else root.ProFormaEngine = E;
 })(this);
