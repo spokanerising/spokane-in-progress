@@ -124,7 +124,7 @@ def from_arcgis():
     ARCGIS, meta = layer()
     names = [f["name"] for f in meta.get("fields", [])]
     up = {n.upper(): n for n in names}
-    zf = next(up[k] for k in up if "ZIP" in k or "ZCTA" in k)
+    zf = up.get("ID") or next(up[k] for k in up if "ZIP" in k or "ZCTA" in k)   # HUD's table keeps the ZIP code in ID
     af = next(up[k] for k in up if "NAME" in k)
     bf = []
     for b in range(5):
@@ -132,13 +132,12 @@ def from_arcgis():
     q = urllib.parse.urlencode({"where": f"UPPER({af}) LIKE '%{AREA.upper()}%'", "outFields": ",".join([zf, af] + bf), "returnGeometry": "false", "f": "json"})
     got = json.loads(get(ARCGIS + "/query?" + q))
     feats = got.get("features") or []
-    full = json.loads(get(ARCGIS + "/query?" + urllib.parse.urlencode({"where": f"UPPER({af}) LIKE '%{AREA.upper()}%'", "outFields": "*", "resultRecordCount": 3, "f": "json"})))
-    print("full rows:", [f["attributes"] for f in full.get("features", [])])
-    print("descriptions:", str(meta.get("description"))[:400], "|", str(json.loads(get(SERVICE + "?f=json")).get("serviceDescription"))[:400])
-    print(f"{len(feats)} rows; first: {feats[0]['attributes'] if feats else got}"[:600])
     t = {str(f["attributes"][zf]).zfill(5): [int(round(float(f["attributes"][b]))) for b in bf] for f in feats if all(f["attributes"].get(b) for b in bf)}
-    m = re.search(r"(20\d\d)", json.dumps(meta.get("description", "")) + meta.get("name", ""))
-    return (int(m.group(1)) if m else None), ARCGIS, t
+    # The fiscal year: HUD publishes each year's rents in August or September, for October 1; the layer's last edit says when.
+    ms = (meta.get("editingInfo") or {}).get("dataLastEditDate") or (meta.get("editingInfo") or {}).get("lastEditDate")
+    print(f"editingInfo: {meta.get('editingInfo')}")
+    d = date.fromtimestamp(ms / 1000) if ms else None
+    return (d.year + (1 if d.month >= 8 else 0) if d else None), ARCGIS, t
 
 
 def fetch(today=None):
@@ -184,6 +183,8 @@ def main(argv):
     pf = json.load(open(PF))
     old = pf.get("rentZip") or {}
     y, url, t = fetch()
+    if y is None:   # no date on the layer: the newest metro Fair Market Rent's year
+        y = int(max(e["from"] for e in pf["rentLimits"]["fmr"])[:4]) + 1
     was = {r[0]: r[1:] for r in old.get("zips") or []}
     if old.get("year") == y and was == t:
         print(f"Small Area FMR {y}: unchanged ({len(t)} ZIP codes)")
