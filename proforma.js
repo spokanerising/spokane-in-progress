@@ -29,9 +29,9 @@
   const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
   let loading = null;
   const ready = () => loading || (loading = Promise.all(["/data/proforma.json", "/data/rates.json", "/data/market.json", "/data/benefits.json", "/data/uw-rents.json",
-    "/layers/mfte.geojson", "/layers/qct.geojson", "/layers/impact-fees.geojson", "/layers/zips.geojson", "/layers/tracts.geojson", "/data/sales.json", "/data/buyers.json", "/data/evidence.json"].map(json))
-    .then(([proforma, rates, market, benefits, uw, mfte, qct, tifs, zips, tracts, sales, buyers, evidence]) => {
-      SNAP = E && E.snapshot({ proforma, rates, market, benefits, uw, sales, buyers, evidence }, today());   // evidence: evidence.py, every market figure with its source and status   // sales, buyers: sales.py (issue 336, step 3)   // uw: Spokane rents by bedroom (uw_rents.py, quarterly)   // market.py's rates (weekly) and Zillow (monthly), each dated
+    "/layers/mfte.geojson", "/layers/qct.geojson", "/layers/impact-fees.geojson", "/layers/zips.geojson", "/layers/tracts.geojson", "/data/sales.json", "/data/buyers.json", "/data/evidence.json", "/data/performance.json"].map(json))
+    .then(([proforma, rates, market, benefits, uw, mfte, qct, tifs, zips, tracts, sales, buyers, evidence, performance]) => {
+      SNAP = E && E.snapshot({ proforma, rates, market, benefits, uw, sales, buyers, evidence, performance }, today());   // evidence: evidence.py, every market figure with its source and status   // sales, buyers: sales.py (issue 336, step 3)   // uw: Spokane rents by bedroom (uw_rents.py, quarterly)   // market.py's rates (weekly) and Zillow (monthly), each dated
       D = SNAP && SNAP.D;
       LAYERS = { mfte, qct, tifs, zips, tracts };   // tracts: cars by tenure (layers.py, issue 336)
     }));
@@ -308,18 +308,24 @@
   let ML = null, MLJOB = 0;
   const pc = (v, d) => pct(v, d).replace("-", "−");
   const optKey = (o) => JSON.stringify([o.id, o.tenure, o.prog, o.units, o.size, o.floors, o.spaces, o.where, o.ground, o.plat]);
-  function shortList() {
-    const out = [], seen = new Set(), add = (o) => { if (o && !o.short && !o.cond && out.length < 6 && !seen.has(optKey(o))) { seen.add(optKey(o)); out.push(o); } };
-    if (!FOUND) return out;
+  function shortList() {   // designs that fit local demand (issue 329, 5b), up to six; the best set aside comes back too
+    const out = [], aside = [], seen = new Set(), c = ctx();
+    const add = (o) => {
+      if (!o || o.short || o.cond || out.length >= 6 || seen.has(optKey(o))) return;
+      seen.add(optKey(o));
+      const d = E.demand(o.scenario, c), x = Object.assign({}, o, { demand: d });
+      (d.miss ? aside : out).push(x);
+    };
+    if (!FOUND) return { list: out, aside };
     [FOUND.best, FOUND.runner, FOUND.other].forEach(add);
-    PINS.filter((p) => p.mode === lot.mode && !E.cond(p.sc)).forEach((p) => { const m = E.evaluate(p.sc, ctx()); if (!m.pk.short) add(Object.assign(asOpt(p.sc, m), { margin: m.margin, scenario: p.sc })); });
+    PINS.filter((p) => p.mode === lot.mode && !E.cond(p.sc)).forEach((p) => { const m = E.evaluate(p.sc, c); if (!m.pk.short) add(Object.assign(asOpt(p.sc, m), { margin: m.margin, mix: p.sc.mix || null, scenario: p.sc })); });
     FOUNDLIST.forEach(add);
-    return out;
+    return { list: out, aside: aside.sort((x, y) => y.margin - x.margin) };
   }
   function mlRun() {
-    const list = shortList(), key = JSON.stringify([FOUNDKEY, list.map(optKey)]);
-    if (!list.length) return null;
+    const { list, aside } = shortList(), key = JSON.stringify([FOUNDKEY, list.map(optKey), aside.length]);
     if (ML && ML.key === key) return ML;
+    if (!list.length) { ML = { key, busy: false, rows: [], aside, n: 0 }; return ML; }
     const job = ++MLJOB, c = ctx(), ds = E.draws(c, undefined, undefined, st.ov), acc = list.map((o) => E.simStart(o.scenario, c));
     ML = { key, busy: true, done: 0, total: ds.length * list.length, size: list.length };
     let i = 0, from = 0;
@@ -328,22 +334,46 @@
       const t0 = performance.now();
       while (i < acc.length && performance.now() - t0 < 25) { E.simRun(acc[i], c, ds, from, from + 20); from += 20; if (from >= ds.length) { i++; from = 0; } }
       if (i < acc.length) { ML.done = i * ds.length + from; paintMl(); setTimeout(step, 0); return; }
-      ML = Object.assign(E.order(acc.map((a, j) => Object.assign({ o: list[j] }, E.simEnd(a))), ds.length), { key, busy: false });
+      ML = Object.assign(E.order(acc.map((a, j) => Object.assign({ o: list[j] }, E.simEnd(a))), ds.length), { key, busy: false, aside });
       paintMl();
     };
     setTimeout(step, 0);
     return ML;
   }
   function paintMl() { const el = card && card.querySelector("[data-ml]"); if (el && tab === "f") el.innerHTML = mlHtml(ML); }
-  const theName = (o) => { const h = describe(o).head; return h.startsWith("A ") ? `the ${h.slice(2)}` : `the ${h}`; };
+  const theName = (o) => { const h = describe(o).head + (o.mix && o.demand && o.demand.beds && localLike(o) ? ", mixed like the homes renters live in nearby" : ""); return h.startsWith("A ") ? `the ${h.slice(2)}` : `the ${h}`; };
+  const localLike = (o) => { const L = E.localMix(ctx(), o.units); return L && o.mix && L.every((v, i) => v === o.mix[i]); };
+  const BED1 = ["studio", "one-bedroom", "two-bedroom", "three-bedroom"], BEDN = ["studios", "one-beds", "two-beds", "three-beds"];
+  const shr = (x) => `${Math.round(x * 100)}%`;
+  function demandRows(d, o) {   // the four checks, in words; a check without its data doesn't show
+    const icon = { ok: ["✓", "is-ok", "fits"], watch: ["!", "is-watch", "worth a look"], miss: ["✕", "is-miss", "set aside"] }, rows = [];
+    const rent = o.tenure === "rent", list = (n) => n.map((v, i) => (v ? `${n0(v)} ${v === 1 ? BED1[i].replace("one-bedroom", "one-bed").replace("two-bedroom", "two-bed").replace("three-bedroom", "three-bed") : BEDN[i]}` : "")).filter(Boolean);
+    if (d.beds) { const b = d.beds, l = list(b.mix);
+      rows.push([b.s, "Bedrooms", `${l.length > 1 ? `${l.slice(0, -1).join(", ")} and ${l[l.length - 1]}` : l[0]}. Renter homes nearby: ${shr(b.renters[0])} studios, ${shr(b.renters[1])} one-beds, ${shr(b.renters[2])} two-beds, ${shr(b.renters[3])} three or more.`]); }
+    if (d.price) { const p = d.price;
+      rows.push([p.s, rent ? "Rent" : "Price", `${rent ? `About $${n0(p.asks)} a month` : `About ${usd(p.asks)} a home`}, ${Math.abs(p.gap) < 0.05 ? "in line with" : `${shr(Math.abs(p.gap))} ${p.gap > 0 ? "above" : "below"}`} similar homes nearby (${rent ? `$${n0(p.nearby)}` : usd(p.nearby)}).`]); }
+    if (d.park) { const k = d.park, street = Math.max(0, Math.round(k.cars - k.have));
+      rows.push([k.s, "Parking", `${k.have ? `${n0(k.have)} ${k.have === 1 ? "space" : "spaces"}` : "No spaces"}. ${rent ? "Renters" : "Owners"} here have about ${k.perHome.toFixed(1)} cars a home${street ? `, so about ${n0(street)} would park on the street` : ""}.`]); }
+    if (d.market) { const q = d.market;
+      rows.push([q.s, "Room in the market", `${q.pipeline ? `About ${n0(q.pipeline)} homes are already coming in ZIP code ${q.zip}` : `Few homes are coming in ZIP code ${q.zip}`}; with these, ${shr(q.share)} of its ${q.who === "renter" ? "renter households" : "households"}.`]); }
+    return rows.length ? `<p class="pf__mlsub">Does it fit what ${rent ? "renters" : "buyers"} here want?</p><ul class="pf__dm">${rows.map(([s, h, t]) => `<li><span class="pf__dmi ${icon[s][1]}" role="img" aria-label="${icon[s][2]}">${icon[s][0]}</span><b>${h}</b><span>${t}</span></li>`).join("")}</ul>` : "";
+  }
+  function asideHtml(x, L) {   // the best design set aside, if it looks better on paper, and why
+    if (!x || (L && x.margin <= L.o.margin)) return "";
+    const d = x.demand, why = d.beds && d.beds.s === "miss" ? `only about ${shr(d.beds.renters[d.beds.top])} of renter homes nearby are ${BEDN[d.beds.top].replace("one-beds", "one-bedrooms").replace("two-beds", "two-bedrooms").replace("three-beds", "three or more bedrooms")}, so they would likely fill slowly`
+      : d.market && d.market.s === "miss" ? `the homes already coming in ZIP code ${d.market.zip} would be ${shr(d.market.share)} of its ${d.market.who === "renter" ? "renter households" : "households"} with these`
+      : d.price ? `it asks ${shr(Math.abs(d.price.gap))} more than similar homes nearby` : "it misses local demand";
+    return `<div class="pf__aside"><b>Set aside:</b> ${theName(x)} ${L ? `look${x.units === 1 ? "s" : ""} better on paper (${pc(x.margin, 1)} against ${pc(L.o.margin, 1)} profit on cost)` : `would ${x.margin >= A().margin ? "meet your target" : "come closest"} on paper (${pc(x.margin, 1)})`}, but ${why}.</div>`;
+  }
   function mlHtml(R) {
     const head = `<h3 class="pf__mlh">Most likely to pencil</h3>`;
     if (!R) return "";
     if (R.busy) return `${head}<p class="pf__mlwait">Testing ${R.size} ${R.size === 1 ? "design" : "designs"} in 1,000 possible futures… ${Math.round(R.done / R.total * 100)}%</p>`;
+    if (!R.rows.length) return R.aside.length ? `${head}<p class="pf__mlv"><b>Nothing fits local demand.</b> Every design we tested here clearly misses what people nearby rent or buy.</p>${asideHtml(R.aside[0], null)}` : "";
     const L = R.likely, T = R.top, n = R.n, goal = L.goal, sc = L.o.scenario, p = L.met / n, mid = n - L.met - L.lost;
     const [word, gist] = p >= 0.8 ? ["A solid bet.", "meets your target in most of the futures we tested"] : p >= 0.5 ? ["More likely than not.", "meets your target in more than half the futures we tested"]
       : p >= 0.2 ? ["Possible, but risky.", "meets your target in some futures, and misses in more"] : p >= 0.05 ? ["A stretch.", "meets your target only if most things go its way"]
-      : ["A long shot.", L.met ? "meets your target only if nearly everything goes right" : "didn’t meet your target in any future we tested"];
+      : L.met ? ["A long shot.", "meets your target only if nearly everything goes right"] : ["Doesn’t pencil.", L.lost > n / 2 ? "lose money in most of the futures we tested" : "didn’t meet your target in any future we tested"];
     const of10 = (k) => { const x = Math.round(k / n * 10); return x === 0 ? (k ? (k / n < 0.03 ? `rarely (${k} in ${n0(n)})` : "fewer than 1 in 10") : "never") : x === 10 ? (k === n ? "always" : "more than 9 in 10") : `about ${x} in 10`; };
     const cap = (t) => t[0].toUpperCase() + t.slice(1);
     const f = E.flip(sc, ctx()), what = sc.tenure === "rent" ? "rents" : "sale prices", need = [];
@@ -357,12 +387,14 @@
     const seg = (k, c) => (k ? `<i class="pf__ml${c}" style="flex:${k}"></i>` : "");
     const sub = (o) => `${n0(o.size)} sq. ft., ${o.floors} floors${o.spaces ? `, ${n0(o.spaces)} parking` : ""}`;
     return `${head}
-      <p class="pf__mlv"><b>${word}</b> ${cap(theName(L.o))} is the best bet on this lot${p >= 0.5 ? ", and it" : ", but it"} ${gist}.</p>
+      <p class="pf__mlv"><b>${word}</b> ${cap(theName(L.o))}${describe(L.o).head.includes(",") ? "," : ""} ${L.o.units === 1 ? "is" : "are"} the best bet on this lot${R.aside.length ? " that fits local demand" : ""}${p >= 0.5 ? ", and" : ", but"} ${L.o.units === 1 ? "it" : "they"} ${L.o.units === 1 ? gist.replace(/^lose /, "loses ") : gist.replace(/^meets/, "meet")}.</p>
       <div class="pf__mlbar" role="img" aria-label="Of ${n0(n)} futures: meets the target in ${L.met}, makes money below the target in ${mid}, loses money in ${L.lost}">${seg(L.met, "m")}${seg(mid, "b")}${seg(L.lost, "x")}</div>
       <p class="pf__mlkey"><span><i class="pf__mlm"></i>Meets your ${pc(goal)} target: ${of10(L.met)}</span><span><i class="pf__mlb"></i>Makes money, but less: ${of10(mid)}</span><span><i class="pf__mlx"></i>Loses money: ${of10(L.lost)}</span></p>
+      ${L.o.demand ? demandRows(L.o.demand, L.o) : ""}
+      ${asideHtml(R.aside[0], L)}
       ${hinge || others ? `<p class="pf__mlp">${hinge} ${others}</p>` : ""}
       ${od && od.value != null ? `<p class="pf__mlp">For scale: <b>${pc(od.value)}</b> of Spokane projects of ${big ? "5 or more" : "2 to 4"} homes that filed for a building permit since ${(od.years || [2020])[0]} got built.</p>` : ""}
-      <p class="atlas__fine">We ran each design through ${n0(n)} possible futures, with building costs, ${what}, timing and loan rates each moving within a likely range (<button type="button" class="pf__link" data-tab-go="a">see the ranges</button>). A test of the numbers, not the odds of getting built.</p>
+      <p class="atlas__fine">We ran each design through ${n0(n)} possible futures, with building costs, ${what}, timing and loan rates each moving within a likely range (<button type="button" class="pf__link" data-tab-go="a">see the ranges</button>). Designs that clearly miss what people here rent or buy are set aside first. A test of the numbers, not the odds of getting built.</p>
       <details class="pf__fold" data-fold="ml-all"${OPEN.has("ml-all") ? " open" : ""}><summary><span class="pf__ft">See all ${R.rows.length} designs tested</span></summary><div class="pf__fb">
         <table class="pf__mlt"><thead><tr><th scope="col">Design</th><th scope="col">Met target</th><th scope="col">Lost money</th><th scope="col">Typical</th></tr></thead><tbody>
         ${R.rows.map((y) => `<tr><td>${esc(describe(y.o).head)}<span>${sub(y.o)}</span></td><td>${n0(y.met)}</td><td>${n0(y.lost)}</td><td>${pc(y.p50, 1)}</td></tr>`).join("")}</tbody></table>
@@ -1176,15 +1208,19 @@
       ["rgRateLo", "Loan rates, at best", "points", 0.25, "range"], ["rgRateHi", "Loan rates, at worst", "points", 0.25, "range"],
       ["rgCapLo", "Cap rate, at best", "points", 0.25, "range", "rent"], ["rgCapHi", "Cap rate, at worst", "points", 0.25, "range", "rent"],
       ["rgCapFollow", "Cap rate moves with loan rates", "points per point", 0.05, "range", "rent"]]],
+    // Issue 329, step 5b: when a design is watched or set aside for local demand.
+    ["Demand checks", [["dmBedsMiss", "Set aside if most homes are a size this few renters nearby live in", "% of renter homes", 1, "demand", "rent"],
+      ["dmBedsWatch", "Watch if this few", "% of renter homes", 1, "demand", "rent"],
+      ["dmPipeWatch", "Watch if homes coming in the ZIP code reach", "% of households", 1, "demand"], ["dmPipeMiss", "Set aside if they reach", "% of households", 1, "demand"]]],
   ];
-  const isPct = (k) => ["opMgmt", "opTurnRate", "opIns", "permLtv", "permClose", "creditPrice", "bondCost", "retailVac", "closeRate", "salesTax", "soft", "vac", "tax", "cap", "sellCost", "ltc", "rate", "perm", "growth", "exit", "margin", "rgCostLo", "rgCostHi", "rgPriceLo", "rgPriceHi", "rgRateLo", "rgRateHi", "rgCapLo", "rgCapHi"].includes(k);
+  const isPct = (k) => ["opMgmt", "opTurnRate", "opIns", "permLtv", "permClose", "creditPrice", "bondCost", "retailVac", "closeRate", "salesTax", "soft", "vac", "tax", "cap", "sellCost", "ltc", "rate", "perm", "growth", "exit", "margin", "rgCostLo", "rgCostHi", "rgPriceLo", "rgPriceHi", "rgRateLo", "rgRateHi", "rgCapLo", "rgCapHi", "dmBedsMiss", "dmBedsWatch", "dmPipeWatch", "dmPipeMiss"].includes(k);
   // The numbers that move profit most for the design on the card: each moved 20% up and down on its own.
   let DRV = null;
   function drivers(rows, a) {
     const key = JSON.stringify([lot.P.id, lot.mode || "", st.type, st.tenure, st.prog, st.units, st.size, st.floors, st.park, st.ov, st.mix || null, st.ground || "", st.plat || ""]);
     if (DRV && DRV.key === key) return DRV.top;
     const c = ctx(), at = (k, v) => E.evaluate(Object.assign({}, st, { ov: Object.assign({}, st.ov, { [k]: v }) }), c).profit;
-    const top = rows.filter(([k, , , , src]) => src !== "site" && src !== "range" && k !== "margin" && typeof a[k] === "number" && a[k] !== 0)
+    const top = rows.filter(([k, , , , src]) => src !== "site" && src !== "range" && src !== "demand" && k !== "margin" && typeof a[k] === "number" && a[k] !== 0)
       .map((x) => [x, Math.abs(at(x[0], a[x[0]] * 1.2) - at(x[0], a[x[0]] * 0.8))]).filter(([, sw]) => sw >= 1000)
       .sort((x, y) => y[1] - x[1]).slice(0, 4);
     DRV = { key, top };

@@ -112,6 +112,14 @@ row["B25044_012E"] = "-666666666"   # the Census's "no estimate"
 c = ly.cars(row)
 check("carsRent" not in c and "carsOwn" in c, f"a tenure with a missing count is left out: {sorted(c)}")
 
+# Renter homes by bedrooms (B25042, issue 329): counts and margins; a missing count leaves them out.
+row = {f"B25042_{i:03d}E": str(e) for i, e in zip(range(10, 16), (120, 500, 380, 90, 10, 0))}
+row.update({f"B25042_{i:03d}M": "25" for i in range(10, 16)})
+b = ly.beds(row)
+check(b["bedsRent"] == [120, 500, 380, 90, 10, 0] and b["bedsRentMoe"] == [25] * 6, b)
+row["B25042_013E"] = "-666666666"
+check(ly.beds(row) == {}, "a missing bedroom count leaves the tract without bedrooms")
+
 # City-wide figures for the project page's tract table (#88).
 def fake_census(path, variables, place=None):
     assert place == ly.SPOKANE_PLACE

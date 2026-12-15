@@ -51,7 +51,8 @@
     };
     const ev = files.evidence && files.evidence.version === 1 && files.evidence.items ? files.evidence.items : null;
     prov.evidence = { live: !!ev, observed: ev ? files.evidence.built : null, stale: !ev };
-    return { D: Object.assign({}, D0, { rates }), market: mk, rents, prov, today, uw, ev,
+    const perf = files.performance && files.performance.submarkets ? files.performance.submarkets : null;   // performance.py (issue 336): pipeline and renters by ZIP
+    return { D: Object.assign({}, D0, { rates }), market: mk, rents, prov, today, uw, ev, perf,
       sales: sl ? { from: sl.from, to: sl.to, newSince: sl.newSince, rows: sl.sales } : null, mortgage: mo, income: inc };
   }
   // uw_rents.py's file: the newest quarter's Spokane County rents and vacancy for one- and two-bedroom apartments.
@@ -102,7 +103,7 @@
     const B = building(p), tr = featureAt(layers.tracts, mid), tp = tr ? tr.properties || {} : null;
     return { P, B, ll: mid, mode: B ? "buy" : null, mfte: mf ? (mf.properties || {}).area : null, qct: !!featureAt(layers.qct, mid), tif: mapped ? tf.properties.area : tifArea(p.fam, mid), tifMapped: !!mapped,
       zip: zp ? String((zp.properties || {}).zip) : null,
-      tract: tp ? { geoid: tp.geoid, name: tp.name, carsRent: tp.carsRent, carsRentMoe: tp.carsRentMoe, carsOwn: tp.carsOwn, carsOwnMoe: tp.carsOwnMoe } : null,
+      tract: tp ? { geoid: tp.geoid, name: tp.name, carsRent: tp.carsRent, carsRentMoe: tp.carsRentMoe, carsOwn: tp.carsOwn, carsOwnMoe: tp.carsOwnMoe, bedsRent: tp.bedsRent, bedsRentMoe: tp.bedsRentMoe } : null,
       layers: { mfte: !!layers.mfte, qct: !!layers.qct, tifs: !!layers.tifs, zips: !!layers.zips, tracts: !!layers.tracts } };
   }
 
@@ -375,7 +376,7 @@
       ltc: d.ltc, rate: r.sofr + r.constructionSpread, perm: r.t10 + r.permSpread, cap: d.cap, exit: d.exit,
       predev: t.predev, build: Math.round(buildMonths(sc.type, ctx).months) + Math.min(10, u > 40 ? Math.round((u - 40) / 25) : 0),
       lease: Math.min(sc.tenure === "rent" ? 24 : 30, Math.max(2, Math.ceil(u / (sc.tenure === "rent" ? d.leasePerMonth : d.salesPerMonth)))),
-      ...rangeDefaults(D),
+      ...rangeDefaults(D), ...demandDefaults(D),
       hold: d.hold, growth: R && R.five != null ? Math.round(R.five * 1000) / 1000 : d.growth, margin: d.margin,
       ...(D.parking ? { parkSurface: D.parking.surface, parkInside: D.parking.inside, parkUnder: D.parking.under, parkPad: D.parking.pad,
         parkGarage: D.parking.garagePerSqFt, parkFee: D.parking.fee, parkTake: 1, parkSale: D.parking.sale } : {}),
@@ -1071,14 +1072,14 @@
   function search(sc0, ctx, locks = {}) {
     const P = ctx.site.P, out = [], seen = new Set();
     const push = (sc, t) => {
-      const key = JSON.stringify([sc.type, sc.tenure, sc.prog, sc.size, sc.floors, sc.units, sc.park, sc.ground || "", sc.plat || ""]);
+      const key = JSON.stringify([sc.type, sc.tenure, sc.prog, sc.size, sc.floors, sc.units, sc.park, sc.ground || "", sc.plat || "", sc.mix || ""]);
       if (seen.has(key)) return;
       seen.add(key);
       if (progNo(PROGRAMS.find((g) => g.id === sc.prog), sc, ctx)) return;   // eligibility after sizing
       if (locks.units && sc.units !== locks.units) return;
       const m = model(sc, ctx, assumptions(sc, ctx));
       out.push({ id: t.id, name: t.name, tenure: sc.tenure, prog: sc.prog, size: sc.size, units: sc.units, floors: sc.floors, margin: m.margin, profit: m.profit, tdc: m.tdc, worth: m.worth,
-        cond: cond(sc), short: m.pk.short, spaces: m.pk.have, where: m.pk.where, ground: sc.ground || null, plat: sc.plat || null, scenario: sc });
+        cond: cond(sc), short: m.pk.short, spaces: m.pk.have, where: m.pk.where, ground: sc.ground || null, plat: sc.plat || null, mix: sc.mix || null, scenario: sc });
     };
     for (const t of ctx.snap.D.types) {
       if (why(t, P) || (locks.type && t.id !== locks.type)) continue;
@@ -1096,6 +1097,11 @@
           const sc = settle({ type: t.id, tenure, prog, size, units: locks.units || 1e6, floors: f, ov, park, ...(locks.ground ? { ground: locks.ground } : {}) }, ctx);
           if (sc.floors !== f) continue;
           push(sc, t);
+          if (tenure === "rent" && size === t.size[0] && t.id !== "town" && renterBeds(ctx)) {   // homes mixed like the tract's renter homes (issue 329, 5b)
+            const S = bedSizes(ctx.snap.D), R = renterBeds(ctx).shares, avg = Math.round(R.reduce((x, r, i) => x + r * S[i], 0) / 10) * 10;
+            const l = settle({ type: t.id, tenure, prog, size: avg, units: locks.units || 1e6, floors: f, ov, park, ...(locks.ground ? { ground: locks.ground } : {}) }, ctx);
+            if (l.floors === f && l.units > 0) push(Object.assign(l, { mix: localMix(ctx, l.units) }), t);
+          }
           if (!locks.ground && retailOk(sc, ctx)) { const r = settle(Object.assign({}, sc, { ground: sc.ground === "retail" ? "homes" : "retail", units: locks.units || 1e6 }), ctx); if (r.floors === f) push(r, t); }
           if (t.id === "town" && tenure === "sell" && ctx.snap.D.plat) push(settle(Object.assign({}, sc, { plat: sc.plat === "condo" ? "lots" : "condo" }), ctx), t);
           if (tenure === "sell" && t.id !== "town" && sc.units > ctx.snap.D.condo?.maxUnits && f <= 4)   // the condo warranty line
@@ -1123,6 +1129,51 @@
       cond: list.find((o) => o.cond && !o.short && o.margin > best.margin) || null,
       tested: list.length,
     };
+  }
+
+
+  // ---- Demand check (issue 329, step 5b; Anthony, Dec 14): does a design fit what people here rent or buy? -------
+  // Four checks, each "ok", "watch" or "miss", and none when its data is missing: bedrooms (rentals: the kind of home
+  // that makes up most of the building, against renter homes by bedrooms in the tract, Census B25042 via layers.py);
+  // price (what the design charges against similar homes nearby); parking (spaces against the cars the tract's
+  // households own, B25044; watch only, since Spokane sets no minimum); room in the market (homes coming in the ZIP
+  // code, this one included, against its renter or all households, performance.py). A design with a miss is set aside
+  // by the pick (rankFit). Thresholds: data/proforma.json "demand", the reader's to change.
+  const DEM0 = { bedsWatch: 0.25, bedsMiss: 0.15, pipelineWatch: 0.1, pipelineMiss: 0.25 };
+  const demandDefaults = (D) => { const K = Object.assign({}, DEM0, D.demand || {}); return { dmBedsWatch: K.bedsWatch, dmBedsMiss: K.bedsMiss, dmPipeWatch: K.pipelineWatch, dmPipeMiss: K.pipelineMiss }; };
+  function renterBeds(ctx) {   // renter homes in the tract: shares of studios, 1, 2, and 3 or more bedrooms; null if thin
+    const T = ctx.site && ctx.site.tract, n = T && T.bedsRent;
+    if (!Array.isArray(n) || n.length !== 6) return null;
+    const q = [n[0], n[1], n[2], n[3] + n[4] + n[5]], tot = q.reduce((x, y) => x + y, 0);
+    return tot >= 100 ? { shares: q.map((x) => x / tot), homes: tot, tract: T.name } : null;
+  }
+  function localMix(ctx, u) {   // u homes split like the tract's renter homes, as whole counts
+    const R = renterBeds(ctx);
+    if (!R || !(u > 0)) return null;
+    const raw = R.shares.map((x) => x * u), out = raw.map(Math.floor);
+    raw.map((x, i) => [x - Math.floor(x), i]).sort((a, b) => b[0] - a[0]).slice(0, u - out.reduce((x, y) => x + y, 0)).forEach(([, i]) => out[i]++);
+    return out;
+  }
+  function demand(sc, ctx) {
+    const a = assumptions(sc, ctx), rent = sc.tenure === "rent", u = sc.units, out = {};
+    const lvl = (v, watch, miss, up) => (up ? (v >= miss ? "miss" : v >= watch ? "watch" : "ok") : (v < miss ? "miss" : v < watch ? "watch" : "ok"));
+    const R = rent && renterBeds(ctx);
+    if (R) {
+      const n = mix(sc, ctx), top = n.indexOf(Math.max(...n)), share = n[top] / u, r = R.shares[top];
+      out.beds = { s: share >= 0.5 ? lvl(r, a.dmBedsWatch, a.dmBedsMiss, false) : "ok", mix: n, top, share, renters: R.shares, homes: R.homes, tract: R.tract };
+    }
+    const bm = rent ? (rentBenchmark(sc, ctx) || {}).rent : ((nearby(ctx) || {})[sc.type === "town" ? "house" : "condo"] || {}).med;
+    if (bm) {
+      const K = ctx.snap.D.assess || {}, v = rent ? a.rentHome : a.saleHome, gap = v / bm - 1;
+      out.price = { s: lvl(gap, K.marketBand ?? 0.1, K.marketFar ?? 0.3, true), asks: v, nearby: bm, gap };
+    }
+    const c = cars(sc, ctx);
+    if (c) { const have = parking(sc, ctx).have; out.park = { s: have < c.lo ? "watch" : "ok", have, cars: c.cars, lo: c.lo, perHome: c.perHome, tract: c.tract }; }
+    const S = ctx.snap.perf && ctx.site.zip && ctx.snap.perf[ctx.site.zip], base = S && (rent ? S.renters : S.households);
+    if (base > 0) { const coming = (S.pipelineHomes || 0) + u, share = coming / base;
+      out.market = { s: lvl(share, a.dmPipeWatch, a.dmPipeMiss, true), coming, pipeline: S.pipelineHomes || 0, base, share, zip: ctx.site.zip, who: rent ? "renter" : "all" }; }
+    const ks = Object.values(out);
+    return Object.assign(out, { miss: ks.some((x) => x.s === "miss"), watch: ks.some((x) => x.s === "watch") });
   }
 
   // ---- Plan 3 (issue 329): one set of ranges for the sensitivity chart, the named scenarios and the Monte Carlo ----
@@ -1221,12 +1272,18 @@
     const top = rows.reduce((b, x) => (!b || x.o.margin > b.o.margin ? x : b), null);
     return { rows, likely: rows[0] || null, top, n };
   }
+  // The short list without designs that clearly miss local demand; those come back as `aside`, best first.
+  function fitList(list, ctx) {
+    const fit = [], aside = [];
+    for (const o of list) { const d = demand(o.scenario, ctx); (d.miss ? aside : fit).push(Object.assign({}, o, { demand: d })); }
+    return { fit, aside };
+  }
   function rank(list, ctx, opts = {}) {
     const ds = draws(ctx, opts.n, opts.seed, list[0] && list[0].scenario.ov);
     return order(list.slice(0, 6).map((o) => Object.assign({ o }, simulate(o.scenario, ctx, ds))), ds.length);
   }
 
-  const E = { UKIND, unc, swings, scenario, draws, simulate, simStart, simRun, simEnd, order, rank, levyOf, assess, LEVEL, hasProg: has, mix, groups, newRatio, costTune, tuned, COST_EV, resolveRent, buildMonths, mixRent, rentBenchmark, rentNeeded, bedSizes, capRent, beds, marginOf, retailOk, retailGross, townCondo, snapshot, building, lotMode, propertyPrice, reet, rateOn, stress, verdict, flip, search, pick, compare, waRules, rules, quoteCeiling, parking, parkFixes, parkBreakEven, cars, parkSteps, parts, restPerSqFt, siteWork, maxSite, runCosts, constant, maxRunCosts, refiRent, nearby, priceNeeded, buyerRate, buyerCost, households, buyers, carryPark, TOWN_PARK, site, settle, bounds, pickType, why, noLimit, zFloors, PROGRAMS, progNo, cond, target, zipRatio, saleKey, defaults, assumptions, evaluate, options, maxLand, FOLLOW };
+  const E = { demand, renterBeds, localMix, fitList, UKIND, unc, swings, scenario, draws, simulate, simStart, simRun, simEnd, order, rank, levyOf, assess, LEVEL, hasProg: has, mix, groups, newRatio, costTune, tuned, COST_EV, resolveRent, buildMonths, mixRent, rentBenchmark, rentNeeded, bedSizes, capRent, beds, marginOf, retailOk, retailGross, townCondo, snapshot, building, lotMode, propertyPrice, reet, rateOn, stress, verdict, flip, search, pick, compare, waRules, rules, quoteCeiling, parking, parkFixes, parkBreakEven, cars, parkSteps, parts, restPerSqFt, siteWork, maxSite, runCosts, constant, maxRunCosts, refiRent, nearby, priceNeeded, buyerRate, buyerCost, households, buyers, carryPark, TOWN_PARK, site, settle, bounds, pickType, why, noLimit, zFloors, PROGRAMS, progNo, cond, target, zipRatio, saleKey, defaults, assumptions, evaluate, options, maxLand, FOLLOW };
   if (typeof module !== "undefined" && module.exports) module.exports = E;
   else root.ProFormaEngine = E;
 })(this);
