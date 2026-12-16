@@ -254,6 +254,22 @@ check(noLayers.mfte === null && !noLayers.qct && noLayers.zip === null, "no laye
   check(!p.other || p.other.id !== p.best.id || p.other.tenure !== p.best.tenure, "something different is another type or tenure");
   check(!p.cond || (p.cond.cond && p.cond.margin > p.best.margin), "an unpriced option is shown only when it looks better");
   check(p.tested === all.length, "it says how many it tested");
+  // The chance of building (issue 381, step 4): the pick stays the likeliest to pencil; `likely` is what a builder would build.
+  const C = { years: 7, horizon: 5, lotSqFt: 7000, w: [1, -1, 0, 0, -2], level: [-7, 3],
+    types: [["walk", "rent", 0, 0, 0], ["four", "rent", 2, 2, 2]], bars: [["walk", "rent", 0.1], ["*", "*", 0]] };
+  const pc = E.pick(all, ctx, C), p0 = E.pick(all, ctx, {}), sc = (o) => E.chanceScore(o, ctx, E.demand(o.scenario, ctx).miss, C);
+  check(pc.best === p0.best && pc.runner === p0.runner && pc.other === p0.other, "the chance never changes the pick");
+  const lk = pc.likely;
+  check(lk && ["walk", "four"].includes(lk.id) && lk.tenure === "rent", `only a type and tenure Spokane builds is likeliest: ${lk && lk.id}`);
+  check(all.filter((o) => !o.short && !o.cond && sc(o) != null).every((o) => sc(o) <= sc(lk) + 1e-12), "likely has the best chance score");
+  check(all.some((o) => o.id === "town") && all.filter((o) => o.id === "town").every((o) => sc(o) == null), "a type with no row scores nothing (rental townhomes)");
+  const ch = lk.chance, bar = lk.id === "walk" ? 0.1 : 0;
+  check(close(ch.bar, bar, 1e-12) && ch.pencils === (lk.margin >= bar), "its bar is its type's, and it pencils above it");
+  const raw = 1 / (1 + Math.exp(-(-7 + 3 * (lk.margin - bar))));
+  check(close(ch.p, 1 - Math.pow(1 - raw, 5 / 7), 1e-12) && ch.years === 5 && ch.oneIn === Math.max(1, Math.round(1 / ch.p)), "chance over five years from the seven-year fit");
+  check(pc.chance && pc.bar === pc.chance.bar, "the pick carries its own chance and bar");
+  check(E.chance(Object.assign({}, lk, { margin: lk.margin + 0.1 }), ctx, C).p > ch.p, "more margin, more chance");
+  check(E.pick(all, ctx, Object.assign({}, C, { types: [["high", "rent", 0, 0, 0]] })).likely === null, "no design a builder here would choose: no likely");
   // Bad and good: the same tests for every design, in the right direction.
   const st = E.stress(sc0, ctx), m = E.evaluate(sc0, ctx);
   check(st.bad.margin < m.margin && m.margin < st.good.margin, `badly < expected < well: ${st.bad.margin} ${m.margin} ${st.good.margin}`);

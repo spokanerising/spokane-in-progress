@@ -64,6 +64,7 @@ Hand-off to the futures test (issue 329): "spreads", the 10th to 90th percentile
 Writes data/performance.json. Standard library only.
 """
 
+import math
 import os
 import re
 import sys
@@ -708,10 +709,15 @@ def node(name, payload, today, paths=None, timeout=600):
 #   howMuch   the share of random lots whose pick meets the benchmark: Spokane builds 3+ homes on a few dozen of its
 #             ~76,000 such lots a year, so an honest card says "pencils" about rarely;
 #   level     the median margin of the buildings that went up, as built: near the bar if costs and rents are right.
+#   homes     how far the pick's homes are from what was built (|ln ratio|: 0.69 is double or half);
+#   chance    (variant "chance", step 4) the random lots' mean chance of building over five years.
 # A random lot is scored as it stands, as the card shows it (buying what stands there); a built lot empty, since what
 # stood there before isn't recorded, so whereEmpty repeats "where" against random lots that stand empty.
 # Each score comes for two variants (step 2): "live", the card as it is today, and "measured", without the cost tune
-# and with the measured inputs in proforma/measured.json, so a change is judged before the card uses it.
+# and with the measured inputs in proforma/measured.json, so a change is judged before the card uses it; "profiles"
+# (step 3) and "chance" (step 4): the chance of building refitted on half the built lots and scored on the other half
+# (rows marked cal are left out of its scores). Its fit on every built lot is kept as "chance": copy it into
+# data/proforma.json "chance" by hand, after reading the scores.
 def built_lots(projects, cases):
     """The lots where 3+ homes went ahead, one per parcel: [{key, p, built, type, units}]."""
     tiles, out, seen = {}, [], set()
@@ -802,10 +808,17 @@ def auc(a, b):
     return round(sum((x > y) + 0.5 * (x == y) for x in a for y in b) / (len(a) * len(b)), 3) if a and b else None
 
 
+def homes_error(built):
+    """How far the picks' homes are from what was built: the median and mean of |ln(picked / built)| and the share
+    within 1.5x either way."""
+    lr = [abs(math.log(r["pickUnits"] / r["units"])) for r in built if r.get("pickUnits") and r.get("units")]
+    return {"median": round(median(lr), 3), "mean": round(sum(lr) / len(lr), 3), "within15": round(sum(1 for x in lr if x <= math.log(1.5)) / len(lr), 3)} if lr else None
+
+
 def scores(rows, v="live"):
     """The scores for one variant of lottest.js's rows (see above). whereEmpty compares built lots only with random
     lots that stand empty, since built lots are scored empty: what stood on them before isn't recorded."""
-    done = [dict(r[v], built=r["built"], type=r.get("type")) for r in rows if "margin" in (r.get(v) or {})]
+    done = [dict(r[v], built=r["built"], type=r.get("type"), units=r.get("units")) for r in rows if "margin" in (r.get(v) or {}) and not r[v].get("cal")]
     built, other = [r for r in done if r["built"]], [r for r in done if not r["built"]]
     share = lambda xs, f: round(sum(1 for x in xs if f(x)) / len(xs), 3) if xs else None   # noqa: E731
     own = [r["own"] for r in built if r.get("own") is not None]
@@ -815,13 +828,15 @@ def scores(rows, v="live"):
             "what": share(built, lambda r: r["pick"] == r["type"]),
             "howMuch": share(other, lambda r: r["pass"]),
             "level": round(median(own), 3) if own else None,
+            "homes": homes_error(built),
+            "chance": round(sum(r["p"] for r in other if r.get("p") is not None) / len(other), 5) if other and other[0].get("p") is not None else None,
             "medianMargin": {"built": round(median([r["margin"] for r in built]), 3) if built else None,
                              "random": round(median([r["margin"] for r in other]), 3) if other else None},
             "picks": {"built": dict(Counter(r["pick"] for r in built)), "random": dict(Counter(r["pick"] for r in other))},
             "builtTypes": dict(Counter(r["type"] for r in built))}
 
 
-VARIANTS = ("live", "measured", "profiles")
+VARIANTS = ("live", "measured", "profiles", "chance")
 
 
 def lot_test(projects, cases, today, run_engine=None, folder=CAPACITY, every=LOT_EVERY, exports=None):
@@ -832,12 +847,13 @@ def lot_test(projects, cases, today, run_engine=None, folder=CAPACITY, every=LOT
     lots = built + random_lots({b["p"].get("id") for b in built}, every=every, folder=folder)
     if not built:
         return None
-    got = (run_engine or (lambda todo, d: node("lottest.js", {"lots": todo, "variants": list(VARIANTS)}, d, timeout=2400)))(lots, today)
+    years = round((today - SINCE).days / 365.25, 2)   # the window the built lots were built in
+    got = (run_engine or (lambda todo, d: node("lottest.js", {"lots": todo, "variants": list(VARIANTS), "years": years, "every": every}, d, timeout=3600)))(lots, today)
     if got is None:
         return None
     rows, vs = got.get("rows") or [], got.get("variants") or list(VARIANTS)
-    keep = ("pick", "pickUnits", "tenure", "margin", "pass", "own")
-    return {"bar": got.get("bar"), "bars": got.get("bars"), "variants": {v: scores(rows, v) for v in vs},
+    keep = ("pick", "pickUnits", "tenure", "margin", "pass", "own", "p", "cal")
+    return {"bar": got.get("bar"), "bars": got.get("bars"), "chance": got.get("fit"), "variants": {v: scores(rows, v) for v in vs},
             "rows": [dict({k: r[k] for k in ("key", "type", "units")}, **{v: {k: r[v][k] for k in keep if k in r[v]} for v in vs if r.get(v)})
                      for r in rows if r["built"]]}
 

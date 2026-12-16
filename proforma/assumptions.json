@@ -3871,6 +3871,94 @@
    "path": "build.density.floors.from",
    "what": "Floors a wood walk-up rises before each floor costs more",
    "units": "floors"
+  },
+  {
+   "path": "chance.w[]",
+   "what": "Chance of building: score weights (margin, ln homes, its square, ln homes x ln lot size, misses demand)",
+   "units": "weights",
+   "kind": "method",
+   "tier": "Spokane",
+   "status": "calibrated",
+   "source": "Chance of building: fitted by the citywide lot test (performance.py --lots, variant chance) on the lots where 3+ homes went ahead since 2020, held out on half of them, Dec 16, 2026 (issue 381, step 4)",
+   "refresh": "by hand (monthly lot test refits it)",
+   "gap": "Not a reader's number: fitted to what Spokane's builders built; refit from the monthly lot test"
+  },
+  {
+   "path": "chance.types[*][*]",
+   "what": "Chance of building: how often each type and tenure is built, by zone family",
+   "units": "log weights",
+   "kind": "method",
+   "tier": "Spokane",
+   "status": "calibrated",
+   "source": "Chance of building: fitted by the citywide lot test (performance.py --lots, variant chance) on the lots where 3+ homes went ahead since 2020, held out on half of them, Dec 16, 2026 (issue 381, step 4)",
+   "refresh": "by hand (monthly lot test refits it)",
+   "gap": "Not a reader's number: fitted to what Spokane's builders built; refit from the monthly lot test"
+  },
+  {
+   "path": "chance.bars[*][*]",
+   "what": "Builder's bar: the median margin of what was built, by type and tenure",
+   "units": "profit on cost",
+   "kind": "method",
+   "tier": "Spokane",
+   "status": "calibrated",
+   "source": "Chance of building: fitted by the citywide lot test (performance.py --lots, variant chance) on the lots where 3+ homes went ahead since 2020, held out on half of them, Dec 16, 2026 (issue 381, step 4)",
+   "refresh": "by hand (monthly lot test refits it)",
+   "gap": "Not a reader's number: fitted to what Spokane's builders built; refit from the monthly lot test"
+  },
+  {
+   "path": "chance.level[]",
+   "what": "Chance of building: intercept and slope on the margin above the bar",
+   "units": "log odds",
+   "kind": "method",
+   "tier": "Spokane",
+   "status": "calibrated",
+   "source": "Chance of building: fitted by the citywide lot test (performance.py --lots, variant chance) on the lots where 3+ homes went ahead since 2020, held out on half of them, Dec 16, 2026 (issue 381, step 4)",
+   "refresh": "by hand (monthly lot test refits it)",
+   "gap": "Not a reader's number: fitted to what Spokane's builders built; refit from the monthly lot test"
+  },
+  {
+   "path": "chance.years",
+   "what": "Chance of building: years the built lots were built in (since Jan. 1, 2020)",
+   "units": "years",
+   "kind": "method",
+   "tier": "Spokane",
+   "status": "calibrated",
+   "source": "Chance of building: fitted by the citywide lot test (performance.py --lots, variant chance) on the lots where 3+ homes went ahead since 2020, held out on half of them, Dec 16, 2026 (issue 381, step 4)",
+   "refresh": "by hand (monthly lot test refits it)",
+   "gap": "Not a reader's number: fitted to what Spokane's builders built; refit from the monthly lot test"
+  },
+  {
+   "path": "chance.horizon",
+   "what": "Chance of building: years the chance is stated over",
+   "units": "years",
+   "kind": "method",
+   "tier": "Spokane",
+   "status": "calibrated",
+   "source": "Chance of building: fitted by the citywide lot test (performance.py --lots, variant chance) on the lots where 3+ homes went ahead since 2020, held out on half of them, Dec 16, 2026 (issue 381, step 4)",
+   "refresh": "by hand (monthly lot test refits it)",
+   "gap": "Not a reader's number: fitted to what Spokane's builders built; refit from the monthly lot test"
+  },
+  {
+   "path": "chance.lotSqFt",
+   "what": "Chance of building: lot size the size term is measured from",
+   "units": "sq. ft.",
+   "kind": "method",
+   "tier": "Spokane",
+   "status": "calibrated",
+   "source": "Chance of building: fitted by the citywide lot test (performance.py --lots, variant chance) on the lots where 3+ homes went ahead since 2020, held out on half of them, Dec 16, 2026 (issue 381, step 4)",
+   "refresh": "by hand (monthly lot test refits it)",
+   "gap": "Not a reader's number: fitted to what Spokane's builders built; refit from the monthly lot test"
+  },
+  {
+   "path": "chance.lots",
+   "what": "Chance of building: built lots the fit used",
+   "units": "lots",
+   "kind": "method",
+   "tier": "Spokane",
+   "status": "calibrated",
+   "source": "Chance of building: fitted by the citywide lot test (performance.py --lots, variant chance) on the lots where 3+ homes went ahead since 2020, held out on half of them, Dec 16, 2026 (issue 381, step 4)",
+   "refresh": "by hand (monthly lot test refits it)",
+   "gap": "Not a reader's number: fitted to what Spokane's builders built; refit from the monthly lot test"
   }
  ],
  "live": [
