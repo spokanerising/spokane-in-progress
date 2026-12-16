@@ -3,9 +3,10 @@
 - after an edit, scrolled far down the card, the bar is still on screen and says what the edit did ("Homes 40 → 36
   moved profit on cost ... → ..."), with Undo;
 - moving the same number twice is one change; moving it back drops it; Undo goes back one step; Reset all goes back
-  to the design the card opened on.
+  to the design the card opened on; typed figures take commas and stay inside what the lot allows; jump links open
+  their section just under the bar.
 Say each number once (issue 396, PR 2), in Simple and Advanced, for townhomes for sale and walk-ups to rent:
-- every number the reader can type or slide has one control on Test my building;
+- every number the reader can type or slide has one row on Test my building (its figure, and a slider for the top drivers);
 - the building cost a sq. ft. is one figure wherever it shows (slider, Construction, its parts), this design's own;
 - one Parking."""
 import functools, os, sys, threading
@@ -35,6 +36,8 @@ URL = f"http://localhost:{srv.server_address[1]}/atlas.html?lot=b2318&ll={q[0]},
 MARGIN = "ProForma._state().model().margin"
 def move(pg, k, v):   # a slider let go at v
     pg.evaluate(f"(() => {{ const r = document.querySelector('#pf-sl-{k}'); r.value = {v}; r.dispatchEvent(new Event('change')); }})()")
+def typed(pg, k, v):   # a number row's figure, typed
+    pg.fill(f"#pf-n-{k}", str(v)); pg.dispatch_event(f"#pf-n-{k}", "change")
 def bar(pg):
     return pg.inner_text(".pf__bar")
 def changes(pg):
@@ -62,9 +65,9 @@ with sync_playwright() as pw:
             fig = pg.inner_text(".pf__barl b").replace("−", "-")
             check(fig == f"{m0 * 100:.1f}%" and fig.split("%")[0] in pg.inner_text(".pf__ans").replace("−", "-"), f"{label}: the bar says {fig}, as the answer does")
             check(pg.locator(".pf__did").count() == 0 and changes(pg) == 0, f"{label}: no change yet, so no change line")
-            units = int(pg.get_attribute("#pf-sl-units", "value"))
+            units = int(pg.get_attribute("#pf-n-units", "value"))
             # one edit, then far down the card: the answer is still on screen, with what the edit did
-            move(pg, "units", units - 4)
+            typed(pg, "units", units - 4)
             m1 = pg.evaluate(MARGIN)
             pg.evaluate("document.querySelector('.atlas__card').scrollTop = 1200")
             on_screen(pg, label)
@@ -72,7 +75,7 @@ with sync_playwright() as pw:
             check(f"Homes {units} → {units - 4}" in did and f"{m0 * 100:.1f}% → {m1 * 100:.1f}%" in did and "Undo" in did, f"{label}: what the edit did: {did}")
             check(changes(pg) == 1, f"{label}: one change")
             # the same number again is still one change; another number makes two
-            move(pg, "units", units - 6)
+            typed(pg, "units", units - 6)
             check(changes(pg) == 1 and f"Homes {units - 4} → {units - 6}" in pg.inner_text(".pf__did"), f"{label}: moving Homes twice is one change")
             move(pg, "costSf", 160)
             check(changes(pg) == 2 and "Building cost" in pg.inner_text(".pf__did"), f"{label}: a second number, a second change: {bar(pg)}")
@@ -80,14 +83,24 @@ with sync_playwright() as pw:
             pg.click("[data-undo-step]")
             check(changes(pg) == 1 and pg.locator(".pf__did").count() == 0 and "cost" not in pg.evaluate("Object.keys(ProForma._state().st.ov)"), f"{label}: Undo takes back the building cost")
             # moving Homes back where it was drops the change
-            move(pg, "units", units)
+            typed(pg, "units", units)
             check(changes(pg) == 0 and abs(pg.evaluate(MARGIN) - m0) < 1e-9, f"{label}: Homes back where it was, no change left")
             # Reset all: the design the card opened on
-            move(pg, "size", int(pg.get_attribute("#pf-sl-size", "value")) - 100)
+            typed(pg, "size", int(pg.get_attribute("#pf-n-size", "value").replace(",", "")) - 100)
             move(pg, "costSf", 170)
             check(changes(pg) == 2, f"{label}: two changes before Reset all")
             pg.click("[data-reset-all]")
             check(changes(pg) == 0 and abs(pg.evaluate(MARGIN) - m0) < 1e-9 and pg.evaluate("Object.keys(ProForma._state().st.ov).length") == 0, f"{label}: Reset all goes back to the opening design")
+            # a typed figure: commas are fine, and a design figure stays inside what the lot allows
+            hi = int(pg.get_attribute("#pf-n-units", "max"))
+            typed(pg, "units", "99,999")
+            check(pg.evaluate("ProForma._state().st.units") == hi and pg.get_attribute("#pf-n-units", "value") == f"{hi:,}", f"{label}: typing too many homes stops at the {hi} that fit")
+            if pg.locator("[data-reset-all]").count():
+                pg.click("[data-reset-all]")
+            # jump links open a section and bring it under the bar
+            pg.click("[data-jump=c]")
+            pos = pg.evaluate("[document.querySelector('details[data-sec=c]').open, document.querySelector('details[data-sec=c]').getBoundingClientRect().top, document.querySelector('.pf__bar').getBoundingClientRect().bottom]")
+            check(pos[0] and pos[1] >= pos[2] - 1 and pos[1] < pos[2] + 120, f"{label}: 4 Costs opens just under the bar {pos}")
             # Details: the full answer, below the bar
             pg.evaluate("document.querySelector('.atlas__card').scrollTop = 0")
             pg.click("[data-details]")
@@ -100,9 +113,9 @@ with sync_playwright() as pw:
             pg.close()
 
     # say each number once
-    KEYS = """[...document.querySelectorAll('.pf input')].map((e) => e.dataset.k ? e.dataset.k.replace(/^ov\\./, '').replace('costSf', 'cost')
+    KEYS = """[...document.querySelectorAll('.pf input')].map((e) => e.closest('.pf__nr') ? (e.classList.contains('pf__nri') ? e.closest('.pf__nr').dataset.row : '') : e.dataset.k ? e.dataset.k.replace(/^ov\\./, '').replace('costSf', 'cost')
       : e.dataset.ov || e.dataset.site || (e.dataset.rentby ? 'rentBy.' + e.dataset.rentby : '') || ('pnum' in e.dataset ? 'park' : '') || (e.dataset.inc ? 'inc.' + e.dataset.inc : '')).filter(Boolean)"""
-    SQFT = """[document.querySelector('#pf-sl-costSf').parentNode.querySelector('.pf__sll b').textContent,
+    SQFT = """['$' + document.querySelector('#pf-n-costSf').value,
       document.querySelector('[data-fold=build] .pf__fs') ? document.querySelector('[data-fold=build] .pf__fs').textContent : '',
       document.querySelector('.bp .by__say').textContent].map((t) => (/\\$(\\d[\\d,]*)(?: a sq\\. ft\\.)?$|\\$(\\d[\\d,]*) a sq\\. ft\\./.exec(t.trim()) || []).slice(1).find(Boolean))"""
     for simple in (True, False):
@@ -124,7 +137,8 @@ with sync_playwright() as pw:
             m = pg.evaluate("ProForma._state().model().build")
             check(len(figs) == 3 and len(set(figs)) == 1 and int(figs[0].replace(",", "")) == round(m["total"] / m["gfa"]), f"{label}: one building cost a sq. ft. everywhere, its parts' sum: {figs}")
             folds = pg.evaluate("[...document.querySelectorAll('.pf details[data-fold] > summary .pf__ft')].map((x) => x.textContent.trim())")
-            check(folds.count("Parking") == 1, f"{label}: one Parking: {folds}")
+            secs = pg.evaluate("[...document.querySelectorAll('.pf .pf__sxt')].map((x) => x.textContent.trim())")
+            check(folds.count("Parking") == 0 and secs == ["Building", "Parking", "Incentives", "Costs", "Income", "Money and time", "Stress test"], f"{label}: seven sections in order, one Parking: {secs} {folds}")
             pg.close()
     b.close()
 srv.shutdown()
