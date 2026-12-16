@@ -563,6 +563,13 @@ def homes_per_acre(x):
     return comma(round(x)) if x >= 10 else js_fixed(x, 1)
 
 
+def atlas_link(p):
+    """The Zoning Atlas at this lot (issue 298): what zoning allows here, in 3D."""
+    if not (is_num(p.get("lat")) and is_num(p.get("lng"))):
+        return ""
+    return f'<a class="scout" href="/atlas?ll={p["lng"]:.6f},{p["lat"]:.6f}">What zoning allows here (Zoning Atlas) →</a>'
+
+
 def site_rows(p):
     rows = []
     if p.get("parcelId"):
@@ -572,7 +579,7 @@ def site_rows(p):
                      + (f'<a class="scout" href="{e(county_parcel_url(pid))}" rel="noopener">County property record (SCOUT) ↗</a>'
                         if re.match(r"^\d{5}\.\d{4}$", pid) else "")))
     if p.get("zone"):
-        rows.append(("Zoning", e(f"{p['zone']}{' · ' + p['zoneName'] if p.get('zoneName') else ''}")))
+        rows.append(("Zoning", e(f"{p['zone']}{' · ' + p['zoneName'] if p.get('zoneName') else ''}") + atlas_link(p)))
     acres = p.get("acres")
     if is_num(acres) and acres > 0:
         a = js_fixed(acres, 2) if acres < 1 else js_fixed(acres, 1) if acres < 10 else str(round(acres))

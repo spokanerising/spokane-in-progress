@@ -163,8 +163,12 @@
   },
   "overlays": {
     "_about": "Overlay zones on the city's 'City Zoning Overlay' layer, and what each does to the envelope.",
-    "CC3": {"effect": "stricter", "why": "Centers and Corridors overlay: where it and the base zone differ, the stricter rule applies (Anthony, Dec 9, 2026). CC3 isn't in Table 17C.122.200-2, so its numbers still need reading."},
-    "N River": {"effect": "unknown", "why": "North River Overlay Zone; not yet read."},
+    "CC3": {"effect": "choice", "standards": "CC2",
+            "why": "Center and Corridor overlay: development may use the base zone's rules or the Type 1 or Type 2 (CC1/CC2) standards (17C.122.020.C), so the map shows the bigger of the two. CC1 and CC2 have the same envelope (Table 17C.122.200). Set effect to \"stricter\" to show the smaller instead.",
+            "cite": "17C.122.020"},
+    "N River": {"effect": "coverage", "coverage": 0.75, "minSiteSqFt": 20000, "minEastWestFt": 150, "eastWestShare": 0.8,
+                "why": "North River Overlay: on sites over 20,000 sq ft or more than 150 ft wide east to west, buildings may cover at most 75% of the site and span at most 80% of its east-west width, to keep views of the river gorge open (17C.160.010). Its 4.5 cap on non-residential floor area doesn't limit homes.",
+                "cite": "17C.160.010"},
     "Adult": {"effect": "none", "why": "Use rules only."},
     "Off-Street": {"effect": "none", "why": "No off-street parking required; no change to the envelope."}
   },

@@ -18,6 +18,15 @@ def check(cond, msg):
         raise AssertionError(msg)
     ok += 1
 
+# The Zoning Atlas from project and area pages (issue 298).
+import project_facts
+link = project_facts.atlas_link({"lat": 47.66, "lng": -117.41})
+check('href="/atlas?ll=-117.410000,47.660000"' in link, f"project page: Atlas link at the lot: {link}")
+check(project_facts.atlas_link({"lat": None, "lng": -117.41}) == "", "no place, no Atlas link")
+square = {"type": "Polygon", "coordinates": [[[-117.42, 47.65], [-117.40, 47.65], [-117.40, 47.67], [-117.42, 47.67], [-117.42, 47.65]]]}
+check(pages.atlas_view(square) == "/atlas?c=-117.41000,47.66000&z=12", f"area page: Atlas framed on the outline: {pages.atlas_view(square)}")
+check(pages.atlas_view(None) == "" and "/atlas?c=" in pages.buttons("/", "x", atlas="/atlas?c=1,2&z=14"), "area Atlas button only with an outline")
+
 
 class Tags(html.parser.HTMLParser):
     def __init__(self):

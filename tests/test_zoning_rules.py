@@ -66,7 +66,9 @@ check(zr.resolve("DTU")["heightFt"] is None and zr.resolve("DTS")["heightFt"] is
 check(zr.resolve("DTG-70")["heightFt"] == 70, "DTG-70 from its label")
 r = zr.resolve("CA1", "EC")
 check(r["modeled"] and r["heightFt"] == 75 and r["setbacks"]["nextToRMF"] == 5 and r["maxFrontSetback"] == 15, "CA1, North Hamilton form-based code")
-check(zr.load()["overlays"]["CC3"]["effect"] == "stricter", "CC3 overlay: the stricter rule applies")
+ov = zr.load()["overlays"]
+check(ov["CC3"]["effect"] in ("choice", "stricter") and zr.resolve(ov["CC3"]["standards"]), "CC3 overlay: names a known CC zone to compare with")
+check(ov["N River"]["coverage"] == 0.75 and ov["N River"]["minSiteSqFt"] == 20000, "North River Overlay: 75% coverage on big sites (17C.160.010)")
 
 # Setbacks, coverage, planes and transitions.
 r = zr.resolve("R1")
