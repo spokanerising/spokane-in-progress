@@ -305,14 +305,15 @@
   const tuned = (a, k) => ({ cost: a.cost * k, soft: a.soft * k, opScale: (a.opScale ?? 1) * k });
   // Costs that rise with density (issue 381, step 3b; data build.density): `homes` or more homes on a lot are
   // financed by a commercial lender, which the types priced as small buildings don't carry; and each floor above
-  // `from` costs more in a wood building (structure, fire ratings, hoisting, stairs). Returns the
-  // factor on the type's cost a sq. ft. and on design costs: { cost, soft }. 1 without the data.
+  // `from` costs more in a wood building (structure, fire ratings, hoisting, stairs). Returns the factor on the
+  // building's structure (walls, roof and everything else a sq. ft.; kitchens, baths and the like cost the same): 1
+  // without the data.
   function density(sc, ctx) {
     const Z = ctx.snap.D.build && ctx.snap.D.build.density, t = typeOf(ctx, sc.type);
-    if (!Z || !t) return { cost: 1, soft: 1 };
+    if (!Z || !t) return 1;
     const step = (Z.step.types || []).includes(sc.type) && sc.units >= Z.step.homes;   // homes on the lot: lenders count the property
     const up = (Z.floors.types || []).includes(sc.type) ? Math.max(0, sc.floors - Z.floors.from) : 0;
-    return { cost: (1 + (step ? Z.step.cost : 0)) * (1 + up * Z.floors.each), soft: 1 + (step ? Z.step.soft || 0 : 0) };
+    return (1 + (step ? Z.step.cost : 0)) * (1 + up * Z.floors.each);
   }
   const hasRents = (ctx) => !!(ctx.snap.uw || (ctx.snap.ev && ctx.snap.ev["rent.1"] && ctx.snap.ev["rent.1"].status === "observed"));
   function resolveRent(b, ctx) {
@@ -387,7 +388,7 @@
 
   function defaults(sc, ctx) {
     const D = ctx.snap.D, P = ctx.site.P, t = typeOf(ctx, sc.type), u = sc.units, d = D.defaults, r = D.rates, R = ctx.snap.rents;
-    const B = ctx.site.B, I = D.improved, mode = ctx.site.mode, kT = costTune(sc.type, ctx, sc.tenure).k, kD = density(sc, ctx);
+    const B = ctx.site.B, I = D.improved, mode = ctx.site.mode, kT = costTune(sc.type, ctx, sc.tenure).k;
     const lot = B && I ? (() => {
       const keep = mode === "keep", oldRent = (ctx.snap.market && ctx.snap.market.city && ctx.snap.market.city.rent) || I.oldRent;
       return { land: propertyPrice(ctx), closeRate: mode === "own" ? 0 : I.closing,
@@ -398,7 +399,7 @@
     const o = {
       ...(lot || {}),
       ...(lot ? {} : { land: P.landValue || Math.round((P.lotSqFt || 0) * (D.landPerLotSqFt[P.fam] || 12) / 1000) * 1000 }),
-      cost: Math.round(t.cost * kT * kD.cost), soft: d.soft * kT * kD.soft, permits: permitFee(D, u * sc.size / t.eff * (sc.ov.cost || Math.round(t.cost * kT * kD.cost))),
+      cost: Math.round(t.cost * kT), soft: d.soft * kT, dens: density(sc, ctx), permits: permitFee(D, u * sc.size / t.eff * (sc.ov.cost || Math.round(t.cost * kT)) * density(sc, ctx)),
       tif: Math.round(((sc.type === "town" && (D.trafficFeePerHome.townhouse || {})[ctx.site.tif]) || D.trafficFeePerHome.areas[ctx.site.tif][sc.floors >= 3 ? 1 : 0]) * u),   // townhomes have their own row (ITE 215)
       hookups: (D.hookups.find(([n]) => u <= n) || D.hookups[D.hookups.length - 1])[1],
       rentHome: Math.round(D.rentPerSqFt750 * Math.pow(750 / sc.size, 0.35) * sc.size * ((zipRatio("rent", ctx) || {}).ratio || 1) / 5) * 5,
@@ -742,7 +743,7 @@
     const g = shape(D, sc.type, sc.units, sc.size, sc.floors, t.eff), k = a.cost / t.cost, baths = bathsOf(D, sc);
     const lines = [["start", 1, a.bStart], ["bldg", g.bldgs, a.bBldg], ["kitchen", sc.units, a.bKitchen], ["bath", baths, a.bBath],
       ...(a.bSystems != null ? [["systems", sc.units, a.bSystems]] : []),   // issue 381: what every home needs whatever its size
-      ["wall", g.wall, a.bWall], ["roof", g.foot, a.bRoof], ["rest", g.gfa, a.bRest]].map(([id, q, c]) => [id, q, c * k, q * c * k]);
+      ["wall", g.wall, a.bWall * (a.dens || 1)], ["roof", g.foot, a.bRoof * (a.dens || 1)], ["rest", g.gfa, a.bRest * (a.dens || 1)]].map(([id, q, c]) => [id, q, c * k, q * c * k]);
     const stairs = Math.min(g.gfa - sc.units * sc.size, D.build.types[sc.type].stairs * sc.floors * D.build.stairSqFt);
     return { lines, total: lines.reduce((x, l) => x + l[3], 0), flat: g.gfa * a.cost, gfa: g.gfa, foot: g.foot, wall: g.wall, bldgs: g.bldgs, baths,
       homes: sc.units * sc.size, stairs: Math.max(0, stairs) };
@@ -788,7 +789,7 @@
     const rvalue = rg ? rnoi / (a.cap + R.capPremium) - rnoi * RM / 12 : 0;      // worth once leased, less the rent lost filling it
     const build = parts(sc, ctx, a), foot = build ? build.foot : gfa / Math.max(1, sc.floors);
     const site = siteWork(sc, ctx, a, { foot, bldgs: build ? build.bldgs : 1, paved: pk.landSqFt || 0 }), siteCost = site ? site.total : 0;
-    const hard = (build ? build.total : gfa * a.cost) + retailCost + siteCost, soft = (hard + park) * a.soft;
+    const hard = (build ? build.total : gfa * a.cost * (a.dens || 1)) + retailCost + siteCost, soft = (hard + park) * a.soft;
     // Sales tax on the construction contract. Parking 2 People defers it on the homes for good (RCW 82.92), not on retail.
     const stax = T ? (p2p ? retailCost : hard + park) * (a.salesTax || 0) : 0;
     const bond = lihtc ? (land + hard + park + soft) * (a.bondCost || 0) : 0;   // tax-exempt bonds: issuer, lender, and agency fees
