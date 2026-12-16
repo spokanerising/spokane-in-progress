@@ -1187,6 +1187,20 @@
     const rate = model(sc, ctx, Object.assign({}, a, { rate: a.rate + 0.01, perm: (a.perm || 0) + 0.01 })).margin;
     return { meets: base, cost: solve("cost"), price: solve(rent ? "rentHome" : "saleHome"), rate };
   }
+  // Make it pencil (issue 396, PR 5): the one value of a number that meets the target, every other number held.
+  // { from, v, ok }: v is the value that just meets it (ok), or the far end of the range when even that misses (ok false;
+  // margin says where it lands). Prices and rents can rise to five times today's; costs, rates and land can fall to zero.
+  const UPKEYS = ["rentHome", "saleHome"];
+  function solveFor(sc, ctx, key, goal) {
+    const a = assumptions(sc, ctx), g = goal == null ? a.margin : goal, from = a[key], up = UPKEYS.includes(key);
+    const at = (v) => model(sc, ctx, Object.assign({}, a, { [key]: v })).margin;
+    if (!Number.isFinite(from)) return null;
+    if (at(from) >= g) return { from, v: from, ok: true, already: true };
+    let lo = from, hi = up ? Math.max(from, 1) * 5 : 0;   // lo misses; hi is the far end
+    if (at(hi) < g) return { from, v: hi, ok: false, margin: at(hi) };
+    for (let i = 0; i < 50; i++) { const mid = (lo + hi) / 2; if (at(mid) >= g) hi = mid; else lo = mid; }
+    return { from, v: hi, ok: true };
+  }
   // Five separate assessments (issue 336, step 7): physical fit, financial return, market support, financing under the
   // selected terms, and resilience. Each is { s: "pass" | "condition" | "fail", why, ...numbers }; never blended into
   // one score. Evidence confidence sits beside them ("evidence"), not inside. Thresholds: data/proforma.json "assess".
@@ -1229,6 +1243,7 @@
       seen.add(key);
       if (progNo(PROGRAMS.find((g) => g.id === sc.prog), sc, ctx)) return null;   // eligibility after sizing
       if (locks.units && sc.units !== locks.units) return null;
+      if ((locks.size && sc.size !== locks.size) || (locks.floors && sc.floors !== locks.floors) || (locks.prog && sc.prog !== locks.prog)) return null;
       const m = model(sc, ctx, assumptions(sc, ctx));
       const o = { id: t.id, name: t.name, tenure: sc.tenure, prog: sc.prog, size: sc.size, units: sc.units, floors: sc.floors, margin: m.margin, profit: m.profit, tdc: m.tdc, worth: m.worth,
         cond: cond(sc), short: m.pk.short, spaces: m.pk.have, where: m.pk.where, ground: sc.ground || null, plat: sc.plat || null, mix: sc.mix || null, scenario: sc };
@@ -1239,23 +1254,25 @@
   }
   const PARK_TRY = [0.5, 1], PARK_TOP = 8;   // spaces a home the search tries when the reader set none, on its best designs (issue 381)
   const scKey = (sc) => JSON.stringify([sc.type, sc.tenure, sc.prog, sc.size, sc.floors, sc.units, sc.park, sc.ground || "", sc.plat || "", sc.mix || ""]);
-  // Every design worth trying on this lot, scored with the reader's numbers. locks: { units, park, tenure, type }:
-  // a locked choice holds for every candidate. Returns all scored candidates, best first; the card picks from them.
+  // Every design worth trying on this lot, scored with the reader's numbers. locks: { units, park, tenure, type, prog,
+  // size, floors, keep }: a locked choice holds for every candidate; keep names numbers that follow the building but
+  // stay put on every type (issue 396, PR 5: the reader locked them). Returns all scored candidates, best first; the card picks from them.
   function search(sc0, ctx, locks = {}) {
     const P = ctx.site.P, out = [], push = scorer(ctx, locks, out);
     for (const t of ctx.snap.D.types) {
       if (why(t, P) || (locks.type && t.id !== locks.type)) continue;
       const ov = Object.assign({}, sc0.ov);
-      if (t.id !== sc0.type) FOLLOW.forEach((k) => delete ov[k]);
+      if (t.id !== sc0.type) FOLLOW.forEach((k) => { if (!(locks.keep || []).includes(k)) delete ov[k]; });
       const top = Math.min(t.floors[1], zFloors(P));
       let floors = [];
       for (let f = t.floors[0]; f <= top; f++) floors.push(f);
       if (floors.length > 6) floors = [...new Set([t.floors[0], t.floorsStart || t.floors[0], Math.round((t.floors[0] + top) / 2), top].filter((f) => f <= top))];
+      if (locks.floors) floors = locks.floors >= t.floors[0] && locks.floors <= top ? [locks.floors] : [];
       const parks = !locks.park && parkSet(sc0) && t.id !== "town" ? LAYOUTS.map((w) => Object.assign(carryPark(sc0.park, t.id), { where: w }))
         : !locks.park && t.id === "town" ? ["none", "pad", "garage1"].map((w) => ({ where: w })) : [carryPark(sc0.park, t.id)];
-      for (const tenure of locks.tenure ? [locks.tenure] : ["rent", "sell"]) for (const prog of PROG_IDS) {
+      for (const tenure of locks.tenure ? [locks.tenure] : ["rent", "sell"]) for (const prog of locks.prog ? [locks.prog] : PROG_IDS) {
         if (tenure === "sell" && prog !== "market") continue;
-        for (const size of [t.size[0], t.size[2], t.size[1]]) for (const f of floors) for (const park of parks) {
+        for (const size of locks.size ? [locks.size] : [t.size[0], t.size[2], t.size[1]]) for (const f of floors) for (const park of parks) {
           const sc = settle({ type: t.id, tenure, prog, size, units: locks.units || 1e6, floors: f, ov, park, ...(locks.ground ? { ground: locks.ground } : {}) }, ctx);
           if (sc.floors !== f) continue;
           push(sc, t);
@@ -1361,7 +1378,7 @@
     const rank = (xs) => xs.filter((o) => !o.short && !o.cond).sort((x, y) => y.margin - x.margin);
     types.forEach((t, ti) => {
       const ov = Object.assign({}, sc0.ov);
-      if (t.id !== sc0.type) FOLLOW.forEach((k) => delete ov[k]);
+      if (t.id !== sc0.type) FOLLOW.forEach((k) => { if (!(locks.keep || []).includes(k)) delete ov[k]; });
       const park0 = carryPark(sc0.park, t.id), extra = locks.ground ? { ground: locks.ground } : {};
       const b0 = bounds({ type: t.id, floors: t.floors[0], size: t.size[0], units: 1, ov, park: park0 }, ctx);
       let floors = [], sizes = [];
@@ -1668,7 +1685,7 @@
     return Object.assign(base, { lo, hi, says: allin < lo * 0.85 ? "below" : allin > hi * 1.15 ? "above" : "near" });
   }
 
-  const E = { density, LAYOUTS, accessible, parkLayouts, fit, withFit, limitsOn, tenantUtil, explore, physKey, EXPLORE, costCheck, measured, MEASURED, demand, renterBeds, localMix, fitList, UKIND, unc, swings, scenario, draws, simulate, simStart, simRun, simEnd, order, rank, levyOf, assess, LEVEL, hasProg: has, mix, groups, newRatio, costTune, costGroup, tuned, COST_EV, resolveRent, buildMonths, mixRent, rentBenchmark, rentNeeded, bedSizes, capRent, beds, marginOf, retailOk, retailGross, townCondo, zipRent, snapshot, building, lotMode, propertyPrice, reet, rateOn, stress, verdict, flip, search, pick, compare, waRules, rules, quoteCeiling, parking, parkFixes, parkBreakEven, cars, parkSteps, parts, restPerSqFt, siteWork, maxSite, runCosts, constant, maxRunCosts, refiRent, nearby, priceNeeded, buyerRate, buyerCost, households, buyers, carryPark, TOWN_PARK, site, settle, bounds, pickType, why, noLimit, zFloors, PROGRAMS, progNo, cond, target, zipRatio, saleKey, defaults, assumptions, evaluate, options, maxLand, FOLLOW };
+  const E = { density, LAYOUTS, accessible, parkLayouts, fit, withFit, limitsOn, tenantUtil, explore, physKey, EXPLORE, costCheck, measured, MEASURED, demand, renterBeds, localMix, fitList, UKIND, unc, swings, scenario, draws, simulate, simStart, simRun, simEnd, order, rank, levyOf, assess, LEVEL, hasProg: has, mix, groups, newRatio, costTune, costGroup, tuned, COST_EV, resolveRent, buildMonths, mixRent, rentBenchmark, rentNeeded, bedSizes, capRent, beds, marginOf, retailOk, retailGross, townCondo, zipRent, snapshot, building, lotMode, propertyPrice, reet, rateOn, stress, verdict, flip, solveFor, search, pick, compare, waRules, rules, quoteCeiling, parking, parkFixes, parkBreakEven, cars, parkSteps, parts, restPerSqFt, siteWork, maxSite, runCosts, constant, maxRunCosts, refiRent, nearby, priceNeeded, buyerRate, buyerCost, households, buyers, carryPark, TOWN_PARK, site, settle, bounds, pickType, why, noLimit, zFloors, PROGRAMS, progNo, cond, target, zipRatio, saleKey, defaults, assumptions, evaluate, options, maxLand, FOLLOW };
   if (typeof module !== "undefined" && module.exports) module.exports = E;
   else root.ProFormaEngine = E;
 })(this);

@@ -612,7 +612,7 @@
 .pf__sxb > .pf__fold:first-child, .pf__sxb > .pk:first-child { border-top: 0; }
 .pf__sub > .pf__fold, .pf__sub { padding: 0; }
 .pf__rows { margin: 8px 0; }
-.pf__nr { display: grid; grid-template-columns: 1fr auto; column-gap: 10px; align-items: baseline; padding: 9px 0; border-bottom: 1px solid var(--rule); }
+.pf__nr { display: grid; grid-template-columns: 1fr auto auto; column-gap: 10px; align-items: baseline; padding: 9px 0; border-bottom: 1px solid var(--rule); }
 .pf__nrl { font-size: var(--fs-sm); color: var(--ink); }
 .pf__nrl em { display: block; font-style: normal; font-size: var(--fs-xs); color: var(--muted); }
 .pf__nr.is-mine .pf__nrl::after { content: ""; display: inline-block; width: 7px; height: 7px; margin-left: 6px; border-radius: 50%; background: var(--link); vertical-align: middle; }
@@ -621,7 +621,32 @@
 .pf__nri::-webkit-outer-spin-button, .pf__nri::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
 .pf__nri:focus { outline: 2px solid var(--ink); outline-offset: 2px; border-bottom-style: solid; }
 .pf__nri:disabled { border-bottom-color: transparent; }
-.pf__nr .pf__undo { grid-column: 2; justify-self: end; }
+.pf__nra { grid-column: 3; grid-row: 1; justify-self: end; display: inline-flex; flex-wrap: wrap; justify-content: flex-end; align-items: baseline; gap: 4px 10px; max-width: 13em; font-size: var(--fs-xs); }
+.pf__nra .pf__undo { margin: 0; }
+/* Issue 396, PR 5: locks and Make it pencil */
+.pf__lock { display: inline-flex; align-items: center; gap: 4px; padding: 0; border: 0; background: none; color: var(--muted); font: 500 var(--fs-xs) var(--sans); cursor: pointer; }
+.pf__lock:hover { color: var(--ink); }
+.pf__lock.is-on { color: var(--ink); font-weight: 600; }
+.pf__lock:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+.pf__lki { width: 10px; height: 12px; fill: currentColor; opacity: .55; flex: none; }
+.pf__lock.is-on .pf__lki { opacity: 1; }
+.pf__lks { display: inline-flex; flex-wrap: wrap; gap: 4px 14px; margin: 6px 0; }
+.pf__penb { font-weight: 600; text-decoration: none; }
+.pf__pen { grid-column: 1 / -1; margin: 8px 0 2px; padding: 10px 12px; border: 1px solid var(--ink); border-radius: 4px; background: var(--surface); }
+.pf__pen p { margin: 0; }
+.pf__penh { font: 600 var(--fs-sm) var(--sans); color: var(--ink); }
+.pf__penq { font-size: var(--fs-xs); color: var(--muted); }
+.pf__penv { margin: 6px 0 2px !important; font-size: var(--fs-sm); color: var(--ink-2); }
+.pf__penv b { font-size: var(--fs-lg, 1.25rem); color: var(--ink); }
+.pf__pena { display: flex; gap: 14px; align-items: center; margin-top: 8px !important; }
+.pf__pens { margin: 14px 0 0; }
+.pf__pens ul { margin: 0; padding: 0; list-style: none; }
+.pf__pens li { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin: 0 0 6px; padding: 8px 10px; border: 1px solid var(--rule); border-radius: 4px; background: var(--surface); font-size: var(--fs-sm); }
+.pf__pens li .pf__link { flex: none; font-weight: 600; text-decoration: none; }
+.pf__pens li.is-held, .pf__pens li.is-out { color: var(--ink-2); }
+.pf__pens li.is-held .pf__lki { align-self: center; opacity: 1; }
+.pf__pens li.is-held span { flex: 1; }
+.pf__held .pf__lki { margin-right: 5px; vertical-align: -1px; opacity: 1; }
 .pf__nrr { grid-column: 1 / -1; width: 100%; margin: 6px 0 0; accent-color: var(--ink); }
 .pf__nr.is-locked .pf__nrr { opacity: .3; }
 @media (max-width: 640px) {
