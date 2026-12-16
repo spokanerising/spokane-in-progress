@@ -48,6 +48,7 @@
   const byId = new Map();        // id -> parcel
   let selected = null;
   let pendingPoint = null;       // [lng, lat] to select once its tile arrives
+  let wantLot = null;            // a shared link's ?lot=, opened as soon as its tile arrives (before, only at the map's first idle, which can come first)
 
   // ---- tiles --------------------------------------------------------------------
 
@@ -86,7 +87,7 @@
 
   async function loadTiles() {
     const keys = wanted();
-    if (!keys.length) return;
+    if (!keys.length) { if (wantLot && byId.has(wantLot)) select(wantLot); return; }
     keys.forEach((k) => loaded.set(k, []));   // claimed, so a second pan doesn't fetch it again
     await Promise.all(keys.map(async (k) => {
       try {
@@ -108,7 +109,8 @@
       }
     }));
     redraw();
-    if (pendingPoint) pickAt(pendingPoint);
+    if (wantLot && byId.has(wantLot)) { const id = wantLot; wantLot = null; pendingPoint = null; select(id); }
+    else if (pendingPoint) pickAt(pendingPoint);
   }
 
   function redraw() {
@@ -254,13 +256,27 @@
     }
   }
 
+  // Issue 396, PR 6: while a lot is open, the intro shrinks to a button, so the map isn't squeezed between two panels.
+  // The button opens it again; it stays open until the lot is closed.
+  let introOpen = false;
+  function introFit(lotOpen) {
+    if (!lotOpen) introOpen = false;
+    const mini = lotOpen && !introOpen;
+    $("intro").classList.toggle("is-lot", lotOpen);
+    $("intro").classList.toggle("is-mini", mini);
+    $("intro-pill").setAttribute("aria-expanded", String(!mini));
+  }
+  $("intro-pill").addEventListener("click", () => { introOpen = !introOpen; introFit(true); });
+
   function select(id) {
+    wantLot = null;   // the reader chose; a shared link waits no longer
     const p = byId.get(id);
     selected = p ? id : null;
     const f = ["==", ["get", "id"], selected || ""];
     map.setFilter("atlas-sel", f);
     map.setFilter("atlas-selline", f);
     const card = $("card");
+    introFit(!!p);
     if (!p) { card.hidden = true; card.innerHTML = ""; return; }
     card.innerHTML = cardHtml(p);
     card.dataset.lot = id;
@@ -425,9 +441,8 @@
       hint();
       show(document.querySelector("input[name=show]:checked").value);
       if (at) pendingPoint = at;
+      wantLot = q.get("lot");
       if (map.getSource("lots")) loadTiles();
-      const want = q.get("lot");
-      if (want) map.once("idle", () => { if (byId.has(want)) select(want); });
     });
   }
 

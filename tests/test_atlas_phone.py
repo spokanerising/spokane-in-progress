@@ -82,7 +82,7 @@ with sync_playwright() as pw:
     tall = pg.evaluate("[...document.querySelectorAll('.pf__mlt td:last-child .pf__link')].map((a) => a.getClientRects().length)")
     check(tall and all(n == 1 for n in tall), f"'Show it' on one line: {tall}")
     # keyboard focus survives a redraw
-    for sel in ("[data-lock=units]", "[data-lock=tenure]"):
+    for sel in ("[data-fchip=units]", "[data-fchip=tenure]"):
         pg.focus(f".pf {sel}"); pg.keyboard.press("Enter"); pg.wait_for_timeout(200)
         check(sel.split("=")[1].rstrip("]") in pg.evaluate(AE), f"{sel}: focus stays on the button after the card redraws ({pg.evaluate(AE)})")
     # the card's own Show it: focus moves to the panel, not the page

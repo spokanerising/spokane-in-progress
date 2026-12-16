@@ -43,10 +43,12 @@ def bar(pg):
 def changes(pg):
     s = pg.locator(".pf__chg summary")
     return int(s.inner_text().split()[0]) if s.count() else 0
-def on_screen(pg, label):
-    r = pg.evaluate("""(() => { const b = document.querySelector('.pf__bar').getBoundingClientRect(), c = document.querySelector('.atlas__card').getBoundingClientRect();
-      return [b.top - c.top, c.bottom - b.bottom, document.querySelector('.atlas__card').scrollTop] })()""")
-    check(r[0] >= -1 and r[1] > 0 and r[2] > 300, f"{label}: the bar stays at the top of the card when scrolled {r}")
+TWO = "getComputedStyle(document.querySelector('.pf__left')).display !== 'contents'"   # two columns, 1,200 px and up (PR 6)
+SCROLLER = f"({TWO} ? document.querySelector('.pf__left') : document.querySelector('.atlas__card'))"
+def on_screen(pg, label):   # narrow: the bar pinned at the top of the card; two columns: the answer column, whatever the inputs' scroll
+    r = pg.evaluate(f"""(() => {{ const b = document.querySelector('.pf__bar').getBoundingClientRect(), c = document.querySelector('.atlas__card').getBoundingClientRect();
+      return [b.top - c.top, c.bottom - b.bottom, {SCROLLER}.scrollTop] }})()""")
+    check(r[0] >= -1 and r[1] > 0 and r[2] > 300, f"{label}: the bar stays on screen when the inputs are scrolled {r}")
 
 with sync_playwright() as pw:
     b = pw.chromium.launch()
@@ -60,7 +62,7 @@ with sync_playwright() as pw:
             pg.emulate_media(color_scheme=scheme)
             pg.goto(URL); pg.wait_for_function(READY, timeout=30000)
             pg.wait_for_selector("#card:not([hidden]) .pf__tabs", state="attached")
-            pg.click(".pf__tabs [data-tab=p]"); pg.wait_for_selector(".pf__bar")
+            pg.click(".pf__tabs [data-tab=p]"); pg.wait_for_selector(".pf__bar", state="attached")
             m0 = pg.evaluate(MARGIN)
             fig = pg.inner_text(".pf__barl b").replace("−", "-")
             check(fig == f"{m0 * 100:.1f}%" and fig.split("%")[0] in pg.inner_text(".pf__ans").replace("−", "-"), f"{label}: the bar says {fig}, as the answer does")
@@ -69,7 +71,12 @@ with sync_playwright() as pw:
             # one edit, then far down the card: the answer is still on screen, with what the edit did
             typed(pg, "units", units - 4)
             m1 = pg.evaluate(MARGIN)
-            pg.evaluate("document.querySelector('.atlas__card').scrollTop = 1200")
+            two = pg.evaluate(TWO)
+            check(two == (width >= 1200), f"{label}: two columns only on wide screens ({two})")
+            if two:   # the answer column is beside the inputs, and the bar there shows only what changed
+                g = pg.evaluate("[document.querySelector('.pf__left').getBoundingClientRect().right, document.querySelector('.pf__right').getBoundingClientRect().left, getComputedStyle(document.querySelector('.pf__barh')).display]")
+                check(g[0] <= g[1] + 1 and g[2] == "none", f"{label}: inputs left, answer right {g}")
+            pg.evaluate(f"{SCROLLER}.scrollTop = 1200")
             on_screen(pg, label)
             did = pg.inner_text(".pf__did").replace("−", "-")
             check(f"Homes {units} → {units - 4}" in did and f"{m0 * 100:.1f}% → {m1 * 100:.1f}%" in did and "Undo" in did, f"{label}: what the edit did: {did}")
@@ -99,13 +106,20 @@ with sync_playwright() as pw:
                 pg.click("[data-reset-all]")
             # jump links open a section and bring it under the bar
             pg.click("[data-jump=c]")
-            pos = pg.evaluate("[document.querySelector('details[data-sec=c]').open, document.querySelector('details[data-sec=c]').getBoundingClientRect().top, document.querySelector('.pf__bar').getBoundingClientRect().bottom]")
-            check(pos[0] and pos[1] >= pos[2] - 1 and pos[1] < pos[2] + 120, f"{label}: 4 Costs opens just under the bar {pos}")
-            # Details: the full answer, below the bar
-            pg.evaluate("document.querySelector('.atlas__card').scrollTop = 0")
-            pg.click("[data-details]")
-            pos = pg.evaluate("[document.querySelector('.pf__answ').getBoundingClientRect().top, document.querySelector('.pf__bar').getBoundingClientRect().bottom, document.activeElement.id]")
-            check(pos[0] >= pos[1] - 1 and pos[2] == "pf-ans", f"{label}: Details shows the full answer below the bar, focused {pos}")
+            if two:   # the section comes to the top of the inputs column; the answer stays in view beside it
+                pos = pg.evaluate("[document.querySelector('details[data-sec=c]').open, document.querySelector('details[data-sec=c]').getBoundingClientRect().top, document.querySelector('.pf__left').getBoundingClientRect().top, document.querySelector('.pf__answ').getBoundingClientRect().top, document.querySelector('.atlas__card').getBoundingClientRect().bottom]")
+                check(pos[0] and pos[2] - 1 <= pos[1] < pos[2] + 40 and pos[3] < pos[4], f"{label}: 4 Costs opens at the top of the inputs, the answer still in view {pos}")
+            else:
+                pos = pg.evaluate("[document.querySelector('details[data-sec=c]').open, document.querySelector('details[data-sec=c]').getBoundingClientRect().top, document.querySelector('.pf__bar').getBoundingClientRect().bottom]")
+                check(pos[0] and pos[1] >= pos[2] - 1 and pos[1] < pos[2] + 120, f"{label}: 4 Costs opens just under the bar {pos}")
+                # Details: the full answer, below the bar
+                pg.evaluate("document.querySelector('.atlas__card').scrollTop = 0")
+                pg.click("[data-details]")
+                pos = pg.evaluate("[document.querySelector('.pf__answ').getBoundingClientRect().top, document.querySelector('.pf__bar').getBoundingClientRect().bottom, document.activeElement.id]")
+                check(pos[0] >= pos[1] - 1 and pos[2] == "pf-ans", f"{label}: Details shows the full answer below the bar, focused {pos}")
+            if width < 640:   # phones: the bar is one line, and the jump links stay on one line too
+                h = pg.evaluate("[document.querySelector('.pf__barl').getClientRects().length, document.querySelector('.pf__barl').getBoundingClientRect().height, new Set([...document.querySelectorAll('.pf__jump button')].map(b => Math.round(b.getBoundingClientRect().top))).size]")
+                check(h[1] < 32 and h[2] == 1, f"{label}: one-line answer bar and jump links {h}")
             # See the math keeps the bar too
             pg.click(".pf [data-tab-go=a]"); pg.wait_for_selector(".pf__adv", state="attached")
             check(pg.locator(".pf__bar").count() == 1, f"{label}: See the math has the bar")
@@ -125,7 +139,7 @@ with sync_playwright() as pw:
             wire(pg, site, simple=simple)
             pg.goto(URL); pg.wait_for_function(READY, timeout=30000)
             pg.wait_for_selector("#card:not([hidden]) .pf__tabs", state="attached")
-            pg.click(".pf__tabs [data-tab=p]"); pg.wait_for_selector(".pf__bar")
+            pg.click(".pf__tabs [data-tab=p]"); pg.wait_for_selector(".pf__bar", state="attached")
             pg.click(f".pf__chip[data-type={design}]")
             if design == "walk":
                 pg.click("[data-ten=rent]"); pg.evaluate("document.querySelectorAll('.pf details').forEach((d) => d.open = true)"); pg.click("[data-pper='1']")
