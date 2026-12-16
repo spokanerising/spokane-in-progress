@@ -1,15 +1,15 @@
 {
  "applied": {
-  "decided": 763,
+  "decided": 764,
   "issuedOfResolved": {
-   "moved": 530,
-   "n": 750,
+   "moved": 531,
+   "n": 751,
    "published": true,
    "rate": 0.707
   },
   "issuedShare": {
-   "moved": 530,
-   "n": 763,
+   "moved": 531,
+   "n": 764,
    "published": true,
    "rate": 0.695
   },
@@ -18,7 +18,7 @@
    "approved": 12,
    "built": 424,
    "dead": 220,
-   "issued": 106
+   "issued": 107
   },
   "waitToIssue": {
    "medianMonths": 6.1,
@@ -26,7 +26,7 @@
    "within12": 0.857
   }
  },
- "asOf": "2026-12-15",
+ "asOf": "2026-12-16",
  "minGroup": 30,
  "preApplication": {
   "cohorts": [
@@ -136,9 +136,9 @@
    },
    "2": {
     "moved": 86,
-    "n": 256,
+    "n": 257,
     "published": true,
-    "rate": 0.336
+    "rate": 0.335
    },
    "3": {
     "moved": 71,
