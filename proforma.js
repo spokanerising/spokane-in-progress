@@ -939,6 +939,76 @@
     return `<p class="pk__note"><b>Parking:</b> ${spaces(k.have)} cost <b>${usd(m.park)}</b> to build, ${usd(each)} each.${m.rent && m.a.parkFee ? ` At $${n0(m.a.parkFee)} a month they bring in about ${usd(k.have * m.a.parkFee * 12 * (1 - m.a.vac) * (m.a.parkTake ?? 1))} a year.` : ""} ${pay}${be ? ` With no parking at all, profit would be ${pct(be.noParking, 1)}.` : ""}</p>`;
   }
 
+  // ---- issue 396, PR 1: the answer, always on screen ---------------------------------------
+  // A bar pinned to the top of Test my building and See the math: the verdict in one line, what the reader's last
+  // change did to it (with Undo), and every change since the card opened (with Reset all). A change is any edit
+  // to the design or a number; moving the same thing twice is still one change, and moving it back drops it.
+  let BASE = null, LAST = null, STEP = null, LOG = [];   // BASE: as the card opened; LAST: as last drawn
+  const snap = () => { const m = model(); return { st: JSON.parse(JSON.stringify(st)), lot, margin: m.margin, spaces: m.pk ? m.pk.have : 0 }; };
+  const restore = (s) => { Object.keys(st).forEach((k) => delete st[k]); Object.assign(st, JSON.parse(JSON.stringify(s.st))); lot = s.lot; WI = null; };
+  const STKEYS = [["type", "Building type"], ["tenure", "Rent or sell"], ["prog", "Incentives"], ["ground", "Ground floor"], ["plat", "Own lots or condos"],
+    ["units", "Homes"], ["size", "Size"], ["floors", "Floors"], ["park", "Parking"], ["mix", "Homes by bedroom"]];
+  const OVNAME = { rentBy: "Rent by bedroom", parkTake: "Spaces rented", hold: "Sell after" };
+  const minus = (s) => s.replace("-", "−");
+  const field = (k) => { for (const [, rows] of FIELDS) { const r = rows.find((x) => x[0] === k); if (r) return r; } return null; };
+  function stepKeys(a, b) {   // what changed between two snapshots, most telling first
+    const J = JSON.stringify, out = [];
+    if (a.lot.mode !== b.lot.mode) out.push("mode");
+    if (!!a.lot.p2p !== !!b.lot.p2p && a.st.prog === b.st.prog) out.push("prog");
+    STKEYS.forEach(([k]) => { if (J(a.st[k]) !== J(b.st[k])) out.push(k); });
+    Object.keys(b.st).forEach((k) => { if (k !== "ov" && !STKEYS.some(([x]) => x === k) && J(a.st[k]) !== J(b.st[k])) out.push(k); });
+    new Set([...Object.keys(a.st.ov || {}), ...Object.keys(b.st.ov || {})]).forEach((k) => { if (J(a.st.ov[k]) !== J(b.st.ov[k])) out.push(`ov.${k}`); });
+    return out;
+  }
+  const keyName = (k) => k === "mode" ? "You are" : k.startsWith("ov.") ? OVNAME[k.slice(3)] || (field(k.slice(3)) || [, "A number"])[1] : (STKEYS.find(([x]) => x === k) || [, (field(k) || [, "A number"])[1]])[1];
+  function keyVal(k, s) {   // a snapshot's value for one key, in words; "" when it has no short form
+    const v = k.startsWith("ov.") ? s.st.ov[k.slice(3)] : s.st[k];
+    if (k === "mode") return (MODES.find(([x]) => x === s.lot.mode) || [, ""])[1];
+    if (k === "type") return (typeOf(v) || {}).name || "";
+    if (k === "tenure") return v === "rent" ? "Rent" : "Sell";
+    if (k === "prog") return (PROGRAMS.find((g) => g.id === v) || { name: "" }).name.replace("Market rate", "None");
+    if (k === "size") return `${n0(v)} sq. ft.`;
+    if (k === "park") return `${n0(s.spaces)} ${s.spaces === 1 ? "space" : "spaces"}`;
+    if (k === "ground") return v === "retail" ? "Retail" : "Homes";
+    if (k === "plat") return v === "condo" ? "Condos" : "Own lots";
+    if (typeof v !== "number") return "";
+    if (k === "ov.hold") return `${v} years`;
+    const f = k.startsWith("ov.") ? field(k.slice(3)) : field(k), key = k.replace("ov.", ""), unit = f ? f[2] : "";
+    if (!f) return n0(v);
+    return isPct(key) ? `${+(v * 100).toFixed(2)}%` : unit.startsWith("$") ? `$${n0(v)}${unit.includes("sq. ft.") && !unit.includes("wall") ? " a sq. ft." : unit.includes("month") ? " a month" : unit === "$ a home" ? " a home" : ""}`
+      : `${n0(v)}${unit && !unit.startsWith("%") ? ` ${unit}` : ""}`;
+  }
+  function track() {   // called by draw(): did the reader change something since the last draw?
+    const now = snap();
+    if (!BASE) { BASE = LAST = now; STEP = null; LOG = []; return; }
+    const ks = stepKeys(LAST, now);
+    if (!ks.length) { LAST = now; return; }
+    const k = ks[0], log = LOG.map((x) => Object.assign({}, x)), at = log.findIndex((x) => x.k === k);
+    STEP = { k, prev: LAST, log: LOG, from: keyVal(k, LAST), to: keyVal(k, now), m0: LAST.margin, m1: now.margin };
+    if (at < 0) log.push({ k, from: STEP.from, to: STEP.to, first: LAST });
+    else log[at].to = STEP.to;
+    LOG = log.filter((x) => stepKeys(x.first, now).includes(x.k));
+    LAST = now;
+  }
+  function barHtml(m) {
+    const s = E.stress(st, ctx()), v = E.verdict(st, ctx(), m, s), [word, tone] = VERD[v];
+    const loss = m.profit >= 0 ? `a profit of ${usd(m.profit)}` : `a loss of ${usd(-m.profit)}`;
+    const step = STEP && STEP.m1 === m.margin ? (() => {
+      const what = STEP.from && STEP.to ? `${esc(keyName(STEP.k))} ${esc(STEP.from)} → <b>${esc(STEP.to)}</b>` : esc(keyName(STEP.k));
+      const moved = Math.abs(STEP.m1 - STEP.m0) < 0.0005 ? `left profit on cost at ${minus(pct(m.margin, 1))}` : `moved profit on cost ${minus(pct(STEP.m0, 1))} → <b>${minus(pct(STEP.m1, 1))}</b>`;
+      return `<p class="pf__did">${what} ${moved} <button type="button" class="pf__link" data-undo-step>Undo</button></p>`;
+    })() : "";
+    const n = LOG.length, list = n ? `<details class="pf__chg"${CHG_OPEN ? " open" : ""}><summary>${n} ${n === 1 ? "change" : "changes"}</summary><ul>${LOG.map((x) => `<li>${esc(keyName(x.k))}${x.from && x.to ? `: ${esc(x.from)} → ${esc(x.to)}` : ""}</li>`).join("")}</ul></details>
+      <button type="button" class="pf__link" data-reset-all>Reset all</button>` : "";
+    return `<div class="pf__bar ${tone}" data-v="${v}">
+      <div class="pf__barh"><p class="pf__barl"><b>${minus(pct(m.margin, 1))}</b> profit on cost · ${loss}</p>${tab === "p" ? `<button type="button" class="pf__link pf__bard" data-details>Details</button>` : ""}</div>
+      <p class="pf__bars">${word} · target ${pct(m.a.margin)}</p>
+      <div class="pf__barx"></div>
+      ${step}${n ? `<div class="pf__chgs">${list}</div>` : ""}
+    </div>`;
+  }
+  let CHG_OPEN = false;
+
   // ---- tab: Does it pencil? -------------------------------------------------------------
 
   // ---- Simple and Advanced (issue 363): Simple folds every part but the answer into a line carrying its key figure;
@@ -1033,7 +1103,7 @@
     const more = m.pk && m.pk.have ? (rent ? slider("ov.parkFee", "Parking fee", `$${n0(a.parkFee)}`, 0, 300, 5, a.parkFee, "a space a month")
       : slider("ov.parkSale", "Parking adds to each sale", usd(a.parkSale), 0, 80000, 1000, a.parkSale, a.parkSale ? "a home" : "a home, until you know")) : "";
     const extra = (rent ? slider("ov.cap", "Cap rate", pct(a.cap, 2), 0.045, 0.08, 0.0025, a.cap, "a typical assumption") : "") + more;
-    return `${lotHtml(m)}
+    return `${barHtml(m)}${lotHtml(m)}
       ${modeHtml()}
       <div class="pf__tmb${adv() ? " is-adv" : ""}">
       <section class="pf__sec pf__sec--first"><h3 class="pf__h"><span>1</span>What to build</h3>
@@ -1062,7 +1132,7 @@
       </section>
       ${incHtml(m)}
       <section class="pf__sec"><h3 class="pf__h"><span>4</span>Does it pencil?</h3>
-        ${answerHtml(st, m)}${staleHtml()}
+        <div id="pf-ans" class="pf__answ" tabindex="-1">${answerHtml(st, m)}</div>${staleHtml()}
         ${adv() ? movesHtml() : ""}
         ${costBar(m)}
         <div class="pf__sliders">
@@ -1531,7 +1601,8 @@
     const dk = inside && !(focus && focus.startsWith("pf-")) && Array.from(ae.attributes).find((x) => x.name.startsWith("data-"));
     const again = dk ? `${ae.tagName.toLowerCase()}[${dk.name}="${CSS.escape(dk.value)}"]` : null;
     TRY = [];
-    body.innerHTML = tab === "a" ? `<p class="pf__back"><button type="button" class="pf__link" data-tab-go="${BACK}">← Back</button></p>${advHtml()}` : tab === "c" ? cmpHtml() : tab === "f" ? findHtml() : simpleHtml();
+    if ("pa".includes(tab)) { settle(); track(); }
+    body.innerHTML = tab === "a" ? `${barHtml(model())}<p class="pf__back"><button type="button" class="pf__link" data-tab-go="${BACK}">← Back</button></p>${advHtml()}` : tab === "c" ? cmpHtml() : tab === "f" ? findHtml() : simpleHtml();
     card.classList.toggle("pf-wide", tab === "c");
     card.scrollTop = y;
     if (focus && focus.startsWith("pf-")) { const el = document.getElementById(focus); if (el) el.focus(); }
@@ -1638,6 +1709,10 @@
       if (r.value !== "" && Number.isFinite(v)) st.ov[r.dataset.ov] = isPct(r.dataset.ov) ? v / 100 : v;
       draw();
     }));
+    body.querySelectorAll("[data-undo-step]").forEach((x) => x.addEventListener("click", () => { if (!STEP) return; restore(STEP.prev); LOG = STEP.log; STEP = null; parkCustom = false; settle(); LAST = snap(); draw(); }));
+    body.querySelectorAll("[data-reset-all]").forEach((x) => x.addEventListener("click", () => { restore(BASE); LOG = []; STEP = null; parkCustom = false; settle(); LAST = snap(); CHG_OPEN = false; draw(); }));
+    body.querySelectorAll(".pf__chg").forEach((x) => x.addEventListener("toggle", () => { CHG_OPEN = x.open; }));
+    body.querySelectorAll("[data-details]").forEach((x) => x.addEventListener("click", () => { const a = body.querySelector("#pf-ans"); if (a) { a.scrollIntoView({ block: "start" }); a.focus({ preventScroll: true }); } }));
     body.querySelectorAll("[data-reset]").forEach((x) => x.addEventListener("click", () => { if (x.dataset.reset === "*") st.ov = {}; else delete st.ov[x.dataset.reset]; draw(); }));
     body.querySelectorAll("[data-tab-go]").forEach((x) => x.addEventListener("click", () => { if ("ac".includes(x.dataset.tabGo) && "fp".includes(tab)) BACK = tab; setTab(x.dataset.tabGo); }));
   }
@@ -1684,7 +1759,7 @@
       card = el;
       el.classList.add("pf-on");   // one width for every tab
       delete st.ov.land;   // a reader's other numbers (rates, margin, and so on) follow them from lot to lot
-      delete st.mix; PREV = null;
+      delete st.mix; PREV = null; BASE = null; CHG_OPEN = false;
       pickType(fits[fits.length - 1].id);
       PINS.length = 0; WI = null; locks.units = null; locks.tenure = null;
       const r = E.pick(E.search(st, ctx(), {}), ctx());
