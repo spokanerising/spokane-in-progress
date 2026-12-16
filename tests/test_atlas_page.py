@@ -83,7 +83,7 @@ with sync_playwright() as pw:
         pg.wait_for_selector(".pf__undo[data-reset=margin]")
         pg.click(".pf__tabs [data-tab=f]")
         pg.wait_for_selector(".pf__ans")
-        check("a 10% target" in pg.inner_text(".pf__q") and abs(pg.evaluate("ProForma._state().found().best.scenario.ov.margin") - 0.1) < 1e-9, f"{width}px: the search uses your margin")
+        check("10%" in pg.inner_text("[data-fchip=margin]") and abs(pg.evaluate("ProForma._state().found().best.scenario.ov.margin") - 0.1) < 1e-9, f"{width}px: the search uses your margin")
         pg.click(".pf__tabs [data-tab=p]")
         pg.locator(".pf__chip").first.click()
         check(abs(pg.evaluate("ProForma._state().model().a.margin") - 0.1) < 1e-9, f"{width}px: your margin stays when the building changes")
@@ -136,6 +136,8 @@ with sync_playwright() as pw:
             pg.route("https://services.spokanegis.org/**", lambda route: route.fulfill(
                 status=200, content_type="application/json", headers={"Access-Control-Allow-Origin": "*"},
                 body=json.dumps({"candidates": [{"address": "1503 E 10TH AVE", "score": 100, "location": {"x": sx, "y": sy}}]})))
+            check(pg.evaluate("document.getElementById('intro').classList.contains('is-mini')") and not pg.is_visible("#q"), "with a lot open, the intro is a button (issue 396)")
+            pg.click("#intro-pill")
             pg.fill("#q", "1503 E 10th")
             pg.press("#q", "Enter")
             pg.wait_for_function("document.querySelector('#card h2') && document.querySelector('#card h2').textContent.includes('1503')", timeout=20000)
@@ -213,7 +215,7 @@ with sync_playwright() as pw:
         pg.click(".pf__tabs [data-tab=p]")
         pg.click(".pf__chip[data-type=walk]")
         pg.click("[data-ten=rent]")
-        words = pg.evaluate("document.querySelector('.pf__tmb').innerText.split(/\\s+/).filter(Boolean).length")
+        words = pg.evaluate("['.pf__sec--ans', '.pf__tmb'].map(s => document.querySelector(s).innerText).join(' ').split(/\\s+/).filter(Boolean).length")   # the answer and the sections
         folds = pg.evaluate("[...document.querySelectorAll('details[data-fold]')].map(d => [d.dataset.fold, d.open, d.querySelector('.pf__fs').textContent.trim()])")
         keys = [f[0] for f in folds]
         check(words < 300, f"{width}px: Simple Test my building is {words} words (under 300)")
@@ -397,11 +399,14 @@ with sync_playwright() as pw:
         pg.wait_for_selector(".pf__tabs [data-tab=f]")
         pg.click(".pf__tabs [data-tab=f]")
         pg.wait_for_selector(".pf__ans")
-        pg.click("[data-lock=tenure]")
-        check("renting only" in pg.inner_text(".pf__q") and pg.evaluate("ProForma._state().found().best.tenure") == "rent", f"{width}px: locking rent holds for the best fit")
-        pg.click("[data-lock=tenure]")
-        pg.click("[data-lock=tenure]")
-        check(pg.evaluate("ProForma._state().locks.tenure") is None, f"{width}px: the lock cycles back to rent or sell")
+        pg.click("[data-fchip=tenure]"); pg.click("[data-fset='tenure:rent']")
+        check("rent only" in pg.inner_text(".pf__q") and pg.evaluate("ProForma._state().found().best.tenure") == "rent", f"{width}px: locking rent holds for the best fit")
+        check(pg.locator(".pf__fmenu").count() == 0 and pg.locator("[data-fchip=tenure] .pf__lki").count() == 1, f"{width}px: the menu closes; the chip shows a padlock")
+        pg.click("[data-fchip=tenure]"); pg.click("[data-fset='tenure:any']")
+        check(pg.evaluate("ProForma._state().locks.tenure") is None, f"{width}px: Either unlocks rent or sell")
+        pg.click("[data-fchip=margin]"); pg.fill("#pf-f-margin", "12"); pg.dispatch_event("#pf-f-margin", "change")
+        check(abs(pg.evaluate("ProForma._state().st.ov.margin") - 0.12) < 1e-9 and "12%" in pg.inner_text("[data-fchip=margin]"), f"{width}px: the Target chip's menu sets the target")
+        pg.evaluate("delete ProForma._state().st.ov.margin; ProForma._state().draw()")
         if os.environ.get("SHOTS"):
             pg.screenshot(path=f"/tmp/e-find-{width}.png", full_page=False); pg.locator("#card").screenshot(path=f"/tmp/e-findcard-{width}.png")
         pg.click("[data-pin-opt=best]")

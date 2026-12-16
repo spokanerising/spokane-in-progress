@@ -80,6 +80,7 @@
 .pf__bard { flex: none; font-size: var(--fs-sm); }
 .pf__bars { margin: 0; font-size: var(--fs-xs); color: var(--ink-2); }
 .pf__barx:empty { display: none; }
+.pf__barp { display: none; }
 .pf__did { margin: 6px 0 0; padding: 4px 8px; font-size: var(--fs-xs); color: var(--ink-2); background: var(--paper-2); border-radius: 4px; }
 .pf__did b { color: var(--ink); }
 .pf__did .pf__link { margin-left: 6px; }
@@ -594,7 +595,7 @@
 /* Issue 396, PR 3: seven sections, each a strong heading (heavy rule, numbered square, serif title, key figure, one line,
    Open), with jump links; every number one row: label and note, the figure to tap and type, a slider for the top drivers */
 .pf__jump { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 0 0 12px; padding-bottom: 8px; border-bottom: 1px solid var(--rule); font-size: var(--fs-xs); }
-.pf__jump .pf__link { display: inline-flex; align-items: center; min-height: 24px; color: var(--ink-2); text-decoration: none; }
+.pf__jump .pf__link { display: inline-flex; align-items: center; gap: 4px; min-height: 24px; color: var(--ink-2); text-decoration: none; }
 .pf__jump .pf__link:hover { color: var(--ink); text-decoration: underline; }
 .pf__jump b { font-weight: 700; color: var(--ink); }
 .pf__sec--ans { border-top: 0; padding-top: 0; }
@@ -713,3 +714,50 @@
   .pf__how thead th:last-child { display: none; }
   .pf__ssel { font-size: 16px; }
 }
+
+/* Issue 396, PR 6: Test my building in two columns at 1,200 px and up. The card fills the height; the inputs (left) and
+   the answer (right) scroll on their own, so the answer stays in view while any number changes. Narrower, the column
+   wrappers fold away and the bar, jump links, answer and sections run in one column, the bar pinned at the top. */
+.pf__cols { display: flex; flex-direction: column; }
+.pf__left, .pf__right { display: contents; }
+.pf__right > .pf__bar { order: 1; }
+.pf__left > .pf__jump { order: 2; }
+.pf__right > .pf__sec--ans { order: 3; }
+.pf__left > .pf__tmb { order: 4; }
+.pf__left > .pf__acts { order: 5; }
+.pf__left > .atlas__fine { order: 6; }
+@media (min-width: 1200px) {
+  .atlas__card.pf-two { display: flex; flex-direction: column; width: min(900px, calc(100vw - 360px)); height: calc(100% - 32px); overflow: hidden; padding-bottom: 0; }
+  .pf-two > .pf { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+  .pf-two .pf__modebar { margin-bottom: 12px; }
+  .pf-two .pf__cols { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) 360px; margin: 0 -18px; border-top: 1px solid var(--rule); }
+  .pf-two .pf__left, .pf-two .pf__right { display: block; min-height: 0; overflow: auto; overscroll-behavior: contain; }
+  .pf-two .pf__left { padding: 12px 24px 16px 18px; }
+  .pf-two .pf__right { padding: 16px 18px 16px 20px; border-left: 1px solid var(--rule); background: var(--paper); }
+  .pf-two .pf__sx { scroll-margin-top: 12px; }
+  .pf-two .pf__answ { scroll-margin-top: 0; }
+  .pf-two .pf__bar { position: static; margin: 0 0 14px; padding: 8px 10px 8px 11px; box-shadow: none; border-bottom: 0; background: var(--surface); }
+  .pf-two .pf__barh, .pf-two .pf__bars { display: none; }   /* the answer below says it in full */
+  .pf-two .pf__bar.is-quiet { display: none; }
+  .pf-two .pf__bar .pf__did { margin-top: 0; }
+}
+/* Phones: the bar is one line (verdict and profit; Details opens the full answer); the jump links scroll sideways. */
+@media (max-width: 640px) {
+  .pf__barw, .pf__bars { display: none; }
+  .pf__barp { display: inline; }
+  .pf__barl b { font-size: 18px; }
+  .pf__jump { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; gap: 14px; }
+  .pf__jump .pf__link { flex: none; white-space: nowrap; }
+}
+/* Find what pencils: the search's settings as chips, each opening a small menu under the row */
+.pf__fchips { display: flex; flex-wrap: wrap; gap: 6px; }
+.pf__fchip { display: inline-flex; align-items: center; gap: 4px; padding: 4px 10px; border: 1px solid var(--rule); border-radius: 14px; background: var(--surface); color: var(--ink-2); font: var(--fs-xs)/1.3 var(--sans); cursor: pointer; }
+.pf__fchip b { color: var(--ink); font-weight: 600; }
+.pf__fchip:hover { border-color: var(--ink-2); }
+.pf__fchip[aria-expanded="true"] { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+.pf__fchip.is-lk .pf__lki { width: 9px; height: 11px; fill: var(--ink-2); }
+.pf__fchip:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+.pf__fmenu { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-top: 8px; padding: 8px 10px; border-radius: 6px; background: var(--paper-2); font-size: var(--fs-xs); }
+.pf__fmenu .pf__in { width: 120px; }
+.pf__fn { margin: 8px 0 0; font-size: var(--fs-xs); color: var(--muted); }
+@media (max-width: 640px) { .pf__fchip { font-size: 14px; padding: 6px 12px; } }

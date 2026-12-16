@@ -319,16 +319,29 @@
     if (key !== FOUNDKEY) { FOUNDLIST = E.search(searchSc(), ctx(), searchLocks(parkLocked)); FOUND = E.pick(FOUNDLIST, ctx()); FOUNDKEY = key; }
     return { r: FOUND, parkLocked };
   }
+  let FCHIP = null;   // the Find chip whose menu is open
   function findHtml() {
     settle();
     const { r, parkLocked } = found(), goal = target(), k = E.parking(st, ctx()), a = A();
     if (!r) return `<p class="pf__no">Nothing this lot allows could be tested.</p>`;
     const b = r.best, bm = E.evaluate(b.scenario, ctx());
     const lk = (on) => (on ? ` <span class="pf__lk">(locked)</span>` : "");
-    const q = `<p class="pf__q">Searching with <button type="button" class="pf__qb" data-lock="units">${locks.units ? `exactly ${locks.units} homes` : "any number of homes"}</button>${lk(locks.units)},
-      ${k.set ? `<button type="button" class="pf__qb" data-lock="park">${st.type === "town" ? "your parking" : st.park.count != null ? `${st.park.count} parking spaces` : `${perTxt(st.park.per)} parking spaces a home`}</button>${lk(parkLocked)}` : `<button type="button" class="pf__qb" data-tab-go="p">no parking set</button>`},
-      <button type="button" class="pf__qb" data-lock="tenure">${locks.tenure === "rent" ? "renting only" : locks.tenure === "sell" ? "selling only" : "rent or sell"}</button>${lk(locks.tenure)},
-      a ${pct(goal)} target and ${usd(a.land)} for ${landWord()} (<button type="button" class="pf__qb" data-tab-go="a">change</button>). Best of ${r.tested} designs tested.</p>
+    // Issue 396, PR 6: the search's settings as a row of chips; each opens a small menu under the row (FCHIP: which one).
+    const pk = st.type === "town" ? "yours" : st.park.count != null ? `${st.park.count} spaces` : `${perTxt(st.park.per)} a home`;
+    const chips = [
+      ["units", "Homes", locks.units ? `exactly ${n0(locks.units)}` : "any", !!locks.units, [["any", "Any number", !locks.units], ["fix", `Exactly ${n0(locks.units || st.units)}`, !!locks.units]]],
+      k.set ? ["park", "Parking", parkLocked ? pk : "any", parkLocked, [["any", "Any parking", !parkLocked], ["fix", `Yours: ${pk}`, parkLocked]]] : null,
+      ["tenure", "Rent or sell", locks.tenure === "rent" ? "rent only" : locks.tenure === "sell" ? "sell only" : "either", !!locks.tenure, [["any", "Either", !locks.tenure], ["rent", "Rent only", locks.tenure === "rent"], ["sell", "Sell only", locks.tenure === "sell"]]],
+      ["margin", "Target", pct(goal), false, null],
+      ["land", landWord() === "the land" ? "Land" : "Property", usd(a.land), false, null],
+    ].filter(Boolean);
+    const open = chips.find((c) => c[0] === FCHIP);
+    const menu = !open ? "" : open[4] ? `<div class="pf__fmenu" role="group" aria-label="${open[1]}">${open[4].map(([v, l, on]) => `<button type="button" class="pf__chip${on ? " is-on" : ""}" aria-pressed="${on}" data-fset="${open[0]}:${v}">${esc(l)}</button>`).join("")}</div>`
+      : `<div class="pf__fmenu"><label for="pf-f-${open[0]}">${open[0] === "margin" ? "Profit needed, % of cost" : `What the ${landWord().replace("the ", "")} costs, $`}</label>
+        <input class="pf__in" id="pf-f-${open[0]}" type="number" inputmode="decimal" data-ov="${open[0]}" value="${open[0] === "margin" ? +(goal * 100).toFixed(2) : Math.round(a.land)}" step="${open[0] === "margin" ? 1 : 10000}" min="0"></div>`;
+    const q = `<div class="pf__q"><div class="pf__fchips" role="group" aria-label="Search settings">${chips.map(([key, l, v, on]) => `<button type="button" class="pf__fchip${on ? " is-lk" : ""}" data-fchip="${key}" aria-expanded="${FCHIP === key}">${l}: <b>${esc(v)}</b>${on ? LOCK_SVG : ""}</button>`).join("")}
+      ${k.set ? "" : `<button type="button" class="pf__fchip" data-tab-go="p">Parking: none set</button>`}</div>
+      ${menu}<p class="pf__fn">Best of ${r.tested} designs tested.</p></div>
       ${heldHtml()}`;
     const alt = (lbl, o, note, i) => {
       const d = describe(o);
@@ -1054,8 +1067,9 @@
     })() : "";
     const n = LOG.length, list = n ? `<details class="pf__chg"${CHG_OPEN ? " open" : ""}><summary>${n} ${n === 1 ? "change" : "changes"}</summary><ul>${LOG.map((x) => `<li>${esc(keyName(x.k))}${x.from && x.to ? `: ${esc(x.from)} → ${esc(x.to)}` : ""}</li>`).join("")}</ul></details>
       <button type="button" class="pf__link" data-reset-all>Reset all</button>` : "";
-    return `<div class="pf__bar ${tone}" data-v="${v}">
-      <div class="pf__barh"><p class="pf__barl"><b>${minus(pct(m.margin, 1))}</b> profit on cost · ${loss}</p>${tab === "p" ? `<button type="button" class="pf__link pf__bard" data-details>Details</button>` : ""}</div>
+    // on phones the bar is one line (.pf__barp); beside the answer column (1,200 px and up) only what changed shows (is-quiet: nothing has)
+    return `<div class="pf__bar ${tone}${step || n ? "" : " is-quiet"}" data-v="${v}">
+      <div class="pf__barh"><p class="pf__barl"><b>${minus(pct(m.margin, 1))}</b> <span class="pf__barw">profit on cost · ${loss}</span><span class="pf__barp">on cost · ${word.toLowerCase()}</span></p>${tab === "p" ? `<button type="button" class="pf__link pf__bard" data-details>Details</button>` : ""}</div>
       <p class="pf__bars">${word} · target ${pct(m.a.margin)}</p>
       <div class="pf__barx"></div>
       ${step}${n ? `<div class="pf__chgs">${list}</div>` : ""}
@@ -1269,17 +1283,24 @@
         ${inner(cmpH, "cmp", sum.cmp)}`],
     ];
     const secOpen = (key) => adv() || SEC.has(key);
-    return `${barHtml(m)}
-      ${viewHtml()}
+    // Issue 396, PR 6: two columns at 1,200 px and up (inputs left, the answer right, each scrolling on its own); narrower,
+    // the wrappers fold away (display: contents) and CSS order puts the bar, jump links, answer and sections in one column.
+    return `${viewHtml()}
+      <div class="pf__cols">
+      <div class="pf__left">
       <nav class="pf__jump" aria-label="Sections">${S.map(([key, title], i) => `<button type="button" class="pf__link" data-jump="${key}"><b>${i + 1}</b> ${title === "Money and time" ? "Money" : title}</button>`).join("")}</nav>
       <div class="pf__tmb${adv() ? " is-adv" : ""}">
-      <section class="pf__sec pf__sec--ans"><div id="pf-ans" class="pf__answ" tabindex="-1">${answerHtml(st, m)}</div>${staleHtml()}${costBar(m)}${pensHtml(m)}</section>
       ${S.map(([key, title, fig, what, body], i) => `<details class="pf__sx" data-sec="${key}" id="pf-sec-${key}"${secOpen(key) ? " open" : ""}>
         <summary class="pf__sxh"><span class="pf__sxn" aria-hidden="true">${i + 1}</span><span class="pf__sxt">${title}</span><span class="pf__sxf">${fig}</span><span class="pf__sxo" aria-hidden="true"></span><span class="pf__sxw">${what}</span></summary>
         <div class="pf__sxb">${body}</div></details>`).join("")}
       </div>
       <div class="pf__acts"><button type="button" class="pf__btn" data-pin>Pin to compare</button><button type="button" class="pf__link" data-tab-go="a">${nOv ? `Spreadsheet (${nOv} of your own ${nOv === 1 ? "number" : "numbers"})` : "Spreadsheet"}</button><button type="button" class="pf__link" data-tab-go="f">Find something better</button>${PINS.length ? `<button type="button" class="pf__link" data-tab-go="c">Compare ${PINS.length} pinned</button>` : ""}</div>
-      <p class="atlas__fine">A rough, beta estimate for curious readers, not financial advice or an appraisal. Several inputs are placeholders until local figures arrive; each is labeled in the spreadsheet. <a href="/atlas-methods">How the Atlas works: sources, checks and what changed</a>.</p>`;
+      <p class="atlas__fine">A rough, beta estimate for curious readers, not financial advice or an appraisal. Several inputs are placeholders until local figures arrive; each is labeled in the spreadsheet. <a href="/atlas-methods">How the Atlas works: sources, checks and what changed</a>.</p>
+      </div>
+      <aside class="pf__right" aria-label="The answer">${barHtml(m)}
+      <section class="pf__sec pf__sec--ans"><div id="pf-ans" class="pf__answ" tabindex="-1">${answerHtml(st, m)}</div>${staleHtml()}${costBar(m)}${pensHtml(m)}</section>
+      </aside>
+      </div>`;
   }
 
   // ---- Site prep (issue 336, step 5b): measured from city maps and 2022 lidar, priced as placeholders ----
@@ -1875,6 +1896,7 @@
   }
   function draw() {
     const body = card.querySelector(".pf"), y = card.scrollTop, ae = document.activeElement;
+    const cols = [".pf__left", ".pf__right"].map((c) => { const x = body.querySelector(c); return x ? x.scrollTop : 0; });   // two columns scroll on their own
     const focus = ae && ae.id, inside = ae && ae !== body && body.contains(ae);
     // a pressed button is drawn anew: find it again by its first data- attribute, or else keep focus on the panel
     const dk = inside && !(focus && focus.startsWith("pf-")) && Array.from(ae.attributes).find((x) => x.name.startsWith("data-"));
@@ -1883,7 +1905,9 @@
     if ("pa".includes(tab)) { settle(); track(); syncLocks(); }
     body.innerHTML = tab === "a" ? `${barHtml(model())}${advHtml()}` : tab === "c" ? cmpHtml() : tab === "f" ? findHtml() : simpleHtml();
     card.classList.toggle("pf-wide", tab === "c" || tab === "a");
+    card.classList.toggle("pf-two", tab === "p");   // two columns on wide screens (proforma.css)
     card.scrollTop = y;
+    [".pf__left", ".pf__right"].forEach((c, i) => { const x = body.querySelector(c); if (x) x.scrollTop = cols[i]; });
     if (focus && focus.startsWith("pf-")) { const el = document.getElementById(focus); if (el) el.focus(); }
     else if (inside) ((again && body.querySelector(again)) || body).focus({ preventScroll: true });
     mlBusy();
@@ -1909,12 +1933,14 @@
     body.querySelectorAll("[data-math]").forEach((x) => x.addEventListener("click", () => { load(opt(x.dataset.math).scenario); BACK = "f"; setTab("a"); }));
     body.querySelectorAll("[data-pin-opt]").forEach((x) => x.addEventListener("click", () => { pin(opt(x.dataset.pinOpt).scenario); BACK = tab; setTab("c"); }));
     body.querySelectorAll("[data-pin]").forEach((x) => x.addEventListener("click", () => { pin(st); BACK = tab; setTab("c"); }));
-    body.querySelectorAll("[data-lock]").forEach((x) => x.addEventListener("click", () => {
-      const k = x.dataset.lock;
-      if (k === "units") locks.units = locks.units ? null : st.units;
-      if (k === "park") locks.park = !found().parkLocked;
-      if (k === "tenure") locks.tenure = locks.tenure === null ? "rent" : locks.tenure === "rent" ? "sell" : null;
-      draw();
+    body.querySelectorAll("[data-fchip]").forEach((x) => x.addEventListener("click", () => { FCHIP = FCHIP === x.dataset.fchip ? null : x.dataset.fchip; draw(); }));
+    body.querySelectorAll("[data-fset]").forEach((x) => x.addEventListener("click", () => {
+      const [k, v] = x.dataset.fset.split(":");
+      if (k === "units") locks.units = v === "fix" ? locks.units || st.units : null;
+      if (k === "park") locks.park = v === "fix";
+      if (k === "tenure") locks.tenure = v === "any" ? null : v;
+      FCHIP = null; draw();
+      const c = body.querySelector(`[data-fchip="${k}"]`); if (c) c.focus();
     }));
     body.querySelectorAll("[data-lk]").forEach((x) => x.addEventListener("click", () => { toggleLock(x.dataset.lk); if (PEN === x.dataset.lk) PEN = null; draw(); }));
     body.querySelectorAll("[data-pen]").forEach((x) => x.addEventListener("click", () => { PEN = PEN === x.dataset.pen ? null : x.dataset.pen; draw(); }));
@@ -2031,6 +2057,7 @@
     tab = k;
     const shown = "ac".includes(k) ? BACK : k;   // The spreadsheet and Compare open from a tab, which stays marked
     card.querySelectorAll(".pf__tabs [role=tab]").forEach((x) => { const on = x.dataset.tab === shown; x.setAttribute("aria-selected", String(on)); x.tabIndex = on ? 0 : -1; });
+    card.classList.toggle("pf-two", k === "p");
     card.querySelector(".pf__zoning").hidden = k !== "z";
     card.querySelector(".pf").hidden = k === "z";
     card.querySelector(".pf").setAttribute("aria-labelledby", `pf-tab-${shown}`);
@@ -2040,7 +2067,7 @@
       requestAnimationFrame(() => setTimeout(() => { if (tab === "f" && card.querySelector(".pf") === body) { found(); draw(); } }, 0));
       return;
     }
-    if (k !== "z") { draw(); card.scrollTop = 0; }
+    if (k !== "z") { draw(); card.scrollTop = 0; card.querySelectorAll(".pf__left, .pf__right").forEach((x) => { x.scrollTop = 0; }); }
   }
 
   // The county's map data has only the land value; its SCOUT page also has the market total, so the

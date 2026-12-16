@@ -254,6 +254,18 @@
     }
   }
 
+  // Issue 396, PR 6: while a lot is open, the intro shrinks to a button, so the map isn't squeezed between two panels.
+  // The button opens it again; it stays open until the lot is closed.
+  let introOpen = false;
+  function introFit(lotOpen) {
+    if (!lotOpen) introOpen = false;
+    const mini = lotOpen && !introOpen;
+    $("intro").classList.toggle("is-lot", lotOpen);
+    $("intro").classList.toggle("is-mini", mini);
+    $("intro-pill").setAttribute("aria-expanded", String(!mini));
+  }
+  $("intro-pill").addEventListener("click", () => { introOpen = !introOpen; introFit(true); });
+
   function select(id) {
     const p = byId.get(id);
     selected = p ? id : null;
@@ -261,6 +273,7 @@
     map.setFilter("atlas-sel", f);
     map.setFilter("atlas-selline", f);
     const card = $("card");
+    introFit(!!p);
     if (!p) { card.hidden = true; card.innerHTML = ""; return; }
     card.innerHTML = cardHtml(p);
     card.dataset.lot = id;
