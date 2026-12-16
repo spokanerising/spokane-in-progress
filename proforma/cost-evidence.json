@@ -1,5 +1,5 @@
 {
-  "_about": "Public construction cost evidence for the Atlas pro forma (issue 324, step 5): the only Spokane-area and eastern Washington buildings whose full costs are public, and published prototypes. Shown beside each estimate in See the math; never used as an input. Hand-checked from each source, since these are yearly reports; atlas_health.py flags a figure past its staleAfter date on issue 324. Each figure is in its own year's dollars and is moved to today's at the escalation rate. basis: allin = total development cost (land, building, design, fees, financing) a sq. ft. of residential floor; building = construction alone, a gross sq. ft. tier: Spokane (city and county), Inland NW (eastern Washington and north Idaho), Wash. share: the part of all-in cost that went to construction across the commission's projects, used to estimate their building alone. materials and labor: national and metro checks from the Bureau of Labor Statistics; costs.py refreshes them monthly into data/costs.json, evidence.py passes them on (cost.materials, cost.labor), and these are the last hand-checked values if that file is missing.",
+  "_about": "Public construction cost evidence for the Atlas pro forma (issue 324, step 5): the only Spokane-area and eastern Washington buildings whose full costs are public, and published prototypes. The items are shown beside each estimate in See the math and never used as an input; sqft (below) is the input: the cost a sq. ft. the pick starts from. Hand-checked from each source, since these are yearly reports; atlas_health.py flags a figure past its staleAfter date on issue 324. Each figure is in its own year's dollars and is moved to today's at the escalation rate. basis: allin = total development cost (land, building, design, fees, financing) a sq. ft. of residential floor; building = construction alone, a gross sq. ft. tier: Spokane (city and county), Inland NW (eastern Washington and north Idaho), Wash. share: the part of all-in cost that went to construction across the commission's projects, used to estimate their building alone. materials and labor: national and metro checks from the Bureau of Labor Statistics; costs.py refreshes them monthly into data/costs.json, evidence.py passes them on (cost.materials, cost.labor), and these are the last hand-checked values if that file is missing.",
   "checked": "2026-12-15",
   "escalation": {
     "rate": 0.0465,
@@ -128,5 +128,104 @@
       "seattle": "OEUM004266000000047000003",
       "us": "OEUN000000000000047000003"
     }
+  },
+  "sqft": {
+    "_about": "What a building costs a sq. ft. by type, before design, fees, sales tax, site work, parking and land (issue 381 follow-up, Dec 16, 2026: Anthony chose real costs with no cut). evidence.py moves each figure from its own month to today at the escalation rate above, takes the middle figure of each source, then the median across sources for each type, and publishes it as cost.sqft.<type>; the pick and the card start from it. basis: building = construction alone; allin = total development cost, cut to construction with share.construction above; project = all but land, cut to construction with toBuilding (design and fees 20%, Spokane sales tax 9.1%). Rows name the types they stand for.",
+    "toBuilding": 0.76,
+    "sources": [
+      {
+        "id": "contractors",
+        "basis": "building",
+        "tier": "Spokane",
+        "observed": "2026-01",
+        "staleAfter": "2027-06-30",
+        "label": "Washington contractors' directory, 2026",
+        "what": "2026 cost ranges for Spokane and the Tri-Cities: townhouse $170–220, garden apartment $150–180, wood or podium mid-rise $220–280, concrete high-rise $380–480 a sq. ft. (the middle of each; top of the mid-rise range for a concrete frame)",
+        "source": "Washington contractors' directory (washingtoncontractors.org), 2026 cost guide",
+        "types": {
+          "tri": 195,
+          "four": 195,
+          "town": 195,
+          "walk": 165,
+          "pod": 250,
+          "mid": 280,
+          "high": 430
+        }
+      },
+      {
+        "id": "icc-bvd",
+        "basis": "building",
+        "tier": "U.S.",
+        "observed": "2026-02",
+        "staleAfter": "2027-03-31",
+        "label": "Building departments' valuation table, 2026",
+        "what": "International Code Council building valuation data, 2026 table: national average cost a sq. ft. by use and construction type, the table building departments use to value permits. One- and two-family wood (R-3, VB) for triplexes, fourplexes and townhomes; apartments in wood (R-2, VA) for walk-ups, wood over concrete (R-2, IIIA) for 5-over-1s, noncombustible (R-2, IIA) for mid-rises, fire-resistive (R-2, IA) for high-rises",
+        "source": "International Code Council, Building Valuation Data, 2026 table (as adopted by Hermiston, Ore., April 1, 2026)",
+        "url": "https://www.hermiston.gov/sites/default/files/fileattachments/community_development/page/2531/valuationdatatable2026.pdf",
+        "types": {
+          "tri": 175.92,
+          "four": 175.92,
+          "town": 175.92,
+          "walk": 165.63,
+          "pod": 188.69,
+          "mid": 219.34,
+          "high": 239.24
+        }
+      },
+      {
+        "id": "wshfc-spokane",
+        "basis": "allin",
+        "tier": "Spokane",
+        "observed": "2025-01",
+        "staleAfter": "2027-03-31",
+        "label": "Spokane affordable projects, 2025",
+        "what": "Mother Teresa Haven (48 homes) and Highland Village II (51 homes), all-in $304 and $278 a sq. ft., cut to construction alone; affordable buildings cost more than market ones (prevailing wages, the state's green standard)",
+        "source": "Washington State Housing Finance Commission, Cost Data Report FY2024-25 (Dec. 2025), Attachment A",
+        "url": "https://wshfc.org/admin/20251219BlacklineWSHFCCostDataReportFY2024-25.pdf",
+        "values": [
+          304,
+          278
+        ],
+        "types": [
+          "walk"
+        ]
+      },
+      {
+        "id": "journal",
+        "basis": "project",
+        "tier": "Spokane",
+        "observed": "2026-01",
+        "staleAfter": "2027-06-30",
+        "label": "Spokane walk-ups in the news, 2025–26",
+        "what": "Two three-floor apartment buildings: 42 homes in Spokane Valley, $8.5 million for about 36,000 sq. ft. (July 2025, $236); 12 homes at Kendall Yards, $4 million for two buildings on 5,600 sq. ft. of footprint, three floors each (May 2026, about $238); cut to construction alone",
+        "source": "Spokane Journal of Business, July 3, 2025 and May 21, 2026",
+        "url": "https://www.spokanejournal.com/articles/17292-42-unit-apartment-building-underway-in-spokane-valley",
+        "values": [
+          236,
+          238
+        ],
+        "types": [
+          "walk"
+        ]
+      },
+      {
+        "id": "dsp-cai",
+        "basis": "building",
+        "tier": "Spokane",
+        "observed": "2025-08",
+        "staleAfter": "2028-08-31",
+        "label": "Downtown prototypes, 2025",
+        "what": "Downtown prototypes of 7 and 15 floors (141 and 155 homes), the building alone",
+        "source": "Downtown Spokane Partnership and CAI, Housing Report and Action Plan (Aug. 2025), Exhibit 38",
+        "url": "https://downtownspokane.org/wp-content/uploads/2026/01/CAI.DSP-Housing-Report-and-Action-Plan-2025-0806.pdf",
+        "values": [
+          275
+        ],
+        "types": [
+          "mid",
+          "high"
+        ]
+      }
+    ]
   }
 }

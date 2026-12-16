@@ -22,6 +22,7 @@ import math
 import os
 import sys
 from datetime import date, timedelta
+from statistics import median
 
 VERSION = 1
 OUT = os.path.join("data", "evidence.json")
@@ -426,6 +427,46 @@ def cost_checks(cf):
     return out
 
 
+TYPE_NAMES = {"tri": "triplexes", "four": "fourplexes", "town": "townhomes", "walk": "walk-up apartments",
+              "pod": "5-over-1s", "mid": "mid-rises", "high": "high-rises"}
+
+
+def cost_sqft(ce, today):
+    """What each building type costs a sq. ft., before design, fees, sales tax, site work, parking and land (Anthony,
+    Dec 16, 2026: the pick starts from public costs, with no cut). For each source in proforma/cost-evidence.json's
+    sqft block: its figure for the type (several figures: their median), cut to construction alone, moved to today at
+    the escalation rate. The value is the median across sources; 'observed' with two or more sources, one of them
+    Spokane's."""
+    S = (ce or {}).get("sqft") or {}
+    g = ((ce or {}).get("escalation") or {}).get("rate") or 0
+    share = ((ce or {}).get("share") or {}).get("construction") or 0
+    cut = {"building": 1, "allin": share, "project": S.get("toBuilding") or 0}
+    out = {}
+    for t, name in TYPE_NAMES.items():
+        rows = []
+        for src in S.get("sources") or []:
+            ty = src.get("types")
+            v = ty.get(t) if isinstance(ty, dict) else median(src.get("values") or []) if t in (ty or []) and src.get("values") else None
+            k = cut.get(src.get("basis")) or 0
+            if not v or not k or not src.get("observed"):
+                continue
+            y, m = map(int, src["observed"].split("-")[:2])
+            yrs = max(0, (today.year - y) * 12 + today.month - m) / 12
+            rows.append(dict(id=src["id"], tier=src.get("tier"), label=src.get("label"), was=v, value=round(v * k * (1 + g) ** yrs, 1)))
+        what = f"What {name} cost to build a sq. ft., before design, fees, sales tax, site work, parking and land"
+        if not rows:
+            out[f"cost.sqft.{t}"] = item(what, "unsupported", None, None, why="no source in proforma/cost-evidence.json")
+            continue
+        ok = len(rows) >= 2 and any(r["tier"] == "Spokane" for r in rows)
+        out[f"cost.sqft.{t}"] = item(
+            what, "observed" if ok else "proxy", "; ".join(r["label"] for r in rows), max(s["observed"] for s in S["sources"] if s["id"] in {r["id"] for r in rows}),
+            value=round(median([r["value"] for r in rows])), unit="dollars a sq. ft.", n=len(rows), sources=rows,
+            lo=min(r["value"] for r in rows), hi=max(r["value"] for r in rows), geo="Spokane, with Washington and U.S. checks",
+            fits="the building itself, a sq. ft. of gross floor, at today's prices",
+            notFor="a bid for any one building; design, fees, sales tax, site work and parking are added separately")
+    return out
+
+
 def scenarios(D):
     """The pro forma's own placeholder blocks: listed so nothing passes for evidence. Each is a 'scenario'."""
     blocks = {"operations": "Operating costs line by line", "build": "Construction by part", "site": "Site prep prices",
@@ -439,7 +480,8 @@ def build(today=None, files=None):
     """files: paths to use in place of data/ (tests); keys proforma, uw, market, sales, buyers."""
     f = dict(proforma=os.path.join("data", "proforma.json"), uw=os.path.join("data", "uw-rents.json"), market=os.path.join("data", "market.json"),
              sales=os.path.join("data", "sales.json"), buyers=os.path.join("data", "buyers.json"), forecast=os.path.join("data", "forecast.json"), history=os.path.join("data", "sales-history.json"),
-             performance=os.path.join("data", "performance.json"), costs=os.path.join("data", "costs.json"))
+             performance=os.path.join("data", "performance.json"), costs=os.path.join("data", "costs.json"),
+             ce=os.path.join("proforma", "cost-evidence.json"))
     f.update(files or {})
     D = read(f["proforma"]) or {}
     items = {}
@@ -455,6 +497,7 @@ def build(today=None, files=None):
     items.update(ranges(read(f["performance"])))
     items.update(buyers(read(f["buyers"])))
     items.update(cost_checks(read(f["costs"])))
+    items.update(cost_sqft(read(f["ce"]), today or date.today()))
     items.update(scenarios(D))
     return {"version": VERSION, "built": (today or date.today()).isoformat(),
             "about": "Market evidence for the Development Atlas (evidence.py). status: observed, proxy, scenario, or unsupported.",
@@ -470,7 +513,7 @@ def check(ev, reg):
         if v.get("status") in ("observed", "proxy") and not v.get("observed"):
             bad.append(f"{k}: no date")
         val = v.get("value")
-        if val is not None and (not isinstance(val, (int, float)) or val < 0):
+        if val is not None and (not isinstance(val, (int, float)) or (val < 0 and not k.startswith("range."))):   # a range is a change, either way
             bad.append(f"{k}: value {val}")
         if v.get("vacancy") is not None and not 0 <= v["vacancy"] < 0.5:
             bad.append(f"{k}: vacancy {v['vacancy']}")

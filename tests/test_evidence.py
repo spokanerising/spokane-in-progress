@@ -152,4 +152,18 @@ check(sorted(seen) == list(range(1, 101)), f"items 1 to 100, once each ({len(see
 check(all(r.get("checks") and all(c.startswith("check.") for c in r["checks"]) for r in reg["rows"] if r["state"] == "validated"), "a validated row names the holdout test behind it")
 check(all(any(I.get(e, {}).get("status") == "observed" for e in r["evidence"]) for r in reg["rows"] if r["state"] == "calibrated"), "a calibrated row names observed evidence")
 
+# Building cost a sq. ft. by type (Dec 16, 2026: real costs, no cut): each source moved to today, the median across them.
+CE = {"escalation": {"rate": 0.1}, "share": {"construction": 0.5}, "sqft": {"toBuilding": 0.8, "sources": [
+    {"id": "a", "basis": "building", "tier": "Spokane", "observed": "2026-12", "label": "A", "types": {"walk": 100, "town": 200}},
+    {"id": "b", "basis": "building", "tier": "U.S.", "observed": "2025-12", "label": "B", "types": {"walk": 200, "town": 220}},
+    {"id": "c", "basis": "allin", "tier": "Spokane", "observed": "2026-12", "label": "C", "values": [500, 700], "types": ["walk"]},
+    {"id": "d", "basis": "project", "tier": "U.S.", "observed": "2026-12", "label": "D", "values": [100], "types": ["high"]}]}}
+cs = ev.cost_sqft(CE, date(2026, 12, 16))
+w = cs["cost.sqft.walk"]
+check(w["status"] == "observed" and w["n"] == 3 and w["value"] == 220 and [r["value"] for r in w["sources"]] == [100, 220, 300], f"walk-ups: today's dollars, all-in cut to the building, median ({w})")
+check(cs["cost.sqft.town"]["value"] == 221 and cs["cost.sqft.high"]["status"] == "proxy" and cs["cost.sqft.high"]["value"] == 80, "one source, or none from Spokane: a proxy; project cost cut to the building")
+check(cs["cost.sqft.pod"]["status"] == "unsupported" and "value" not in cs["cost.sqft.pod"], "no source: unsupported, and the type keeps its own figure")
+real = ev.cost_sqft(json.load(open("proforma/cost-evidence.json")), date(2026, 12, 16))
+check(all(v["status"] == "observed" and 150 <= v["value"] <= 500 for v in real.values()), f"every type has a cost a sq. ft. from 2+ sources, one of them Spokane's: {[(k, v.get('value')) for k, v in real.items()]}")
+
 print(f"test_evidence: {ok} checks passed")

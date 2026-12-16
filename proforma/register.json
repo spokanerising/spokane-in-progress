@@ -176,18 +176,23 @@
   {
    "items": "E41-45",
    "topic": "Construction by part",
-   "state": "implemented",
-   "basis": "scenario",
+   "state": "calibrated",
+   "basis": "mixed",
    "evidence": [
     "assume.build",
-    "tune.cost.small",
-    "tune.cost.large"
+    "cost.sqft.tri",
+    "cost.sqft.four",
+    "cost.sqft.town",
+    "cost.sqft.walk",
+    "cost.sqft.pod",
+    "cost.sqft.mid",
+    "cost.sqft.high"
    ],
    "prs": [
     349,
     367
    ],
-   "gap": "Placeholders, scaled as a whole by the tuning factor (tune.cost.*, a proxy fitted so the median project that went ahead breaks even); not calibrated until checked against Spokane bids or operating statements."
+   "gap": "The whole scaled to each type's cost a sq. ft., the median of public sources (cost.sqft.*: contractors' 2026 Spokane ranges, the national permit valuation table, Spokane affordable projects, Spokane walk-ups in the news, downtown prototypes; no tuning since Dec 16, 2026). The parts themselves are placeholders until checked against Spokane bids."
   },
   {
    "items": "E46-50",
@@ -256,15 +261,13 @@
    "state": "implemented",
    "basis": "scenario",
    "evidence": [
-    "assume.operations",
-    "tune.cost.small",
-    "tune.cost.large"
+    "assume.operations"
    ],
    "prs": [
     348,
     367
    ],
-   "gap": "Placeholders, scaled as a whole by the tuning factor (tune.cost.*, a proxy fitted so the median project that went ahead breaks even); not calibrated until checked against Spokane bids or operating statements."
+   "gap": "Placeholders (the cost tune no longer scales them, since Dec 16, 2026); not calibrated until checked against Spokane operating statements."
   },
   {
    "items": "G71-75",
