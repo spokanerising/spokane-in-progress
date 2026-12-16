@@ -1,5 +1,5 @@
 {
- "built": "2026-12-15",
+ "built": "2026-12-16",
  "held": [],
  "mostCovered": [
   {
@@ -3538,18 +3538,6 @@
    "source": "city",
    "stage": "Complete",
    "text": "Building permit filed for 2311 E Hartson Duplex, two homes in East Central."
-  },
-  {
-   "date": "2025-12-15",
-   "homes": 5,
-   "id": "plat:plat-greeley-27th-avenue:2025-12-15",
-   "kind": "plat",
-   "name": "Greeley 27th Avenue",
-   "neighborhood": "Rockwood",
-   "project": "plat-greeley-27th-avenue",
-   "source": "city",
-   "stage": "Under Construction",
-   "text": "Final plat recorded for Greeley 27th Avenue, five homes in Rockwood."
   }
  ],
  "projects": {
@@ -4288,12 +4276,6 @@
    "neighborhood": "Lincoln Heights",
    "stage": "Complete"
   },
-  "plat-greeley-27th-avenue": {
-   "homes": 5,
-   "name": "Greeley 27th Avenue",
-   "neighborhood": "Rockwood",
-   "stage": "Under Construction"
-  },
   "plat-kahrimanovic": {
    "homes": 1,
    "name": "4216 E 23rd Ave",
@@ -4377,11 +4359,11 @@
  "tally": {
   "covered": 4,
   "days": 28,
-  "filed": 12,
+  "filed": 0,
   "finished": 62,
-  "from": "2026-11-18",
-  "permitted": 25,
-  "proposals": 3,
+  "from": "2026-11-19",
+  "permitted": 16,
+  "proposals": 2,
   "stories": 3
  },
  "week": {
@@ -4436,10 +4418,10 @@
    }
   ],
   "finished": 12,
-  "from": "2026-12-09",
+  "from": "2026-12-10",
   "permitted": 16,
   "proposals": 0,
   "sentence": "November’s 52 homes filed is below the monthly average of 94 since January.",
-  "to": "2026-12-15"
+  "to": "2026-12-16"
  }
 }

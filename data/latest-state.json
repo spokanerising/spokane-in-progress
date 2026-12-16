@@ -1477,8 +1477,8 @@
     "B2405751BLDC": "Final Inspection Done",
     "B2405752BLDC": "Final Inspection Done",
     "B2405772BLDC": "Issued",
-    "B2405774BLDC": "Issued",
-    "B2405775BLDC": "Issued",
+    "B2405774BLDC": "Final Inspection Done",
+    "B2405775BLDC": "Final Inspection Done",
     "B2406546BLDC": "CO Final",
     "B2406547BLDC": "CO Final",
     "B2406548BLDC": "Issued",
@@ -1987,7 +1987,7 @@
   "city-b2504434elec": {
    "docs": [],
    "permits": {
-    "B2605288BLDR": "Final Inspection Done"
+    "B2605288BLDR": "CO Final"
    },
    "stalledFrom": "",
    "status": "Complete",

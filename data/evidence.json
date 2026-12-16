@@ -88,11 +88,11 @@
   },
   "check.proforma": {
    "checks": {
-    "financing": 0.41,
+    "financing": 0.4,
     "fit": 0.534,
-    "market": 0.506,
-    "resilience": 0.435,
-    "return": 0.425
+    "market": 0.534,
+    "resilience": 0.445,
+    "return": 0.434
    },
    "fits": "whether the pro forma tells projects that happen from ones that stall, as proposed",
    "geo": "City of Spokane",
@@ -102,7 +102,7 @@
    "resized": 12,
    "source": "Spokane in Progress projects, scored by proforma/backtest.js",
    "stalled": {
-    "medianMargin": -0.411,
+    "medianMargin": -0.461,
     "n": 44,
     "verdicts": {
      "below": 43,
@@ -115,9 +115,9 @@
    },
    "status": "observed",
    "unit": "chance a project that went ahead outscores one that stalled",
-   "value": 0.398,
+   "value": 0.396,
    "went": {
-    "medianMargin": -0.503,
+    "medianMargin": -0.501,
     "n": 22,
     "verdicts": {
      "below": 21,
@@ -810,7 +810,7 @@
   },
   "tune.cost.large": {
    "after": 0.0,
-   "before": -0.428,
+   "before": -0.476,
    "fits": "Spokane's building, design and operating costs, which no public survey measures",
    "geo": "City of Spokane",
    "n": 10,
@@ -819,7 +819,7 @@
    "source": "Spokane in Progress projects that went ahead, scored by proforma/backtest.js",
    "status": "proxy",
    "unit": "times the building, design and operating costs",
-   "value": 0.681,
+   "value": 0.642,
    "what": "Cost factor tuned to projects that went ahead, buildings of five or more homes"
   },
   "tune.cost.sell": {
