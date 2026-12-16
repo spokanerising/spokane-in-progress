@@ -550,8 +550,31 @@ def polys(geom):
     return [[[to_m(*p[:2]) for p in r] for r in part] for part in parts]
 
 
-def compute(parcels, zones, buildings=(), bonus_areas=(), data=None, site=None):
+def overlay_rules(rules, names, lot, data):
+    """Base rules with the overlays a lot sits in applied (issue 298): the North
+    River Overlay's coverage cap on big sites. Returns (rules, CC3-style
+    alternative rules or None, effect)."""
+    ov = data.get("overlays", {})
+    nr = ov.get("N River")
+    if "N River" in names and nr and nr.get("effect") == "coverage":
+        b = bbox(lot["ring"])
+        if area(lot["ring"]) * SQFT > nr["minSiteSqFt"] or (b[2] - b[0]) / FT > nr["minEastWestFt"]:
+            rules = dict(rules, flags=list(rules.get("flags", [])))
+            rules["coverage"] = min(rules.get("coverage", 1), nr["coverage"])
+            if rules.get("coverageBonus"):
+                rules["coverageBonus"] = min(rules["coverageBonus"], nr["coverage"])
+            rules["flags"].append(f"North River Overlay: buildings may cover at most {round(nr['coverage'] * 100)}% of the site "
+                                  f"and span at most {round(nr['eastWestShare'] * 100)}% of its east-west width ({nr['cite']})")
+    alt = None
+    cc = ov.get("CC3")
+    if "CC3" in names and cc and cc.get("effect") in ("choice", "stricter") and rules.get("family") != "Centers & Corridors":
+        alt = zoning_rules.resolve(cc["standards"], lot.get("center"), data)
+    return rules, alt, cc and cc.get("effect")
+
+
+def compute(parcels, zones, buildings=(), bonus_areas=(), data=None, site=None, overlays=()):
     """parcels: [{"id", "addr", "ring": metres}], zones: [{"label", "center", "rings"}],
+    overlays: [{"name", "rings"}] (the city's overlay layer; see data/zoning-rules.json),
     buildings: [ring metres] or [{"ring": metres, "h": height in metres or None}] (lidar_heights.py),
     bonus_areas: [[outer, holes...]]. Returns one record per parcel."""
     data = data or zoning_rules.load()
@@ -581,6 +604,9 @@ def compute(parcels, zones, buildings=(), bonus_areas=(), data=None, site=None):
     agrid = Grid(800)
     for a in bonus_areas:
         agrid.add(bbox(a[0]), a)
+    ogrid = Grid(800)
+    for o in overlays:
+        ogrid.add(bbox(o["rings"][0]), o)
     out = []
     for lot in lots:
         rec = {"id": lot["id"], "addr": lot["addr"], "label": lot["label"], "landValue": lot.get("land"), "sd": lot.get("sd")}
@@ -600,7 +626,22 @@ def compute(parcels, zones, buildings=(), bonus_areas=(), data=None, site=None):
             rec["skip"] = "over 2 acres: a school, park or campus, where density limits apply"
         else:
             bonus = any(in_polygon(lot["c"], a) for a in agrid.near((lot["c"][0], lot["c"][1]) * 2))
+            names = {o["name"] for o in ogrid.near((lot["c"][0], lot["c"][1]) * 2) if in_polygon(lot["c"], o["rings"])}
+            rules, alt, effect = overlay_rules(rules, names, lot, data)
             env = envelope(lot, pgrid, rules, data, bonus)
+            if alt:   # the CC3 overlay: the base zone or the CC standards
+                other = envelope(lot, pgrid, alt, data, bonus)
+                pick_alt = other and env and (other["floorAreaSqFt"] > env["floorAreaSqFt"]) == (effect == "choice")
+                if pick_alt:
+                    env = other
+                    rec.update(limitFt=alt.get("heightFt"))
+                if env:
+                    how = (f"development may use the base zone or {alt['code']} standards" if effect == "choice"
+                           else f"the stricter of the base zone and {alt['code']} standards applies")
+                    env["flags"].append(f"Center and Corridor overlay (CC3): {how} ({data['overlays']['CC3']['cite']}); "
+                                        f"shown with {alt['code'] + ' standards' if pick_alt else 'the base zone'}")
+            if names:
+                rec["overlays"] = sorted(names)
             if env is None:
                 rec["skip"] = "odd lot shape"
             else:
@@ -810,12 +851,22 @@ def run(box=(-117.53, 47.58, -117.30, 47.76), step=0.02):
         pr = f.get("properties") or {}
         for part in polys(f.get("geometry")):
             zones.append({"label": (pr.get("ZoneLabel") or "").strip(), "center": (pr.get("Center") or "").strip(), "rings": part})
+    known = {k.lower(): k for k in zoning_rules.load()["overlays"] if not k.startswith("_")}
+    overlays, unknown = [], set()
+    for f in _fetch_layer(SOURCES["overlays"], box, "*"):
+        vals = [str(v).strip() for v in (f.get("properties") or {}).values() if isinstance(v, str)]
+        name = next((known[v.lower()] for v in vals if v.lower() in known), None)
+        if name is None:
+            unknown.add(" / ".join(vals)[:80])
+            continue
+        overlays += [{"name": name, "rings": part} for part in polys(f.get("geometry"))]
+    print(f"capacity: {len(overlays)} overlay areas" + (f"; not in the rules file: {sorted(unknown)}" if unknown else ""), flush=True)
     bonus = [part for key in ("bonusTransit", "bonusCenters")
              for f in _fetch_layer(SOURCES[key], box, "OBJECTID") for part in polys(f.get("geometry"))]
     heights = load_heights()
     buildings = [{"ring": r, "h": heights.get(building_key(r))} for r in fetch_buildings(box, step)]
     site = lot_site.index(_fetch_layer, box, to_m, polys)
-    recs = compute(parcels, zones, buildings, bonus, site=site)
+    recs = compute(parcels, zones, buildings, bonus, site=site, overlays=overlays)
     modeled = [(r, ring, centroid(ring)) for r in recs if "floorAreaSqFt" in r for ring in [[to_m(*p) for p in r["ring"]]]]
     lot_site.ground(modeled, to_deg, inside)
     index = write_tiles(recs, OUT, box, buildings)

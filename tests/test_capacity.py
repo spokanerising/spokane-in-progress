@@ -233,4 +233,25 @@ sq = [[0, 0], [20, 0], [20, 30], [0, 30]]
 r1 = cap.compute([{"id": "1", "ring": sq, "land": 52000}], [{"label": "R1", "center": "", "rings": [[[-5, -5], [40, -5], [40, 40], [-5, 40]]]}], data=zr.load())[0]
 check(r1.get("landValue") == 52000 and "landValue" in cap.KEEP, "compute keeps the land value for the tiles")
 
+# Overlays (issue 298): the CC3 overlay offers the CC standards; the North River Overlay caps coverage on big sites.
+lot = rect(0, 0, 60, 120)
+zone = [zone_box("R1", rect(-50, -50, 300, 300))]
+base = run([("a", lot)], zone)["a"]
+def with_overlay(name, ring, data=D):
+    parcels = [{"id": "a", "addr": "a", "ring": ring}]
+    return cap.compute(parcels, zone, (), (), data, overlays=[{"name": name, "rings": [rect(-50, -50, 300, 300)]}])[0]
+cc3 = with_overlay("CC3", lot)
+check(cc3["floorAreaSqFt"] > base["floorAreaSqFt"] and cc3["limitFt"] == 55 and any("CC3" in f for f in cc3["flags"]),
+      f"CC3 on an R1 lot: the owner may use CC2 standards, so the bigger envelope ({base['floorAreaSqFt']} -> {cc3['floorAreaSqFt']})")
+strict = json.loads(json.dumps(D))
+strict["overlays"]["CC3"]["effect"] = "stricter"
+cc3s = with_overlay("CC3", lot, strict)
+check(cc3s["floorAreaSqFt"] == base["floorAreaSqFt"] and "the stricter" in " ".join(cc3s["flags"]), "CC3 set to stricter: the smaller envelope")
+check(with_overlay("N River", lot)["floorAreaSqFt"] == base["floorAreaSqFt"], "North River Overlay: a small site is unchanged")
+big = rect(0, 0, 160, 140)
+zone = [zone_box("RMF", rect(-50, -50, 400, 400))]
+nr = with_overlay("N River", big)
+check(nr["coverMax"] == 0.75 and nr["footprintSqFt"] <= 0.75 * 160 * 140 + 1 and any("North River" in f for f in nr["flags"]),
+      f"North River Overlay: 75% coverage on a site over 150 ft wide ({nr['coverMax']}, {nr['footprintSqFt']})")
+
 print(f"test_capacity: {ok} checks passed")

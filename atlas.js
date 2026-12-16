@@ -386,10 +386,13 @@
     const q = new URLSearchParams(location.search);
     const ll = (q.get("ll") || "").split(",").map(Number);
     const at = ll.length === 2 && ll.every(Number.isFinite) ? ll : null;
+    const cv = (q.get("c") || "").split(",").map(Number);   // a view with no lot picked: an area page's link
+    const view = !at && cv.length === 2 && cv.every(Number.isFinite) ? cv : null;
+    const vz = Number(q.get("z"));
     const tilt = !phone();
     map = new maplibregl.Map({
       container: "map", style: BASEMAP, attributionControl: { compact: true },
-      center: at || START.center, zoom: at ? 17.5 : START.zoom, bearing: START.bearing,
+      center: at || view || START.center, zoom: at ? 17.5 : view ? (vz >= 11 && vz <= 18 ? vz : 15) : START.zoom, bearing: START.bearing,
       pitch: tilt ? PITCH : 0, maxPitch: 70,
     });
     window.atlasMap = map;

@@ -318,8 +318,23 @@ def page(*, origin, path, title, description, heading, kicker="", main="", aside
 """
 
 
-def buttons(map_href, share_title, suggest=""):
+def atlas_view(outline):
+    """'/atlas?c=lng,lat&z=zoom' framing an area's outline (issue 298), or ''."""
+    if not outline:
+        return ""
+    rings = [outline["coordinates"][0]] if outline["type"] == "Polygon" else [poly[0] for poly in outline["coordinates"]]
+    xs = [c[0] for r in rings for c in r]
+    ys = [c[1] for r in rings for c in r]
+    if not xs:
+        return ""
+    span = max(max(xs) - min(xs), (max(ys) - min(ys)) * 1.5, 1e-4)   # a degree of latitude is ~1.5 of longitude here
+    z = max(12, min(16, int(math.log2(360 / span)) - 1))
+    return f"/atlas?c={(min(xs) + max(xs)) / 2:.5f},{(min(ys) + max(ys)) / 2:.5f}&z={z}"
+
+
+def buttons(map_href, share_title, suggest="", atlas=""):
     return (f'<div class="sbtns"><a class="sbtn sbtn--ink" href="{e(map_href)}">Open on the map {ARROW}</a>'
+            + (f'<a class="sbtn" href="{e(atlas)}">What zoning allows here</a>' if atlas else "") +
             f'<button type="button" class="sbtn" data-share data-title="{e(share_title)}" hidden>Share</button>'
             '<button type="button" class="sbtn" data-copy hidden>Copy link</button>'
             f'<button type="button" class="sbtn" data-print hidden>Print</button>{suggest}</div>')
@@ -831,7 +846,7 @@ def area_page(ctx, *, kind, key, name, items, bucket, path, map_href, kicker, cr
         f'<p class="spage__where">{extra_line}</p>' if extra_line else "",
         wrapped_button(name, ctx["wrapped"][name], wrapped.YEAR) if kind == "n" and name in ctx.get("wrapped", {}) else "",
         numbers, stage_bar(by_stage, items), note,
-        buttons(map_href, f"{name}: housing projects"),
+        buttons(map_href, f"{name}: housing projects", atlas=atlas_view(outline) if kind in ("n", "d") else ""),
         figure,
         f'<section class="psec" aria-labelledby="h-list"><h2 class="psec__hed" id="h-list">Every project</h2>{project_table(items)}</section>',
         '<footer class="pfoot"><p class="pfoot__fix">Missing a project? <a href="mailto:spokanerising@gmail.com">Tell us</a>.</p>'
