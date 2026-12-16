@@ -112,7 +112,7 @@
     const mapped = tf && snap.D.trafficFeePerHome.areas[(tf.properties || {}).area];
     const P = { id: p.id, fam: p.fam, limitFt: p.limitFt, floors: p.floors, footprintSqFt: p.footprintSqFt, floorAreaSqFt: p.floorAreaSqFt, lotSqFt: p.lotSqFt, landValue: p.landValue,
       groundFallFt: p.groundFallFt, sidewalkGapFt: p.sidewalkGapFt, waterMainFt: p.waterMainFt, sewerMainFt: p.sewerMainFt, flood: p.flood,   // lot_site.py (issue 336, step 5b)
-      sd: p.sd != null ? String(p.sd) : null };   // school district, which sets the tax code area (capacity.py; issue 324, step 3)
+      sd: p.sd != null ? String(p.sd) : null, zone: p.zoneName || null };   // school district, which sets the tax code area (capacity.py; issue 324, step 3)
     const B = building(p), tr = featureAt(layers.tracts, mid), tp = tr ? tr.properties || {} : null;
     return { P, B, ll: mid, mode: B ? "buy" : null, mfte: mf ? (mf.properties || {}).area : null, qct: !!featureAt(layers.qct, mid), tif: mapped ? tf.properties.area : tifArea(p.fam, mid), tifMapped: !!mapped,
       zip: zp ? String((zp.properties || {}).zip) : null,
@@ -1307,15 +1307,68 @@
     out.sort((x, y) => (!!x.short - !!y.short) || (!!x.cond - !!y.cond) || y.margin - x.margin);
     return out;
   }
+  // Chance of building (issue 381, step 4). Which design a builder would put on a lot, and how likely that is, fitted
+  // to the lots where Spokane's builders built 3+ homes (performance.py --lots, proforma/lottest.js) and stored in
+  // data/proforma.json "chance". Within a lot, Spokane's builders chose by kind and size far more than by our margin
+  // (fitted on its own, the margin's weight came out below zero: the search's richest designs are bigger than what
+  // gets built), so a design's score is: how often its type and tenure are built in its zone (low: Residential 1
+  // and 2; mf: other residential zones; com: the rest), how its homes compare with what's built on lots this size,
+  // whether it misses local demand, and its margin (weight w[0], set on the held-out half). A type and tenure never
+  // built here (no row in types: high-rises, rental townhomes) isn't offered. zoneGroup, chanceX: the score's parts.
+  const zoneGroup = (P) => { const z = (P && P.zone) || ""; return /^Residential [12]$/.test(z) ? 0 : z.startsWith("Residential") ? 1 : 2; };
+  function chanceX(o, ctx, miss) {
+    const lu = Math.log(Math.max(1, o.units)), C = ctx.snap.D.chance, la = Math.log(Math.max(500, (ctx.site.P || {}).lotSqFt || C.lotSqFt) / C.lotSqFt);
+    return [o.margin, lu, lu * lu, lu * la, miss ? 1 : 0];
+  }
+  function chanceType(o, ctx, C) {
+    const row = (C.types || []).find((r) => r[0] === o.id && r[1] === o.tenure);
+    return row ? row[2 + zoneGroup(ctx.site.P)] : null;
+  }
+  function chanceScore(o, ctx, miss, C) {
+    C = C || ctx.snap.D.chance;
+    const t = chanceType(o, ctx, C);
+    return t == null ? null : t + chanceX(o, ctx, miss).reduce((s, x, i) => s + x * C.w[i], 0);
+  }
+  // The builder's bar for a design: the median margin at which builders of its type and tenure went ahead (the last
+  // row, "*", for any other). The chance over `horizon` years: a logistic of the margin above the bar, set on the
+  // built lots against random lots that allow 3+ homes (each standing for the lots it was sampled from), so that,
+  // across the city, it averages how rarely lots get 3+ homes in fact. level: [a, b] over `years` (the window).
+  function chanceBar(o, C) {
+    const bars = C.bars || [], row = bars.find((r) => r[0] === o.id && r[1] === o.tenure) || bars.find((r) => r[0] === "*");
+    return row ? row[2] : null;
+  }
+  function chance(o, ctx, C) {
+    C = C || (ctx && ctx.snap.D.chance);
+    if (!o || !C || !C.level) return null;
+    const bar = chanceBar(o, C);
+    if (bar == null) return null;
+    const p = 1 / (1 + Math.exp(-(C.level[0] + C.level[1] * (o.margin - bar)))), q = 1 - Math.pow(1 - p, (C.horizon || C.years) / C.years);
+    return { p: q, years: C.horizon || C.years, oneIn: Math.max(1, Math.round(1 / q)), bar, above: o.margin - bar, pencils: o.margin >= bar };
+  }
   // The card's answer from a search: the best we can price; a runner-up (the same kind of building, done another way);
   // something different (another type or tenure); and the best option we can't price yet, if it looks better.
   // With ctx, the pick is demand-aware (issue 381): designs that clearly miss local demand (demand().miss) are passed
   // over for the best that fits, and the best set aside comes back as `aside`. The card, the map and the backtest all
-  // open on this one answer.
-  function pick(list, ctx) {
-    const seen = new Map(), fits = (o) => { if (!ctx) return true; if (!seen.has(o)) seen.set(o, demand(o.scenario, ctx)); return !seen.get(o).miss; };
-    const ok = list.filter((o) => !o.short && !o.cond), best = ok.find(fits) || ok[0] || list[0];
+  // open on this one answer. With data/proforma.json "chance" (step 4), the pick is the design a Spokane builder
+  // would most likely build (chanceScore), with its chance of being built and its builder's bar.
+  function pick(list, ctx, C) {
+    const seen = new Map(), dm = (o) => { if (!seen.has(o)) seen.set(o, demand(o.scenario, ctx)); return seen.get(o); }, fits = (o) => !ctx || !dm(o).miss;
+    C = C || (ctx && ctx.snap.D.chance);
+    let ok = list.filter((o) => !o.short && !o.cond);
+    if (ctx && C && C.w) {   // the likeliest built first; with no design a builder here would choose, the margin's order
+      const sc = new Map(ok.map((o) => [o, chanceScore(o, ctx, dm(o).miss, C)]));
+      const by = ok.filter((o) => sc.get(o) != null).sort((x, y) => sc.get(y) - sc.get(x));
+      if (by.length) {
+        ok = by;
+        const best = ok[0], P = pickFrom(list, ok, best, fits, dm, ctx);
+        return Object.assign(P, { chance: chance(best, ctx, C), bar: chanceBar(best, C) });
+      }
+    }
+    const best = ok.find(fits) || ok[0] || list[0];
     if (!best) return null;
+    return Object.assign(pickFrom(list, ok, best, fits, dm, ctx), { chance: null, bar: null });
+  }
+  function pickFrom(list, ok, best, fits, dm, ctx) {
     const same = (o) => o.id === best.id && o.tenure === best.tenure, good = (o) => o !== best && fits(o);
     const aside = ctx ? ok.find((o) => o.margin > best.margin && !fits(o)) || null : null;
     return {
@@ -1323,7 +1376,7 @@
       runner: ok.find((o) => good(o) && same(o) && (o.size !== best.size || o.floors !== best.floors || o.where !== best.where || o.prog !== best.prog || o.spaces !== best.spaces)) || null,
       other: ok.find((o) => good(o) && !same(o)) || null,
       cond: list.find((o) => o.cond && !o.short && o.margin > best.margin) || null,
-      aside: aside && Object.assign({}, aside, { demand: seen.get(aside) }),
+      aside: aside && Object.assign({}, aside, { demand: dm(aside) }),
       tested: list.length,
     };
   }
@@ -1668,7 +1721,7 @@
     return Object.assign(base, { lo, hi, says: allin < lo * 0.85 ? "below" : allin > hi * 1.15 ? "above" : "near" });
   }
 
-  const E = { density, LAYOUTS, accessible, parkLayouts, fit, withFit, limitsOn, tenantUtil, explore, physKey, EXPLORE, costCheck, measured, MEASURED, demand, renterBeds, localMix, fitList, UKIND, unc, swings, scenario, draws, simulate, simStart, simRun, simEnd, order, rank, levyOf, assess, LEVEL, hasProg: has, mix, groups, newRatio, costTune, costGroup, tuned, COST_EV, resolveRent, buildMonths, mixRent, rentBenchmark, rentNeeded, bedSizes, capRent, beds, marginOf, retailOk, retailGross, townCondo, zipRent, snapshot, building, lotMode, propertyPrice, reet, rateOn, stress, verdict, flip, search, pick, compare, waRules, rules, quoteCeiling, parking, parkFixes, parkBreakEven, cars, parkSteps, parts, restPerSqFt, siteWork, maxSite, runCosts, constant, maxRunCosts, refiRent, nearby, priceNeeded, buyerRate, buyerCost, households, buyers, carryPark, TOWN_PARK, site, settle, bounds, pickType, why, noLimit, zFloors, PROGRAMS, progNo, cond, target, zipRatio, saleKey, defaults, assumptions, evaluate, options, maxLand, FOLLOW };
+  const E = { density, LAYOUTS, accessible, parkLayouts, fit, withFit, limitsOn, tenantUtil, explore, physKey, EXPLORE, costCheck, measured, MEASURED, demand, renterBeds, localMix, fitList, UKIND, unc, swings, scenario, draws, simulate, simStart, simRun, simEnd, order, rank, levyOf, assess, LEVEL, hasProg: has, mix, groups, newRatio, costTune, costGroup, tuned, COST_EV, resolveRent, buildMonths, mixRent, rentBenchmark, rentNeeded, bedSizes, capRent, beds, marginOf, retailOk, retailGross, townCondo, zipRent, snapshot, building, lotMode, propertyPrice, reet, rateOn, stress, verdict, flip, search, pick, chance, chanceScore, chanceX, chanceBar, zoneGroup, compare, waRules, rules, quoteCeiling, parking, parkFixes, parkBreakEven, cars, parkSteps, parts, restPerSqFt, siteWork, maxSite, runCosts, constant, maxRunCosts, refiRent, nearby, priceNeeded, buyerRate, buyerCost, households, buyers, carryPark, TOWN_PARK, site, settle, bounds, pickType, why, noLimit, zFloors, PROGRAMS, progNo, cond, target, zipRatio, saleKey, defaults, assumptions, evaluate, options, maxLand, FOLLOW };
   if (typeof module !== "undefined" && module.exports) module.exports = E;
   else root.ProFormaEngine = E;
 })(this);
