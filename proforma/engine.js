@@ -303,6 +303,16 @@
     return it && (it.status === "proxy" || it.status === "observed") && it.value >= 0.5 && it.value <= 1.2 ? { k: it.value, id: `tune.cost.${k}`, n: it.n } : { k: 1, id: null };
   }
   const tuned = (a, k) => ({ cost: a.cost * k, soft: a.soft * k, opScale: (a.opScale ?? 1) * k });
+  // The building's cost a sq. ft. the card and the pick start from (Anthony, Dec 16, 2026: real costs, no cut):
+  // evidence.py's median of the public sources in proforma/cost-evidence.json (sqft), moved to today, else the type's
+  // own figure. The tune above is no longer applied; the backtest still reports it, as how far costs would have to
+  // fall for the projects that went ahead to break even at today's rents.
+  function sqftCost(type, ctx) {
+    const t = typeOf(ctx, type), it = ctx.snap.ev && ctx.snap.ev[`cost.sqft.${type}`];
+    return it && (it.status === "observed" || it.status === "proxy") && it.value > 50 && it.value < 1500
+      ? { cost: Math.round(it.value), id: `cost.sqft.${type}`, n: it.n, lo: it.lo, hi: it.hi, sources: it.sources || [] }
+      : { cost: t ? t.cost : 0, id: null };
+  }
   // Costs that rise with density (issue 381, step 3b; data build.density): `homes` or more homes on a lot are
   // financed by a commercial lender, which the types priced as small buildings don't carry; and each floor above
   // `from` costs more in a wood building (structure, fire ratings, hoisting, stairs). Returns the factor on the
@@ -388,7 +398,7 @@
 
   function defaults(sc, ctx) {
     const D = ctx.snap.D, P = ctx.site.P, t = typeOf(ctx, sc.type), u = sc.units, d = D.defaults, r = D.rates, R = ctx.snap.rents;
-    const B = ctx.site.B, I = D.improved, mode = ctx.site.mode, kT = costTune(sc.type, ctx, sc.tenure).k;
+    const B = ctx.site.B, I = D.improved, mode = ctx.site.mode, base = sqftCost(sc.type, ctx).cost;
     const lot = B && I ? (() => {
       const keep = mode === "keep", oldRent = (ctx.snap.market && ctx.snap.market.city && ctx.snap.market.city.rent) || I.oldRent;
       return { land: propertyPrice(ctx), closeRate: mode === "own" ? 0 : I.closing,
@@ -399,7 +409,7 @@
     const o = {
       ...(lot || {}),
       ...(lot ? {} : { land: P.landValue || Math.round((P.lotSqFt || 0) * (D.landPerLotSqFt[P.fam] || 12) / 1000) * 1000 }),
-      cost: Math.round(t.cost * kT), soft: d.soft * kT, dens: density(sc, ctx), permits: permitFee(D, u * sc.size / t.eff * (sc.ov.cost || Math.round(t.cost * kT)) * density(sc, ctx)),
+      cost: base, soft: d.soft, dens: density(sc, ctx), permits: permitFee(D, u * sc.size / t.eff * (sc.ov.cost || base) * density(sc, ctx)),
       tif: Math.round(((sc.type === "town" && (D.trafficFeePerHome.townhouse || {})[ctx.site.tif]) || D.trafficFeePerHome.areas[ctx.site.tif][sc.floors >= 3 ? 1 : 0]) * u),   // townhomes have their own row (ITE 215)
       hookups: (D.hookups.find(([n]) => u <= n) || D.hookups[D.hookups.length - 1])[1],
       rentHome: Math.round(D.rentPerSqFt750 * Math.pow(750 / sc.size, 0.35) * sc.size * ((zipRatio("rent", ctx) || {}).ratio || 1) / 5) * 5,
@@ -407,10 +417,10 @@
       vac: d.vac, opex: u <= 6 ? d.opexSmall : d.opexLarge, tax: (levyOf(ctx) || {}).rate ?? d.tax, sellCost: d.sellCost,
       ...(D.operations ? ((O, U) => ({ opMgmt: O.mgmt, opWsg: U ? 12 * U.wsg[beds(sc.size)] : O.wsg, opRepairs: O.repairs, opTurnRate: O.turnRate, opTurnCost: O.turnCost, opIns: O.ins,
         opElecFixed: O.elecFixed, opElecHome: U ? 12 * U.elec[sc.floors >= 3 ? "apt" : "low"][beds(sc.size)] : O.elecHome, opStorm: O.storm || 0,
-        opAdmin: O.admin, opLand: O.land, opReserve: O.reserve, opScale: kT, wsgBy: "owner", elecBy: U ? "tenant" : "owner",
+        opAdmin: O.admin, opLand: O.land, opReserve: O.reserve, opScale: 1, wsgBy: "owner", elecBy: U ? "tenant" : "owner",
         permLtv: O.perm.ltv, permDscr: O.perm.dscr, permClose: O.perm.closing, permYears: O.perm.years }))(D.operations, D.utilities) : {}),
       ...(D.build && D.build.types[sc.type] ? ((B, P) => ({ bStart: P.start, bBldg: P.bldg, bKitchen: B.kitchen, bBath: B.bath, ...(B.systems != null ? { bSystems: B.systems } : {}), bWall: P.wall, bRoof: P.roof,
-        bRest: restPerSqFt(D, sc.type) }))(D.build, D.build.types[sc.type]) : {}),
+        bRest: restPerSqFt(D, sc.type, base) }))(D.build, D.build.types[sc.type]) : {}),
       ...(D.site ? ((S) => ({ siteSurvey: S.survey, siteSurveyHome: S.surveyHome, siteGrade: S.grade, siteService: S.service, siteExtend: S.extend,
         siteStorm: S.storm, siteSidewalk: S.sidewalk, siteExtra: 0 }))(D.site) : {}),
       ...((r) => (r ? { rentHome: r.rentHome, vac: r.vac } : {}))(hasRents(ctx) && u > 0 ? mixRent(groups(sc, ctx)) : null),
@@ -728,19 +738,21 @@
     return n.reduce((t, c, b) => t + c * D.build.baths[b], 0);
   }
   // "Everything else" a sq. ft.: what's left of the type's typical design once its named parts are priced,
-  // so that design adds up to the type's cost a sq. ft. Never below zero.
-  function restPerSqFt(D, type) {
+  // so that design adds up to the type's cost a sq. ft. (`cost`: the public sources' figure, else the type's own).
+  // Never below zero.
+  function restPerSqFt(D, type, cost) {
     const B = D.build, P = B.types[type], t = D.types.find((x) => x.id === type), [u, size, floors] = P.ref;
     const g = shape(D, type, u, size, floors, t.eff);
     const named = P.start + P.bldg * g.bldgs + (B.kitchen + (B.systems || 0)) * u + B.bath * bathsOf(D, { units: u, size }) + P.wall * g.wall + P.roof * g.foot;
-    return Math.max(0, Math.round((t.cost * g.gfa - named) / g.gfa * 100) / 100);
+    return Math.max(0, Math.round(((cost || t.cost) * g.gfa - named) / g.gfa * 100) / 100);
   }
   // The parts for this design, or null without the data (old files) or the reader's numbers. The type's cost a sq. ft.
-  // (a.cost) scales every part, so "costs rise 10%" still means 10%. Returns lines [id, quantity, unit cost, cost].
+  // (a.cost) against the figure the parts were set to (sqftCost) scales every part, so "costs rise 10%" still means 10%
+  // and a reader's own kitchen price stays exact. Returns lines [id, quantity, unit cost, cost].
   function parts(sc, ctx, a) {
     const D = ctx.snap.D, t = typeOf(ctx, sc.type);
     if (!D.build || !D.build.types[sc.type] || a.bRest == null) return null;
-    const g = shape(D, sc.type, sc.units, sc.size, sc.floors, t.eff), k = a.cost / t.cost, baths = bathsOf(D, sc);
+    const g = shape(D, sc.type, sc.units, sc.size, sc.floors, t.eff), k = a.cost / sqftCost(sc.type, ctx).cost, baths = bathsOf(D, sc);
     const lines = [["start", 1, a.bStart], ["bldg", g.bldgs, a.bBldg], ["kitchen", sc.units, a.bKitchen], ["bath", baths, a.bBath],
       ...(a.bSystems != null ? [["systems", sc.units, a.bSystems]] : []),   // issue 381: what every home needs whatever its size
       ["wall", g.wall, a.bWall * (a.dens || 1)], ["roof", g.foot, a.bRoof * (a.dens || 1)], ["rest", g.gfa, a.bRest * (a.dens || 1)]].map(([id, q, c]) => [id, q, c * k, q * c * k]);
@@ -1232,7 +1244,7 @@
     out.resilience = { s: s.bad.profit >= 0 ? "pass" : s.bad.margin >= -near ? "condition" : "fail", bad: s.bad.margin,
       why: s.bad.profit >= 0 ? "still makes money if things go badly" : s.bad.margin >= -near ? "about breaks even if things go badly" : "loses money if things go badly" };
     const ev = sc.tenure === "rent" ? b.evidenceKind : b.evidence != null ? "sales" : null;
-    return Object.assign(out, { evidence: ev, tuned: costTune(sc.type, ctx, sc.tenure).id });
+    return Object.assign(out, { evidence: ev });
   }
   // Scores a candidate once (by its whole scenario) into `out`, after the program and lock checks. Shared by the quick
   // search and Explore more designs, so a design scores the same in both.
@@ -1685,7 +1697,7 @@
     return Object.assign(base, { lo, hi, says: allin < lo * 0.85 ? "below" : allin > hi * 1.15 ? "above" : "near" });
   }
 
-  const E = { density, LAYOUTS, accessible, parkLayouts, fit, withFit, limitsOn, tenantUtil, explore, physKey, EXPLORE, costCheck, measured, MEASURED, demand, renterBeds, localMix, fitList, UKIND, unc, swings, scenario, draws, simulate, simStart, simRun, simEnd, order, rank, levyOf, assess, LEVEL, hasProg: has, mix, groups, newRatio, costTune, costGroup, tuned, COST_EV, resolveRent, buildMonths, mixRent, rentBenchmark, rentNeeded, bedSizes, capRent, beds, marginOf, retailOk, retailGross, townCondo, zipRent, snapshot, building, lotMode, propertyPrice, reet, rateOn, stress, verdict, flip, solveFor, search, pick, compare, waRules, rules, quoteCeiling, parking, parkFixes, parkBreakEven, cars, parkSteps, parts, restPerSqFt, siteWork, maxSite, runCosts, constant, maxRunCosts, refiRent, nearby, priceNeeded, buyerRate, buyerCost, households, buyers, carryPark, TOWN_PARK, site, settle, bounds, pickType, why, noLimit, zFloors, PROGRAMS, progNo, cond, target, zipRatio, saleKey, defaults, assumptions, evaluate, options, maxLand, FOLLOW };
+  const E = { density, LAYOUTS, accessible, parkLayouts, fit, withFit, limitsOn, tenantUtil, explore, physKey, EXPLORE, costCheck, measured, MEASURED, demand, renterBeds, localMix, fitList, UKIND, unc, swings, scenario, draws, simulate, simStart, simRun, simEnd, order, rank, levyOf, assess, LEVEL, hasProg: has, mix, groups, newRatio, costTune, costGroup, tuned, sqftCost, COST_EV, resolveRent, buildMonths, mixRent, rentBenchmark, rentNeeded, bedSizes, capRent, beds, marginOf, retailOk, retailGross, townCondo, zipRent, snapshot, building, lotMode, propertyPrice, reet, rateOn, stress, verdict, flip, solveFor, search, pick, compare, waRules, rules, quoteCeiling, parking, parkFixes, parkBreakEven, cars, parkSteps, parts, restPerSqFt, siteWork, maxSite, runCosts, constant, maxRunCosts, refiRent, nearby, priceNeeded, buyerRate, buyerCost, households, buyers, carryPark, TOWN_PARK, site, settle, bounds, pickType, why, noLimit, zFloors, PROGRAMS, progNo, cond, target, zipRatio, saleKey, defaults, assumptions, evaluate, options, maxLand, FOLLOW };
   if (typeof module !== "undefined" && module.exports) module.exports = E;
   else root.ProFormaEngine = E;
 })(this);
