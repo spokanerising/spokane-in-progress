@@ -96,6 +96,43 @@
   ],
   "tries": 1
  },
+ "https://khq.com/news/spokane-developer-s-400-000-claim-against-city-is-denied/article_45220ca2-966f-4f7b-b097-a85be8bd2568.html": {
+  "addresses": [
+   "1526 w riverside"
+  ],
+  "addressesNoDir": [],
+  "capIds": [],
+  "crime": false,
+  "date": "2026-12-15",
+  "devs": [],
+  "firstSeen": "2026-12-16",
+  "headline": "Spokane developer’s $400,000 claim against city is denied",
+  "housing": true,
+  "housingNear": [
+   "1526 w riverside"
+  ],
+  "image": "https://bloximages.newyork1.vip.townnews.com/khq.com/content/tncms/assets/v3/editorial/a/65/a65f8b03-a5ae-49d5-8f56-0fbfbdddec41/6b11faf03da8f.image.jpg?crop=1662%2C873%2C0%2C187&resize=1200%2C630&order=crop%2Cresize",
+  "lead": {
+   "addresses": [],
+   "addressesNoDir": [],
+   "names": []
+  },
+  "link": "https://www.khq.com/news/spokane-developer-s-400-000-claim-against-city-is-denied/article_45220ca2-966f-4f7b-b097-a85be8bd2568.html",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "KHQ",
+  "permits": [],
+  "read": "ok",
+  "scope": "page",
+  "spokane": true,
+  "streets": [
+   "bridge",
+   "christmas",
+   "grand",
+   "riverside"
+  ],
+  "tries": 1
+ },
  "https://khq.com/news/spokane-to-pay-out-5-million-for-wrongful-death-settlement-in-2024-police-shooting/article_9de6a506-eded-49ea-a773-cfc3486c028b.html": {
   "addresses": [],
   "addressesNoDir": [],
