@@ -1349,24 +1349,22 @@
   // something different (another type or tenure); and the best option we can't price yet, if it looks better.
   // With ctx, the pick is demand-aware (issue 381): designs that clearly miss local demand (demand().miss) are passed
   // over for the best that fits, and the best set aside comes back as `aside`. The card, the map and the backtest all
-  // open on this one answer. With data/proforma.json "chance" (step 4), the pick is the design a Spokane builder
-  // would most likely build (chanceScore), with its chance of being built and its builder's bar.
+  // open on this one answer: the design likeliest to pencil (Anthony, Dec 15: the pick is what pencils, not what gets
+  // built). With data/proforma.json "chance" (step 4) it also carries its chance of being built and its type's builder
+  // bar, and `likely`: the design a Spokane builder would most likely build (chanceScore), with its own chance.
   function pick(list, ctx, C) {
     const seen = new Map(), dm = (o) => { if (!seen.has(o)) seen.set(o, demand(o.scenario, ctx)); return seen.get(o); }, fits = (o) => !ctx || !dm(o).miss;
     C = C || (ctx && ctx.snap.D.chance);
-    let ok = list.filter((o) => !o.short && !o.cond);
-    if (ctx && C && C.w) {   // the likeliest built first; with no design a builder here would choose, the margin's order
-      const sc = new Map(ok.map((o) => [o, chanceScore(o, ctx, dm(o).miss, C)]));
-      const by = ok.filter((o) => sc.get(o) != null).sort((x, y) => sc.get(y) - sc.get(x));
-      if (by.length) {
-        ok = by;
-        const best = ok[0], P = pickFrom(list, ok, best, fits, dm, ctx);
-        return Object.assign(P, { chance: chance(best, ctx, C), bar: chanceBar(best, C) });
-      }
-    }
-    const best = ok.find(fits) || ok[0] || list[0];
+    const ok = list.filter((o) => !o.short && !o.cond), best = ok.find(fits) || ok[0] || list[0];
     if (!best) return null;
-    return Object.assign(pickFrom(list, ok, best, fits, dm, ctx), { chance: null, bar: null });
+    const P = pickFrom(list, ok, best, fits, dm, ctx);
+    let likely = null;
+    if (ctx && C && C.w) {   // what a Spokane builder would most likely build here, shown beside the pick (never instead)
+      for (const o of ok) { const s = chanceScore(o, ctx, dm(o).miss, C); if (s != null && (!likely || s > likely.s)) likely = { o, s }; }
+      likely = likely && Object.assign({}, likely.o, { chance: chance(likely.o, ctx, C) });
+    }
+    const ch = ctx && C && C.level ? chance(best, ctx, C) : null;
+    return Object.assign(P, { chance: ch, bar: ch ? ch.bar : null, likely });
   }
   function pickFrom(list, ok, best, fits, dm, ctx) {
     const same = (o) => o.id === best.id && o.tenure === best.tenure, good = (o) => o !== best && fits(o);

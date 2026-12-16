@@ -189,9 +189,8 @@ with sync_playwright() as pw:
             pg.wait_for_selector(".pf__tier--mine")
             pg.click(".pf__tabs [data-tab=f]")
             top = pg.evaluate("ProForma._state().found().best")
-            # Walk-ups reach 250 homes, so the pick spreads the land over more of them: a smaller drop than before. Since
-            # the pick is the likeliest built (issue 381, step 4), it may move to another size of building: a smaller drop still.
-            check(top["margin"] < before - 0.02, f"Perry: a $3 million land price lowers the pick ({before:.3f} to {top['margin']:.3f})")
+            # Walk-ups reach 250 homes, so the pick spreads the land over more of them: a smaller drop than before.
+            check(top["margin"] < before - 0.03, f"Perry: a $3 million land price lowers the pick ({before:.3f} to {top['margin']:.3f})")
             rec = pg.inner_text(".pf__ans")
             check(f"{top['margin'] * 100:.1f}%" in rec, f"Perry: the pick says {top['margin']:.3f}: {rec[:300]}")
             o, shown = pg.evaluate(PICK, "best")
@@ -316,9 +315,7 @@ with sync_playwright() as pw:
         want = -(-units * 3 // 4)
         check(k["want"] == want and f"{units} homes × 0.75 = {want} spaces" in pg.inner_text(".pk"), f"{width}px: {units} × 0.75 = {want}: {k}")
         check(pg.locator(".pk__plan").count() == 1 and pg.locator(".pk__side").count() == 1 and pg.locator(".pk__plan .pk-stall").count() == k["have"], f"{width}px: the plan draws every space, beside a side view")
-        # Issue 329: four layouts compared, each as the engine scores it; Show it switches to one. From surface parking,
-        # since the likeliest pick (issue 381, step 4) may already park on a podium.
-        pg.click(".pk .pf__chip[data-pwhere=surface]")
+        # Issue 329: four layouts compared, each as the engine scores it; Show it switches to one.
         rows = pg.locator(".pk__lay tbody tr")
         check(rows.count() == 4 and "four ways to park" in pg.inner_text(".pk").lower(), f"{width}px: four parking layouts compared")
         pg.click(".pk__lay [data-playout='2']")
@@ -488,7 +485,6 @@ with sync_playwright() as pw:
         pg.click(".pf__tabs [data-tab=p]")
         pg.click(".pf__chip[data-type=walk]")
         pg.click(".pf__seg2 [data-ten=rent]")
-        pg.click(".pk .pf__chip[data-pwhere=surface]")   # the likeliest pick may park on a podium (issue 381, step 4)
         pg.click(".pk .pf__chip[data-pper='0.5']")
         pg.wait_for_selector(".pk__cars")
         cars = pg.evaluate("(() => { const s = ProForma._state(); return ProFormaEngine.cars(s.st, { snap: s.snap, site: s.lot }); })()")
