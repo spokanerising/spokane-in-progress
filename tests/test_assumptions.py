@@ -84,7 +84,7 @@ for r in rows:
             check(r["tier"] == "Spokane" and r["status"] == "observed", f"{r['path']}: sourced in Spokane, or a scenario")
 
 # The ratchet: numbers a reader can't change yet. Lower MOST_GAPS as Advanced mode (issue 363) adds fields.
-MOST_GAPS = 93   # Dec 15: +10 for the demand fit and parking miss (issue 381), +9 for parking layouts (issue 329); backend only until Advanced mode (#363)
+MOST_GAPS = 95   # Dec 16: +2 for costs that rise with density (issue 381, 3b). Dec 15: +10 for the demand fit and parking miss (issue 381), +9 for parking layouts (issue 329); backend only until Advanced mode (#363)
 gaps = [r["path"] for r in rows if "gap" in r]
 check(len(gaps) <= MOST_GAPS, f"{len(gaps)} numbers a reader can't change, up from {MOST_GAPS}: give the new ones a field")
 
