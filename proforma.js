@@ -50,7 +50,16 @@
   const noLimit = () => E.noLimit(lot.P);
   const bounds = () => E.bounds(st, ctx());
   const settle = () => { Object.assign(st, E.settle(st, ctx())); };
-  const pickType = (id) => { delete st.mix; Object.assign(st, E.pickType(st, id, ctx())); };
+  const pickType = (id) => {   // a locked choice or number stays put (issue 396, PR 5)
+    const keep = lockOv(), sf = MLK.has("cost") ? costSf(model()) : null, hold = {};
+    ["tenure", "prog", "units", "size", "floors"].forEach((k) => { if (locks[k] != null) hold[k] = st[k]; });
+    delete st.mix; Object.assign(st, E.pickType(st, id, ctx()));
+    ["tenure", "units", "size", "floors"].forEach((k) => { if (hold[k] != null) st[k] = hold[k]; });
+    Object.assign(st.ov, keep);
+    Object.assign(st, E.settle(st, ctx()));
+    if (hold.prog && !E.progNo(PROGRAMS.find((g) => g.id === hold.prog), st, ctx())) st.prog = hold.prog;
+    if (sf != null) setCostSf(sf, model());
+  };
   const applyOpt = (o) => { delete st.mix; Object.assign(st, E.settle(o.scenario, ctx())); };   // exactly the scenario it was ranked on
   const defaults = () => E.defaults(st, ctx());
   const A = () => E.assumptions(st, ctx());
@@ -284,12 +293,30 @@
 
   // ---- step E: Find what pencils ------------------------------------------------------------------
   let FOUND = null, FOUNDKEY = "", FOUNDLIST = [];
-  const locks = { units: null, park: null, tenure: null };   // park: null until the reader sets parking, then locked by default
+  const locks = { units: null, park: null, tenure: null, type: null, prog: null, size: null, floors: null };   // park: null until the reader sets parking, then locked by default
+  // Issue 396, PR 5: locks. A locked design choice holds in Find what pencils; a locked number (MLK) also stays put in
+  // Make it pencil and when the building type changes. The reader can still type over either; the lock follows.
+  const DLK = ["type", "tenure", "prog", "units", "size", "floors"], MLK = new Set();   // MLK: cost, land, soft, price, rate
+  const lkOvKey = (k) => (k === "price" ? (st.tenure === "rent" ? "rentHome" : "saleHome") : k);
+  const isLocked = (k) => (DLK.includes(k) ? locks[k] != null : k === "park" ? !!parkOn() : MLK.has(k));
+  function lockOv() { if (!MLK.size) return {}; const a = A(), o = {}; MLK.forEach((k) => { const key = lkOvKey(k); o[key] = a[key]; }); return o; }   // in the engine's units
+  const searchSc = () => Object.assign({}, st, { ov: Object.assign({}, st.ov, lockOv()) });
+  const searchLocks = (park) => ({ units: locks.units, park, tenure: locks.tenure, type: locks.type, prog: locks.prog, size: locks.size, floors: locks.floors,
+    keep: [...MLK].map(lkOvKey).filter((k) => E.FOLLOW.includes(k)) });
+  const syncLocks = () => DLK.forEach((k) => { if (locks[k] != null) locks[k] = st[k]; });   // a locked choice the reader changes stays locked
+  function toggleLock(k) {
+    if (DLK.includes(k)) locks[k] = locks[k] != null ? null : st[k];
+    else if (k === "park") locks.park = !parkOn();
+    else if (MLK.has(k)) MLK.delete(k); else MLK.add(k);
+  }
+  const LOCK_SVG = `<svg class="pf__lki" viewBox="0 0 12 14" aria-hidden="true"><rect x="1" y="6" width="10" height="7.5" rx="1.2"/><path d="M3.2 6V4.2a2.8 2.8 0 0 1 5.6 0V6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>`;
+  const lockBtn = (k, name, word) => { const on = isLocked(k);
+    return `<button type="button" class="pf__lock${on ? " is-on" : ""}" data-lk="${k}" aria-pressed="${on}" aria-label="${on ? "Unlock" : "Lock"} ${esc(name)}" title="${on ? "Locked: Make it pencil, Find what pencils and a new building type leave it alone" : "Lock, so Make it pencil, Find what pencils and a new building type leave it alone"}">${LOCK_SVG}${on ? (word ? `${cap(word)} locked` : "Locked") : ""}</button>`; };
   const parkOn = () => (locks.park == null ? E.parking(st, ctx()).set : locks.park);
-  const foundKey = () => JSON.stringify([lot && lot.P.id, lot && lot.mode, lot && lot.B && lot.B.total, st.ov, st.park, locks, parkOn()]);
+  const foundKey = () => JSON.stringify([lot && lot.P.id, lot && lot.mode, lot && lot.B && lot.B.total, st.ov, st.park, locks, parkOn(), [...MLK], MLK.size ? [st.type, st.tenure, lockOv()] : 0]);
   function found() {
     const parkLocked = parkOn(), key = foundKey();
-    if (key !== FOUNDKEY) { FOUNDLIST = E.search(st, ctx(), { units: locks.units, park: parkLocked, tenure: locks.tenure }); FOUND = E.pick(FOUNDLIST, ctx()); FOUNDKEY = key; }
+    if (key !== FOUNDKEY) { FOUNDLIST = E.search(searchSc(), ctx(), searchLocks(parkLocked)); FOUND = E.pick(FOUNDLIST, ctx()); FOUNDKEY = key; }
     return { r: FOUND, parkLocked };
   }
   function findHtml() {
@@ -301,7 +328,8 @@
     const q = `<p class="pf__q">Searching with <button type="button" class="pf__qb" data-lock="units">${locks.units ? `exactly ${locks.units} homes` : "any number of homes"}</button>${lk(locks.units)},
       ${k.set ? `<button type="button" class="pf__qb" data-lock="park">${st.type === "town" ? "your parking" : st.park.count != null ? `${st.park.count} parking spaces` : `${perTxt(st.park.per)} parking spaces a home`}</button>${lk(parkLocked)}` : `<button type="button" class="pf__qb" data-tab-go="p">no parking set</button>`},
       <button type="button" class="pf__qb" data-lock="tenure">${locks.tenure === "rent" ? "renting only" : locks.tenure === "sell" ? "selling only" : "rent or sell"}</button>${lk(locks.tenure)},
-      a ${pct(goal)} target and ${usd(a.land)} for ${landWord()} (<button type="button" class="pf__qb" data-tab-go="a">change</button>). Best of ${r.tested} designs tested.</p>`;
+      a ${pct(goal)} target and ${usd(a.land)} for ${landWord()} (<button type="button" class="pf__qb" data-tab-go="a">change</button>). Best of ${r.tested} designs tested.</p>
+      ${heldHtml()}`;
     const alt = (lbl, o, note, i) => {
       const d = describe(o);
       return `<div class="pf__alt"><p class="pf__lbl">${lbl}</p><div><p class="pf__altn">${esc(d.head)}</p><p class="pf__altd">${esc(d.rest)}. ${note}</p></div>
@@ -333,15 +361,15 @@
   function exRun() {
     const { parkLocked } = found(), c = ctx(), key = FOUNDKEY, id = ++EXJOB;
     if (WK) { WK.terminate(); WK = null; }
-    const L = { units: locks.units, park: parkLocked, tenure: locks.tenure };
+    const L = searchLocks(parkLocked), sc0 = searchSc();
     const finish = (res, err) => { if (id !== EXJOB) return; EX = { key, busy: false, res, err }; if (WK) { WK.terminate(); WK = null; } draw(); };
-    const here = () => setTimeout(() => { try { const X = E.explore(st, c, L, { quick: FOUNDLIST }); finish({ best: X.best, quickBest: X.quickBest, frontier: X.frontier, counts: X.counts, goal: X.goal }); } catch (e) { finish(null, String(e.message || e)); } }, 0);
+    const here = () => setTimeout(() => { try { const X = E.explore(sc0, c, L, { quick: FOUNDLIST }); finish({ best: X.best, quickBest: X.quickBest, frontier: X.frontier, counts: X.counts, goal: X.goal }); } catch (e) { finish(null, String(e.message || e)); } }, 0);
     EX = { key, busy: true, f: 0 };
     try {
       WK = new Worker("/proforma/explore.js");
       WK.onmessage = (e) => { const d = e.data; if (d.id !== id) return; if (d.progress != null) { EX.f = d.progress; paintEx(); } else finish(d.done, d.error); };
       WK.onerror = (e) => { e.preventDefault(); if (WK) WK.terminate(); WK = null; if (id === EXJOB) here(); };
-      WK.postMessage({ id, sc: JSON.parse(JSON.stringify(st)), snap: c.snap, site: c.site, locks: L, quick: FOUNDLIST });
+      WK.postMessage({ id, sc: JSON.parse(JSON.stringify(sc0)), snap: c.snap, site: c.site, locks: L, quick: FOUNDLIST });
     } catch (e) { WK = null; here(); }
   }
   function paintEx() { const el = card && card.querySelector("[data-ex] [data-exf]"); if (el && EX) el.textContent = `${Math.round(EX.f * 100)}%`; }
@@ -610,11 +638,14 @@
     const key = ovKey || (k.startsWith("ov.") ? k.slice(3) : k), mine = (k.startsWith("ov.") || ovKey) && key in st.ov, pc = isPct(key), locked = max != null && min >= max;
     const id = `pf-n-${k.replace("ov.", "")}`, shown = figure(value, pc, step);
     const pre = unit === "" && (k === "ov.land" || /^ov\.(rentHome|saleHome|parkSale)$/.test(k) || k === "costSf") ? "$" : "";
-    return `<div class="pf__nr${mine ? " is-mine" : ""}${locked ? " is-locked" : ""}" data-row="${key}">
+    const lk = ROWLOCK[key], pk = lk && PENS[lk] && !MLK.has(lk) && !locked ? lk : null, below = pk && model().margin < target();
+    const tools = `${mine ? `<button type="button" class="pf__link pf__undo" data-reset="${key}">Undo</button>` : ""}${below ? `<button type="button" class="pf__link pf__penb" data-pen="${pk}" aria-expanded="${PEN === pk}">Make it pencil</button>` : ""}${lk && !locked ? lockBtn(lk, label) : ""}`;
+    return `<div class="pf__nr${mine ? " is-mine" : ""}${locked ? " is-locked" : ""}${lk && isLocked(lk) ? " is-held" : ""}" data-row="${key}">
       <label class="pf__nrl" for="${id}">${label}${note ? `<em>${note}</em>` : ""}</label>
       <span class="pf__nrv">${pre ? `<span class="pf__u">${pre}</span>` : ""}<input class="pf__nri" id="${id}" type="text" inputmode="decimal" size="${Math.max(2, shown.length)}" data-k="${k}"${pc ? " data-pct" : ""} value="${shown}"${min != null && !pc ? ` min="${min}"` : ""}${max != null && !pc ? ` max="${max}"` : ""} step="${pc ? step * 100 : step}"${locked ? " disabled" : ""}>${unit && unit !== "$" ? `<span class="pf__u">${unit === "%" ? "%" : unit}</span>` : ""}</span>
-      ${mine ? `<button type="button" class="pf__link pf__undo" data-reset="${key}">Undo</button>` : ""}${range || ""}</div>`;
+      ${tools ? `<span class="pf__nra">${tools}</span>` : ""}${range || ""}${pk && PEN === pk ? penBox(pk) : ""}</div>`;
   }
+  const ROWLOCK = { units: "units", size: "size", floors: "floors", land: "land", cost: "cost", soft: "soft", rentHome: "price", saleHome: "price", rate: "rate" };
   function slider(k, label, val, min, max, step, value, note, ovKey) {   // a number row with a slider (val: the old label's figure, unused)
     const locked = min >= max, key = ovKey || k.slice(3);
     const range = `<input type="range" class="pf__nrr" id="pf-sl-${k.replace("ov.", "")}" data-k="${k}" min="${min}" max="${locked ? min + step : max}" step="${step}" value="${value}" aria-label="${esc(label)}"${locked ? " disabled" : ""}>`;
@@ -1031,7 +1062,60 @@
     </div>`;
   }
   let CHG_OPEN = false;
-  const SEC = new Set(["b"]);   // the sections the reader has open (Simple); Building opens first
+  const SEC = new Set(["b"]);
+
+  // ---- issue 396, PR 5: Make it pencil, one number at a time ---------------------------------------
+  // What one number would need to be to meet the target, every other number held as it is. Costs round down and prices
+  // up, so the value offered always gets there. Locked numbers are never changed: they say so, with Unlock.
+  let PEN = null;   // the row whose Make it pencil box is open
+  const PENS = { price: () => (st.tenure === "rent" ? "Rent" : "Sale price"), cost: () => "Building cost", land: () => "Land", soft: () => "Design, engineering, and legal", rate: () => "Construction loan rate" };
+  const penKeys = () => Object.keys(PENS).filter((k) => !(k === "land" && lot.B));
+  function pencil(k) {
+    const key = lkOvKey(k), r = E.solveFor(st, ctx(), key), m = model(), a = m.a;
+    if (!r) return null;
+    const sfOf = (v) => costSf(m) * v / a.cost, raw = k === "cost" ? sfOf(r.v) : r.v, from = k === "cost" ? costSf(m) : r.from;
+    const up = k === "price";
+    const step = k === "cost" ? 1 : k === "land" ? 1000 : k === "soft" ? 0.001 : k === "rate" ? 0.0001 : st.tenure === "rent" ? 5 : 1000;
+    const v = r.ok ? (up ? Math.ceil(raw / step) * step : Math.floor(raw / step + 1e-9) * step) : raw;
+    const show = k === "cost" ? `$${n0(v)} a sq. ft.` : k === "soft" ? pct(v, 1) + " of building cost" : k === "rate" ? pct(v, 2) : k === "price" ? `$${n0(v)} ${st.tenure === "rent" ? "a month" : "a home"}` : `$${n0(v)}`;
+    return { k, name: PENS[k](), from, v, ok: r.ok, already: !!r.already, margin: r.margin, show, chg: from ? v / from - 1 : 0, locked: MLK.has(k) };
+  }
+  const fromShow = (p) => (p.k === "cost" ? `$${n0(p.from)} a sq. ft.` : p.k === "soft" ? pct(p.from, 1) : p.k === "rate" ? pct(p.from, 2) : `$${n0(p.from)}`);
+  const chgTxt = (c) => `${c < 0 ? "−" : "+"}${Math.round(Math.abs(c) * 100)}%`;
+  function usePencil(k) {
+    const p = pencil(k);
+    if (!p || !p.ok || p.locked) return;
+    if (k === "cost") setCostSf(p.v, model()); else st.ov[lkOvKey(k)] = p.v;
+  }
+  function penBox(k) {   // under a row: what it would take, with Use it
+    const p = pencil(k), goal = target();
+    if (!p) return "";
+    const out = p.already ? `<p class="pf__penv">It already meets the target.</p>`
+      : p.ok ? `<p class="pf__penv"><b>${esc(p.show)}</b>, ${chgTxt(p.chg)}</p><p class="pf__penq">Everything else held as it is.</p>`
+      : `<p class="pf__penv">Out of reach: even at ${esc(p.show)}, profit on cost only reaches ${minus(pct(p.margin, 1))}.</p>`;
+    return `<div class="pf__pen" role="group" aria-label="Make it pencil: ${esc(p.name.toLowerCase())}">
+      <p class="pf__penh">Make it pencil: ${esc(p.name.toLowerCase())}</p>
+      <p class="pf__penq">What it would need to be for ${pct(goal)} profit on cost.</p>${out}
+      <p class="pf__pena">${p.ok && !p.already ? `<button type="button" class="pf__btn" data-pen-use="${k}">Use it</button>` : ""}<button type="button" class="pf__link" data-pen-x>${p.ok && !p.already ? "Cancel" : "Close"}</button></p></div>`;
+  }
+  function pensHtml(m) {   // the answer's top three
+    if (m.margin >= m.a.margin) return "";
+    const all = penKeys().map(pencil).filter((p) => p && !p.already);
+    all.sort((x, y) => (x.ok ? Math.abs(x.chg) : 9) - (y.ok ? Math.abs(y.chg) : 9));
+    const li = (p) => p.locked ? `<li class="is-held">${LOCK_SVG}<span>${esc(p.name)} is locked at ${fromShow(p)}, so it isn’t changed</span><button type="button" class="pf__link" data-lk="${p.k}">Unlock</button></li>`
+      : p.ok ? `<li><span>${esc(p.name)} <b>${esc(p.show)}</b> (${chgTxt(p.chg)})</span><button type="button" class="pf__link" data-pen-try="${p.k}">Try</button></li>`
+      : `<li class="is-out"><span>${esc(p.name)}: ${Math.abs(p.margin) < 0.0005 ? "breaks even" : minus(pct(p.margin, 1))} even ${p.k === "land" ? "if free" : `at ${esc(p.show)}`}</span></li>`;
+    return `<div class="pf__pens"><p class="pf__lbl">What would make it pencil</p><ul>${all.slice(0, 3).map(li).join("")}</ul></div>`;
+  }
+  function heldHtml() {   // Find what pencils: what the reader locked on Test my building
+    const t = locks.type && typeOf(locks.type), out = [];
+    if (t) out.push(t.name.toLowerCase());
+    if (locks.prog) out.push((PROGRAMS.find((g) => g.id === locks.prog) || { name: "" }).name.replace("Market rate", "no incentives"));
+    if (locks.size) out.push(`${n0(locks.size)} sq. ft. homes`);
+    if (locks.floors) out.push(`${locks.floors} ${locks.floors === 1 ? "floor" : "floors"}`);
+    MLK.forEach((k) => { const p = pencil(k); if (p) out.push(`${p.name.toLowerCase()} ${fromShow(p)}`); });
+    return out.length ? `<p class="pf__q pf__held">${LOCK_SVG}Also locked: ${esc(out.join(", "))}${/\.$/.test(out[out.length - 1]) ? "" : "."} <button type="button" class="pf__qb" data-tab-go="p">Change on Test my building</button></p>` : "";
+  }   // the sections the reader has open (Simple); Building opens first
 
   // ---- tab: Does it pencil? -------------------------------------------------------------
 
@@ -1138,6 +1222,7 @@
         ${adv() ? `<p class="pf__what"><b>${t.name}.</b> ${esc(t.what)}</p>` : ""}
         <div class="pf__row2">
           <div class="pf__seg2" role="group" aria-label="Rent or sell"><button type="button" data-ten="rent" aria-pressed="${rent}">Rent</button><button type="button" data-ten="sell" aria-pressed="${!rent}">${t.id === "town" ? "Sell" : "Sell as condos"}</button></div>
+          <span class="pf__lks">${lockBtn("type", "building type", "type")}${lockBtn("tenure", rent ? "renting" : "selling", rent ? "rent" : "sale")}</span>
         </div>
         ${cond() ? `<p class="pf__no pf__no--warn">${COND[cond()][1]}</p>` : ""}
         ${noLimit() ? `<p class="pf__use">Zoning sets no height limit here.</p>`
@@ -1152,8 +1237,8 @@
         ${fold("mix", "Homes by bedroom", sum.mix, mixHtml(m))}
         ${fold("ground", "Ground floor", sum.ground, groundHtml(m))}
         ${fold("plat", "Own lots or condos", sum.plat, platHtml(st))}`],
-      ["p", "Parking", k.have ? `${n0(k.have)} ${k.have === 1 ? "space" : "spaces"} · ${usd(m.park)}` : "None set", "How many cars, where they go, and what they earn", parkHtml(m)],
-      ["i", "Incentives", PROG_SHORT[st.prog] ? (PROGRAMS.find((g) => g.id === st.prog) || {}).name : "None picked", "MFTE, Parking 2 People and tax credits, alone or together", `<div class="pf__inc">${incB}</div>`],
+      ["p", "Parking", k.have ? `${n0(k.have)} ${k.have === 1 ? "space" : "spaces"} · ${usd(m.park)}` : "None set", "How many cars, where they go, and what they earn", `${k.set ? `<p class="pf__lks">${lockBtn("park", "parking", "parking")}</p>` : ""}${parkHtml(m)}`],
+      ["i", "Incentives", PROG_SHORT[st.prog] ? (PROGRAMS.find((g) => g.id === st.prog) || {}).name : "None picked", "MFTE, Parking 2 People and tax credits, alone or together", `<p class="pf__lks">${lockBtn("prog", "incentives", "incentives")}</p><div class="pf__inc">${incB}</div>`],
       ["c", "Costs", usd(m.tdc), "Land, building, site prep, design, fees and tax", `${lotHtml(m)}<div class="pf__rows">
           ${lot.B ? "" : numRow("ov.land", "Land", "the lot’s price", a.land ?? m.land, "", 0, null, 1000)}
           ${((c) => slider("costSf", "Building cost", "", 120, Math.max(500, Math.ceil(c / 5) * 5), 5, c, "a sq. ft. of floor, this design", "cost"))(costSf(m))}
@@ -1188,7 +1273,7 @@
       ${viewHtml()}
       <nav class="pf__jump" aria-label="Sections">${S.map(([key, title], i) => `<button type="button" class="pf__link" data-jump="${key}"><b>${i + 1}</b> ${title === "Money and time" ? "Money" : title}</button>`).join("")}</nav>
       <div class="pf__tmb${adv() ? " is-adv" : ""}">
-      <section class="pf__sec pf__sec--ans"><div id="pf-ans" class="pf__answ" tabindex="-1">${answerHtml(st, m)}</div>${staleHtml()}${costBar(m)}</section>
+      <section class="pf__sec pf__sec--ans"><div id="pf-ans" class="pf__answ" tabindex="-1">${answerHtml(st, m)}</div>${staleHtml()}${costBar(m)}${pensHtml(m)}</section>
       ${S.map(([key, title, fig, what, body], i) => `<details class="pf__sx" data-sec="${key}" id="pf-sec-${key}"${secOpen(key) ? " open" : ""}>
         <summary class="pf__sxh"><span class="pf__sxn" aria-hidden="true">${i + 1}</span><span class="pf__sxt">${title}</span><span class="pf__sxf">${fig}</span><span class="pf__sxo" aria-hidden="true"></span><span class="pf__sxw">${what}</span></summary>
         <div class="pf__sxb">${body}</div></details>`).join("")}
@@ -1795,7 +1880,7 @@
     const dk = inside && !(focus && focus.startsWith("pf-")) && Array.from(ae.attributes).find((x) => x.name.startsWith("data-"));
     const again = dk ? `${ae.tagName.toLowerCase()}[${dk.name}="${CSS.escape(dk.value)}"]` : null;
     TRY = [];
-    if ("pa".includes(tab)) { settle(); track(); }
+    if ("pa".includes(tab)) { settle(); track(); syncLocks(); }
     body.innerHTML = tab === "a" ? `${barHtml(model())}${advHtml()}` : tab === "c" ? cmpHtml() : tab === "f" ? findHtml() : simpleHtml();
     card.classList.toggle("pf-wide", tab === "c" || tab === "a");
     card.scrollTop = y;
@@ -1831,6 +1916,10 @@
       if (k === "tenure") locks.tenure = locks.tenure === null ? "rent" : locks.tenure === "rent" ? "sell" : null;
       draw();
     }));
+    body.querySelectorAll("[data-lk]").forEach((x) => x.addEventListener("click", () => { toggleLock(x.dataset.lk); if (PEN === x.dataset.lk) PEN = null; draw(); }));
+    body.querySelectorAll("[data-pen]").forEach((x) => x.addEventListener("click", () => { PEN = PEN === x.dataset.pen ? null : x.dataset.pen; draw(); }));
+    body.querySelectorAll("[data-pen-x]").forEach((x) => x.addEventListener("click", () => { const k = PEN; PEN = null; draw(); const b = body.querySelector(`[data-pen="${k}"]`); if (b) b.focus(); }));
+    body.querySelectorAll("[data-pen-use], [data-pen-try]").forEach((x) => x.addEventListener("click", () => { usePencil(x.dataset.penUse || x.dataset.penTry); PEN = null; draw(); }));
     body.querySelectorAll("[data-ground]").forEach((x) => x.addEventListener("click", () => { st.ground = x.dataset.ground; st.units = 1e6; settle(); draw(); }));
     body.querySelectorAll("[data-plat]").forEach((x) => x.addEventListener("click", () => {
       if (tab === "f") { const b = found().r.best; Object.assign(st, E.settle(Object.assign(JSON.parse(JSON.stringify(b.scenario)), { plat: x.dataset.plat }), ctx())); setTab("p"); return; }
@@ -1981,9 +2070,10 @@
       card = el;
       el.classList.add("pf-on");   // one width for every tab
       delete st.ov.land;   // a reader's other numbers (rates, margin, and so on) follow them from lot to lot
-      delete st.mix; PREV = null; BASE = null; CHG_OPEN = false;
+      delete st.mix; PREV = null; BASE = null; CHG_OPEN = false; PEN = null;
+      DLK.forEach((x) => { locks[x] = null; }); MLK.clear();
       pickType(fits[fits.length - 1].id);
-      PINS.length = 0; WI = null; locks.units = null; locks.tenure = null;
+      PINS.length = 0; WI = null;
       const r = E.pick(E.search(st, ctx(), {}), ctx());
       if (r) applyOpt(r.best);   // open on the best fit of every design tested
       const head = el.querySelector(".atlas__sub");
