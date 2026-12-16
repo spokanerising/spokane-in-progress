@@ -200,7 +200,7 @@ with sync_playwright() as pw:
         check(not problems, f"{lot_id}: {problems}")
         pg.close()
 
-    # Issue 363: Simple by default, under 300 words, every part one tap away; Advanced opens them all and is remembered.
+    # Issue 363: Guided by default, under 300 words, every part one tap away; "Open every section" (was Advanced) opens them all and is remembered.
     q = recs["b2318"]["ring"][0]
     for width in (1280, 390):
         pg = b.new_page(viewport={"width": width, "height": 900})
@@ -232,19 +232,19 @@ with sync_playwright() as pw:
         pg.wait_for_function(READY, timeout=30000)
         pg.wait_for_selector(".pf__tabs [data-tab=p]")
         pg.click(".pf__tabs [data-tab=p]")
-        check(pg.get_attribute("[data-view=adv]", "aria-pressed") == "true", f"{width}px: Advanced after a reload")
+        check(pg.locator("[data-view=simple]").count() == 1 and pg.locator("[data-view=adv]").count() == 0, f"{width}px: every section still open after a reload")
         pg.click("[data-view=simple]")
         over = pg.evaluate("document.documentElement.scrollWidth - document.documentElement.clientWidth")
         check(over <= 1, f"{width}px: Simple scrolls sideways by {over}px")
         check(not errs, f"{width}px Simple and Advanced: {errs}")
         pg.close()
 
-    # Issue 363, step 3: one worksheet. What moves the answer most, groups folded with counts, Model settings from the register.
+    # Issue 363, step 3, then 396 PR 4: the spreadsheet. What moves the answer most, seven sections with counts, Model settings from the register.
     for width in (1280, 390):
         pg = b.new_page(viewport={"width": width, "height": 900})
         errs = []
         pg.on("pageerror", lambda e: errs.append(str(e)))
-        wire(pg, site, simple=True)   # Simple: the groups start folded
+        wire(pg, site, simple=True)
         pg.goto(SITE + f"/atlas.html?lot=b2318&ll={q[0]},{q[1]}")
         pg.wait_for_function(READY, timeout=30000)
         pg.wait_for_selector(".pf__tabs [data-tab=p]")
@@ -254,19 +254,19 @@ with sync_playwright() as pw:
         pg.click("[data-tab-go=a]")
         pg.wait_for_selector(".pf__drv")
         drv = pg.locator(".pf__drvl li").count()
-        check(1 <= drv <= 4, f"{width}px: the worksheet leads with the {drv} numbers that move profit most")
-        folds = pg.evaluate("[...document.querySelectorAll('details.pf__wfold')].map(d => [d.querySelector('.pf__ft').textContent, d.open, d.querySelector('.pf__fs').textContent])")
-        check(len(folds) >= 8 and all(f[2] for f in folds) and sum(1 for f in folds if f[1]) <= 2, f"{width}px: groups folded, each with its count: {folds[:4]}")
+        check(1 <= drv <= 4, f"{width}px: the spreadsheet names the {drv} numbers that move profit most")
+        secs = pg.evaluate("[...document.querySelectorAll('details[data-ssec]')].map(d => [d.querySelector('.pf__sxt').textContent, d.open, d.querySelector('.pf__ssc').textContent])")
+        check(len(secs) == 7 and all(f[1] and f[2] for f in secs), f"{width}px: seven sections, open, each with its count: {secs[:4]}")
         pg.wait_for_selector("details[data-fold=w-model-settings]")
         gaps = json.load(open(os.path.join(REPO, "proforma", "assumptions.json")))
         n = sum(1 for x in gaps["rows"] if x.get("gap"))
         check(f"{n} numbers" in pg.text_content("details[data-fold=w-model-settings] summary"), f"{width}px: Model settings lists the {n} numbers no one can change yet")
         src = pg.locator(".pf__srcbtn").first
         check(src.count() == 1 and src.get_attribute("aria-expanded") == "false", f"{width}px: sources are a tag with a Source button")
-        pg.locator("details.pf__wfold[open] .pf__srcbtn").first.click()
-        check(pg.locator(".pf__srct:not([hidden])").count() == 1, f"{width}px: Source opens its note")
+        if width > 640:   # phones show a source only on the reader's own numbers
+            pg.locator(".pf__ss .pf__srcbtn:visible").first.click()
+            check(pg.locator(".pf__srct:not([hidden])").count() == 1, f"{width}px: Source opens its note")
         # Issue 324, step 5: public cost figures beside the estimate, in Building costs, the same as the engine works out.
-        pg.evaluate("document.querySelector('details[data-fold=w-building-costs]').open = true")
         pg.wait_for_selector(".pf__cev")
         c = pg.evaluate("ProFormaEngine.costCheck(ProForma._state().model(), null, '2026-12-15')")   # no file: nothing shown, nothing thrown
         ce = pg.evaluate("fetch('/proforma/cost-evidence.json').then(r => r.json()).then(j => { const S = ProForma._state(), ev = S.snap.ev || {}, c = ProFormaEngine.costCheck(S.model(), j, S.snap.today, { materials: ev['cost.materials'], labor: ev['cost.labor'] }); return { allin: Math.round(c.allin), n: c.rows.length, nb: c.rows.filter((r) => r.basis === 'building').length, lo: Math.round(c.lo), hi: Math.round(c.hi), says: c.says, est: !!c.est, bld: Math.round(c.building), mat: (c.materials.change * 100).toFixed(1) + '%' }; })")
@@ -845,7 +845,7 @@ with sync_playwright() as pw:
         u = pg.evaluate("(() => { const s = ProForma._state(); return ProFormaEngine.unc({ snap: s.snap, site: s.lot }, s.st.ov).ranges.cost; })()")
         check(u == [-0.1, 0.3], f"{width}px: the reader's own range is used ({u})")
         pg.evaluate("ProForma._state().st.ov = {}")
-        pg.click(".pf__back [data-tab-go]")
+        pg.click("[data-sheet=p]")
         pg.click("[data-view=simple]")
         check(pg.locator(".pf__mv, .pf__ml, [data-fold=scn]").count() == 0 and pg.locator("[data-fold=wi]").count() == 1, f"{width}px: Simple keeps What if and none of the new parts")
         pg.click("[data-view=adv]")
