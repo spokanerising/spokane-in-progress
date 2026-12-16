@@ -3826,6 +3826,51 @@
    "group": "G65-70",
    "rank": 53,
    "swing": 6332
+  },
+  {
+   "kind": "cost",
+   "tier": "est",
+   "status": "placeholder",
+   "source": "Placeholder inside the 15-40% builders report for moving from residential to commercial rules (Boston Indicators, July 2026); the lot test cannot measure it (issue 381, step 3b)",
+   "refresh": "by hand",
+   "gap": "Not yet editable: Advanced mode (#363)",
+   "path": "build.density.step.cost",
+   "what": "Added cost a sq. ft. with 5 or more homes on a lot of fourplexes (commercial lending)",
+   "units": "share of the type's cost a sq. ft.",
+   "note": "lot test, Dec 15: on walk-ups too, 15-40% swapped rentals for townhomes; fourplexes only, no change to the pick"
+  },
+  {
+   "kind": "law",
+   "tier": "law",
+   "status": "rule",
+   "source": "Costs that rise with density (issue 381, step 3b): the 15-40% builders report for the commercial code (Boston Indicators, July 2026), sized on the citywide lot test (performance.py --lots, held-out half)",
+   "refresh": "by hand",
+   "path": "build.density.step.homes",
+   "what": "Homes on a lot at which commercial lending and code begin",
+   "units": "homes",
+   "rule": "Fannie Mae and Freddie Mac residential loans cover 1-4 homes; 5 or more is a commercial loan"
+  },
+  {
+   "kind": "cost",
+   "tier": "est",
+   "status": "placeholder",
+   "source": "Placeholder: the lot test picks three floors alike at 10% and 20% (issue 381, step 3b)",
+   "refresh": "by hand",
+   "gap": "Not yet editable: Advanced mode (#363)",
+   "path": "build.density.floors.each",
+   "what": "Added cost for each floor of a wood walk-up above the third",
+   "units": "share of the type's cost a sq. ft."
+  },
+  {
+   "kind": "design",
+   "tier": "est",
+   "status": "placeholder",
+   "source": "Placeholder: Spokane's walk-ups are built three floors high (issue 381, step 3b)",
+   "refresh": "by hand",
+   "gap": "Not yet editable: Advanced mode (#363)",
+   "path": "build.density.floors.from",
+   "what": "Floors a wood walk-up rises before each floor costs more",
+   "units": "floors"
   }
  ],
  "live": [
