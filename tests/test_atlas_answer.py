@@ -3,7 +3,11 @@
 - after an edit, scrolled far down the card, the bar is still on screen and says what the edit did ("Homes 40 → 36
   moved profit on cost ... → ..."), with Undo;
 - moving the same number twice is one change; moving it back drops it; Undo goes back one step; Reset all goes back
-  to the design the card opened on."""
+  to the design the card opened on.
+Say each number once (issue 396, PR 2), in Simple and Advanced, for townhomes for sale and walk-ups to rent:
+- every number the reader can type or slide has one control on Test my building;
+- the building cost a sq. ft. is one figure wherever it shows (slider, Construction, its parts), this design's own;
+- one Parking."""
 import functools, os, sys, threading
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -70,7 +74,7 @@ with sync_playwright() as pw:
             # the same number again is still one change; another number makes two
             move(pg, "units", units - 6)
             check(changes(pg) == 1 and f"Homes {units - 4} → {units - 6}" in pg.inner_text(".pf__did"), f"{label}: moving Homes twice is one change")
-            move(pg, "cost", 160)
+            move(pg, "costSf", 160)
             check(changes(pg) == 2 and "Building cost" in pg.inner_text(".pf__did"), f"{label}: a second number, a second change: {bar(pg)}")
             # Undo: one step back
             pg.click("[data-undo-step]")
@@ -80,7 +84,7 @@ with sync_playwright() as pw:
             check(changes(pg) == 0 and abs(pg.evaluate(MARGIN) - m0) < 1e-9, f"{label}: Homes back where it was, no change left")
             # Reset all: the design the card opened on
             move(pg, "size", int(pg.get_attribute("#pf-sl-size", "value")) - 100)
-            move(pg, "cost", 170)
+            move(pg, "costSf", 170)
             check(changes(pg) == 2, f"{label}: two changes before Reset all")
             pg.click("[data-reset-all]")
             check(changes(pg) == 0 and abs(pg.evaluate(MARGIN) - m0) < 1e-9 and pg.evaluate("Object.keys(ProForma._state().st.ov).length") == 0, f"{label}: Reset all goes back to the opening design")
@@ -93,6 +97,34 @@ with sync_playwright() as pw:
             pg.click(".pf [data-tab-go=a]"); pg.wait_for_selector(".pf__adv", state="attached")
             check(pg.locator(".pf__bar").count() == 1, f"{label}: See the math has the bar")
             check(not errs, f"{label}: no page errors {errs}")
+            pg.close()
+
+    # say each number once
+    KEYS = """[...document.querySelectorAll('.pf input')].map((e) => e.dataset.k ? e.dataset.k.replace(/^ov\\./, '').replace('costSf', 'cost')
+      : e.dataset.ov || e.dataset.site || (e.dataset.rentby ? 'rentBy.' + e.dataset.rentby : '') || ('pnum' in e.dataset ? 'park' : '') || (e.dataset.inc ? 'inc.' + e.dataset.inc : '')).filter(Boolean)"""
+    SQFT = """[document.querySelector('#pf-sl-costSf').parentNode.querySelector('.pf__sll b').textContent,
+      document.querySelector('[data-fold=build] .pf__fs') ? document.querySelector('[data-fold=build] .pf__fs').textContent : '',
+      document.querySelector('.bp .by__say').textContent].map((t) => (/\\$(\\d[\\d,]*)(?: a sq\\. ft\\.)?$|\\$(\\d[\\d,]*) a sq\\. ft\\./.exec(t.trim()) || []).slice(1).find(Boolean))"""
+    for simple in (True, False):
+        for design in ("town", "walk"):
+            label = f"{'Simple' if simple else 'Advanced'}, {design}"
+            pg = b.new_page(viewport={"width": 1280, "height": 800})
+            wire(pg, site, simple=simple)
+            pg.goto(URL); pg.wait_for_function(READY, timeout=30000)
+            pg.wait_for_selector("#card:not([hidden]) .pf__tabs", state="attached")
+            pg.click(".pf__tabs [data-tab=p]"); pg.wait_for_selector(".pf__bar")
+            pg.click(f".pf__chip[data-type={design}]")
+            if design == "walk":
+                pg.click("[data-ten=rent]"); pg.evaluate("document.querySelectorAll('.pf details').forEach((d) => d.open = true)"); pg.click("[data-pper='1']")
+            pg.evaluate("document.querySelectorAll('.pf details').forEach((d) => d.open = true)")
+            keys = pg.evaluate(KEYS)
+            twice = sorted({k for k in keys if keys.count(k) > 1})
+            check(not twice and "cost" in keys, f"{label}: each number has one control: twice {twice}")
+            figs = pg.evaluate(SQFT)
+            m = pg.evaluate("ProForma._state().model().build")
+            check(len(figs) == 3 and len(set(figs)) == 1 and int(figs[0].replace(",", "")) == round(m["total"] / m["gfa"]), f"{label}: one building cost a sq. ft. everywhere, its parts' sum: {figs}")
+            folds = pg.evaluate("[...document.querySelectorAll('.pf details[data-fold] > summary .pf__ft')].map((x) => x.textContent.trim())")
+            check(folds.count("Parking") == 1, f"{label}: one Parking: {folds}")
             pg.close()
     b.close()
 srv.shutdown()
