@@ -594,7 +594,7 @@
 /* Issue 396, PR 3: seven sections, each a strong heading (heavy rule, numbered square, serif title, key figure, one line,
    Open), with jump links; every number one row: label and note, the figure to tap and type, a slider for the top drivers */
 .pf__jump { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 0 0 12px; padding-bottom: 8px; border-bottom: 1px solid var(--rule); font-size: var(--fs-xs); }
-.pf__jump .pf__link { color: var(--ink-2); text-decoration: none; }
+.pf__jump .pf__link { display: inline-flex; align-items: center; min-height: 24px; color: var(--ink-2); text-decoration: none; }
 .pf__jump .pf__link:hover { color: var(--ink); text-decoration: underline; }
 .pf__jump b { font-weight: 700; color: var(--ink); }
 .pf__sec--ans { border-top: 0; padding-top: 0; }
@@ -631,4 +631,60 @@
   .pf__sxo { grid-column: 3; grid-row: 1; }
   .pf__sxw { grid-row: 3; }
   .pf__nri { font-size: 16px; }   /* under 16px, iPhones zoom the page on focus */
+}
+
+/* Issue 396, PR 4: Guided | Spreadsheet. The spreadsheet: every input in the seven sections, and how it works out. */
+.pf__modebar { flex-wrap: wrap; }
+.pf__view { display: inline-flex; border: 1px solid var(--ink); border-radius: 6px; overflow: hidden; }
+.pf__view button { display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border: 0; background: var(--surface); color: var(--ink); font: 600 var(--fs-sm)/1.2 var(--sans); cursor: pointer; }
+.pf__view button + button { border-left: 1px solid var(--ink); }
+.pf__view button[aria-pressed="true"] { background: var(--ink); color: var(--surface); }
+.pf__view svg { width: 15px; height: 15px; }
+.pf__vtools { display: flex; flex-wrap: wrap; gap: 4px 16px; }
+.pf__vtools .pf__link { min-height: 24px; font-size: var(--fs-xs); }
+.pf__ss { display: grid; gap: 24px; }
+@media (min-width: 900px) { .pf-wide .pf__ss { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 36px; align-items: start; } .pf-wide .pf__ssout { position: sticky; top: 72px; } }
+.pf__ssh2 { margin: 0 0 6px; font-family: var(--display); font-size: 20px; font-weight: 500; color: var(--ink); }
+.pf__ssin .pf__intro { margin: 0 0 12px; }
+.pf__ssx { margin: 0 0 14px; }
+.pf__ssh { display: flex; align-items: center; gap: 10px; padding: 6px 0; border-bottom: 2px solid var(--ink); cursor: pointer; list-style: none; }
+.pf__ssh::-webkit-details-marker { display: none; }
+.pf__ssh .pf__sxt { font-family: var(--sans); font-size: var(--fs-sm); font-weight: 700; }
+.pf__ssc { margin-left: auto; font-size: var(--fs-xs); color: var(--link); white-space: nowrap; }
+.pf__ssc::before { content: "▸ "; }
+.pf__ssx[open] .pf__ssc::before { content: "▾ "; }
+.pf__sst th { width: 40%; padding: 6px 8px 6px 0; }
+.pf__sst td.pf__ssv { width: 1%; padding: 3px 8px; background: var(--paper-2); text-align: right; white-space: nowrap; }
+.pf__sst td.pf__ssn { padding: 6px 0 6px 10px; font-size: var(--fs-xs); color: var(--muted); }
+.pf__sst .pf__src { display: inline; margin: 0; }
+.pf__ssg th { padding: 10px 0 3px; font-size: var(--fs-xs); font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); text-align: left; }
+.pf__adv tr + tr.pf__ssg th { border-top: 0; }
+.pf__ssel { max-width: 12em; padding: 3px 4px; border: 1px solid var(--rule); border-radius: 3px; background: var(--surface); color: var(--link); font: 600 var(--fs-sm) var(--sans); text-align: right; }
+.pf__ssel:disabled { color: var(--muted); }
+.pf__how { table-layout: fixed; font-variant-numeric: tabular-nums; }
+.pf__how thead > tr > :first-child { width: 38%; }
+.pf__how thead th:first-of-type { width: 26%; }
+.pf__how thead th { padding: 0 0 4px 12px; font-size: var(--fs-xs); font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); text-align: left; border-bottom: 1px solid var(--ink); }
+.pf__how thead th:first-of-type { text-align: right; }
+.pf__how tbody th { width: auto; padding: 6px 8px 6px 0; color: var(--ink); }
+.pf__how tbody td { padding: 6px 0 6px 12px; vertical-align: top; }
+.pf__how tbody td:nth-child(2) { text-align: right; white-space: nowrap; color: var(--ink); }
+.pf__how tbody td:nth-child(3) { width: 36%; font-size: var(--fs-xs); color: var(--muted); }
+.pf__how tr.is-sum th, .pf__how tr.is-sum td:nth-child(2) { font-weight: 700; }
+.pf__how tr.is-sum > * { border-top: 1px solid var(--ink); }
+.pf__ssout .pf__drv { margin-top: 18px; }
+@media (max-width: 640px) {
+  .pf__sst tr, .pf__how tbody tr:not(.pf__ssg) { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
+  .pf__sst th, .pf__how tbody th { width: auto; }
+  .pf__sst td.pf__ssv { background: none; padding-right: 0; }
+  .pf__sst td.pf__ssn { grid-column: 1 / -1; padding: 0 0 6px; }
+  .pf__how, .pf__how tbody, .pf__how thead { display: block; width: 100%; }
+  .pf__how thead tr { display: flex; justify-content: flex-end; }
+  .pf__how tbody tr:not(.pf__ssg) > * { border-top: 0; }
+  .pf__how tbody tr:not(.pf__ssg) { border-top: 1px solid var(--rule); }
+  .pf__how tbody tr.is-sum { border-top-color: var(--ink); }
+  .pf__sst tr:not(.is-mine) td.pf__ssn { display: none; }
+  .pf__how tbody td:nth-child(3) { grid-column: 1 / -1; width: auto; padding: 0 0 6px; }
+  .pf__how thead th:last-child { display: none; }
+  .pf__ssel { font-size: 16px; }
 }

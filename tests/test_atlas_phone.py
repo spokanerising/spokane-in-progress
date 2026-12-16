@@ -106,14 +106,17 @@ with sync_playwright() as pw:
         check(not pg.problems, f"no script errors: {pg.problems}")
         pg.close()
 
-    # axe and sideways scroll, in light and dark, Simple and Advanced
+    # axe and sideways scroll, in light and dark, Guided closed and open, and the spreadsheet
     if AXE:
         for scheme in ("light", "dark"):
             for simple in (True, False):
                 pg = open_perry(b, scheme, simple)
                 pg.add_script_tag(content=AXE)
-                for t in ("f", "p"):
-                    pg.click(f".pf__tabs [data-tab={t}]"); pg.wait_for_selector(".pf__ans" if t == "f" else ".pf__verdict")
+                for t in ("f", "p", "a"):   # a: the spreadsheet (issue 396, PR 4)
+                    if t == "a":
+                        pg.click("[data-sheet=a]"); pg.wait_for_selector(".pf__ss")
+                    else:
+                        pg.click(f".pf__tabs [data-tab={t}]"); pg.wait_for_selector(".pf__ans" if t == "f" else ".pf__verdict")
                     if t == "f" and not simple:
                         pg.wait_for_function("!document.querySelector('[data-ml] .pf__mlwait')", timeout=60000)
                     pg.evaluate("document.querySelectorAll('#card details').forEach((d) => { d.open = true })")

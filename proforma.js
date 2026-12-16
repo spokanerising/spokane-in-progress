@@ -2,8 +2,8 @@
    proforma/engine.js (issue 320, step B); this file only draws the card and keeps its scenario.
    "Find what pencils" searches every design the lot allows and shows the best fit, a runner-up,
    something different and an option needing a quote (step E). "Test my building" sizes the
-   reader's own building and shows the profit, its range, what if, and the timeline. "See the
-   math" (Your numbers) lets a reader type over any assumption; "Compare" sets up to three pinned
+   reader's own building and shows the profit, its range, what if, and the timeline. "Spreadsheet"
+   lists every input and how it works out, with CSV and Excel downloads; "Compare" sets up to three pinned
    designs side by side. Assumptions live in data/proforma.json, each with its source; the lot's
    MFTE area and Qualified Census Tract come from layers/. Every choice and slider stays inside
    what the lot's zoning allows. atlas.js calls ProForma.attach(parcel, card) when a lot's card opens. */
@@ -42,7 +42,7 @@
   // ---- state: the scenario on the card; every number comes from the engine -------------------
   const st = { ov: {}, park: { per: null, count: null, where: "surface" } };   // parking: none set until the reader picks
   let parkCustom = false, RING = null;
-  let lot = null, card = null, tab = "z", BACK = "p";   // tabs: z, f (Find what pencils), p (Test my building); views: a (See the math), c (Compare)
+  let lot = null, card = null, tab = "z", BACK = "p";   // tabs: z, f (Find what pencils), p (Test my building); views: a (Spreadsheet), c (Compare)
   const ctx = () => ({ snap: SNAP, site: lot });
   const TYPES = () => D.types;
   const typeOf = (id) => D.types.find((x) => x.id === id);
@@ -273,7 +273,7 @@
       rows.push(["Tearing down the building", B.sqft ? `${n0(B.sqft)} sq. ft. × ${usd(a.demo / B.sqft)}, hauling included` : "", a.demo]);
       if (a.abate) rows.push(["Asbestos and lead check and removal", B.built ? `Built before ${D.improved.abateBefore}, so we assume some` : `Year built unknown; most older buildings have some`, a.abate]);
       if (B.homes) {
-        rows.push(["Helping tenants move", `${B.homes} ${B.homes === 1 ? "home" : "homes"}; empty? Set it to zero in See the math`, a.reloc]);
+        rows.push(["Helping tenants move", `${B.homes} ${B.homes === 1 ? "home" : "homes"}; empty? Set it to zero in the spreadsheet`, a.reloc]);
         rows.push(["Rent lost once tenants leave", `${a.empty} months × ${usd(a.oldRent)}${B.homes > 1 ? ` × ${B.homes} homes` : ""}`, m.lostRent]);
       }
     }
@@ -313,7 +313,7 @@
     return `${lotHtml(bm)}${q}
       ${answerHtml(b.scenario, bm, "Best fit", whyLeads(b, r.runner))}${staleHtml()}
       ${clearHtml(bm)}
-      <div class="pf__acts"><button type="button" class="pf__btn" data-show="best">Edit this building</button><button type="button" class="pf__link" data-pin-opt="best">Pin to compare</button><button type="button" class="pf__link" data-math="best">See the math</button></div>
+      <div class="pf__acts"><button type="button" class="pf__btn" data-show="best">Edit this building</button><button type="button" class="pf__link" data-pin-opt="best">Pin to compare</button><button type="button" class="pf__link" data-math="best">Spreadsheet</button></div>
       <div class="pf__alts">
         ${r.runner ? alt("Runner-up", r.runner, `The same kind of building, done another way.${shortBy(r.runner)}`, "runner") : ""}
         ${r.other ? alt("Something different", r.other, `Done in ${E.evaluate(r.other.scenario, ctx()).P0 + E.evaluate(r.other.scenario, ctx()).C + E.evaluate(r.other.scenario, ctx()).L} months.${shortBy(r.other)}`, "other") : ""}
@@ -321,7 +321,7 @@
           : `<span class="pf__flag">Needs a warranty quote.</span> ${cm.ceiling > 0 ? `It could spend up to ${usd(cm.ceiling)} on insurance and still make ${pct(goal)}.` : ""}`, "cond") : ""}
       </div>
       ${adv() ? `<div class="pf__ex" data-ex>${exHtml()}</div><div class="pf__ml" data-ml aria-live="polite">${mlHtml(mlRun())}</div>` : ""}
-      <p class="atlas__fine">The range tests each design with building costs 10% higher, rents or prices 5% lower and three months’ delay, and with the reverse. These are tests, not odds. Placeholder figures are labeled in See the math.</p>`;
+      <p class="atlas__fine">The range tests each design with building costs 10% higher, rents or prices 5% lower and three months’ delay, and with the reverse. These are tests, not odds. Placeholder figures are labeled in the spreadsheet.</p>`;
   }
 
   // ---- issue 329, step 4: Explore more designs (Advanced; opt-in) ---------------------------------------------
@@ -509,7 +509,7 @@
       return `<tr><th scope="row"><b>${l}</b><span>${what(k)}</span></th><td><b>${pc(s.m.margin, 1)}</b></td><td>${word(s.m)}</td><td><button type="button" class="pf__link" data-try-ov="${i}">Try it</button></td></tr>`; }).join("");
     return `<table class="pf__scn"><thead><tr><th scope="col">Scenario</th><th scope="col">Profit on cost</th><th scope="col"></th><th></th></tr></thead><tbody>
       <tr class="is-base"><th scope="row"><b>Today’s numbers</b></th><td><b>${pc(m.margin, 1)}</b></td><td>${word(m)}</td><td></td></tr>${rows}</tbody></table>
-      <p class="atlas__fine">A downturn takes every number to the bad end of its range at once; an upturn, the good end. Each reruns the whole model: fees, interest and value. ${rangesSay(U)}; change them in <button type="button" class="pf__link" data-tab-go="a">Your numbers</button>.</p>`;
+      <p class="atlas__fine">A downturn takes every number to the bad end of its range at once; an upturn, the good end. Each reruns the whole model: fees, interest and value. ${rangesSay(U)}; change them in the <button type="button" class="pf__link" data-tab-go="a">spreadsheet</button>.</p>`;
   }
 
   // ---- step E: what if, and pinned designs to compare -------------------------------------------
@@ -962,7 +962,7 @@
   }
 
   // ---- issue 396, PR 1: the answer, always on screen ---------------------------------------
-  // A bar pinned to the top of Test my building and See the math: the verdict in one line, what the reader's last
+  // A bar pinned to the top of Test my building and the spreadsheet: the verdict in one line, what the reader's last
   // change did to it (with Undo), and every change since the card opened (with Reset all). A change is any edit
   // to the design or a number; moving the same thing twice is still one change, and moving it back drops it.
   let BASE = null, LAST = null, STEP = null, LOG = [];   // BASE: as the card opened; LAST: as last drawn
@@ -1035,8 +1035,9 @@
 
   // ---- tab: Does it pencil? -------------------------------------------------------------
 
-  // ---- Simple and Advanced (issue 363): Simple folds every part but the answer into a line carrying its key figure;
-  // Advanced opens them all. The choice is remembered on the reader's device; folds the reader opens stay open.
+  // ---- Guided (issue 363, then 396): every part but the answer folds into a line carrying its key figure; "Open every
+  // section" (stored as "adv", as Advanced was) opens them all and shows the extras: what moves it most, the named scenarios
+  // and the wider search. The choice is remembered on the reader's device; folds the reader opens stay open.
   let MODE = (() => { try { return localStorage.getItem("pfMode") === "adv" ? "adv" : "simple"; } catch (e) { return "simple"; } })();
   const OPEN = new Set();
   const adv = () => MODE === "adv";
@@ -1046,7 +1047,6 @@
     const x = /^\s*<section class="([^"]*)"><h3 class="pf__h"><span>[^<]*<\/span>([^<]*)<\/h3>([\s\S]*)<\/section>\s*$/.exec(html || "");
     return x ? `<section class="${x[1]} pf__sec--fold">${fold(key, x[2].replace(/\?.*/, "?"), sum, x[3])}</section>` : html || "";
   }
-  const modeHtml = () => `<div class="pf__modebar"><span>${adv() ? "Every part open" : "Open a line for more"}</span><div class="pf__seg2" role="group" aria-label="View">${[["simple", "Simple"], ["adv", "Advanced"]].map(([k, l]) => `<button type="button" data-view="${k}" aria-pressed="${MODE === k}">${l}</button>`).join("")}</div></div>`;
 
   // ---- incentives (issue 363, step 4b): MFTE and Parking 2 People can both apply; tax credits stand alone --------
   // st.prog joins the picked programs with "+" (see PROGRAMS in the engine); these turn it into checkboxes and back.
@@ -1185,7 +1185,7 @@
     ];
     const secOpen = (key) => adv() || SEC.has(key);
     return `${barHtml(m)}
-      ${modeHtml()}
+      ${viewHtml()}
       <nav class="pf__jump" aria-label="Sections">${S.map(([key, title], i) => `<button type="button" class="pf__link" data-jump="${key}"><b>${i + 1}</b> ${title === "Money and time" ? "Money" : title}</button>`).join("")}</nav>
       <div class="pf__tmb${adv() ? " is-adv" : ""}">
       <section class="pf__sec pf__sec--ans"><div id="pf-ans" class="pf__answ" tabindex="-1">${answerHtml(st, m)}</div>${staleHtml()}${costBar(m)}</section>
@@ -1193,8 +1193,8 @@
         <summary class="pf__sxh"><span class="pf__sxn" aria-hidden="true">${i + 1}</span><span class="pf__sxt">${title}</span><span class="pf__sxf">${fig}</span><span class="pf__sxo" aria-hidden="true"></span><span class="pf__sxw">${what}</span></summary>
         <div class="pf__sxb">${body}</div></details>`).join("")}
       </div>
-      <div class="pf__acts"><button type="button" class="pf__btn" data-pin>Pin to compare</button><button type="button" class="pf__link" data-tab-go="a">${nOv ? `See the math (${nOv} of your own ${nOv === 1 ? "number" : "numbers"})` : "See the math"}</button><button type="button" class="pf__link" data-tab-go="f">Find something better</button>${PINS.length ? `<button type="button" class="pf__link" data-tab-go="c">Compare ${PINS.length} pinned</button>` : ""}</div>
-      <p class="atlas__fine">A rough, beta estimate for curious readers, not financial advice or an appraisal. Several inputs are placeholders until local figures arrive; each is labeled in Your numbers. <a href="/atlas-methods">How the Atlas works: sources, checks and what changed</a>.</p>`;
+      <div class="pf__acts"><button type="button" class="pf__btn" data-pin>Pin to compare</button><button type="button" class="pf__link" data-tab-go="a">${nOv ? `Spreadsheet (${nOv} of your own ${nOv === 1 ? "number" : "numbers"})` : "Spreadsheet"}</button><button type="button" class="pf__link" data-tab-go="f">Find something better</button>${PINS.length ? `<button type="button" class="pf__link" data-tab-go="c">Compare ${PINS.length} pinned</button>` : ""}</div>
+      <p class="atlas__fine">A rough, beta estimate for curious readers, not financial advice or an appraisal. Several inputs are placeholders until local figures arrive; each is labeled in the spreadsheet. <a href="/atlas-methods">How the Atlas works: sources, checks and what changed</a>.</p>`;
   }
 
   // ---- Site prep (issue 336, step 5b): measured from city maps and 2022 lidar, priced as placeholders ----
@@ -1316,7 +1316,7 @@
       </tbody></table>
       ${flat ? "" : `<div class="by__box"><p>${most == null ? `<strong>The most it could spend</strong> on operating costs and still meet your ${pct(a.margin)} target: none. Even at zero it falls short, so rents, not operating costs, decide this one.`
         : `<strong>The most it could spend</strong> on operating costs and still meet your ${pct(a.margin)} target: about <strong>${usd(Math.round(most.total / 100) * 100)} a year</strong>${most.scale >= 4 ? " or more" : ""}, ${usd(most.total / n)} a home.`}</p>
-        <p>Lines marked Placeholder are scenarios: no free Spokane source exists yet, and each one’s Source gives the usual range. Change any in See the math.</p></div>`}
+        <p>Lines marked Placeholder are scenarios: no free Spokane source exists yet, and each one’s Source gives the usual range. Change any in the spreadsheet.</p></div>`}
     </div>`;
   }
   function refiHtml(m) {
@@ -1454,11 +1454,11 @@
           ${ceil}
         </tbody></table>
         ${call}
-        <p class="cmp__fine">A screening aid with the statutes cited, not legal advice. Washington counsel should review before you rely on it. ${c.rentSc.prog !== "market" ? "The rental keeps your program; condos sell at market. " : ""}Condo papers and the enclosure inspection are placeholders, labeled in Your numbers.</p>
+        <p class="cmp__fine">A screening aid with the statutes cited, not legal advice. Washington counsel should review before you rely on it. ${c.rentSc.prog !== "market" ? "The rental keeps your program; condos sell at market. " : ""}Condo papers and the enclosure inspection are placeholders, labeled in the spreadsheet.</p>
       </section>`;
   }
 
-  // ---- tab: Your numbers ------------------------------------------------------------------
+  // ---- the spreadsheet's numbers ------------------------------------------------------------------
   // [key, label, unit, step, source, rent/sell only]
   const FIELDS = [
     ["The site", [["units", "Homes", "", 1, "siteWork"], ["size", "Average home", "sq. ft.", 10, "siteWork"], ["floors", "Floors", "", 1, "siteWork"], ["land", "Land price", "$", 1000, "land"]]],
@@ -1557,70 +1557,228 @@
         ${src(CE.share, `About ${pct(c.sh || 0)} of all-in cost was construction, ${esc(CE.share ? CE.share.what : "")}`)}${src(mt, `Materials: ${esc(mt ? mt.what : "")}`)}${src(lb, `Pay: ${esc(lb ? lb.what : "")}`)}</ul>
       ${CE.escalation ? `<p class="atlas__fine">Each figure is moved from its own year to today’s dollars at ${pct(c.g, 1)} a year: ${esc(CE.escalation.what)} (${esc(CE.escalation.source)}).</p>` : ""}</div>`;
   }
+  // ---- Spreadsheet (issue 396, PR 4): every input in the card's seven sections, how it works out, and two downloads ----
+  // Guided is the card, with every explanation; Spreadsheet is every number in a table with little to read. The
+  // downloads carry the same inputs and lines: the Excel file with live formulas, so an input changed there moves
+  // every line that follows from it. Lines the model works out month by month (interest, value) stay fixed there.
+  const SHEET = [["b", "Building", ["Design", "The site", "Retail on the ground floor"]], ["p", "Parking", ["Parking"]], ["i", "Incentives", ["Incentives", "Affordable homes and tax credits"]],
+    ["c", "Costs", ["Land", "The building there now", "Building costs", "Construction by part", "Site prep", "Townhome lots", "Washington condo law"]],
+    ["n", "Income", ["Income", "Operating costs"]], ["m", "Money and time", ["Financing", "Timeline and return"]], ["s", "Stress test", ["Ranges for the futures test", "Demand checks"]]];
+  const SSEC = new Set();   // spreadsheet sections the reader has closed; all start open
+  const TWO = new Set(["permDscr", "rgCapFollow", "opLand", "siteGrade", "siteStorm"]);   // shown to two decimals
+  const plain = (h) => h.replace(/<[^>]+>/g, "").replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/\s+/g, " ").trim();
+  function sheetItems(m) {   // every input, in order: { sec, group, k, label, value, show, unit, step, pc, sel, text, site, lo, hi, mine, note, src }
+    const a = m.a, d = defaults(), b = bounds(), rent = m.rent, out = [];
+    const secOf = (g) => (SHEET.find(([, , gs]) => gs.includes(g)) || ["b"])[0];
+    const add = (group, o) => out.push(Object.assign({ sec: secOf(group), group, unit: "", note: "" }, o));
+    const pick = (k, label, sel, value, note) => add(k === "prog" || k === "progNo" ? "Incentives" : k === "where" ? "Parking" : "Design", { k, label, sel, value, text: (sel.find(([v]) => v === value) || sel[0])[1], note, src: note });
+    pick("type", "Building type", TYPES().filter((x) => !why(x)).map((x) => [x.id, x.name]), st.type, "Those that fit this lot");
+    pick("tenure", "Rent or sell", [["rent", "Rent"], ["sell", st.type === "town" ? "Sell" : "Sell as condos"]], st.tenure, "Your design");
+    const town = st.type === "town";
+    pick("where", "Where cars go", town ? E.TOWN_PARK.map((w) => [w, TOWNW[w][0]]) : Object.entries(WHERE), m.pk.where || (town ? "none" : "surface"), "Your design");
+    if (!town) add("Parking", { k: "per", label: "Spaces a home", value: st.park.count != null ? st.park.count / Math.max(1, st.units) : st.park.per ?? 0, step: 0.05, show: +(st.park.count != null ? st.park.count / Math.max(1, st.units) : st.park.per ?? 0).toFixed(2), note: `${n0(m.pk.have)} ${m.pk.have === 1 ? "space" : "spaces"} fit${m.pk.short ? `; ${n0(m.pk.short)} short` : ""}`, src: "Your design" });
+    const progs = rent ? PROGRAMS.filter((g) => g.id === st.prog || progOpen(g.id) || progOpen(g.id, Object.assign({}, lot, { p2p: true }))).map((g) => [g.id, g.id === "market" ? "None" : g.name]) : [["market", "None"]];
+    pick(rent ? "prog" : "progNo", "Programs", progs, rent ? st.prog : "market", rent ? "City of Spokane, WSHFC" : "Rentals only in this estimate");
+    FIELDS.forEach(([h, rows]) => rows.forEach(([k, label, unit, step, src, only]) => {
+      if (only && only !== st.tenure) return;
+      if (!(k in a || k in st)) return;
+      if (b[k] && ["units", "size", "floors"].includes(k)) {   // the design's own figures, inside what the lot allows
+        const [lo, hi] = b[k];
+        add("The site", { k, label, unit, step, site: true, lo, hi, value: st[k], show: st[k], note: lo === hi ? "Set by the building type and the lot" : `This lot allows ${n0(lo)}–${n0(hi)}` });
+        out[out.length - 1].src = plain(out[out.length - 1].note);
+        return;
+      }
+      if (k === "empty" && lot.mode === "keep") return;
+      if (k === "opex" && D.operations && !("opex" in st.ov)) return;
+      if (/^b[A-Z]/.test(k) && a[k] == null) return;
+      if (typeof a[k] !== "number") return;
+      let g = h;
+      if (k === "land") { g = "Land"; if (lot.B) { label = lot.mode === "own" ? "What the property would sell for" : "Price of the whole property"; src = "price"; } }
+      const sf = k === "cost" ? costSf(m) / a.cost : 1, v = a[k] * sf, pc = isPct(k) && k !== "creditPrice", mine = k in st.ov;
+      const show = isPct(k) ? +(v * 100).toFixed(2) : TWO.has(k) ? +v.toFixed(2) : Math.round(v);
+      const ours = k === "creditPrice" ? `${show}¢` : isPct(k) ? `${+(d[k] * sf * 100).toFixed(2)}%` : unit.startsWith("$") ? `$${n0(d[k] * sf)}` : n0(d[k] * sf);
+      const note = mine ? `<span class="pf__src"><b class="pf__tier pf__tier--mine">Yours</b> Ours is ${ours}. <button type="button" class="pf__link" data-reset="${k}">Undo</button></span>` : tag(src);
+      add(g, { k, label, unit, step, pc, value: v, show, mine, note, src: mine ? `Yours; ours is ${ours}` : plain(note) });
+    }));
+    return out;
+  }
+  function sheetRow(x) {
+    const id = x.sel ? `pf-ss-${x.k}` : `pf-${x.k}`;
+    const cell = x.sel ? `<select class="pf__ssel" id="${id}" data-ss="${x.k}"${x.sel.length < 2 ? " disabled" : ""}>${x.sel.map(([v, l]) => `<option value="${esc(v)}"${v === x.value ? " selected" : ""}>${esc(l)}</option>`).join("")}</select>`
+      : `<span class="pf__inw"><input class="pf__in" id="${id}" type="number" inputmode="decimal" ${x.site ? `data-site="${x.k}" min="${x.lo}" max="${x.hi}"${x.lo === x.hi ? " disabled" : ""}` : x.k === "per" ? `data-ss="per" min="0"` : `data-ov="${x.k}"`} value="${x.show}" step="${x.step}">${x.unit ? `<span class="pf__u">${x.unit}</span>` : ""}</span>`;
+    return `<tr class="${x.mine ? "is-mine" : ""}"><th scope="row"><label for="${id}">${x.label}</label></th><td class="pf__ssv">${cell}</td><td class="pf__ssn">${x.sel || x.site || x.k === "per" ? `<span class="pf__ssd">${esc(x.note)}</span>` : x.note}</td></tr>`;
+  }
+  // How it works out: each line a formula over the inputs ({key}) and the lines above it ([id]); the card shows what the
+  // formula gives, which a test holds to the engine's own figures, and the Excel file keeps the formula.
+  function calc(f, val) {   // + − × ÷ and brackets over numbers, {input} and [line]
+    const tk = f.match(/\{\w+\}|\[\w+\]|\d+(?:\.\d+)?(?:e[+-]?\d+)?|[-+*/()]/g);
+    let i = 0;
+    const atom = () => { const t = tk[i++]; if (t === "(") { const v = sum(); i++; return v; } if (t === "-") return -atom(); return t[0] === "{" || t[0] === "[" ? val(t) : Number(t); };
+    const prod = () => { let v = atom(); while (tk[i] === "*" || tk[i] === "/") v = tk[i++] === "*" ? v * atom() : v / atom(); return v; };
+    const sum = () => { let v = prod(); while (tk[i] === "+" || tk[i] === "-") v = tk[i++] === "+" ? v + prod() : v - prod(); return v; };
+    return sum();
+  }
+  function works(m, items) {
+    const a = m.a, rent = m.rent, u = m.units, pk = m.pk, rows = [];
+    const num = (v) => String(+v.toPrecision(12)), lit = (v) => (v < 0 ? `(0-${num(-v)})` : num(v));
+    const add = (sec, id, label, f, say, o) => rows.push(Object.assign({ sec, id, label, f, say }, o));
+    const ids = (sec) => rows.filter((r) => r.sec === sec && !r.sum).map((r) => `[${r.id}]`).join("+");
+    const model = "from the model, month by month";
+    add("Costs", "land", lot.B ? "The property" : "Land", "{land}", lot.B ? (lot.mode === "own" ? "what it would sell for" : "its price") : "the lot’s price");
+    if (m.clear) add("Costs", "clear", "Clearing the lot", `{land}*{closeRate}+{demo}+{abate}+{reloc}+${lit(lot.B.homes)}*{oldRent}*{empty}`, "closing, demolition, tenants, months empty");
+    const sf = costSf(m), g = m.build ? m.build.gfa : m.gfa * (a.dens || 1);
+    add("Costs", "build", "Construction", `${lit(g)}*{cost}`, `${n0(m.build ? m.build.gfa : m.gfa)} sq. ft. × $${n0(sf)}`);
+    if (m.retail) add("Costs", "retail", "Retail floor and fit-out", lit(m.retail.cost), `${n0(m.retail.gross)} sq. ft.`);
+    if (m.site && m.site.total) add("Costs", "site", "Site prep", lit(m.site.total), "measured from city maps");
+    if (m.park) add("Costs", "park", "Parking", lit(m.park), `${n0(pk.have)} ${pk.have === 1 ? "space" : "spaces"}`);
+    const hard = ["build", "retail", "site", "park"].filter((k) => rows.some((r) => r.id === k)).map((k) => `[${k}]`).join("+");
+    add("Costs", "soft", "Design and soft costs", `(${hard})*{soft}`, `${+(a.soft * 100).toFixed(2)}% of construction`);
+    add("Costs", "fees", "Permits, impact fees, hookups", "{permits}+{tif}+{hookups}", "city schedules");
+    const other = m.fees - m.stax - m.bond - a.tif - a.hookups - a.permits;
+    if (other > 0.5) add("Costs", "other", "Legal and program fees", lit(other), "condo papers, lots, MFTE and other fees");
+    if (m.stax) add("Costs", "stax", "Sales tax on construction", incParts().p2p && D.p2p ? "[retail]*{salesTax}" : `(${hard})*{salesTax}`, `${+(a.salesTax * 100).toFixed(2)}%`);
+    if (m.bond) add("Costs", "bond", "Bond and agency costs", `([land]+${hard}+[soft])*{bondCost}`, `${pct(a.bondCost, 1)} of cost`);
+    if (m.concessions) add("Costs", "conc", "Free months to fill", `${lit(u)}*{rentHome}*${lit(a.concede)}`, "concessions while it leases");
+    add("Costs", "int", "Interest and holding", lit(m.interest + m.holding), `${pct(a.rate, 2)} on the drawn loan; ${model}`);
+    add("Costs", "total", "Total cost", ids("Costs"), "sum", { sum: true });
+    if (rent) {
+      const avg = m.rentAvg, own = Math.abs(avg - a.rentHome) < 1e-6, take = a.parkTake ?? 1, pin = pk.have * (a.parkFee || 0) * 12 * (1 - a.vac) * take;
+      add("Income", "rentin", "Rent collected a year", `${lit(u)}*${own ? "{rentHome}" : lit(avg)}*12*(1-{vac})`, `${n0(u)} × $${n0(avg)} a month, less ${pct(a.vac, 1)} vacancy${own ? "" : "; capped homes at their limit"}`);
+      if (pin) add("Income", "parkin", "Parking fees a year", `${lit(pk.have)}*{parkFee}*12*(1-{vac})*${lit(take)}`, `${n0(pk.have)} spaces × $${n0(a.parkFee)} a month`);
+      if (m.ops) add("Income", "ops", "Running costs a year", lit(-m.ops.total), "Operating costs, in Income");
+      add("Income", "noi", "Net operating income", `(${["rentin", "parkin", "ops"].filter((k) => rows.some((r) => r.id === k)).map((k) => `[${k}]`).join("+")})/(1+{tax}/{cap})`, "after property tax, which follows the value");
+      const noiF = ((u * avg * 12 * (1 - a.vac) + pin - (m.ops ? m.ops.total : 0)) / (1 + a.tax / a.cap)), adj = m.value - noiF / a.cap;
+      add("Income", "value", "Value when leased", "[noi]/{cap}", `at a ${pct(a.cap, 2)} cap rate`);
+      if (Math.abs(adj) > 0.5) add("Income", "adj", m.retail ? "Retail and tax exemption" : "Tax exemption", lit(adj), model);
+      if (m.credits) add("Income", "cred", "Tax-credit equity", lit(m.credits), "10 years of credits, sold to investors");
+      if (m.kept) add("Income", "kept", "The building you keep", lit(m.kept), "its rent, after costs and tax");
+      add("Income", "worth", "Worth when done", ids("Income").split("+").filter((x) => !["[rentin]", "[parkin]", "[ops]", "[noi]"].includes(x)).join("+"), "sum", { sum: true });
+    } else {
+      const price = a.saleHome + (pk.have ? a.parkSale || 0 : 0), rv = m.retail ? m.retail.value : 0;
+      add("Income", "gross", "Sales", `${lit(u)}*${pk.have && a.parkSale ? "({saleHome}+{parkSale})" : "{saleHome}"}`, `${n0(u)} × $${n0(price)}`);
+      if (rv) add("Income", "rsale", "Retail, once leased", lit(rv), model);
+      add("Income", "sellc", "Selling costs", `(0-(${rv ? "[gross]+[rsale]" : "[gross]"}))*{sellCost}`, `${pct(a.sellCost, 1)} of sales`);
+      const reet = (u * price + rv) * (1 - a.sellCost) - m.sales;
+      if (Math.abs(reet) > 0.5) add("Income", "reet", "Real estate excise tax", lit(-reet), "Washington’s tax on each sale");
+      if (m.kept) add("Income", "kept", "The building you keep", lit(m.kept), "its rent, after costs and tax");
+      add("Income", "worth", m.kept ? "Worth when done" : "Net sales", ids("Income"), "sum", { sum: true });
+    }
+    add("Result", "profit", "Profit", "[worth]-[total]", `${rent ? "worth" : "net sales"} − total cost`, { sum: true });
+    add("Result", "margin", "Profit on cost", "[profit]/[total]", "profit ÷ total cost", { sum: true, pc: true });
+    add("Result", "maxland", `Most it could pay for ${landWord()}`, lit(Math.max(0, m.maxLand)), `at ${pct(a.margin)} on cost`, { sum: true });
+    const iv = {}, vals = {};
+    (items || []).forEach((x) => { if (!x.sel) iv[x.k] = x.value; });
+    const val = (t) => (t[0] === "[" ? vals[t.slice(1, -1)] ?? 0 : t.slice(1, -1) in iv ? iv[t.slice(1, -1)] : a[t.slice(1, -1)] ?? 0);
+    rows.forEach((r) => { r.v = calc(r.f, val); vals[r.id] = r.v; });
+    return rows;
+  }
+  const money = (v) => `${v < 0 ? "−" : ""}$${n0(Math.round(Math.abs(v) / 1000) * 1000)}`;
+  const lineFig = (r) => (r.pc ? minus(pct(r.v, 1)) : money(r.v));
+
+  // The downloads: a CSV of the same tables, and an .xlsx written here (a zip of XML files, each stored as is).
+  function save(blob, name) { const el = document.createElement("a"); el.href = URL.createObjectURL(blob); el.download = name; el.click(); setTimeout(() => URL.revokeObjectURL(el.href), 1000); }
+  const secName = (k) => (SHEET.find(([x]) => x === k) || [, ""])[1];
+  const unitText = (x) => (x.k === "creditPrice" ? "cents per $1 of credit" : x.unit);
   function sheetCsv() {
-    const a = A(), d = defaults(), q = (v) => `"${String(v).replace(/"/g, '""')}"`;
-    const lines = [["Group", "Number", "Units", "Value", "Ours", "Yours"]].concat(FIELDS.flatMap(([h, rows]) => rows.filter(([k]) => typeof a[k] === "number").map(([k, label, unit]) => [h, label, unit, a[k], d[k] ?? "", k in st.ov ? "yes" : ""])));
-    const blob = new Blob([lines.map((l) => l.map(q).join(",")).join("\n")], { type: "text/csv" }), el = document.createElement("a");
-    el.href = URL.createObjectURL(blob); el.download = `atlas-${lot.P.id}-numbers.csv`; el.click(); setTimeout(() => URL.revokeObjectURL(el.href), 1000);
+    const m = model(), items = sheetItems(m), W = works(m, items), q = (v) => `"${String(v).replace(/"/g, '""')}"`;
+    const lines = [["Section", "Number", "Value", "Units", "Where it comes from"], ...items.map((x) => [secName(x.sec), x.label, x.sel ? x.text : x.pc ? `${x.show}%` : x.k === "creditPrice" ? x.show : +(+x.value).toPrecision(12), x.sel ? "" : unitText(x), x.src || ""]),
+      [], ["How it works out", "Amount", "Worked out"], ...W.map((r) => [r.label, r.pc ? `${(r.v * 100).toFixed(1)}%` : Math.round(r.v), r.say])];
+    save(new Blob([lines.map((l) => l.map(q).join(",")).join("\n")], { type: "text/csv" }), `atlas-${lot.P.id}-spreadsheet.csv`);
+  }
+  const XE = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  let CRC = null;
+  function crc32(b) {
+    if (!CRC) CRC = Array.from({ length: 256 }, (_, n) => { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; return c >>> 0; });
+    let c = 0xFFFFFFFF;
+    for (let i = 0; i < b.length; i++) c = CRC[(c ^ b[i]) & 255] ^ (c >>> 8);
+    return (c ^ 0xFFFFFFFF) >>> 0;
+  }
+  function zip(files) {   // [[name, text]]
+    const enc = new TextEncoder(), out = [], dir = [];
+    let off = 0;
+    files.forEach(([name, text]) => {
+      const n = enc.encode(name), d = enc.encode(text), crc = crc32(d), h = new DataView(new ArrayBuffer(30)), c = new DataView(new ArrayBuffer(46));
+      [[0, 0x04034b50, 4], [4, 20, 2], [12, 33, 2], [14, crc, 4], [18, d.length, 4], [22, d.length, 4], [26, n.length, 2]].forEach(([o, v, s]) => (s === 4 ? h.setUint32(o, v, true) : h.setUint16(o, v, true)));
+      [[0, 0x02014b50, 4], [4, 20, 2], [6, 20, 2], [14, 33, 2], [16, crc, 4], [20, d.length, 4], [24, d.length, 4], [28, n.length, 2], [42, off, 4]].forEach(([o, v, s]) => (s === 4 ? c.setUint32(o, v, true) : c.setUint16(o, v, true)));
+      out.push(h, n, d); dir.push(c, n); off += 30 + n.length + d.length;
+    });
+    const size = dir.reduce((s, x) => s + x.byteLength, 0), e = new DataView(new ArrayBuffer(22));
+    e.setUint32(0, 0x06054b50, true); e.setUint16(8, files.length, true); e.setUint16(10, files.length, true); e.setUint32(12, size, true); e.setUint32(16, off, true);
+    return new Blob([...out, ...dir, e], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" });
+  }
+  // cell styles in xl/styles.xml: 1 bold, 2 dollars, 3 dollars bold, 4 percent, 5 percent bold, 6 0,000, 7 0.00, 8 0.00%
+  function xmlSheet(rows, widths) {
+    const cell = (c, r, i) => {
+      if (c == null || c === "") return "";
+      const o = typeof c === "object" ? c : { v: c }, ref = `${"ABCDEF"[i]}${r}`, s = o.s ? ` s="${o.s}"` : "";
+      if (typeof o.v === "string") return `<c r="${ref}"${s} t="inlineStr"><is><t xml:space="preserve">${XE(o.v)}</t></is></c>`;
+      return `<c r="${ref}"${s}>${o.f ? `<f>${XE(o.f)}</f>` : ""}<v>${+(+o.v).toPrecision(15)}</v></c>`;
+    };
+    return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><cols>${widths.map((w, i) => `<col min="${i + 1}" max="${i + 1}" width="${w}" customWidth="1"/>`).join("")}</cols><sheetData>${rows.map((r, j) => `<row r="${j + 1}">${r.map((c, i) => cell(c, j + 1, i)).join("")}</row>`).join("")}</sheetData></worksheet>`;
+  }
+  function sheetXlsx() {
+    const m = model(), items = sheetItems(m), W = works(m, items), at = {}, line = {};
+    const inRows = [[{ v: "Section", s: 1 }, { v: "Number", s: 1 }, { v: "Value", s: 1 }, { v: "Units", s: 1 }, { v: "Where it comes from", s: 1 }]];
+    items.forEach((x) => {
+      at[x.k] = inRows.length + 1;
+      const s = x.sel ? 0 : x.pc ? 8 : (x.unit || "").startsWith("$") ? 2 : TWO.has(x.k) || x.k === "per" || x.k === "creditPrice" ? 7 : 6;
+      inRows.push([secName(x.sec), x.label, x.sel ? x.text : { v: x.value, s }, x.sel ? "" : unitText(x), x.src || ""]);
+    });
+    const outRows = [[{ v: `${((card.querySelector(".atlas__addr") || {}).textContent || "").trim().replace(/(.+)/, "$1: ")}${optName({ id: st.type, units: st.units, tenure: st.tenure, prog: st.prog })}`, s: 1 }],
+      ["Change a number on the Inputs sheet and the lines with formulas follow. Lines the Atlas works out month by month are fixed here."], []];
+    ["Costs", "Income", "Result"].forEach((h) => {
+      outRows.push([{ v: h, s: 1 }, { v: "Amount", s: 1 }, { v: "Worked out", s: 1 }]);
+      W.filter((r) => r.sec === h).forEach((r) => { line[r.id] = outRows.length + 1; outRows.push([r.sum ? { v: r.label, s: 1 } : r.label, { v: r.v, f: "", s: r.pc ? (r.sum ? 5 : 4) : r.sum ? 3 : 2, r }, r.say]); });
+      outRows.push([]);
+    });
+    const a = m.a, ref = (t) => { const k = t.slice(1, -1); return t[0] === "[" ? `B${line[k]}` : at[k] ? `Inputs!C${at[k]}` : String(+(a[k] ?? 0)); };
+    outRows.forEach((r) => { const c = r[1]; if (c && c.r) { if (/[{[]/.test(c.r.f) || /[-+*/]/.test(c.r.f.replace(/^\(0-/, ""))) c.f = c.r.f.replace(/\{\w+\}|\[\w+\]/g, ref); delete c.r; } });
+    const styles = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><numFmts count="2"><numFmt numFmtId="164" formatCode="&quot;$&quot;#,##0;\\-&quot;$&quot;#,##0"/><numFmt numFmtId="165" formatCode="0.0%"/></numFmts><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts><fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="9">${[[0, 0], [0, 1], [164, 0], [164, 1], [165, 0], [165, 1], [3, 0], [2, 0], [10, 0]].map(([n, f]) => `<xf numFmtId="${n}" fontId="${f}" fillId="0" borderId="0" xfId="0"${n ? ' applyNumberFormat="1"' : ""}${f ? ' applyFont="1"' : ""}/>`).join("")}</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`;
+    const R = "http://schemas.openxmlformats.org/officeDocument/2006/relationships", CT = "application/vnd.openxmlformats-officedocument.spreadsheetml";
+    save(zip([
+      ["[Content_Types].xml", `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="${CT}.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="${CT}.worksheet+xml"/><Override PartName="/xl/worksheets/sheet2.xml" ContentType="${CT}.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="${CT}.styles+xml"/></Types>`],
+      ["_rels/.rels", `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="${R}/officeDocument" Target="xl/workbook.xml"/></Relationships>`],
+      ["xl/workbook.xml", `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="${R}"><sheets><sheet name="How it works out" sheetId="1" r:id="rId1"/><sheet name="Inputs" sheetId="2" r:id="rId2"/></sheets><calcPr calcId="191029" fullCalcOnLoad="1"/></workbook>`],
+      ["xl/_rels/workbook.xml.rels", `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="${R}/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="${R}/worksheet" Target="worksheets/sheet2.xml"/><Relationship Id="rId3" Type="${R}/styles" Target="styles.xml"/></Relationships>`],
+      ["xl/styles.xml", styles],
+      ["xl/worksheets/sheet1.xml", xmlSheet(outRows, [34, 16, 52])],
+      ["xl/worksheets/sheet2.xml", xmlSheet(inRows, [16, 44, 14, 26, 80])],
+    ]), `atlas-${lot.P.id}-spreadsheet.xlsx`);
+  }
+  const VIEW_ICON = {
+    p: `<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2.5" y="2.5" width="11" height="11" rx="1.5" fill="none" stroke="currentColor"/><path d="M5 6h6M5 8.5h6M5 11h4" stroke="currentColor"/></svg>`,
+    a: `<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2.5" y="2.5" width="11" height="11" fill="none" stroke="currentColor"/><path d="M2.5 6.2h11M2.5 9.8h11M6.2 2.5v11" stroke="currentColor"/></svg>`,
+  };
+  function viewHtml() {   // Guided | Spreadsheet, and each view's tools
+    const nOv = Object.keys(st.ov).length;
+    return `<div class="pf__modebar"><div class="pf__view" role="group" aria-label="View">${[["p", "Guided"], ["a", "Spreadsheet"]].map(([k, l]) => `<button type="button" data-sheet="${k}" aria-pressed="${(tab === "a") === (k === "a")}">${VIEW_ICON[k]}${l}</button>`).join("")}</div>
+      <div class="pf__vtools">${tab === "a" ? `${nOv ? `<button type="button" class="pf__link" data-reset="*">Reset all ${nOv}</button>` : ""}<button type="button" class="pf__link" data-csv-sheet>Download CSV</button><button type="button" class="pf__link" data-xlsx>Download Excel</button>`
+        : `<button type="button" class="pf__link" data-view="${adv() ? "simple" : "adv"}">${adv() ? "Close every section" : "Open every section"}</button>`}</div></div>`;
   }
   function advHtml() {
     loadReg();
     if (!CE) loadCe();
     settle();
-    const b = bounds(), d = defaults(), a = A(), m = model(), rent = m.rent;
-    const show = (k, v) => isPct(k) ? +(v * 100).toFixed(2) : k === "permDscr" || k === "rgCapFollow" || k === "opLand" || k === "siteGrade" || k === "siteStorm" ? +v.toFixed(2) : Math.round(v);
-    const fmt = (k, unit, v) => k === "creditPrice" ? `${show(k, v)}¢` : isPct(k) ? `${show(k, v)}%` : unit.startsWith("$") ? `$${n0(v)}` : n0(v);
-    const row = ([k, label, unit, step, src, only]) => {
-      if (only && only !== st.tenure) return "";
-      if (src === "site") {
-        const [lo, hi] = b[k];
-        return `<tr><th scope="row"><label for="pf-${k}">${label}</label></th><td><span class="pf__inw"><input class="pf__in" id="pf-${k}" type="number" inputmode="numeric" data-site="${k}" value="${st[k]}" min="${lo}" max="${hi}" step="${step}"${lo === hi ? " disabled" : ""}><span class="pf__u">${unit}</span></span>
-          <span class="pf__src">${lo === hi ? "Set by the building type and the lot" : `This lot allows ${n0(lo)}–${n0(hi)}`}</span></td></tr>`;
-      }
-      if (k === "land" && lot.B) { label = lot.mode === "own" ? "What the property would sell for" : "Price of the whole property"; src = "price"; }
-      if (k === "empty" && lot.mode === "keep") return "";
-      if (k === "opex" && D.operations && !("opex" in st.ov)) return "";
-      if (/^b[A-Z]/.test(k) && a[k] == null) return "";   // this type has no parts (older data)
-      const mine = k in st.ov, sf = k === "cost" ? costSf(m) / a.cost : 1;   // building cost: this design's own a sq. ft., which its parts add up to
-      return `<tr class="${mine ? "is-mine" : ""}"><th scope="row"><label for="pf-${k}">${label}</label></th><td><span class="pf__inw"><input class="pf__in" id="pf-${k}" type="number" inputmode="decimal" data-ov="${k}" value="${show(k, a[k] * sf)}" step="${step}"><span class="pf__u">${unit}</span></span>
-        ${mine ? `<span class="pf__src"><b class="pf__tier pf__tier--mine">Yours</b> Ours is ${fmt(k, unit, d[k] * sf)}. <button type="button" class="pf__link" data-reset="${k}">Undo</button></span>` : tag(src)}</td></tr>`;
+    const m = model(), items = sheetItems(m), W = works(m, items);
+    const secs = SHEET.map(([key, title], i) => [key, title, i + 1, items.filter((x) => x.sec === key)]).filter(([, , , xs]) => xs.length);
+    const nums = FIELDS.flatMap(([, rows]) => rows).filter((r) => items.some((x) => x.k === r[0] && !x.site));
+    const top = drivers(nums, m.a), gaps = REG && REG.rows.filter((x) => x.gap);
+    const secHtml = ([key, title, i, xs]) => {
+      const groups = [...new Set(xs.map((x) => x.group))], mine = xs.filter((x) => x.mine).length;
+      return `<details class="pf__ssx" data-ssec="${key}"${SSEC.has(key) ? "" : " open"}><summary class="pf__ssh"><span class="pf__sxn" aria-hidden="true">${i}</span><span class="pf__sxt">${title}</span><span class="pf__ssc">${xs.length} ${xs.length === 1 ? "number" : "numbers"}${mine ? `, ${mine} yours` : ""}</span></summary>
+        <table class="pf__adv pf__sst"><tbody>${groups.map((g) => `${groups.length > 1 ? `<tr class="pf__ssg"><th colspan="3" scope="colgroup">${g}</th></tr>` : ""}${xs.filter((x) => x.group === g).map(sheetRow).join("")}`).join("")}</tbody></table>${key === "c" ? costHtml(m) : ""}</details>`;
     };
-    const nOv = Object.keys(st.ov).length;
-    const res = [
-      ["Total cost", `${usd(m.tdc)}, or ${usd(m.tdc / m.units)} a home`],
-      ["Land, building, design and fees", `${usd(m.land)}; ${usd(m.hard)}; ${usd(m.soft + m.fees)}`],
-      ["Interest and holding", usd(m.interest + m.holding)],
-      ...(rent ? [["Net operating income", `${usd(m.noi)} a year`], ["Value when leased", usd(m.value)], ["Yield on cost", pct(m.yoc, 1)]] : [["Sales, after costs", usd(m.sales)]]),
-      ...(m.credits ? [["Tax-credit equity", usd(m.credits)]] : []),
-      ...(m.bond ? [["Bond and agency costs", usd(m.bond)]] : []),
-      ...(m.gap ? [["Public money to break even", usd(m.gap)]] : []),
-      ["Investors", `${usd(m.eqIn)} in; ${usd(Math.max(0, m.back))} back${m.irr != null && m.back > m.eqIn ? `; ${pct(m.irr, 1)} a year` : ""}`],
-      [`Most it could pay for ${landWord()}`, m.maxLand > 0 ? usd(m.maxLand) : "Nothing"],
-      ...(m.clear ? [["Getting the lot ready", usd(m.clear)]] : []),
-      ...(m.kept ? [["The building you keep is worth", usd(m.kept)]] : []),
-      ...(m.cash ? [["On the new cash you put in", `${usd(m.cash.profit)} on ${usd(m.cash.spend)}${m.cash.margin != null ? `, ${pct(m.cash.margin, 1)}` : ""}`]] : []),
-    ];
-    // One worksheet (issue 363, step 3): the numbers that move this design's profit most first, then each group folded
-    // with a count of where its numbers come from, the results, and the numbers no one can change yet.
-    const groups = FIELDS.map(([h, rows]) => [h, rows.filter((x) => (x[0] in a || x[0] in st) && row(x))]).filter(([, rows]) => rows.length);
-    const tierOf = ([k, , , , src]) => (src === "site" || k === "cost" || k === "rentHome" || k === "saleHome" ? "" : ((D.sources || {})[src] || [])[0] || "");
-    const count = (rows) => {
-      const loc = rows.filter((x) => tierOf(x) === "Spokane").length, est = rows.filter((x) => tierOf(x) === "est").length, mine = rows.filter(([k]) => k in st.ov).length;
-      return [`${rows.length} ${rows.length === 1 ? "number" : "numbers"}`, loc && `${loc} from Spokane`, est && `${est} ${est === 1 ? "placeholder" : "placeholders"}`, mine && `${mine} yours`].filter(Boolean).join(" · ");
-    };
-    const top = drivers(groups.flatMap(([, rows]) => rows), a);
-    const wk = (h) => `w-${h.toLowerCase().replace(/[^a-z]+/g, "-")}`, first = top.length && groups.find(([, rows]) => rows.includes(top[0][0]));
-    const sheet = (h, sum, html, open) => `<details class="pf__fold pf__wfold" data-fold="${wk(h)}"${open || adv() || OPEN.has(wk(h)) ? " open" : ""}><summary><span class="pf__ft">${h}</span><span class="pf__fs">${sum}</span></summary><div class="pf__fb">${html}</div></details>`;
-    const gaps = REG && REG.rows.filter((x) => x.gap);
-    return `
-      <div class="pf__pin">${verdict(m, true)}<p class="pf__pinsub">${optName({ id: st.type, name: m.t.name, units: st.units, tenure: st.tenure, prog: st.prog })}</p></div>${staleHtml()}
-      <p class="pf__intro">Type over any number. Yours are marked, and every tab uses them, the recommendation included. The site’s numbers can’t go past what the lot allows.</p>
-      <p class="pf__tools">${nOv ? `<button type="button" class="pf__link" data-reset="*">Reset all ${nOv}</button>` : ""}<button type="button" class="pf__link" data-csv-sheet>Download CSV</button></p>
-      ${top.length ? `<div class="pf__drv"><p class="pf__drvh">What moves the answer most</p><p class="pf__drvp">For this design, the ${top.length} numbers that change profit most when each moves 20% either way. Check these first.</p>
-        <ol class="pf__drvl">${top.map(([x, sw]) => { const [k, label, unit] = x, g = groups.find(([, rows]) => rows.includes(x)); return `<li><span>${label}</span><span>${fmt(k, unit, a[k])}${unit.startsWith("$ ") ? ` ${unit.slice(2)}` : ""}</span><span>${g ? `${g[0]}; ` : ""}about ${usd(sw / 2)} either way</span></li>`; }).join("")}</ol></div>` : ""}
-      ${groups.map(([h, rows]) => sheet(h, count(rows), `<table class="pf__adv"><tbody>${rows.map(row).join("")}</tbody></table>${h === "Building costs" ? costHtml(m) : ""}`, first && first[0] === h)).join("")}
-      ${sheet("Results", `Profit ${usd(m.profit)}, ${pct(m.margin, 1).replace("-", "−")} on cost`, `<table class="atlas__rules pf__res"><tbody>${res.map(([k, v]) => `<tr><th scope="row">${k}</th><td>${v}</td></tr>`).join("")}</tbody></table>`, true)}
-      ${gaps && gaps.length ? sheet("Model settings", `${gaps.length} numbers you can’t change here yet`, `<p class="pf__drvp">Fixed in the model for now. Each gets a field as its source is checked (issue 324).</p><table class="atlas__rules pf__res pf__gaps"><tbody>${gaps.map((x) => `<tr><th scope="row">${esc(x.what)}</th><td>${esc(x.units || "")} <b class="pf__tier pf__tier--${(TIER[x.tier] || TIER.est)[1]}">${(TIER[x.tier] || TIER.est)[0]}</b></td></tr>`).join("")}</tbody></table>`) : ""}
+    return `${viewHtml()}${BACK === "f" ? `<p class="pf__back"><button type="button" class="pf__link" data-tab-go="f">← Back to Find what pencils</button></p>` : ""}${staleHtml()}
+      <div class="pf__ss">
+        <div class="pf__ssin"><h3 class="pf__ssh2">Inputs, all ${items.length}</h3><p class="pf__intro">Type over any figure. Yours are marked, and every tab uses them. The site’s can’t go past what the lot allows.</p>${secs.map(secHtml).join("")}</div>
+        <div class="pf__ssout"><h3 class="pf__ssh2">How it works out</h3>
+          <table class="pf__adv pf__how"><thead><tr><td></td><th scope="col">Amount</th><th scope="col">Worked out</th></tr></thead>${["Costs", "Income", "Result"].map((h) => `<tbody><tr class="pf__ssg"><th colspan="3" scope="colgroup">${h}</th></tr>${W.filter((r) => r.sec === h).map((r) => `<tr class="${r.sum ? "is-sum" : ""}" data-line="${r.id}"><th scope="row">${r.label}</th><td>${lineFig(r)}</td><td>${esc(r.say)}</td></tr>`).join("")}</tbody>`).join("")}</table>
+          <p class="atlas__fine">The Excel download keeps these as formulas over the inputs; lines worked out month by month stay fixed there.</p>
+          ${top.length ? `<div class="pf__drv"><p class="pf__drvh">What moves the answer most</p><p class="pf__drvp">The ${top.length} numbers that change profit most when each moves 20% either way.</p>
+            <ol class="pf__drvl">${top.map(([x, sw]) => { const [k, label, unit] = x, it = items.find((y) => y.k === k); return `<li><span>${label}</span><span>${it && it.pc ? `${it.show}%` : unit.startsWith("$") ? `$${n0(it ? it.value : 0)}` : n0(it ? it.value : 0)}${unit.startsWith("$ ") ? ` ${unit.slice(2)}` : ""}</span><span>${secName(it ? it.sec : "")}; about ${usd(sw / 2)} either way</span></li>`; }).join("")}</ol></div>` : ""}
+          ${gaps && gaps.length ? `<details class="pf__fold pf__wfold" data-fold="w-model-settings"${OPEN.has("w-model-settings") ? " open" : ""}><summary><span class="pf__ft">Model settings</span><span class="pf__fs">${gaps.length} numbers you can’t change here yet</span></summary><div class="pf__fb"><p class="pf__drvp">Fixed in the model for now. Each gets a field as its source is checked (issue 324).</p><table class="atlas__rules pf__res pf__gaps"><tbody>${gaps.map((x) => `<tr><th scope="row">${esc(x.what)}</th><td>${esc(x.units || "")} <b class="pf__tier pf__tier--${(TIER[x.tier] || TIER.est)[1]}">${(TIER[x.tier] || TIER.est)[0]}</b></td></tr>`).join("")}</tbody></table></div></details>` : ""}
+        </div>
+      </div>
       <p class="atlas__fine">Loan rates as of ${new Date(D.rates.asOf + "T12:00").toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }).replace(/^(Jan|Feb|Aug|Sep|Oct|Nov|Dec) /, "$1. ").replace(/^Sep\./, "Sept.")}: SOFR ${pct(D.rates.sofr, 2)}, 10-year Treasury ${pct(D.rates.t10, 2)}. ${lot.mfte === "STIA" ? "In the Targeted Investment Area for MFTE." : lot.mfte ? "In the Affordable Housing Emphasis Area for MFTE." : "Outside the MFTE areas."} ${lot.qct ? "In a Qualified Census Tract (30% more tax credits)." : "Not in a Qualified Census Tract."} <a href="/atlas-methods">How the Atlas works</a>.</p>`;
   }
 
@@ -1638,8 +1796,8 @@
     const again = dk ? `${ae.tagName.toLowerCase()}[${dk.name}="${CSS.escape(dk.value)}"]` : null;
     TRY = [];
     if ("pa".includes(tab)) { settle(); track(); }
-    body.innerHTML = tab === "a" ? `${barHtml(model())}<p class="pf__back"><button type="button" class="pf__link" data-tab-go="${BACK}">← Back</button></p>${advHtml()}` : tab === "c" ? cmpHtml() : tab === "f" ? findHtml() : simpleHtml();
-    card.classList.toggle("pf-wide", tab === "c");
+    body.innerHTML = tab === "a" ? `${barHtml(model())}${advHtml()}` : tab === "c" ? cmpHtml() : tab === "f" ? findHtml() : simpleHtml();
+    card.classList.toggle("pf-wide", tab === "c" || tab === "a");
     card.scrollTop = y;
     if (focus && focus.startsWith("pf-")) { const el = document.getElementById(focus); if (el) el.focus(); }
     else if (inside) ((again && body.querySelector(again)) || body).focus({ preventScroll: true });
@@ -1685,6 +1843,22 @@
     body.querySelectorAll("[data-unpin]").forEach((x) => x.addEventListener("click", () => { PINS.splice(+x.dataset.unpin, 1); draw(); }));
     body.querySelectorAll("[data-csv]").forEach((x) => x.addEventListener("click", csv));
     body.querySelectorAll("[data-csv-sheet]").forEach((x) => x.addEventListener("click", sheetCsv));
+    body.querySelectorAll("[data-xlsx]").forEach((x) => x.addEventListener("click", sheetXlsx));
+    body.querySelectorAll("[data-sheet]").forEach((x) => x.addEventListener("click", () => { const k = x.dataset.sheet; if (k === tab) return; if (k === "a" && "fp".includes(tab)) BACK = tab; setTab(k); }));
+    body.querySelectorAll("details[data-ssec]").forEach((x) => x.addEventListener("toggle", () => { if (x.open) SSEC.delete(x.dataset.ssec); else SSEC.add(x.dataset.ssec); }));
+    body.querySelectorAll("select[data-ss]").forEach((x) => x.addEventListener("change", () => {   // the spreadsheet's design choices
+      const k = x.dataset.ss, v = x.value;
+      if (k === "type") pickType(v);
+      if (k === "tenure") { st.tenure = v; incSet(incParts()); }
+      if (k === "where") { parkCustom = false; st.park = Object.assign({}, st.park, { where: v }); }
+      if (k === "prog") { const p = v.split("+"); if (p.includes("p2p")) lot = Object.assign({}, lot, { p2p: true }); incSet({ mfte: p.find((y) => y.startsWith("mfte")) || null, p2p: p.includes("p2p"), lihtc: p.includes("lihtc") }); }
+      settle(); draw();
+    }));
+    body.querySelectorAll("input[data-ss=per]").forEach((x) => x.addEventListener("change", () => {
+      const v = Number(x.value);
+      if (x.value === "" || !Number.isFinite(v) || v < 0) return;
+      st.park = Object.assign({}, st.park, { per: v, count: null }); settle(); draw();
+    }));
     body.querySelectorAll("[data-type]").forEach((x) => x.addEventListener("click", () => { pickType(x.dataset.type); draw(); }));
     body.querySelectorAll("[data-mixp]").forEach((x) => x.addEventListener("click", () => setMix(E.mix({ units: st.units, mix: MIXES[+x.dataset.mixp][1] }, ctx()))));
     body.querySelectorAll("[data-bed]").forEach((x) => x.addEventListener("click", () => { const c = E.mix(st, ctx()), b = +x.dataset.bed; c[b] = Math.max(0, c[b] + Number(x.dataset.d)); setMix(c); }));
@@ -1766,7 +1940,7 @@
   }
   function setTab(k) {
     tab = k;
-    const shown = "ac".includes(k) ? BACK : k;   // See the math and Compare open from a tab, which stays marked
+    const shown = "ac".includes(k) ? BACK : k;   // The spreadsheet and Compare open from a tab, which stays marked
     card.querySelectorAll(".pf__tabs [role=tab]").forEach((x) => { const on = x.dataset.tab === shown; x.setAttribute("aria-selected", String(on)); x.tabIndex = on ? 0 : -1; });
     card.querySelector(".pf__zoning").hidden = k !== "z";
     card.querySelector(".pf").hidden = k === "z";
