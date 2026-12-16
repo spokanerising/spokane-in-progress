@@ -590,3 +590,45 @@
 .pf__verdict .pf__vk span, .pf__verdict .pf__rgl { color: var(--ink-2); }
 .pf__mlt td:last-child { white-space: nowrap; }
 .pf:focus { outline: none; }
+
+/* Issue 396, PR 3: seven sections, each a strong heading (heavy rule, numbered square, serif title, key figure, one line,
+   Open), with jump links; every number one row: label and note, the figure to tap and type, a slider for the top drivers */
+.pf__jump { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 0 0 12px; padding-bottom: 8px; border-bottom: 1px solid var(--rule); font-size: var(--fs-xs); }
+.pf__jump .pf__link { color: var(--ink-2); text-decoration: none; }
+.pf__jump .pf__link:hover { color: var(--ink); text-decoration: underline; }
+.pf__jump b { font-weight: 700; color: var(--ink); }
+.pf__sec--ans { border-top: 0; padding-top: 0; }
+.pf__sx { margin-top: 18px; border-top: 2px solid var(--ink); scroll-margin-top: 90px; }
+.pf__sxh { display: grid; grid-template-columns: 24px 1fr auto auto; column-gap: 10px; align-items: baseline; padding: 12px 0; list-style: none; cursor: pointer; }
+.pf__sxh::-webkit-details-marker { display: none; }
+.pf__sxh:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.pf__sxn { align-self: center; display: grid; place-items: center; width: 24px; height: 24px; background: var(--ink); color: var(--surface); font-size: var(--fs-sm); font-weight: 700; }
+.pf__sxt { font-family: var(--display); font-size: 21px; font-weight: 500; line-height: 1.2; color: var(--ink); }
+.pf__sxf { font-size: var(--fs-sm); font-weight: 600; color: var(--ink); text-align: right; font-variant-numeric: tabular-nums; }
+.pf__sxo::after { content: "Open \25BE"; display: inline-block; padding: 1px 9px; border: 1px solid var(--ink); border-radius: 999px; font-size: var(--fs-xs); font-weight: 600; color: var(--ink); white-space: nowrap; }
+.pf__sx[open] > .pf__sxh .pf__sxo::after { content: "Close \25B4"; border-color: var(--rule); color: var(--ink-2); font-weight: 400; }
+.pf__sxw { grid-column: 2 / -1; margin-top: 2px; font-size: var(--fs-sm); color: var(--ink-2); }
+.pf__sxb { padding-bottom: 8px; }
+.pf__sxb > .pf__fold:first-child, .pf__sxb > .pk:first-child { border-top: 0; }
+.pf__sub > .pf__fold, .pf__sub { padding: 0; }
+.pf__rows { margin: 8px 0; }
+.pf__nr { display: grid; grid-template-columns: 1fr auto; column-gap: 10px; align-items: baseline; padding: 9px 0; border-bottom: 1px solid var(--rule); }
+.pf__nrl { font-size: var(--fs-sm); color: var(--ink); }
+.pf__nrl em { display: block; font-style: normal; font-size: var(--fs-xs); color: var(--muted); }
+.pf__nr.is-mine .pf__nrl::after { content: ""; display: inline-block; width: 7px; height: 7px; margin-left: 6px; border-radius: 50%; background: var(--link); vertical-align: middle; }
+.pf__nrv { display: inline-flex; align-items: baseline; gap: 2px; }
+.pf__nri { width: auto; min-width: 2ch; padding: 0 0 1px; border: 0; border-bottom: 1px dashed var(--ink-2); border-radius: 0; background: none; color: var(--ink); font: 700 var(--fs-sm) var(--sans); font-variant-numeric: tabular-nums; text-align: right; -moz-appearance: textfield; }
+.pf__nri::-webkit-outer-spin-button, .pf__nri::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.pf__nri:focus { outline: 2px solid var(--ink); outline-offset: 2px; border-bottom-style: solid; }
+.pf__nri:disabled { border-bottom-color: transparent; }
+.pf__nr .pf__undo { grid-column: 2; justify-self: end; }
+.pf__nrr { grid-column: 1 / -1; width: 100%; margin: 6px 0 0; accent-color: var(--ink); }
+.pf__nr.is-locked .pf__nrr { opacity: .3; }
+@media (max-width: 640px) {
+  .pf__sxt { font-size: 19px; }
+  .pf__sxh { grid-template-columns: 22px 1fr auto; }
+  .pf__sxf { grid-column: 2 / -1; grid-row: 2; text-align: left; }
+  .pf__sxo { grid-column: 3; grid-row: 1; }
+  .pf__sxw { grid-row: 3; }
+  .pf__nri { font-size: 16px; }   /* under 16px, iPhones zoom the page on focus */
+}

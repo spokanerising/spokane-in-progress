@@ -603,10 +603,22 @@
       <figcaption class="pf__key">${segs.map(([c, , l]) => `<span><i class="pf__seg--${c}"></i>${l}</span>`).join("")}</figcaption>
     </figure>`;
   }
-  function slider(k, label, val, min, max, step, value, note, ovKey) {   // a number the reader moves stays put, marked, until Undo
-    const locked = min >= max, id = `pf-sl-${k.replace("ov.", "")}`, key = ovKey || (k.startsWith("ov.") && k.slice(3)), mine = key && key in st.ov;
-    return `<div class="pf__sl${locked ? " is-locked" : ""}${mine ? " is-mine" : ""}"><span class="pf__sll"><label for="${id}">${label}</label> <b>${val}</b>${note ? ` <em class="pf__note">${note}</em>` : ""}${mine ? ` <button type="button" class="pf__link pf__undo" data-reset="${key}">Undo</button>` : ""}</span>
-      <input type="range" id="${id}" data-k="${k}" min="${min}" max="${locked ? min + step : max}" step="${step}" value="${value}" ${locked ? "disabled" : ""}></div>`;
+  // Issue 396, PR 3: every number is one row: its label and a note, the figure (tap and type), a dot and Undo once it's
+  // the reader's own, and, for the numbers that move the answer most, a slider under it.
+  const figure = (v, pc, step) => (pc ? String(+(v * 100).toFixed(2)) : step < 1 ? String(+v.toFixed(2)) : n0(v));   // a row's typed figure: 1,806,000; 20 (%)
+  function numRow(k, label, note, value, unit, min, max, step, ovKey, range) {
+    const key = ovKey || (k.startsWith("ov.") ? k.slice(3) : k), mine = (k.startsWith("ov.") || ovKey) && key in st.ov, pc = isPct(key), locked = max != null && min >= max;
+    const id = `pf-n-${k.replace("ov.", "")}`, shown = figure(value, pc, step);
+    const pre = unit === "" && (k === "ov.land" || /^ov\.(rentHome|saleHome|parkSale)$/.test(k) || k === "costSf") ? "$" : "";
+    return `<div class="pf__nr${mine ? " is-mine" : ""}${locked ? " is-locked" : ""}" data-row="${key}">
+      <label class="pf__nrl" for="${id}">${label}${note ? `<em>${note}</em>` : ""}</label>
+      <span class="pf__nrv">${pre ? `<span class="pf__u">${pre}</span>` : ""}<input class="pf__nri" id="${id}" type="text" inputmode="decimal" size="${Math.max(2, shown.length)}" data-k="${k}"${pc ? " data-pct" : ""} value="${shown}"${min != null && !pc ? ` min="${min}"` : ""}${max != null && !pc ? ` max="${max}"` : ""} step="${pc ? step * 100 : step}"${locked ? " disabled" : ""}>${unit && unit !== "$" ? `<span class="pf__u">${unit === "%" ? "%" : unit}</span>` : ""}</span>
+      ${mine ? `<button type="button" class="pf__link pf__undo" data-reset="${key}">Undo</button>` : ""}${range || ""}</div>`;
+  }
+  function slider(k, label, val, min, max, step, value, note, ovKey) {   // a number row with a slider (val: the old label's figure, unused)
+    const locked = min >= max, key = ovKey || k.slice(3);
+    const range = `<input type="range" class="pf__nrr" id="pf-sl-${k.replace("ov.", "")}" data-k="${k}" min="${min}" max="${locked ? min + step : max}" step="${step}" value="${value}" aria-label="${esc(label)}"${locked ? " disabled" : ""}>`;
+    return numRow(k, label, note, value, isPct(key) ? "%" : "", locked ? 0 : null, locked ? 0 : null, step, ovKey, range).replace('class="pf__nr', 'class="pf__nr pf__nr--sl');
   }
 
 
@@ -1019,6 +1031,7 @@
     </div>`;
   }
   let CHG_OPEN = false;
+  const SEC = new Set(["b"]);   // the sections the reader has open (Simple); Building opens first
 
   // ---- tab: Does it pencil? -------------------------------------------------------------
 
@@ -1111,58 +1124,74 @@
       by: bx && bx.need ? (bx.tenure === "sell" ? `Needs about ${usd(bx.need)} a home${bx.gap != null ? `, ${pct(Math.abs(bx.gap))} ${bx.gap < 0 ? "below" : "above"} nearby sales` : ""}` : `Rent needed about $${n0(bx.need)} a month`) : "",
       tl: `${m.P0 + m.C + m.L} months to ${rent ? "fill" : "sell"}; ${m.back <= m.eqIn ? "investors lose money" : m.irr == null ? `${usd(m.back)} back` : `about ${pct(m.irr)} a year`}`,
     };
-    return `${barHtml(m)}${lotHtml(m)}
-      ${modeHtml()}
-      <div class="pf__tmb${adv() ? " is-adv" : ""}">
-      <section class="pf__sec pf__sec--first"><h3 class="pf__h"><span>1</span>What to build</h3>
+    // Issue 396, PR 3: seven sections in a developer's order, each a heading with its key figure; every part of the
+    // old card is in one of them. Simple opens Building; Advanced opens all.
+    const sv = E.stress(st, ctx()), months = m.P0 + m.C + m.L;
+    const inner = (html, key, sum) => {   // a part that was its own numbered section, now a fold inside one
+      const x = /^\s*<section class="([^"]*)"><h3 class="pf__h"><span>[^<]*<\/span>([^<]*)<\/h3>([\s\S]*)<\/section>\s*$/.exec(html || "");
+      return x ? `<div class="${x[1].replace("pf__sec", "pf__sub")}">${fold(key, x[2].replace(/\?.*/, "?"), sum, x[3])}</div>` : "";
+    };
+    const incB = (/^\s*<section class="[^"]*"><h3 class="pf__h"><span>[^<]*<\/span>[^<]*<\/h3>([\s\S]*)<\/section>\s*$/.exec(incHtml(m)) || [, ""])[1];
+    const S = [
+      ["b", "Building", `${n0(st.units)} ${st.units === 1 ? "home" : "homes"} · ${n0(m.gfa)} sq. ft.`, "What kind, how many, how big, and for rent or sale", `
         <div class="pf__chips" role="group" aria-label="Building">${fit.map((x) => `<button type="button" class="pf__chip" data-type="${x.id}" aria-pressed="${x.id === st.type}">${x.name}</button>`).join("")}</div>
         ${adv() ? `<p class="pf__what"><b>${t.name}.</b> ${esc(t.what)}</p>` : ""}
         <div class="pf__row2">
           <div class="pf__seg2" role="group" aria-label="Rent or sell"><button type="button" data-ten="rent" aria-pressed="${rent}">Rent</button><button type="button" data-ten="sell" aria-pressed="${!rent}">${t.id === "town" ? "Sell" : "Sell as condos"}</button></div>
         </div>
         ${cond() ? `<p class="pf__no pf__no--warn">${COND[cond()][1]}</p>` : ""}
-        ${nofit.length ? `<p class="pf__no">Won’t fit here: ${nofit.map((x) => `${x.name.toLowerCase()} (${why(x)})`).join("; ")}.</p>` : ""}
-        ${fold("ground", "Ground floor", sum.ground, groundHtml(m))}
-        ${fold("plat", "Own lots or condos", sum.plat, platHtml(st))}
-        ${fold("park", "Parking", sum.park, parkHtml(m))}
-      </section>
-      <section class="pf__sec"><h3 class="pf__h"><span>2</span>How big</h3>
-        ${noLimit() ? `<p class="pf__use">${n0(st.units)} homes of about ${n0(st.size)} sq. ft. on ${st.floors} floors. Zoning sets no height limit here.</p>`
+        ${noLimit() ? `<p class="pf__use">Zoning sets no height limit here.</p>`
           : `<p class="pf__use">${n0(st.units)} homes of about ${n0(st.size)} sq. ft. use ${used}% of the floor area zoning allows.${used >= 97 ? ` <span class="pf__max">Maxed out</span>` : ""}</p>
         <div class="pf__usebar" aria-hidden="true"><i style="width:${Math.min(100, used)}%"></i></div>`}
-        <div class="pf__sliders pf__sliders--3">
-          ${slider("units", "Homes", n0(st.units), b.units[0], b.units[1], 1, st.units, unitsNote)}
-          ${slider("size", "Size", n0(st.size), b.size[0], b.size[1], 10, st.size, "sq. ft. each")}
-          ${slider("floors", "Floors", st.floors, b.floors[0], b.floors[1], 1, st.floors, b.floors[1] < t.floors[1] ? "zoning’s limit" : "")}
+        <div class="pf__rows">
+          ${numRow("units", "Homes", unitsNote, st.units, "", b.units[0], b.units[1], 1)}
+          ${numRow("size", "Size", "a home, on average", st.size, "sq. ft.", b.size[0], b.size[1], 10)}
+          ${numRow("floors", "Floors", b.floors[1] < t.floors[1] ? `zoning allows ${b.floors[1]}` : "", st.floors, "", b.floors[0], b.floors[1], 1)}
         </div>
+        ${nofit.length ? `<p class="pf__no">Won’t fit here: ${nofit.map((x) => `${x.name.toLowerCase()} (${why(x)})`).join("; ")}.</p>` : ""}
         ${fold("mix", "Homes by bedroom", sum.mix, mixHtml(m))}
-        ${fold("build", "Construction", sum.build, buildHtml(m))}
-      </section>
-      ${incHtml(m)}
-      <section class="pf__sec"><h3 class="pf__h"><span>4</span>Does it pencil?</h3>
-        <div id="pf-ans" class="pf__answ" tabindex="-1">${answerHtml(st, m)}</div>${staleHtml()}
-        ${adv() ? movesHtml() : ""}
-        ${costBar(m)}
-        <div class="pf__sliders">
-          ${((c) => slider("costSf", "Building cost", `$${n0(c)}`, 120, Math.max(500, Math.ceil(c / 5) * 5), 5, Math.round(c / 5) * 5, "a sq. ft.", "cost"))(costSf(m))}
-          ${rent ? slider("ov.rentHome", "Rent", `$${n0(a.rentHome)}`, Math.round(d.rentHome * 0.5 / 25) * 25, Math.round(d.rentHome * 1.6 / 25) * 25, 25, a.rentHome, "a month")
-                 : slider("ov.saleHome", "Sale price", usd(a.saleHome), Math.round(d.saleHome * 0.5 / 5000) * 5000, Math.round(d.saleHome * 1.6 / 5000) * 5000, 5000, a.saleHome, "a home")}
-          ${slider("ov.margin", "Profit needed", pct(a.margin), 0.05, 0.3, 0.01, a.margin, "of cost")}
+        ${fold("ground", "Ground floor", sum.ground, groundHtml(m))}
+        ${fold("plat", "Own lots or condos", sum.plat, platHtml(st))}`],
+      ["p", "Parking", k.have ? `${n0(k.have)} ${k.have === 1 ? "space" : "spaces"} · ${usd(m.park)}` : "None set", "How many cars, where they go, and what they earn", parkHtml(m)],
+      ["i", "Incentives", PROG_SHORT[st.prog] ? (PROGRAMS.find((g) => g.id === st.prog) || {}).name : "None picked", "MFTE, Parking 2 People and tax credits, alone or together", `<div class="pf__inc">${incB}</div>`],
+      ["c", "Costs", usd(m.tdc), "Land, building, site prep, design, fees and tax", `${lotHtml(m)}<div class="pf__rows">
+          ${lot.B ? "" : numRow("ov.land", "Land", "the lot’s price", a.land ?? m.land, "", 0, null, 1000)}
+          ${((c) => slider("costSf", "Building cost", "", 120, Math.max(500, Math.ceil(c / 5) * 5), 5, c, "a sq. ft. of floor, this design", "cost"))(costSf(m))}
+          ${numRow("ov.soft", "Design, engineering, and legal", "of building cost", a.soft, "%", 0, null, 0.5)}
         </div>
-        ${rent ? fold("more", "Cap rate", sum.more, `<div class="pf__sliders">${slider("ov.cap", "Cap rate", pct(a.cap, 2), 0.045, 0.08, 0.0025, a.cap, "a typical assumption")}</div>`) : ""}
-        ${fold("site", "Site prep", sum.site, siteHtml(m))}
+        ${fold("build", "Construction", sum.build, buildHtml(m))}
+        ${fold("site", "Site prep", sum.site, siteHtml(m))}`],
+      ["n", "Income", rent ? `$${n0(a.rentHome)} a month` : `${usd(a.saleHome)} a home`, rent ? "Rent, who could rent it, running costs and the cap rate" : "Sale price and who could buy it", `<div class="pf__rows">
+          ${rent ? slider("ov.rentHome", "Rent", `$${n0(a.rentHome)}`, Math.round(d.rentHome * 0.5 / 25) * 25, Math.round(d.rentHome * 1.6 / 25) * 25, 25, a.rentHome, "a month, on average")
+                 : slider("ov.saleHome", "Sale price", usd(a.saleHome), Math.round(d.saleHome * 0.5 / 5000) * 5000, Math.round(d.saleHome * 1.6 / 5000) * 5000, 5000, a.saleHome, "a home")}
+          ${rent ? slider("ov.cap", "Cap rate", pct(a.cap, 2), 0.045, 0.08, 0.0025, a.cap, "a typical assumption") : ""}
+        </div>
         ${fold("ops", "Operating costs", sum.ops, opsHtml(m))}
-        ${adv() ? fold("scn", "Scenarios", "Downturn, upturn, slow sales, rate shock", scenHtml(m)) : fold("wi", "What if", sum.wi, whatIfHtml(m))}
-      </section>
-      ${foldSec(cmpH, "cmp", sum.cmp)}
-      ${foldSec(byH, "by", sum.by)}
-      ${foldSec(`<section class="pf__sec"><h3 class="pf__h"><span>${5 + (cmpH ? 1 : 0) + (byH ? 1 : 0)}</span>Timeline and return</h3>
+        ${inner(byH, "by", sum.by)}`],
+      ["m", "Money and time", `${months} months`, "Loans, timeline, paying off the loan, investors’ return", `
         <div class="pf__tlbar" aria-hidden="true">${tl.map(([, v, c]) => `<i class="pf__tl pf__tl--${c}" style="width:${(v / span * 100).toFixed(2)}%"></i>`).join("")}</div>
         <p class="pf__key">${tl.map(([l, v, c]) => `<span><i class="pf__tl--${c}"></i>${l}, ${c === "hold" ? `${m.holdYrs} years` : `${v} months`}</span>`).join("")}</p>
         <p class="pf__ret">${ret}${sale}</p>
-        ${refiHtml(m)}
-        ${rent ? `<div class="pf__sliders">${slider("ov.hold", "Sell after", `${m.holdYrs} years`, 3, 15, 1, m.holdYrs, "changes the investors’ return, not the verdict")}</div>` : ""}
-      </section>`, "tl", sum.tl)}
+        <div class="pf__rows">
+          ${slider("ov.rate", "Construction loan rate", pct(a.rate, 2), 0.03, 0.14, 0.0025, a.rate, "a year")}
+          ${slider("ov.margin", "Profit needed", pct(a.margin), 0.05, 0.3, 0.01, a.margin, "of cost")}
+          ${rent ? slider("ov.hold", "Sell after", `${m.holdYrs} years`, 3, 15, 1, m.holdYrs, "changes the investors’ return, not the verdict") : ""}
+        </div>
+        ${refiHtml(m)}`],
+      ["s", "Stress test", `${minus(pct(Math.min(sv.bad.margin, sv.good.margin)))} to ${minus(pct(Math.max(sv.bad.margin, sv.good.margin)))}`, "What if, scenarios, and rent or sell compared", `
+        ${adv() ? movesHtml() : ""}
+        ${adv() ? fold("scn", "Scenarios", "Downturn, upturn, slow sales, rate shock", scenHtml(m)) : fold("wi", "What if", sum.wi, whatIfHtml(m))}
+        ${inner(cmpH, "cmp", sum.cmp)}`],
+    ];
+    const secOpen = (key) => adv() || SEC.has(key);
+    return `${barHtml(m)}
+      ${modeHtml()}
+      <nav class="pf__jump" aria-label="Sections">${S.map(([key, title], i) => `<button type="button" class="pf__link" data-jump="${key}"><b>${i + 1}</b> ${title === "Money and time" ? "Money" : title}</button>`).join("")}</nav>
+      <div class="pf__tmb${adv() ? " is-adv" : ""}">
+      <section class="pf__sec pf__sec--ans"><div id="pf-ans" class="pf__answ" tabindex="-1">${answerHtml(st, m)}</div>${staleHtml()}${costBar(m)}</section>
+      ${S.map(([key, title, fig, what, body], i) => `<details class="pf__sx" data-sec="${key}" id="pf-sec-${key}"${secOpen(key) ? " open" : ""}>
+        <summary class="pf__sxh"><span class="pf__sxn" aria-hidden="true">${i + 1}</span><span class="pf__sxt">${title}</span><span class="pf__sxf">${fig}</span><span class="pf__sxo" aria-hidden="true"></span><span class="pf__sxw">${what}</span></summary>
+        <div class="pf__sxb">${body}</div></details>`).join("")}
       </div>
       <div class="pf__acts"><button type="button" class="pf__btn" data-pin>Pin to compare</button><button type="button" class="pf__link" data-tab-go="a">${nOv ? `See the math (${nOv} of your own ${nOv === 1 ? "number" : "numbers"})` : "See the math"}</button><button type="button" class="pf__link" data-tab-go="f">Find something better</button>${PINS.length ? `<button type="button" class="pf__link" data-tab-go="c">Compare ${PINS.length} pinned</button>` : ""}</div>
       <p class="atlas__fine">A rough, beta estimate for curious readers, not financial advice or an appraisal. Several inputs are placeholders until local figures arrive; each is labeled in Your numbers. <a href="/atlas-methods">How the Atlas works: sources, checks and what changed</a>.</p>`;
@@ -1701,15 +1730,27 @@
     }));
     body.querySelectorAll("[data-mfte]").forEach((x) => x.addEventListener("click", () => { incSet(Object.assign(incParts(), { mfte: x.dataset.mfte, lihtc: false })); settle(); draw(); }));
     body.querySelectorAll("[data-ten]").forEach((x) => x.addEventListener("click", () => { st.tenure = x.dataset.ten; incSet(incParts()); draw(); }));
-    body.querySelectorAll("input[type=range]").forEach((r) => {
-      r.addEventListener("input", () => { const lab = r.parentNode.querySelector(".pf__sll b"); if (lab && r.dataset.k === "units") lab.textContent = n0(r.value); });
+    body.querySelectorAll("input[data-k]").forEach((r) => {   // a number row: its typed figure, or its slider
+      const typed = r.type !== "range", row = r.closest(".pf__nr"), twin = row && row.querySelector(typed ? ".pf__nrr" : ".pf__nri");
+      if (!typed && twin) r.addEventListener("input", () => { twin.value = figure(Number(r.value), "pct" in twin.dataset, Number(r.step)); });
       r.addEventListener("change", () => {
-        const k = r.dataset.k, v = Number(r.value);
-        if (k === "costSf") setCostSf(v, model()); else if (k.startsWith("ov.")) st.ov[k.slice(3)] = v; else st[k] = v;
+        const k = r.dataset.k, raw = r.value.replace(/[^\d.\-−]/g, "").replace("−", "-");
+        let v = Number(raw);
+        if (raw === "" || !Number.isFinite(v)) return;
+        if ("pct" in r.dataset) v /= 100;
+        if (typed && r.min !== "" && r.max !== "") v = Math.min(Number(r.max), Math.max(Number(r.min), v));   // a design figure stays inside what the lot allows
+        if (k === "costSf") setCostSf(v, model()); else if (k.startsWith("ov.")) st.ov[k.slice(3)] = v; else st[k] = Math.round(v);
         if (k === "size") delete st.mix;   // a new average size: the mix follows it again
         settle(); draw();
       });
     });
+    body.querySelectorAll("details[data-sec]").forEach((x) => x.addEventListener("toggle", () => { if (x.open) SEC.add(x.dataset.sec); else SEC.delete(x.dataset.sec); }));
+    body.querySelectorAll("[data-jump]").forEach((x) => x.addEventListener("click", () => {
+      const sec = body.querySelector(`details[data-sec="${x.dataset.jump}"]`);
+      if (!sec) return;
+      sec.open = true; SEC.add(x.dataset.jump);
+      sec.scrollIntoView({ block: "start" }); sec.querySelector("summary").focus({ preventScroll: true });
+    }));
     body.querySelectorAll("input[data-site]").forEach((r) => r.addEventListener("change", () => { st[r.dataset.site] = Number(r.value) || 0; settle(); draw(); }));
     body.querySelectorAll("input[data-ov]").forEach((r) => r.addEventListener("change", () => {
       const v = Number(r.value);
