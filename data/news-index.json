@@ -13204,6 +13204,40 @@
   "streets": [],
   "tries": 0
  },
+ "https://spokanejournal.com/articles/19051-hyatt-branded-hotel-planned-south-of-airport": {
+  "addresses": [
+   "4509 s dowdy"
+  ],
+  "addressesNoDir": [],
+  "capIds": [],
+  "crime": false,
+  "date": "2026-12-17",
+  "devs": [],
+  "firstSeen": "2026-12-17",
+  "headline": "Hyatt-branded hotel proposed on West Plains",
+  "housing": true,
+  "housingNear": [],
+  "image": "",
+  "lead": {
+   "addresses": [
+    "4509 s dowdy"
+   ],
+   "addressesNoDir": [],
+   "names": []
+  },
+  "link": "https://www.spokanejournal.com/articles/19051-hyatt-branded-hotel-planned-south-of-airport",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "Spokane Journal of Business",
+  "permits": [],
+  "read": "ok",
+  "spokane": true,
+  "streets": [
+   "dowdy",
+   "south"
+  ],
+  "tries": 0
+ },
  "https://spokanejournal.com/articles/1914-two-mixed-use-projects-slated-in-kendall-yards": {
   "addresses": [
    "1102 w summit",
