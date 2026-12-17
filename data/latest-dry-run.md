@@ -1,8 +1,8 @@
-# Latest: dry run (2026-12-16)
+# Latest: dry run (2026-12-17)
 
 What the Latest page (issue 242) would show for the last 30 days. Nothing on the site reads this yet.
 
-Watching since 2026-12-06. 74 posts.
+Watching since 2026-12-06. 73 posts.
 
 - 2026-12-15 (noticed) · issued · Building permit issued for Queen Avenue, two homes in Northwest.
 - 2026-12-15 (noticed) · homes · The city’s records now show one home for 1611 N Adams St in West Central, down from two.
@@ -77,4 +77,3 @@ Watching since 2026-12-06. 74 posts.
 - 2026-11-18 · issued · Building permit issued for MHIG Sinto Multi-Family, nine homes in Emerson/Garfield.
 - 2026-11-18 · filed · Building permit filed for Two 9th Avenue Sixplexes, 12 homes in Cliff-Cannon.
 - 2026-11-17 · issued · Building permit issued for 4332 W Indian Trail Rd Duplex, two homes in Balboa/South Indian Trail.
-- 2026-11-16 · issued · Building permit issued for 3203 E 27th Ave, 22 homes in Lincoln Heights.

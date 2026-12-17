@@ -65,8 +65,14 @@
    "date": "2026-12-16",
    "url": "https://static.spokanecity.org/documents/officialgazettes/2026/12/official-gazette-2026-12-16.pdf"
   },
-  "expected": "2026-12-09",
-  "overdue": false,
-  "missing": []
+  "expected": "2026-12-16",
+  "overdue": true,
+  "missing": [
+   {
+    "date": "2026-12-16",
+    "label": "Dec. 16, 2026",
+    "url": "https://static.spokanecity.org/documents/officialgazettes/2026/12/official-gazette-2026-12-16.pdf"
+   }
+  ]
  }
 }

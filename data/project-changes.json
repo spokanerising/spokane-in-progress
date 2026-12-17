@@ -1190,6 +1190,10 @@
   ],
   "city-b24m0117pdev": [
    [
+    "2026-12-17",
+    "Stalled after exploring: no city filings in 18 months"
+   ],
+   [
     "2026-12-04",
     "Added to the map"
    ],
@@ -2163,6 +2167,10 @@
    ]
   ],
   "city-b25m0061pdev": [
+   [
+    "2026-12-17",
+    "Stalled after exploring: no city filings in 18 months"
+   ],
    [
     "2026-12-02",
     "Home count added: 4"
@@ -4807,7 +4815,7 @@
     "B2405746BLDC": "Final Inspection Done",
     "B2405751BLDC": "Final Inspection Done",
     "B2405752BLDC": "Final Inspection Done",
-    "B2405772BLDC": "Issued",
+    "B2405772BLDC": "Final Inspection Done",
     "B2405774BLDC": "Final Inspection Done",
     "B2405775BLDC": "Final Inspection Done",
     "B2406546BLDC": "CO Final",
@@ -5157,7 +5165,7 @@
     "B24M0117PDEV": "Final",
     "Z25-397PSP": "Agency Review"
    },
-   "status": "Pre-Application",
+   "status": "Stalled",
    "units": 4
   },
   "city-b24m0121pdev": {
@@ -5750,7 +5758,7 @@
    "permits": {
     "B25M0061PDEV": "Final"
    },
-   "status": "Pre-Application",
+   "status": "Stalled",
    "units": 4
   },
   "city-b25m0066pdev": {

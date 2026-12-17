@@ -1,5 +1,5 @@
 {
- "built": "2026-12-16",
+ "built": "2026-12-17",
  "held": [],
  "mostCovered": [
   {
@@ -3301,7 +3301,8 @@
    "program": "mfte",
    "project": "city-b25m0061pdev",
    "source": "council",
-   "stage": "Pre-Application",
+   "stage": "Stalled",
+   "stalledFrom": "Pre-Application",
    "text": "City Council approved a multifamily tax exemption (MFTE) contract for Courtland Cottages, four homes in North Hill."
   },
   {
@@ -3721,7 +3722,8 @@
    "homes": 4,
    "name": "Courtland Cottages",
    "neighborhood": "North Hill",
-   "stage": "Pre-Application"
+   "stage": "Stalled",
+   "stalledFrom": "Pre-Application"
   },
   "city-b25m0073pdev": {
    "homes": 8,
@@ -4357,14 +4359,14 @@
  },
  "since": "2026-12-06",
  "tally": {
-  "covered": 4,
+  "covered": 2,
   "days": 28,
   "filed": 0,
   "finished": 62,
-  "from": "2026-11-19",
+  "from": "2026-11-20",
   "permitted": 16,
   "proposals": 2,
-  "stories": 3
+  "stories": 2
  },
  "week": {
   "filed": [
@@ -4417,11 +4419,11 @@
     "month": "2026-12"
    }
   ],
-  "finished": 12,
-  "from": "2026-12-10",
-  "permitted": 16,
+  "finished": 10,
+  "from": "2026-12-11",
+  "permitted": 2,
   "proposals": 0,
   "sentence": "November’s 52 homes filed is below the monthly average of 94 since January.",
-  "to": "2026-12-16"
+  "to": "2026-12-17"
  }
 }
