@@ -24,6 +24,10 @@
 
   // ---- data: loaded once, when the first lot opens; the math is proforma/engine.js -----------
   const E = window.ProFormaEngine;
+  // Public data plan, session 6: one answer (proforma/answer.js) for Find what pencils, the worker and the downloads.
+  // The version switch: ?policy=decision previews session 4's comparison; otherwise answer.js DEFAULT (the incumbent).
+  const AN = window.ProFormaAnswer;
+  const POLICY = AN ? AN.policyOf(new URLSearchParams(location.search).get("policy")) : "incumbent";
   let SNAP = null, LAYERS = null, D = null;
   const json = (u) => fetch(u).then((r) => (r.ok ? r.json() : null)).catch(() => null);
   const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
@@ -294,7 +298,7 @@
   }
 
   // ---- step E: Find what pencils ------------------------------------------------------------------
-  let FOUND = null, FOUNDKEY = "", FOUNDLIST = [];
+  let FOUND = null, FOUNDKEY = "", FOUNDLIST = [], FANS = null;
   const locks = { units: null, park: null, tenure: null, type: null, prog: null, size: null, floors: null };   // park: null until the reader sets parking, then locked by default
   // Issue 396, PR 5: locks. A locked design choice holds in Find what pencils; a locked number (MLK) also stays put in
   // Make it pencil and when the building type changes. The reader can still type over either; the lock follows.
@@ -326,13 +330,41 @@
   const foundKey = () => JSON.stringify([lot && lot.P.id, lot && lot.mode, lot && lot.B && lot.B.total, st.ov, st.park, locks, parkOn(), [...MLK], MLK.size ? [st.type, st.tenure, lockOv()] : 0]);
   function found() {
     const parkLocked = parkOn(), key = foundKey();
-    if (key !== FOUNDKEY) { FOUNDLIST = E.search(searchSc(), ctx(), searchLocks(parkLocked)); FOUND = E.pick(FOUNDLIST, ctx()); FOUNDKEY = key; }
-    return { r: FOUND, parkLocked };
+    if (key !== FOUNDKEY) {
+      FOUNDLIST = E.search(searchSc(), ctx(), searchLocks(parkLocked)); FOUND = E.pick(FOUNDLIST, ctx()); FOUNDKEY = key;
+      FANS = AN ? AN.run(searchSc(), ctx(), searchLocks(parkLocked), POLICY, FOUNDLIST) : null;
+    }
+    return { r: FOUND, parkLocked, ans: FANS };
+  }
+  // Session 6: the answer in one sentence, its one reason and one alternative; "Why" opens income, land, checks and data dates.
+  const SRC = { sales: "County sales", mortgage: "Mortgage rate", income: "Incomes", uw: "UW rent survey", rates: "Loan rates", market: "Zillow",
+    growth: "Rent growth", evidence: "Evidence", limits: "Rent limits", utilities: "Utility allowances" };
+  const when = (v) => (/^\d{4}-\d\d-\d\d$/.test(v) ? dayName(v) : /^\d{4}-\d\d$/.test(v) ? monthName(v) : v);
+  let WHY = false;   // "Why" open: its figures are worked out only then
+  function whyHtml(a) {
+    const d = AN.details(a, ctx()), CHK = { fit: "fits the lot", return: "return", market: "market", financing: "financing", resilience: "holds up if things go badly" };
+    const ch = (s) => Object.entries(d.checks || {}).filter(([, v]) => v === s).map(([k]) => CHK[k]).join(", ");
+    const checks = [["Passes", ch("pass")], ["Fails", ch("fail")], ["Depends on a condition", ch("condition")]].filter(([, v]) => v).map(([k, v]) => `${k}: ${v}`).join(". ");
+    const dates = Object.entries(d.dates || {}).filter(([, v]) => v).map(([k, v]) => `${SRC[k] || k} ${v === "missing" ? "missing" : v.startsWith("expired ") ? `expired (${when(v.slice(8))})` : when(v)}`).join(" · ");
+    return `${d.income ? `<li>Income: ${usd(d.income.value)} ${d.income.units === "$/home" ? "a home" : "a month, collected"}</li>` : ""}
+        ${d.maxLand != null ? `<li>Most it could pay for land: ${d.maxLand > 0 ? usd(d.maxLand) : "nothing"}</li>` : ""}
+        ${a.downside != null ? `<li>If things go badly: ${minus(pct(a.downside, 1))} profit on cost</li>` : ""}
+        ${checks ? `<li>${esc(checks)}.</li>` : ""}
+        ${dates ? `<li>Data: ${esc(dates)}</li>` : ""}
+        <li>Version: ${esc(AN.POLICIES[a.policy])}</li>`;
+  }
+  function oneHtml(a) {
+    if (!a || a.status === "no fit") return "";
+    return `<div class="pf__one" data-answer="${esc(a.policy)}">
+      ${a.policy !== AN.DEFAULT ? `<p class="pf__mlp"><span class="pf__flag">Preview.</span> A ranking that is not live yet (${esc(AN.POLICIES[a.policy])}); the box above is today’s pick.</p>` : ""}
+      <p class="pf__mlp"><b>${esc(a.label === "pick" ? "Pick" : a.label === "conditional" ? "Conditional" : "Closest miss")}:</b> ${esc(AN.describe(a.design, SNAP))}. ${esc(AN.say(a, SNAP))}</p>
+      <p class="pf__mlp">${esc(AN.reason(a))}.${a.alternative ? ` Alternative: ${esc(AN.describe(a.alternative, SNAP))}.` : ""}</p>
+      <details class="pf__why"${WHY ? " open" : ""}><summary>Why</summary><ul>${WHY ? whyHtml(a) : ""}</ul></details></div>`;
   }
   let FCHIP = null;   // the Find chip whose menu is open
   function findHtml() {
     settle();
-    const { r, parkLocked } = found(), goal = target(), k = E.parking(st, ctx()), a = A();
+    const { r, parkLocked, ans } = found(), goal = target(), k = E.parking(st, ctx()), a = A();
     if (!r) return `<p class="pf__no">Nothing this lot allows could be tested.</p>`;
     const b = r.best, bm = E.evaluate(b.scenario, ctx());
     const lk = (on) => (on ? ` <span class="pf__lk">(locked)</span>` : "");
@@ -362,7 +394,7 @@
     const shortBy = (o) => o.margin < goal ? ` About ${usd((goal - o.margin) * o.tdc)} short of the target.` : "";
     const cm = r.cond && E.compare(r.cond.scenario, ctx());
     return `${lotHtml(bm)}${q}
-      ${answerHtml(b.scenario, bm, "Best fit", whyLeads(b, r.runner))}${staleHtml()}
+      ${answerHtml(b.scenario, bm, "Best fit", whyLeads(b, r.runner))}${oneHtml(ans)}${staleHtml()}
       ${clearHtml(bm)}
       <div class="pf__acts"><button type="button" class="pf__btn" data-show="best">Edit this building</button><button type="button" class="pf__link" data-pin-opt="best">Pin to compare</button><button type="button" class="pf__link" data-math="best">Spreadsheet</button></div>
       <div class="pf__alts">
@@ -385,14 +417,16 @@
     const { parkLocked } = found(), c = ctx(), key = FOUNDKEY, id = ++EXJOB;
     if (WK) { WK.terminate(); WK = null; }
     const L = searchLocks(parkLocked), sc0 = searchSc();
-    const finish = (res, err) => { if (id !== EXJOB) return; EX = { key, busy: false, res, err }; if (WK) { WK.terminate(); WK = null; } draw(); };
+    const finish = (res, err) => { if (id !== EXJOB) return;
+      if (res && AN && res.snap && res.snap !== AN.snapKey(c.snap)) { res = null; err = "it used different data"; }   // never mix in another snapshot's result
+      EX = { key, busy: false, res, err }; if (WK) { WK.terminate(); WK = null; } draw(); };
     const here = () => setTimeout(() => { try { const X = E.explore(sc0, c, L, { quick: FOUNDLIST }); finish({ best: X.best, quickBest: X.quickBest, frontier: X.frontier, counts: X.counts, goal: X.goal }); } catch (e) { finish(null, String(e.message || e)); } }, 0);
     EX = { key, busy: true, f: 0 };
     try {
       WK = new Worker("/proforma/explore.js");
       WK.onmessage = (e) => { const d = e.data; if (d.id !== id) return; if (d.progress != null) { EX.f = d.progress; paintEx(); } else finish(d.done, d.error); };
       WK.onerror = (e) => { e.preventDefault(); if (WK) WK.terminate(); WK = null; if (id === EXJOB) here(); };
-      WK.postMessage({ id, sc: JSON.parse(JSON.stringify(sc0)), snap: c.snap, site: c.site, locks: L, quick: FOUNDLIST });
+      WK.postMessage({ id, sc: JSON.parse(JSON.stringify(sc0)), snap: c.snap, site: c.site, locks: L, quick: FOUNDLIST, policy: POLICY });
     } catch (e) { WK = null; here(); }
   }
   function paintEx() { const el = card && card.querySelector("[data-ex] [data-exf]"); if (el && EX) el.textContent = `${Math.round(EX.f * 100)}%`; }
@@ -1830,9 +1864,11 @@
   function sheetCsv() {
     const m = model(), items = sheetItems(m), W = works(m, items), q = (v) => `"${String(v).replace(/"/g, '""')}"`;
     const lines = [["Section", "Number", "Value", "Units", "Where it comes from"], ...items.map((x) => [secName(x.sec), x.label, x.sel ? x.text : x.pc ? `${x.show}%` : x.k === "creditPrice" ? x.show : +(+x.value).toPrecision(12), x.sel ? "" : unitText(x), x.src || ""]),
-      [], ["How it works out", "Amount", "Worked out"], ...W.map((r) => [r.label, r.pc ? `${(r.v * 100).toFixed(1)}%` : Math.round(r.v), r.say])];
+      [], ["How it works out", "Amount", "Worked out"], ...W.map((r) => [r.label, r.pc ? `${(r.v * 100).toFixed(1)}%` : Math.round(r.v), r.say]), ...ansRows()];
     save(new Blob([lines.map((l) => l.map(q).join(",")).join("\n")], { type: "text/csv" }), `atlas-${lot.P.id}-spreadsheet.csv`);
   }
+  // Session 6: the lot's answer, as Find what pencils shows it, at the end of both downloads.
+  const ansRows = () => { const a = AN && found().ans; return a ? [[], ["The lot's answer (Find what pencils)", ""], ...AN.rows(a, ctx())] : []; };
   const XE = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   let CRC = null;
   function crc32(b) {
@@ -1879,6 +1915,7 @@
       W.filter((r) => r.sec === h).forEach((r) => { line[r.id] = outRows.length + 1; outRows.push([r.sum ? { v: r.label, s: 1 } : r.label, { v: r.v, f: "", s: r.pc ? (r.sum ? 5 : 4) : r.sum ? 3 : 2, r }, r.say]); });
       outRows.push([]);
     });
+    ansRows().forEach((r, i) => outRows.push(i === 1 ? [{ v: r[0], s: 1 }] : r));
     const a = m.a, ref = (t) => { const k = t.slice(1, -1); return t[0] === "[" ? `B${line[k]}` : at[k] ? `Inputs!C${at[k]}` : String(+(a[k] ?? 0)); };
     outRows.forEach((r) => { const c = r[1]; if (c && c.r) { if (/[{[]/.test(c.r.f) || /[-+*/]/.test(c.r.f.replace(/^\(0-/, ""))) c.f = c.r.f.replace(/\{\w+\}|\[\w+\]/g, ref); delete c.r; } });
     const styles = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><numFmts count="2"><numFmt numFmtId="164" formatCode="&quot;$&quot;#,##0;\\-&quot;$&quot;#,##0"/><numFmt numFmtId="165" formatCode="0.0%"/></numFmts><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts><fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="9">${[[0, 0], [0, 1], [164, 0], [164, 1], [165, 0], [165, 1], [3, 0], [2, 0], [10, 0]].map(([n, f]) => `<xf numFmtId="${n}" fontId="${f}" fillId="0" borderId="0" xfId="0"${n ? ' applyNumberFormat="1"' : ""}${f ? ' applyFont="1"' : ""}/>`).join("")}</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`;
@@ -2094,6 +2131,7 @@
     body.querySelectorAll("[data-undo-step]").forEach((x) => x.addEventListener("click", () => { if (!STEP) return; restore(STEP.prev); LOG = STEP.log; STEP = null; parkCustom = false; settle(); LAST = snap(); draw(); }));
     body.querySelectorAll("[data-reset-all]").forEach((x) => x.addEventListener("click", () => { restore(BASE); LOG = []; STEP = null; parkCustom = false; settle(); LAST = snap(); CHG_OPEN = false; draw(); }));
     body.querySelectorAll(".pf__chg").forEach((x) => x.addEventListener("toggle", () => { CHG_OPEN = x.open; }));
+    body.querySelectorAll(".pf__why").forEach((x) => x.addEventListener("toggle", () => { WHY = x.open; if (WHY && FANS && !x.querySelector("li")) x.querySelector("ul").innerHTML = whyHtml(FANS); }));
     body.querySelectorAll("[data-details]").forEach((x) => x.addEventListener("click", () => {
       if (PHONE.matches) { ANS_OPEN = !ANS_OPEN; card.classList.toggle("pf-ans", ANS_OPEN); draw(); if (!ANS_OPEN) return; }
       const a = body.querySelector("#pf-ans"); if (a) { a.scrollIntoView({ block: "start" }); a.focus({ preventScroll: true }); }
@@ -2178,8 +2216,9 @@
       DLK.forEach((x) => { locks[x] = null; }); MLK.clear();
       pickType(fits[fits.length - 1].id);
       PINS.length = 0; WI = null;
-      const r = E.pick(E.search(st, ctx(), {}), ctx());
+      const r = POLICY === "decision" ? null : E.pick(E.search(st, ctx(), {}), ctx());
       if (r) applyOpt(r.best);   // open on the best fit of every design tested
+      else if (POLICY === "decision") { const d = AN.run(st, ctx(), {}, POLICY); if (d.design) applyOpt({ scenario: d.design.scenario }); }
       const head = el.querySelector(".atlas__sub");
       if (!head) return;
       const rest = document.createElement("div");
@@ -2211,5 +2250,5 @@
     });
   }
 
-  window.ProForma = { attach, ready, _state: () => ({ st, lot, snap: SNAP, model: () => model(), best, found: () => found().r, pins: PINS, locks, bounds: () => bounds(), compare: () => E.compare(st, ctx()), draw }) };
+  window.ProForma = { attach, ready, _state: () => ({ st, lot, snap: SNAP, model: () => model(), best, found: () => found().r, answer: () => found().ans, policy: POLICY, pins: PINS, locks, bounds: () => bounds(), compare: () => E.compare(st, ctx()), draw }) };
 })();

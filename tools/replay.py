@@ -173,8 +173,8 @@ def inputs(live, without):
     return files
 
 
-def engine(files, lots, today):
-    payload = {"files": files, "today": today, "lots": lots}
+def engine(files, lots, today, decisions=False):
+    payload = {"files": files, "today": today, "lots": lots, "decisions": decisions}
     r = subprocess.run(["node", SCRIPT], input=json.dumps(payload), capture_output=True, text=True, cwd=REPO, timeout=900)
     if r.returncode:
         sys.exit("replay.js: " + r.stderr.strip()[-2000:])
@@ -329,12 +329,20 @@ def table(r):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("--decisions", action="store_true", help="offline Session 4 comparison as JSON")
     ap.add_argument("--json", action="store_true")
     ap.add_argument("--check", action="store_true")
     ap.add_argument("--live", action="store_true")
     ap.add_argument("--freeze", action="store_true")
     ap.add_argument("--without", action="append", choices=sorted(FILES) + sorted(REPORTS))
     args = ap.parse_args()
+    if args.decisions:
+        if args.freeze or args.check or args.live:
+            ap.error("--decisions uses frozen inputs only and never rewrites the baseline")
+        files = inputs(False, set(args.without or []))
+        out = engine(files, load(LOTS)["lots"], TODAY, decisions=True)
+        print(json.dumps(out, indent=1))
+        return
     if args.freeze:
         freeze()
         r = report(argparse.Namespace(live=False, without=None))
