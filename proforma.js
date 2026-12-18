@@ -43,7 +43,7 @@
   const st = { ov: {}, park: { per: null, count: null, where: "surface" } };   // parking: none set until the reader picks
   let parkCustom = false, RING = null;
   let lot = null, card = null, tab = "z", BACK = "p";   // tabs: z, f (Find what pencils), p (Test my building); views: a (Spreadsheet), c (Compare)
-  const ctx = () => ({ snap: SNAP, site: lot });
+  const ctx = () => E.tuneCtx(st, { snap: SNAP, site: lot });   // with the reader's model settings (issue 396, PR 7)
   const TYPES = () => D.types;
   const typeOf = (id) => D.types.find((x) => x.id === id);
   const why = (t) => E.why(t, lot.P);
@@ -78,6 +78,8 @@
 
   const TIER = { Spokane: ["Spokane", "local"], "Wash.": ["Wash.", "state"], "U.S.": ["U.S.", "us"], est: ["Placeholder", "est"] };
   const OLD = " Older than usual: the latest refresh may have failed.";
+  // A model setting's source, from the register (proforma/assumptions.json), once the spreadsheet has loaded it.
+  const regSrc = (k) => { const r = REG && REG.rows.find((x) => x.field === k); return r ? [r.tier, r.source] : null; };
   const tag = (k) => {
     const t = typeOf(st.type), P = lot.P, MARKET = SNAP.market, RENTS = SNAP.rents, pv = SNAP.prov;
     const s = k === "cost" ? ((u) => u.id ? ["Spokane", `The middle of ${u.n} public sources, moved to today’s prices: ${u.sources.map((x) => `${x.label}, $${n0(x.value)}`).join("; ")}. Before design, fees, sales tax, site work, parking and land`] : ["Wash.", t.costSrc])(E.sqftCost(st.type, ctx())) : k === "land" && P.landValue ? ["Spokane", "County assessed land value for this lot; sale prices often run higher"]
@@ -92,7 +94,7 @@
         return ["Spokane", `Construction: the median from Spokane’s own building permits since 2024 for buildings of ${g} homes, ${it.value} months from permit to final inspection (likely ${it.lo} to ${it.hi}; ${n0(it.projects)} projects, ${n0(it.finished)} finished). Design and permit time is still our estimate.`]; })(E.buildMonths(st.type, ctx()))
       : k === "growth" && RENTS && RENTS.five != null ? ["Spokane", `${D.sources.growth[1]}: ${pct(RENTS.five, 1)} a year over the five years to ${monthName(RENTS.month)}${RENTS.ten ? `, ${pct(RENTS.ten, 1)} over 10` : ""}.${pv.growth.stale ? OLD : ""}`]
       : k === "capRent" && D.rentLimits && D.rentLimits.from ? ["Spokane", `${D.sources.capRent[1]}. These limits took effect ${dayName(D.rentLimits.from)}.${pv.limits && pv.limits.stale ? " A newer year’s limits are due; these are the last we have." : ""}`]
-      : D.sources[k];
+      : D.sources[k] || regSrc(k);
     if (!s) return "";
     const [name, cls] = TIER[s[0]] || TIER.est;
     return `<span class="pf__src"><b class="pf__tier pf__tier--${cls}">${name}</b> ${esc(s[1])}</span>`;
@@ -1459,7 +1461,7 @@
     const who = (w) => (w ? `About <strong>${pct(w.share)}</strong> of Spokane households earn that much, roughly ${n0(Math.round(w.count / 1000) * 1000)} of ${n0(Math.round(w.total / 1000) * 1000)}.` : "");
     const srcInc = SNAP.income ? `<span class="pf__src"><b class="pf__tier pf__tier--local">Spokane</b> Census, American Community Survey ${SNAP.income.year}, household income, city of Spokane.</span>` : "";
     const rr = E.buyerRate(ctx());
-    const srcRate = rr.live ? `<span class="pf__src"><b class="pf__tier pf__tier--us">U.S.</b> Freddie Mac weekly 30-year rate, ${dayName(rr.week)}.${SNAP.prov.mortgage.stale ? OLD : ""}</span>`
+    const srcRate = rr.mine ? `<span class="pf__src"><b class="pf__tier pf__tier--mine">Yours</b> The buyer’s mortgage rate you typed in the spreadsheet.</span>` : rr.live ? `<span class="pf__src"><b class="pf__tier pf__tier--us">U.S.</b> Freddie Mac weekly 30-year rate, ${dayName(rr.week)}.${SNAP.prov.mortgage.stale ? OLD : ""}</span>`
       : `<span class="pf__src"><b class="pf__tier pf__tier--est">Estimate</b> The 10-year Treasury plus ${n0((B.rateSpread ?? 0.017) * 100 * 10) / 10} points, until this week’s mortgage rate loads.</span>`;
     let body = "";
     if (b.tenure === "sell") {
@@ -1567,11 +1569,17 @@
   // ---- the spreadsheet's numbers ------------------------------------------------------------------
   // [key, label, unit, step, source, rent/sell only]
   const FIELDS = [
+    // Issue 396, PR 7: how the model draws the building; they move what fits and how the parts add up.
+    ["Building shape", [["eff", "Share of the floor in homes", "%", 0.5, "eff"], ["lotPerHome", "Lot a townhome needs", "sq. ft.", 50, "lotPerHome"],
+      ["bedSize0", "A studio", "sq. ft.", 5, "bedSize0"], ["bedSize1", "A one-bedroom", "sq. ft.", 5, "bedSize0"], ["bedSize2", "A two-bedroom", "sq. ft.", 5, "bedSize0"], ["bedSize3", "A three-bedroom", "sq. ft.", 5, "bedSize0"],
+      ["bath0", "Bathrooms in a studio", "", 0.5, "bath0"], ["bath1", "Bathrooms in a one-bedroom", "", 0.5, "bath0"], ["bath2", "Bathrooms in a two-bedroom", "", 0.5, "bath0"], ["bath3", "Bathrooms in a three-bedroom", "", 0.5, "bath0"],
+      ["floorH", "Floor to floor", "feet", 0.5, "floorH"], ["stairSqFt", "Stairs, each floor", "sq. ft.", 10, "stairSqFt"], ["townDepth", "Townhome depth", "feet", 1, "townDepth"], ["townRow", "Townhomes in a row", "", 1, "townRow"]]],
     ["The site", [["units", "Homes", "", 1, "siteWork"], ["size", "Average home", "sq. ft.", 10, "siteWork"], ["floors", "Floors", "", 1, "siteWork"], ["land", "Land price", "$", 1000, "land"]]],
     ["The building there now", [["closeRate", "Closing on the purchase", "% of price", 0.5, "closing"], ["demo", "Tearing it down", "$", 100, "demo"], ["abate", "Asbestos and lead", "$", 100, "abate"],
       ["reloc", "Helping tenants move", "$", 100, "reloc"], ["oldRent", "Its rent today", "$ a month a home", 5, "oldrent"], ["empty", "Months empty before it comes down", "months", 1, "oldrent"]]],
     ["Building costs", [["cost", "Building cost", "$ a sq. ft.", 1, "cost"], ["soft", "Design, engineering, and legal", "% of building", 0.5, "soft"],
-      ["salesTax", "Sales tax on construction", "%", 0.1, "salestax"], ["permits", "Building permit and plan review", "$", 100, "permits"], ["tif", "Traffic impact fees", "$", 100, "tif"], ["hookups", "Water and sewer hookups", "$", 100, "gfc"]]],
+      ["salesTax", "Sales tax on construction", "%", 0.1, "salestax"], ["permits", "Building permit and plan review", "$", 100, "permits"], ["tif", "Traffic impact fees", "$", 100, "tif"], ["hookups", "Water and sewer hookups", "$", 100, "gfc"],
+      ["densStep", "Commercial rules for a fifth home", "% more on the structure", 1, "densStep"], ["densFloor", "Each floor above the limit", "% more on the structure", 1, "densFloor"], ["densFrom", "Floors before it costs more", "floors", 1, "densFloor"]]],
     ["Construction by part", [["bStart", "Starting up the job", "$", 1000, "parts"], ["bBldg", "Each building", "$", 1000, "parts"], ["bKitchen", "Each kitchen", "$", 100, "parts"],
       ["bBath", "Each bathroom", "$", 100, "parts"], ["bSystems", "Each home’s systems", "$", 100, "parts"], ["bWall", "Outside walls and windows", "$ a sq. ft. of wall", 1, "parts"], ["bRoof", "Roof and foundation", "$ a sq. ft. of footprint", 1, "parts"],
       ["bRest", "Everything else", "$ a sq. ft. of floor", 1, "parts"]]],
@@ -1583,9 +1591,17 @@
     ["Parking", [["parkSurface", "A surface space", "$", 100, "parkSurface"], ["parkTuck", "A tuck-under space", "$", 100, "parkTuck"], ["parkPodium", "A podium space", "$", 100, "parkPodium"], ["parkUnder", "An underground space", "$", 100, "parkUnder"],
       ["parkPad", "A townhome driveway pad", "$", 100, "parkPad"], ["parkGarage", "A townhome garage", "$ a sq. ft.", 1, "parkGarage"],
       ["parkFee", "Parking fee", "$ a space a month", 5, "parkFee", "rent"], ["parkSale", "Parking adds to each sale", "$ a home", 1000, "parkSale", "sell"]]],
-    ["Retail on the ground floor", [["retailRent", "Retail rent", "$ a sq. ft. a year", 0.5, "retailRent"], ["retailVac", "Retail vacancy", "%", 0.5, "retailVac"], ["retailTi", "Fit-out allowance", "$ a sq. ft.", 1, "retailTi"], ["retailMonths", "Time to fill", "months", 1, "retailMonths"]]],
+    ["Parking layouts", [["pkSurface", "A surface space, with its driveway", "sq. ft.", 5, "pkSurface"], ["pkTuck", "A tuck-under space", "sq. ft.", 5, "pkSurface"], ["pkTuckAisle", "Its share of the driveway behind", "sq. ft.", 5, "pkSurface"],
+      ["pkTuckFacing", "A space across that driveway", "sq. ft.", 5, "pkSurface"], ["pkPodium", "A podium space", "sq. ft.", 5, "pkSurface"], ["pkUnder", "An underground space", "sq. ft.", 5, "pkSurface"], ["pkPad", "A driveway pad", "sq. ft.", 5, "pkSurface"],
+      ["pkGarage1", "A one-car garage", "sq. ft.", 10, "pkSurface"], ["pkGarage2", "A two-car garage", "sq. ft.", 10, "pkSurface"], ["pkOpen", "Lot kept open, not for parking", "%", 1, "pkSurface"],
+      ["pkUnderShare", "Lot an underground level can use", "%", 1, "pkSurface"], ["pkUnderMonths", "Months each underground level adds", "months", 1, "pkSurface"], ["pkLevels", "Most underground levels", "", 1, "pkSurface"],
+      ["pkRamp", "Room a ramp takes below", "sq. ft.", 50, "pkSurface"], ["pkRampGround", "Room a ramp takes on the lot", "sq. ft.", 50, "pkSurface"], ["pkRampMin", "Fewest spaces worth a ramp", "spaces", 1, "pkSurface"],
+      ["pkTuckDepth", "Deepest building, to find its long side", "feet", 1, "pkSurface"], ["pkCore", "Podium floor kept for lobby and stairs", "%", 1, "pkSurface"]]],
+    ["Retail on the ground floor", [["retailRent", "Retail rent", "$ a sq. ft. a year", 0.5, "retailRent"], ["retailVac", "Retail vacancy", "%", 0.5, "retailVac"], ["retailTi", "Fit-out allowance", "$ a sq. ft.", 1, "retailTi"], ["retailMonths", "Time to fill", "months", 1, "retailMonths"],
+      ["retailEff", "Retail floor a tenant rents", "% of the floor", 0.5, "retailEff"], ["retailPremium", "A taller ground floor costs more", "%", 0.5, "retailPremium"], ["retailCap", "Retail cap rate over the homes’", "points", 0.05, "retailCap"]]],
     ["Affordable homes and tax credits", [["capRent", "Most an affordable home may rent for", "$ a month", 5, "capRent", "rent"], ["creditPrice", "Price of tax credits", "¢ per $1 of credit", 0.5, "creditPrice", "rent"],
-      ["bondCost", "Bond and agency costs", "% of cost", 0.1, "bondCost", "rent"], ["bondMonths", "Months the bonds add", "months", 1, "bondMonths", "rent"]]],
+      ["bondCost", "Bond and agency costs", "% of cost", 0.1, "bondCost", "rent"], ["bondMonths", "Months the bonds add", "months", 1, "bondMonths", "rent"],
+      ["mfteFees", "MFTE contract and certificate fees", "$", 100, "mfteFees", "rent"], ["p2pFees", "Parking 2 People fees", "$", 100, "p2pFees", "rent"]]],
     ["Townhome lots", [["platCost", "Unit lot subdivision", "$", 500, "platCost", "sell"], ["platMonths", "Months it adds", "months", 1, "platMonths", "sell"]]],
     ["Washington condo law", [["condoSetup", "Condo papers and association setup", "$", 1000, "condoSetup", "sell"], ["enclosure", "Building-enclosure inspection, if required", "$", 1000, "enclosure"],
       ["quote", "Warranty or liability insurance quote", "$", 1000, "quote", "sell"]]],
@@ -1595,9 +1611,16 @@
       ["opStorm", "Stormwater", "$ an acre of roof and paving a year", 10, "opStorm", "rent"],
       ["opAdmin", "Accounting and legal", "$ a year", 50, "opAdmin", "rent"], ["opLand", "Landscaping and snow", "$ a sq. ft. of open land", 0.05, "opLand", "rent"], ["opReserve", "Reserves for replacements", "$ a home a year", 10, "opReserve", "rent"]]],
     ["Financing", [["ltc", "Loan, share of cost", "%", 1, "ltc"], ["rate", "Construction loan rate", "%", 0.05, "rate"], ["perm", "Long-term loan rate", "%", 0.05, "perm", "rent"],
-      ["permLtv", "Long-term loan, most of value", "%", 1, "lender", "rent"], ["permDscr", "Income must cover payments", "times", 0.05, "lender", "rent"], ["permClose", "Long-term loan closing costs", "%", 0.1, "lender", "rent"]]],
+      ["permLtv", "Long-term loan, most of value", "%", 1, "lender", "rent"], ["permDscr", "Income must cover payments", "times", 0.05, "lender", "rent"], ["permClose", "Long-term loan closing costs", "%", 0.1, "lender", "rent"], ["permYears", "Long-term loan, years to pay off", "years", 1, "lender", "rent"]]],
     ["Timeline and return", [["predev", "Design and permits", "months", 1, "predev"], ["build", "Construction", "months", 1, "time"], ["lease", "Lease-up or sales", "months", 1, "lease"],
       ["hold", "Sell after", "years", 1, "hold", "rent"], ["growth", "Rent growth", "% a year", 0.1, "growth", "rent"], ["exit", "Cap rate rise by the sale", "points", 0.05, "exit", "rent"], ["margin", "Profit needed", "% of cost", 0.5, "margin"]]],
+    // Issue 336, step 3: who could buy or rent it. A budget comparison, not loan approval.
+    ["Who could buy", [["buyShare", "Share of income on housing", "%", 1, "buyShare"], ["buyRate", "Buyer’s mortgage rate", "%", 0.05, "buyRate", "sell"], ["buyDown", "Down payment", "%", 1, "buyShare", "sell"],
+      ["buyPmi", "Mortgage insurance, under 20% down", "% of the loan a year", 0.05, "buyShare", "sell"], ["buyIns", "Home insurance", "$ a month", 5, "buyShare", "sell"], ["buyDues", "Condo dues", "$ a month", 5, "buyShare", "sell"],
+      ["buyClose", "Closing costs", "% of price", 0.5, "buyShare", "sell"], ["buyMiles", "Nearby sales, within", "miles", 0.05, "buyMiles", "sell"]]],
+    // Issue 320, step E: the same badly and well tests for every design.
+    ["Badly or well", [["stCost", "Building cost moves by", "%", 1, "stCost"], ["stPrice", "Rents or prices move by", "%", 1, "stCost"], ["stMonths", "Construction and lease-up move by", "months", 1, "stCost"],
+      ["stNear", "Close to the target, within", "points", 0.5, "stCost"]]],
     // Issue 329: how far each driver may move in What moves it most, the scenarios and the futures test; illustrative.
     ["Ranges for the futures test", [["rgCostLo", "Building cost, at best", "% change", 1, "range"], ["rgCostHi", "Building cost, at worst", "% change", 1, "range"],
       ["rgPriceLo", "Rents or prices, at worst", "% change", 1, "range"], ["rgPriceHi", "Rents or prices, at best", "% change", 1, "range"],
@@ -1609,16 +1632,24 @@
     // Issue 329, step 5b: when a design is watched or set aside for local demand.
     ["Demand checks", [["dmBedsMiss", "Set aside if most homes are a size this few renters nearby live in", "% of renter homes", 1, "demand", "rent"],
       ["dmBedsWatch", "Watch if this few", "% of renter homes", 1, "demand", "rent"],
-      ["dmPipeWatch", "Watch if homes coming in the ZIP code reach", "% of households", 1, "demand"], ["dmPipeMiss", "Set aside if they reach", "% of households", 1, "demand"]]],
+      ["dmPipeWatch", "Watch if homes coming in the ZIP code reach", "% of households", 1, "demand"], ["dmPipeMiss", "Set aside if they reach", "% of households", 1, "demand"],
+      ["dmCars", "Set aside where households average this many cars", "cars", 0.05, "demand"], ["dmCover", "and it has spaces for fewer than", "% of their cars", 1, "demand"],
+      // Issue 381: the demand fit. These steer which design the card picks, not just this one's profit.
+      ["fitBeds", "Fit: weight on bedrooms", "weight", 0.05, "demandFit"], ["fitPark", "Fit: weight on parking", "weight", 0.05, "demandFit"], ["fitLocal", "Fit: weight on the tract’s renters over new buildings’", "%", 1, "demandFit", "rent"],
+      ["fitLease", "A poor fit slows leasing or sales by", "times", 0.05, "demandFit"], ["fitVac", "A poor fit adds vacancy of", "%", 0.5, "demandFit", "rent"], ["fitPrice", "A poor fit cuts the rent or price by", "%", 0.5, "demandFit"],
+      ["newBeds0", "Renters in new buildings: studios", "%", 0.5, "newRenters", "rent"], ["newBeds1", "One-bedrooms", "%", 0.5, "newRenters", "rent"], ["newBeds2", "Two-bedrooms", "%", 0.5, "newRenters", "rent"], ["newBeds3", "Three-bedrooms", "%", 0.5, "newRenters", "rent"],
+      ["newCars", "Their cars, against all renters’", "times", 0.01, "newRenters", "rent"]]],
   ];
-  const isPct = (k) => ["opMgmt", "opTurnRate", "opIns", "permLtv", "permClose", "creditPrice", "bondCost", "retailVac", "closeRate", "salesTax", "soft", "vac", "tax", "cap", "sellCost", "ltc", "rate", "perm", "growth", "exit", "margin", "rgCostLo", "rgCostHi", "rgPriceLo", "rgPriceHi", "rgRateLo", "rgRateHi", "rgCapLo", "rgCapHi", "dmBedsMiss", "dmBedsWatch", "dmPipeWatch", "dmPipeMiss"].includes(k);
+  const isPct = (k) => ["eff", "retailEff", "retailPremium", "retailCap", "densStep", "densFloor", "pkOpen", "pkUnderShare", "pkCore", "buyShare", "buyRate", "buyDown", "buyPmi", "buyClose",
+    "stCost", "stPrice", "stNear", "dmCover", "fitLocal", "fitVac", "fitPrice", "newBeds0", "newBeds1", "newBeds2", "newBeds3", "opMgmt", "opTurnRate", "opIns", "permLtv", "permClose", "creditPrice", "bondCost", "retailVac", "closeRate", "salesTax", "soft", "vac", "tax", "cap", "sellCost", "ltc", "rate", "perm", "growth", "exit", "margin", "rgCostLo", "rgCostHi", "rgPriceLo", "rgPriceHi", "rgRateLo", "rgRateHi", "rgCapLo", "rgCapHi", "dmBedsMiss", "dmBedsWatch", "dmPipeWatch", "dmPipeMiss"].includes(k);
   // The numbers that move profit most for the design on the card: each moved 20% up and down on its own.
   let DRV = null;
+  const NODRV = new Set(["site", "range", "demand", "newRenters", "stCost", "buyShare", "buyRate", "buyMiles"]);   // tests and checks, not profit
   function drivers(rows, a) {
     const key = JSON.stringify([lot.P.id, lot.mode || "", st.type, st.tenure, st.prog, st.units, st.size, st.floors, st.park, st.ov, st.mix || null, st.ground || "", st.plat || ""]);
     if (DRV && DRV.key === key) return DRV.top;
     const c = ctx(), at = (k, v) => E.evaluate(Object.assign({}, st, { ov: Object.assign({}, st.ov, { [k]: v }) }), c).profit;
-    const top = rows.filter(([k, , , , src]) => src !== "site" && src !== "range" && src !== "demand" && k !== "margin" && typeof a[k] === "number" && a[k] !== 0)
+    const top = rows.filter(([k, , , , src]) => !NODRV.has(src) && k !== "margin" && typeof a[k] === "number" && a[k] !== 0)
       .map((x) => [x, Math.abs(at(x[0], a[x[0]] * 1.2) - at(x[0], a[x[0]] * 0.8))]).filter(([, sw]) => sw >= 1000)
       .sort((x, y) => y[1] - x[1]).slice(0, 4);
     DRV = { key, top };
@@ -1667,11 +1698,11 @@
   // Guided is the card, with every explanation; Spreadsheet is every number in a table with little to read. The
   // downloads carry the same inputs and lines: the Excel file with live formulas, so an input changed there moves
   // every line that follows from it. Lines the model works out month by month (interest, value) stay fixed there.
-  const SHEET = [["b", "Building", ["Design", "The site", "Retail on the ground floor"]], ["p", "Parking", ["Parking"]], ["i", "Incentives", ["Incentives", "Affordable homes and tax credits"]],
+  const SHEET = [["b", "Building", ["Design", "The site", "Building shape", "Retail on the ground floor"]], ["p", "Parking", ["Parking", "Parking layouts"]], ["i", "Incentives", ["Incentives", "Affordable homes and tax credits"]],
     ["c", "Costs", ["Land", "The building there now", "Building costs", "Construction by part", "Site prep", "Townhome lots", "Washington condo law"]],
-    ["n", "Income", ["Income", "Operating costs"]], ["m", "Money and time", ["Financing", "Timeline and return"]], ["s", "Stress test", ["Ranges for the futures test", "Demand checks"]]];
+    ["n", "Income", ["Income", "Operating costs", "Who could buy"]], ["m", "Money and time", ["Financing", "Timeline and return"]], ["s", "Stress test", ["Badly or well", "Ranges for the futures test", "Demand checks"]]];
   const SSEC = new Set();   // spreadsheet sections the reader has closed; all start open
-  const TWO = new Set(["permDscr", "rgCapFollow", "opLand", "siteGrade", "siteStorm"]);   // shown to two decimals
+  const TWO = new Set(["permDscr", "rgCapFollow", "opLand", "siteGrade", "siteStorm", "dmCars", "fitBeds", "fitPark", "fitLease", "newCars", "floorH", "bath0", "bath1", "bath2", "bath3", "buyMiles"]);   // shown to two decimals
   const plain = (h) => h.replace(/<[^>]+>/g, "").replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/\s+/g, " ").trim();
   function sheetItems(m) {   // every input, in order: { sec, group, k, label, value, show, unit, step, pc, sel, text, site, lo, hi, mine, note, src }
     const a = m.a, d = defaults(), b = bounds(), rent = m.rent, out = [];
@@ -1861,6 +1892,8 @@
       <div class="pf__vtools">${tab === "a" ? `${nOv ? `<button type="button" class="pf__link" data-reset="*">Reset all ${nOv}</button>` : ""}<button type="button" class="pf__link" data-csv-sheet>Download CSV</button><button type="button" class="pf__link" data-xlsx>Download Excel</button>`
         : `<button type="button" class="pf__link" data-view="${adv() ? "simple" : "adv"}">${adv() ? "Close every section" : "Open every section"}</button>`}</div></div>`;
   }
+  // The read-only numbers, one row for each kind (the site prep thresholds, each type's drawing), with a count.
+  const gapRows = (gaps) => { const by = new Map(); gaps.forEach((x) => { const k = x.what + "|" + x.gap; by.set(k, [by.has(k) ? by.get(k)[0] : x, (by.has(k) ? by.get(k)[1] : 0) + 1]); }); return [...by.values()]; };
   function advHtml() {
     loadReg();
     if (!CE) loadCe();
@@ -1882,7 +1915,7 @@
           <p class="atlas__fine">The Excel download keeps these as formulas over the inputs; lines worked out month by month stay fixed there.</p>
           ${top.length ? `<div class="pf__drv"><p class="pf__drvh">What moves the answer most</p><p class="pf__drvp">The ${top.length} numbers that change profit most when each moves 20% either way.</p>
             <ol class="pf__drvl">${top.map(([x, sw]) => { const [k, label, unit] = x, it = items.find((y) => y.k === k); return `<li><span>${label}</span><span>${it && it.pc ? `${it.show}%` : unit.startsWith("$") ? `$${n0(it ? it.value : 0)}` : n0(it ? it.value : 0)}${unit.startsWith("$ ") ? ` ${unit.slice(2)}` : ""}</span><span>${secName(it ? it.sec : "")}; about ${usd(sw / 2)} either way</span></li>`; }).join("")}</ol></div>` : ""}
-          ${gaps && gaps.length ? `<details class="pf__fold pf__wfold" data-fold="w-model-settings"${OPEN.has("w-model-settings") ? " open" : ""}><summary><span class="pf__ft">Model settings</span><span class="pf__fs">${gaps.length} numbers you can’t change here yet</span></summary><div class="pf__fb"><p class="pf__drvp">Fixed in the model for now. Each gets a field as its source is checked (issue 324).</p><table class="atlas__rules pf__res pf__gaps"><tbody>${gaps.map((x) => `<tr><th scope="row">${esc(x.what)}</th><td>${esc(x.units || "")} <b class="pf__tier pf__tier--${(TIER[x.tier] || TIER.est)[1]}">${(TIER[x.tier] || TIER.est)[0]}</b></td></tr>`).join("")}</tbody></table></div></details>` : ""}
+          ${gaps && gaps.length ? `<details class="pf__fold pf__wfold" data-fold="w-model-settings"${OPEN.has("w-model-settings") ? " open" : ""}><summary><span class="pf__ft">Model settings</span><span class="pf__fs">${gaps.length} numbers the model fixes</span></summary><div class="pf__fb"><p class="pf__drvp">Rules for measuring the lot and grading the result, and how each building type is drawn. Each says why it isn’t a field.</p><table class="atlas__rules pf__res pf__gaps"><tbody>${gapRows(gaps).map(([x, n]) => `<tr><th scope="row">${esc(x.what)}${n > 1 ? ` <span class="pf__mut">(${n})</span>` : ""}</th><td>${esc(x.gap.replace(/^Read-only: (.)/, (_, c) => c.toUpperCase()))}. <b class="pf__tier pf__tier--${(TIER[x.tier] || TIER.est)[1]}">${(TIER[x.tier] || TIER.est)[0]}</b></td></tr>`).join("")}</tbody></table></div></details>` : ""}
         </div>
       </div>
       <p class="atlas__fine">Loan rates as of ${new Date(D.rates.asOf + "T12:00").toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }).replace(/^(Jan|Feb|Aug|Sep|Oct|Nov|Dec) /, "$1. ").replace(/^Sep\./, "Sept.")}: SOFR ${pct(D.rates.sofr, 2)}, 10-year Treasury ${pct(D.rates.t10, 2)}. ${lot.mfte === "STIA" ? "In the Targeted Investment Area for MFTE." : lot.mfte ? "In the Affordable Housing Emphasis Area for MFTE." : "Outside the MFTE areas."} ${lot.qct ? "In a Qualified Census Tract (30% more tax credits)." : "Not in a Qualified Census Tract."} <a href="/atlas-methods">How the Atlas works</a>.</p>`;

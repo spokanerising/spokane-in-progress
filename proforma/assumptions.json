@@ -1,5 +1,5 @@
 {
- "about": "Every number in data/proforma.json, one row per path (issue 324, step 1). A path like types[*].cost covers that field in every building type; a trailing [] is a list or table, kept together. Each row says what the number is, its units, its kind (cost, market, fee, finance, timing, program, design, method, law), its tier as the card shows it (Spokane, Wash., U.S., est, law) and its status: placeholder (no source yet), proxy (from a wider area), observed (Spokane), calibrated or validated (tested against Spokane's record; see register.json), or rule (set by law, cited). field is the reader's own number in Your numbers that changes it; gap says why a number can't be changed yet; rule cites the law. group links to the register of issue 336's assumptions (register.json). Statuses start from the card's tier labels and are corrected as issue 324's sources arrive. rank and swing come from tools/sensitivity.py --write: how much profit moves, in dollars, when the number moves 20% each way, on the test designs. tests/test_assumptions.py checks that every number has a row.",
+ "about": "Every number in data/proforma.json, one row per path (issue 324, step 1). A path like types[*].cost covers that field in every building type; a trailing [] is a list or table, kept together. Each row says what the number is, its units, its kind (cost, market, fee, finance, timing, program, design, method, law), its tier as the card shows it (Spokane, Wash., U.S., est, law) and its status: placeholder (no source yet), proxy (from a wider area), observed (Spokane), calibrated or validated (tested against Spokane's record; see register.json), or rule (set by law, cited). field is the reader's own number in the spreadsheet that changes it (fieldNote: how, when the field is a figure this number only feeds); gap says why a number is read-only (\"Read-only: ...\"); rule cites the law. group links to the register of issue 336's assumptions (register.json). Statuses start from the card's tier labels and are corrected as issue 324's sources arrive. rank and swing come from tools/sensitivity.py --write: how much profit moves, in dollars, when the number moves 20% each way, on the test designs. tests/test_assumptions.py checks that every number has a row.",
  "asOf": "2026-12-14",
  "rows": [
   {
@@ -12,11 +12,12 @@
    "source": "SOFR plus 3 points. The spread is a scenario set in December 2026, not a loan offer; the futures test (Advanced) also tries higher rates",
    "sourceKey": "rate",
    "refresh": "weekly",
-   "gap": "Not yet editable: Advanced mode (#363)",
    "group": "H86-90",
    "note": "live from the New York Fed (market.py); this value is only the fallback",
    "rank": 25,
-   "swing": 636221
+   "swing": 636221,
+   "field": "rate",
+   "fieldNote": "the construction loan rate is SOFR plus the spread: type the rate itself"
   },
   {
    "path": "rates.t10",
@@ -28,11 +29,12 @@
    "source": "10-year Treasury plus 1.75 points. The spread is a scenario set in December 2026, not a loan offer; the futures test (Advanced) also tries higher rates",
    "sourceKey": "perm",
    "refresh": "weekly",
-   "gap": "Not yet editable: Advanced mode (#363)",
    "group": "H79-81",
    "note": "live from the Treasury (market.py); this value is only the fallback",
    "rank": 70,
-   "swing": 0
+   "swing": 0,
+   "field": "perm",
+   "fieldNote": "the long-term loan rate is the 10-year Treasury plus the spread: type the rate itself; the buyer's mortgage rate has its own field"
   },
   {
    "path": "rates.constructionSpread",
@@ -392,10 +394,11 @@
    "status": "placeholder",
    "source": "Reference sizes for the bedroom groups",
    "refresh": "by hand",
-   "gap": "Model setting, not yet editable: Advanced mode (#363)",
    "group": "A1-4",
    "rank": 6,
-   "swing": 6528632
+   "swing": 6528632,
+   "field": "bedSize0",
+   "fieldNote": "one field a bedroom count: bedSize0 to bedSize3"
   },
   {
    "path": "buyers.share",
@@ -406,14 +409,14 @@
    "status": "placeholder",
    "source": "Common affordability rule, 30% of income",
    "refresh": "by hand",
-   "gap": "Model setting, not yet editable: Advanced mode (#363)",
    "group": "D33-36",
    "range": [
     0.95,
     1.05
    ],
    "rank": 86,
-   "swing": 0
+   "swing": 0,
+   "field": "buyShare"
   },
   {
    "path": "buyers.downs[]",
@@ -424,7 +427,7 @@
    "status": "placeholder",
    "source": "Down payment choices offered",
    "refresh": "by hand",
-   "gap": "Model setting, not yet editable: Advanced mode (#363)",
+   "gap": "Read-only: the down payments the Who could buy table compares side by side; the down payment used is a field",
    "group": "D33-36",
    "rank": 87,
    "swing": 0
@@ -438,10 +441,10 @@
    "status": "placeholder",
    "source": "Typical first-time buyer down payment",
    "refresh": "by hand",
-   "gap": "Not yet editable: Advanced mode (#363)",
    "group": "D33-36",
    "rank": 88,
-   "swing": 0
+   "swing": 0,
+   "field": "buyDown"
   },
   {
    "path": "buyers.insurance",
@@ -452,10 +455,10 @@
    "status": "placeholder",
    "source": "Placeholders",
    "refresh": "by hand",
-   "gap": "Not yet editable: Advanced mode (#363)",
    "group": "D33-36",
    "rank": 89,
-   "swing": 0
+   "swing": 0,
+   "field": "buyIns"
   },
   {
    "path": "buyers.pmi",
@@ -466,10 +469,10 @@
    "status": "placeholder",
    "source": "Placeholders",
    "refresh": "by hand",
-   "gap": "Not yet editable: Advanced mode (#363)",
    "group": "D33-36",
    "rank": 90,
-   "swing": 0
+   "swing": 0,
+   "field": "buyPmi"
   },
   {
    "path": "buyers.closing",
@@ -480,10 +483,10 @@
    "status": "placeholder",
    "source": "Rule of thumb",
    "refresh": "by hand",
-   "gap": "Not yet editable: Advanced mode (#363)",
    "group": "D33-36",
    "rank": 91,
-   "swing": 0
+   "swing": 0,
+   "field": "buyClose"
   },
   {
    "path": "buyers.condoDues",
@@ -494,10 +497,10 @@
    "status": "placeholder",
    "source": "Placeholders",
    "refresh": "by hand",
-   "gap": "Not yet editable: Advanced mode (#363)",
    "group": "D33-36",
    "rank": 92,
-   "swing": 0
+   "swing": 0,
+   "field": "buyDues"
   },
   {
    "path": "buyers.rateSpread",
@@ -508,10 +511,11 @@
    "status": "placeholder",
    "source": "Used only when the Freddie Mac rate is missing",
    "refresh": "by hand",
-   "gap": "Not yet editable: Advanced mode (#363)",
    "group": "D33-36",
    "rank": 93,
-   "swing": 0
+   "swing": 0,
+   "field": "buyRate",
+   "fieldNote": "used only when the weekly mortgage survey is missing; the reader types the buyer's rate itself"
   },
   {
    "path": "buyers.radiusMi",
@@ -522,10 +526,10 @@
    "status": "placeholder",
    "source": "Model setting",
    "refresh": "by hand",
-   "gap": "Model setting, not yet editable: Advanced mode (#363)",
    "group": "C22-25",
    "rank": 94,
-   "swing": 0
+   "swing": 0,
+   "field": "buyMiles"
   },
   {
    "path": "buyers.minSales",
@@ -536,7 +540,7 @@
    "status": "placeholder",
    "source": "Model setting",
    "refresh": "by hand",
-   "gap": "Model setting, not yet editable: Advanced mode (#363)",
+   "gap": "Read-only: the fewest sales needed before the card quotes a median. Fewer would be noise",
    "group": "C22-25",
    "rank": 95,
    "swing": 0
@@ -756,10 +760,10 @@
    "source": "Typical lender terms for a permanent apartment loan, not a loan offer",
    "sourceKey": "lender",
    "refresh": "by hand",
-   "gap": "Not yet editable: Advanced mode (#363)",
    "group": "H79-81",
    "rank": 99,
-   "swing": 0
+   "swing": 0,
+   "field": "permYears"
   },
   {
    "path": "operations.perm.closing",
@@ -831,10 +835,11 @@
    "status": "placeholder",
    "source": "Typical bathrooms by bedroom count",
    "refresh": "by hand",
-   "gap": "Model setting, not yet editable: Advanced mode (#363)",
    "group": "E41-45",
    "rank": 32,
-   "swing": 313596
+   "swing": 313596,
+   "field": "bath0",
+   "fieldNote": "one field a bedroom count: bath0 to bath3"
   },
   {
    "path": "build.floorH",
@@ -845,10 +850,10 @@
    "status": "placeholder",
    "source": "Prototype geometry",
    "refresh": "by hand",
-   "gap": "Model setting, not yet editable: Advanced mode (#363)",
    "group": "E46-50",
    "rank": 18,
-   "swing": 1009723
+   "swing": 1009723,
+   "field": "floorH"
   },
   {
    "path": "build.stairSqFt",
@@ -859,10 +864,10 @@
    "status": "placeholder",
    "source": "Prototype geometry",
    "refresh": "by hand",
-   "gap": "Model setting, not yet editable: Advanced mode (#363)",
    "group": "E46-50",
    "rank": 101,
-   "swing": 0
+   "swing": 0,
+   "field": "stairSqFt"
   },
   {
    "path": "build.townDepth",
@@ -873,10 +878,10 @@
    "status": "placeholder",
    "source": "Prototype geometry",
    "refresh": "by hand",
-   "gap": "Model setting, not yet editable: Advanced mode (#363)",
    "group": "E46-50",
    "rank": 57,
-   "swing": 3045
+   "swing": 3045,
+   "field": "townDepth"
   },
   {
    "path": "build.townRow",
@@ -887,10 +892,10 @@
    "status": "placeholder",
    "source": "Prototype geometry",
    "refresh": "by hand",
-   "gap": "Model setting, not yet editable: Advanced mode (#363)",
    "group": "E46-50",
    "rank": 51,
-   "swing": 8424
+   "swing": 8424,
+   "field": "townRow"
   },
   {
    "path": "build.types.tri.start",
@@ -961,7 +966,7 @@
    "status": "placeholder",
    "source": "Prototype geometry",
    "refresh": "by hand",
-   "gap": "Model setting, not yet editable: Advanced mode (#363)",
+   "gap": "Read-only: how the model draws each building type (its proportions, stair count, and the typical design its parts are priced on). Changing it would reprice the parts, not this design",
    "group": "E46-50",
    "rank": 106,
    "swing": 0
@@ -975,7 +980,7 @@
    "status": "placeholder",
    "source": "Prototype geometry",
    "refresh": "by hand",
-   "gap": "Model setting, not yet editable: Advanced mode (#363)",
+   "gap": "Read-only: how the model draws each building type (its proportions, stair count, and the typical design its parts are priced on). Changing it would reprice the parts, not this design",
    "group": "E46-50",
    "rank": 107,
    "swing": 0
@@ -989,7 +994,7 @@
    "status": "placeholder",
    "source": "Typical design for each type",
    "refresh": "by hand",
-   "gap": "Model setting, not yet editable: Advanced mode (#363)",
+   "gap": "Read-only: how the model draws each building type (its proportions, stair count, and the typical design its parts are priced on). Changing it would reprice the parts, not this design",
    "group": "E41-45",
    "rank": 108,
    "swing": 0
@@ -1063,7 +1068,7 @@
    "status": "placeholder",
    "source": "Prototype geometry",
    "refresh": "by hand",
-   "gap": "Model setting, not yet editable: Advanced mode (#363)",
+   "gap": "Read-only: how the model draws each building type (its proportions, stair count, and the typical design its parts are priced on). Changing it would reprice the parts, not this design",
    "group": "E46-50",
    "rank": 65,
    "swing": 9
@@ -1077,7 +1082,7 @@
    "status": "placeholder",
    "source": "Prototype geometry",
    "refresh": "by hand",
-   "gap": "Model setting, not yet editable: Advanced mode (#363)",
+   "gap": "Read-only: how the model draws each building type (its proportions, stair count, and the typical design its parts are priced on). Changing it would reprice the parts, not this design",
    "group": "E46-50",
    "rank": 110,
    "swing": 0
@@ -1091,7 +1096,7 @@
    "status": "placeholder",
    "source": "Typical design for each type",
    "refresh": "by hand",
-   "gap": "Model setting, not yet editable: Advanced mode (#363)",
+   "gap": "Read-only: how the model draws each building type (its proportions, stair count, and the typical design its parts are priced on). Changing it would reprice the parts, not this design",
    "group": "E41-45",
    "rank": 41,
    "swing": 71590
@@ -1165,7 +1170,7 @@
    "status": "placeholder",
    "source": "Prototype geometry",
    "refresh": "by hand",
-   "gap": "Model setting, not yet editable: Advanced mode (#363)",
+   "gap": "Read-only: how the model draws each building type (its proportions, stair count, and the typical design its parts are priced on). Changing it would reprice the parts, not this design",
    "group": "E46-50",
    "rank": 112,
    "swing": 0
@@ -1179,7 +1184,7 @@
    "status": "placeholder",
    "source": "Prototype geometry",
    "refresh": "by hand",
-   "gap": "Model setting, not yet editable: Advanced mode (#363)",
+   "gap": "Read-only: how the model draws each building type (its proportions, stair count, and the typical design its parts are priced on). Changing it would reprice the parts, not this design",
    "group": "E46-50",
    "rank": 113,
    "swing": 0
@@ -1193,7 +1198,7 @@
    "status": "placeholder",
    "source": "Typical design for each type",
    "refresh": "by hand",
-   "gap": "Model setting, not yet editable: Advanced mode (#363)",
+   "gap": "Read-only: how the model draws each building type (its proportions, stair count, and the typical design its parts are priced on). Changing it would reprice the parts, not this design",
    "group": "E41-45",
    "rank": 37,
    "swing": 197562
@@ -1267,7 +1272,7 @@
    "status": "placeholder",
    "source": "Prototype geometry",
    "refresh": "by hand",
-   "gap": "Model setting, not yet editable: Advanced mode (#363)",
+   "gap": "Read-only: how the model draws each building type (its proportions, stair count, and the typical design its parts are priced on). Changing it would reprice the parts, not this design",
    "group": "E46-50",
    "rank": 36,
    "swing": 213763
@@ -1281,7 +1286,7 @@
    "status": "placeholder",
    "source": "Prototype geometry",
    "refresh": "by hand",
-   "gap": "Model setting, not yet editable: Advanced mode (#363)",
+   "gap": "Read-only: how the model draws each building type (its proportions, stair count, and the typical design its parts are priced on). Changing it would reprice the parts, not this design",
    "group": "E46-50",
    "rank": 114,
    "swing": 0
@@ -1295,7 +1300,7 @@
    "status": "placeholder",
    "source": "Typical design for each type",
    "refresh": "by hand",
-   "gap": "Model setting, not yet editable: Advanced mode (#363)",
+   "gap": "Read-only: how the model draws each building type (its proportions, stair count, and the typical design its parts are priced on). Changing it would reprice the parts, not this design",
    "group": "E41-45",
    "rank": 7,
    "swing": 6120753
@@ -1369,7 +1374,7 @@
    "status": "placeholder",
    "source": "Prototype geometry",
    "refresh": "by hand",
-   "gap": "Model setting, not yet editable: Advanced mode (#363)",
+   "gap": "Read-only: how the model draws each building type (its proportions, stair count, and the typical design its parts are priced on). Changing it would reprice the parts, not this design",
    "group": "E46-50",
    "rank": 119,
    "swing": 0
@@ -1383,7 +1388,7 @@
    "status": "placeholder",
    "source": "Prototype geometry",
    "refresh": "by hand",
-   "gap": "Model setting, not yet editable: Advanced mode (#363)",
+   "gap": "Read-only: how the model draws each building type (its proportions, stair count, and the typical design its parts are priced on). Changing it would reprice the parts, not this design",
    "group": "E46-50",
    "rank": 120,
    "swing": 0
@@ -1397,7 +1402,7 @@
    "status": "placeholder",
    "source": "Typical design for each type",
    "refresh": "by hand",
-   "gap": "Model setting, not yet editable: Advanced mode (#363)",
+   "gap": "Read-only: how the model draws each building type (its proportions, stair count, and the typical design its parts are priced on). Changing it would reprice the parts, not this design",
    "group": "E41-45",
    "rank": 121,
    "swing": 0
@@ -1471,7 +1476,7 @@
    "status": "placeholder",
    "source": "Prototype geometry",
    "refresh": "by hand",
-   "gap": "Model setting, not yet editable: Advanced mode (#363)",
+   "gap": "Read-only: how the model draws each building type (its proportions, stair count, and the typical design its parts are priced on). Changing it would reprice the parts, not this design",
    "group": "E46-50",
    "rank": 126,
    "swing": 0
@@ -1485,7 +1490,7 @@
    "status": "placeholder",
    "source": "Prototype geometry",
    "refresh": "by hand",
-   "gap": "Model setting, not yet editable: Advanced mode (#363)",
+   "gap": "Read-only: how the model draws each building type (its proportions, stair count, and the typical design its parts are priced on). Changing it would reprice the parts, not this design",
    "group": "E46-50",
    "rank": 127,
    "swing": 0
@@ -1499,7 +1504,7 @@
    "status": "placeholder",
    "source": "Typical design for each type",
    "refresh": "by hand",
-   "gap": "Model setting, not yet editable: Advanced mode (#363)",
+   "gap": "Read-only: how the model draws each building type (its proportions, stair count, and the typical design its parts are priced on). Changing it would reprice the parts, not this design",
    "group": "E41-45",
    "rank": 128,
    "swing": 0
@@ -1573,7 +1578,7 @@
    "status": "placeholder",
    "source": "Prototype geometry",
    "refresh": "by hand",
-   "gap": "Model setting, not yet editable: Advanced mode (#363)",
+   "gap": "Read-only: how the model draws each building type (its proportions, stair count, and the typical design its parts are priced on). Changing it would reprice the parts, not this design",
    "group": "E46-50",
    "rank": 133,
    "swing": 0
@@ -1587,7 +1592,7 @@
    "status": "placeholder",
    "source": "Prototype geometry",
    "refresh": "by hand",
-   "gap": "Model setting, not yet editable: Advanced mode (#363)",
+   "gap": "Read-only: how the model draws each building type (its proportions, stair count, and the typical design its parts are priced on). Changing it would reprice the parts, not this design",
    "group": "E46-50",
    "rank": 134,
    "swing": 0
@@ -1601,7 +1606,7 @@
    "status": "placeholder",
    "source": "Typical design for each type",
    "refresh": "by hand",
-   "gap": "Model setting, not yet editable: Advanced mode (#363)",
+   "gap": "Read-only: how the model draws each building type (its proportions, stair count, and the typical design its parts are priced on). Changing it would reprice the parts, not this design",
    "group": "E41-45",
    "rank": 135,
    "swing": 0
@@ -1645,7 +1650,7 @@
    "status": "placeholder",
    "source": "Model setting",
    "refresh": "by hand",
-   "gap": "Model setting, not yet editable: Advanced mode (#363)",
+   "gap": "Read-only: the slope below which a lot needs no grading. A measuring rule, not a price; the grading price is a field",
    "group": "F53-56",
    "rank": 136,
    "swing": 0
@@ -1674,7 +1679,7 @@
    "status": "placeholder",
    "source": "Model setting",
    "refresh": "by hand",
-   "gap": "Model setting, not yet editable: Advanced mode (#363)",
+   "gap": "Read-only: the slope at which grading is priced as steep. A measuring rule, not a price",
    "group": "F53-56",
    "rank": 138,
    "swing": 0
@@ -1703,7 +1708,7 @@
    "status": "placeholder",
    "source": "Model setting",
    "refresh": "by hand",
-   "gap": "Model setting, not yet editable: Advanced mode (#363)",
+   "gap": "Read-only: the run from the street main to the building. A measuring rule; the price a foot is a field",
    "group": "F53-56",
    "rank": 140,
    "swing": 0
@@ -1717,7 +1722,7 @@
    "status": "placeholder",
    "source": "Model setting",
    "refresh": "by hand",
-   "gap": "Model setting, not yet editable: Advanced mode (#363)",
+   "gap": "Read-only: how far a main can be before one must be extended. A measuring rule; the price a foot is a field",
    "group": "F53-56",
    "rank": 141,
    "swing": 0
@@ -1872,7 +1877,7 @@
    "group": "G76-78",
    "rank": 147,
    "swing": 0,
-   "gap": "Not yet editable: Advanced mode (#363)"
+   "field": "p2pFees"
   },
   {
    "path": "p2p.years",
@@ -1896,11 +1901,12 @@
    "source": "City of Spokane maximum rents by bedroom count (60% of median income for tax credits, 80% for MFTE, 115% for Parking 2 People), less what the tenant pays for utilities; the bedrooms are guessed from the home’s size",
    "sourceKey": "capRent",
    "refresh": "by hand",
-   "gap": "Not yet editable: Advanced mode (#363)",
    "group": "G76-78",
    "note": "legacy fallback",
    "rank": 148,
-   "swing": 0
+   "swing": 0,
+   "field": "capRent",
+   "fieldNote": "older snapshots only; the reader types the limit itself"
   },
   {
    "path": "affordableRentPerSqFt.lihtc60",
@@ -1912,11 +1918,12 @@
    "source": "City of Spokane maximum rents by bedroom count (60% of median income for tax credits, 80% for MFTE, 115% for Parking 2 People), less what the tenant pays for utilities; the bedrooms are guessed from the home’s size",
    "sourceKey": "capRent",
    "refresh": "by hand",
-   "gap": "Not yet editable: Advanced mode (#363)",
    "group": "G76-78",
    "note": "legacy fallback",
    "rank": 149,
-   "swing": 0
+   "swing": 0,
+   "field": "capRent",
+   "fieldNote": "older snapshots only; the reader types the limit itself"
   },
   {
    "path": "defaults.soft",
@@ -2163,10 +2170,11 @@
    "source": "Developer norm, 12–20% of cost",
    "sourceKey": "margin",
    "refresh": "by hand",
-   "gap": "Model setting, not yet editable: Advanced mode (#363)",
    "group": "H86-90",
    "rank": 159,
-   "swing": 0
+   "swing": 0,
+   "field": "margin",
+   "fieldNote": "the target is Profit needed"
   },
   {
    "path": "types[*].units[]",
@@ -2219,14 +2227,15 @@
    "status": "placeholder",
    "source": "Typical efficiency",
    "refresh": "by hand",
-   "gap": "Model setting, not yet editable: Advanced mode (#363)",
    "group": "E46-50",
    "range": [
     0.95,
     1.05
    ],
    "rank": 9,
-   "swing": 2920085
+   "swing": 2920085,
+   "field": "eff",
+   "fieldNote": "the design's own building type; resets when the type changes"
   },
   {
    "path": "types[*].cost",
@@ -2283,10 +2292,11 @@
    "status": "proxy",
    "source": "Townhome lot: the city's smallest lot in a subdivision, 1,200 sq. ft. (SMC Table 17C.111.205-1; unit lot subdivisions have none). Built Spokane sites ran about 1,070-1,210 sq. ft. a home (performance.py --pick, Dec 15, 2026). High-rise floors: prototype setting",
    "refresh": "by hand",
-   "gap": "Model setting, not yet editable: Advanced mode (#363)",
    "group": "E46-50",
    "rank": 164,
-   "swing": 0
+   "swing": 0,
+   "field": "lotPerHome",
+   "fieldNote": "townhomes only; resets when the type changes"
   },
   {
    "path": "types[*].perBuilding",
@@ -2496,10 +2506,10 @@
    "status": "placeholder",
    "source": "Typical stall plus aisle",
    "refresh": "by hand",
-   "gap": "Model setting, not yet editable: Advanced mode (#363)",
    "group": "B17-20",
    "rank": 173,
-   "swing": 0
+   "swing": 0,
+   "field": "pkSurface"
   },
   {
    "path": "parking.sqFt.tuck",
@@ -2510,10 +2520,10 @@
    "status": "placeholder",
    "source": "Typical stall plus aisle",
    "refresh": "by hand",
-   "gap": "Model setting, not yet editable: Advanced mode (#363)",
    "group": "B17-20",
    "rank": 174,
-   "swing": 0
+   "swing": 0,
+   "field": "pkTuck"
   },
   {
    "path": "parking.sqFt.under",
@@ -2524,10 +2534,10 @@
    "status": "placeholder",
    "source": "Typical stall plus aisle",
    "refresh": "by hand",
-   "gap": "Model setting, not yet editable: Advanced mode (#363)",
    "group": "B17-20",
    "rank": 175,
-   "swing": 0
+   "swing": 0,
+   "field": "pkUnder"
   },
   {
    "path": "parking.sqFt.pad",
@@ -2538,10 +2548,10 @@
    "status": "placeholder",
    "source": "Typical stall plus aisle",
    "refresh": "by hand",
-   "gap": "Model setting, not yet editable: Advanced mode (#363)",
    "group": "B17-20",
    "rank": 176,
-   "swing": 0
+   "swing": 0,
+   "field": "pkPad"
   },
   {
    "path": "parking.garageSqFt.garage1",
@@ -2552,10 +2562,10 @@
    "status": "placeholder",
    "source": "Typical stall plus aisle",
    "refresh": "by hand",
-   "gap": "Model setting, not yet editable: Advanced mode (#363)",
    "group": "B17-20",
    "rank": 177,
-   "swing": 0
+   "swing": 0,
+   "field": "pkGarage1"
   },
   {
    "path": "parking.garageSqFt.garage2",
@@ -2566,10 +2576,10 @@
    "status": "placeholder",
    "source": "Typical stall plus aisle",
    "refresh": "by hand",
-   "gap": "Model setting, not yet editable: Advanced mode (#363)",
    "group": "B17-20",
    "rank": 178,
-   "swing": 0
+   "swing": 0,
+   "field": "pkGarage2"
   },
   {
    "path": "parking.openShare",
@@ -2580,10 +2590,10 @@
    "status": "placeholder",
    "source": "Prototype setting",
    "refresh": "by hand",
-   "gap": "Model setting, not yet editable: Advanced mode (#363)",
    "group": "B17-20",
    "rank": 179,
-   "swing": 0
+   "swing": 0,
+   "field": "pkOpen"
   },
   {
    "path": "parking.underShare",
@@ -2594,10 +2604,10 @@
    "status": "placeholder",
    "source": "Prototype setting",
    "refresh": "by hand",
-   "gap": "Model setting, not yet editable: Advanced mode (#363)",
    "group": "B17-20",
    "rank": 180,
-   "swing": 0
+   "swing": 0,
+   "field": "pkUnderShare"
   },
   {
    "path": "parking.underMonths",
@@ -2608,10 +2618,10 @@
    "status": "placeholder",
    "source": "Prototype setting",
    "refresh": "by hand",
-   "gap": "Model setting, not yet editable: Advanced mode (#363)",
    "group": "B17-20",
    "rank": 181,
-   "swing": 0
+   "swing": 0,
+   "field": "pkUnderMonths"
   },
   {
    "path": "parking.podium",
@@ -2636,9 +2646,9 @@
    "status": "placeholder",
    "source": "A 24-ft two-way driveway, 9 ft of it for each space",
    "refresh": "by hand",
-   "gap": "Model setting, not yet editable: Advanced mode (#363)",
    "group": "B17-20",
-   "swing": 0
+   "swing": 0,
+   "field": "pkTuckAisle"
   },
   {
    "path": "parking.sqFt.tuckFacing",
@@ -2649,9 +2659,9 @@
    "status": "placeholder",
    "source": "A 9-by-18-ft space; the driveway is already counted",
    "refresh": "by hand",
-   "gap": "Model setting, not yet editable: Advanced mode (#363)",
    "group": "B17-20",
-   "swing": 0
+   "swing": 0,
+   "field": "pkTuckFacing"
   },
   {
    "path": "parking.sqFt.podium",
@@ -2662,9 +2672,9 @@
    "status": "placeholder",
    "source": "Typical garage stall plus aisle",
    "refresh": "by hand",
-   "gap": "Model setting, not yet editable: Advanced mode (#363)",
    "group": "B17-20",
-   "swing": 0
+   "swing": 0,
+   "field": "pkPodium"
   },
   {
    "path": "parking.tuckDepth",
@@ -2675,9 +2685,9 @@
    "status": "placeholder",
    "source": "A double-loaded corridor building, 60–65 ft deep",
    "refresh": "by hand",
-   "gap": "Model setting, not yet editable: Advanced mode (#363)",
    "group": "B17-20",
-   "swing": 0
+   "swing": 0,
+   "field": "pkTuckDepth"
   },
   {
    "path": "parking.podiumCore",
@@ -2688,9 +2698,9 @@
    "status": "placeholder",
    "source": "Prototype setting",
    "refresh": "by hand",
-   "gap": "Model setting, not yet editable: Advanced mode (#363)",
    "group": "B17-20",
-   "swing": 0
+   "swing": 0,
+   "field": "pkCore"
   },
   {
    "path": "parking.rampSqFt",
@@ -2701,9 +2711,9 @@
    "status": "placeholder",
    "source": "A 12-ft-wide ramp at 12%, about 100 ft of run with transitions, plus turning room",
    "refresh": "by hand",
-   "gap": "Model setting, not yet editable: Advanced mode (#363)",
    "group": "B17-20",
-   "swing": 0
+   "swing": 0,
+   "field": "pkRamp"
   },
   {
    "path": "parking.rampGround",
@@ -2714,9 +2724,9 @@
    "status": "placeholder",
    "source": "Prototype setting",
    "refresh": "by hand",
-   "gap": "Model setting, not yet editable: Advanced mode (#363)",
    "group": "B17-20",
-   "swing": 0
+   "swing": 0,
+   "field": "pkRampGround"
   },
   {
    "path": "parking.rampMin",
@@ -2727,9 +2737,9 @@
    "status": "placeholder",
    "source": "Prototype setting: below this a ramp isn't worth it",
    "refresh": "by hand",
-   "gap": "Model setting, not yet editable: Advanced mode (#363)",
    "group": "B17-20",
-   "swing": 0
+   "swing": 0,
+   "field": "pkRampMin"
   },
   {
    "path": "parking.maxLevels",
@@ -2740,9 +2750,9 @@
    "status": "placeholder",
    "source": "Prototype setting",
    "refresh": "by hand",
-   "gap": "Model setting, not yet editable: Advanced mode (#363)",
    "group": "B17-20",
-   "swing": 0
+   "swing": 0,
+   "field": "pkLevels"
   },
   {
    "path": "parking.accessible.share",
@@ -2960,7 +2970,7 @@
    "source": "Demand check limit: a chosen placeholder, until Spokane’s record of what filled and how fast measures it (issue 336)",
    "sourceKey": "demand",
    "refresh": "by hand",
-   "gap": "Not yet editable: Advanced mode (#363)"
+   "field": "dmCars"
   },
   {
    "path": "demand.parkMissCover",
@@ -2972,7 +2982,7 @@
    "source": "Demand check limit: a chosen placeholder, until Spokane’s record of what filled and how fast measures it (issue 336)",
    "sourceKey": "demand",
    "refresh": "by hand",
-   "gap": "Not yet editable: Advanced mode (#363)"
+   "field": "dmCover"
   },
   {
    "path": "demand.fit.beds",
@@ -2984,8 +2994,8 @@
    "source": "Demand fit weights: chosen within a range, then calibrated on the pick backtest (projects that went ahead against ones that stalled), Dec 15, 2026 (issue 381)",
    "sourceKey": "demandFit",
    "refresh": "by hand",
-   "gap": "Not yet editable: Advanced mode (#363)",
-   "note": "pick backtest, Dec 15: 0.5 to 0.8 tried"
+   "note": "pick backtest, Dec 15: 0.5 to 0.8 tried",
+   "field": "fitBeds"
   },
   {
    "path": "demand.fit.park",
@@ -2997,8 +3007,8 @@
    "source": "Demand fit weights: chosen within a range, then calibrated on the pick backtest (projects that went ahead against ones that stalled), Dec 15, 2026 (issue 381)",
    "sourceKey": "demandFit",
    "refresh": "by hand",
-   "gap": "Not yet editable: Advanced mode (#363)",
-   "note": "pick backtest, Dec 15: 0.2 to 0.5 tried"
+   "note": "pick backtest, Dec 15: 0.2 to 0.5 tried",
+   "field": "fitPark"
   },
   {
    "path": "demand.fit.local",
@@ -3010,8 +3020,8 @@
    "source": "Demand fit weights: chosen within a range, then calibrated on the pick backtest (projects that went ahead against ones that stalled), Dec 15, 2026 (issue 381)",
    "sourceKey": "demandFit",
    "refresh": "by hand",
-   "gap": "Not yet editable: Advanced mode (#363)",
-   "note": "pick backtest, Dec 15: 0, 0.25, 0.5 and 1 tried; more weight on the tract favored three-bedroom homes that new buildings rarely have"
+   "note": "pick backtest, Dec 15: 0, 0.25, 0.5 and 1 tried; more weight on the tract favored three-bedroom homes that new buildings rarely have",
+   "field": "fitLocal"
   },
   {
    "path": "demand.fit.lease",
@@ -3023,7 +3033,7 @@
    "source": "Demand fit weights: chosen within a range, then calibrated on the pick backtest (projects that went ahead against ones that stalled), Dec 15, 2026 (issue 381)",
    "sourceKey": "demandFit",
    "refresh": "by hand",
-   "gap": "Not yet editable: Advanced mode (#363)"
+   "field": "fitLease"
   },
   {
    "path": "demand.fit.vac",
@@ -3035,8 +3045,8 @@
    "source": "Demand fit weights: chosen within a range, then calibrated on the pick backtest (projects that went ahead against ones that stalled), Dec 15, 2026 (issue 381)",
    "sourceKey": "demandFit",
    "refresh": "by hand",
-   "gap": "Not yet editable: Advanced mode (#363)",
-   "note": "pick backtest, Dec 15: 0.02 to 0.1 tried"
+   "note": "pick backtest, Dec 15: 0.02 to 0.1 tried",
+   "field": "fitVac"
   },
   {
    "path": "demand.fit.price",
@@ -3048,8 +3058,8 @@
    "source": "Demand fit weights: chosen within a range, then calibrated on the pick backtest (projects that went ahead against ones that stalled), Dec 15, 2026 (issue 381)",
    "sourceKey": "demandFit",
    "refresh": "by hand",
-   "gap": "Not yet editable: Advanced mode (#363)",
-   "note": "pick backtest, Dec 15: 0.05 to 0.2 tried"
+   "note": "pick backtest, Dec 15: 0.05 to 0.2 tried",
+   "field": "fitPrice"
   },
   {
    "path": "demand.newRenters.beds[]",
@@ -3061,8 +3071,9 @@
    "source": "Census American Community Survey microdata (PUMS, 2019-2023), Spokane County: renters in buildings of five or more homes built since 2010",
    "sourceKey": "newRenters",
    "refresh": "by hand (yearly)",
-   "gap": "Not yet editable: Advanced mode (#363)",
-   "note": "351 survey records; HUD's tax-credit buildings since 2010 give a similar mix (15/40/32/13%)"
+   "note": "351 survey records; HUD's tax-credit buildings since 2010 give a similar mix (15/40/32/13%)",
+   "field": "newBeds0",
+   "fieldNote": "one field a bedroom count: newBeds0 to newBeds3"
   },
   {
    "path": "demand.newRenters.carsRatio",
@@ -3074,8 +3085,8 @@
    "source": "Census American Community Survey microdata (PUMS, 2019-2023), Spokane County: renters in buildings of five or more homes built since 2010",
    "sourceKey": "newRenters",
    "refresh": "by hand (yearly)",
-   "gap": "Not yet editable: Advanced mode (#363)",
-   "note": "1.23 cars a home in newer buildings against 1.43 for all renters"
+   "note": "1.23 cars a home in newer buildings against 1.43 for all renters",
+   "field": "newCars"
   },
   {
    "path": "uncertainty.ranges.cost[]",
@@ -3184,10 +3195,10 @@
    "status": "placeholder",
    "source": "Stress test setting",
    "refresh": "by hand",
-   "gap": "Model setting, not yet editable: Advanced mode (#363)",
    "group": "I99-100",
    "rank": 197,
-   "swing": 0
+   "swing": 0,
+   "field": "stCost"
   },
   {
    "path": "stress.price",
@@ -3198,10 +3209,10 @@
    "status": "placeholder",
    "source": "Stress test setting",
    "refresh": "by hand",
-   "gap": "Model setting, not yet editable: Advanced mode (#363)",
    "group": "I99-100",
    "rank": 198,
-   "swing": 0
+   "swing": 0,
+   "field": "stPrice"
   },
   {
    "path": "stress.months",
@@ -3212,10 +3223,10 @@
    "status": "placeholder",
    "source": "Stress test setting",
    "refresh": "by hand",
-   "gap": "Model setting, not yet editable: Advanced mode (#363)",
    "group": "I99-100",
    "rank": 199,
-   "swing": 0
+   "swing": 0,
+   "field": "stMonths"
   },
   {
    "path": "stress.near",
@@ -3226,10 +3237,10 @@
    "status": "placeholder",
    "source": "Stress test setting",
    "refresh": "by hand",
-   "gap": "Model setting, not yet editable: Advanced mode (#363)",
    "group": "I99-100",
    "rank": 200,
-   "swing": 0
+   "swing": 0,
+   "field": "stNear"
   },
   {
    "path": "assess.marketBand",
@@ -3240,7 +3251,7 @@
    "status": "placeholder",
    "source": "Five-assessment setting (issue 336)",
    "refresh": "by hand",
-   "gap": "Model setting, not yet editable: Advanced mode (#363)",
+   "gap": "Read-only: a grading rule for the five assessments, not an input to profit",
    "group": "H86-90",
    "rank": 201,
    "swing": 0
@@ -3254,7 +3265,7 @@
    "status": "placeholder",
    "source": "Five-assessment setting (issue 336)",
    "refresh": "by hand",
-   "gap": "Model setting, not yet editable: Advanced mode (#363)",
+   "gap": "Read-only: a grading rule for the five assessments, not an input to profit",
    "group": "H86-90",
    "rank": 202,
    "swing": 0
@@ -3268,7 +3279,7 @@
    "status": "placeholder",
    "source": "Five-assessment setting (issue 336)",
    "refresh": "by hand",
-   "gap": "Model setting, not yet editable: Advanced mode (#363)",
+   "gap": "Read-only: a grading rule for the five assessments, not an input to profit",
    "group": "H86-90",
    "rank": 203,
    "swing": 0
@@ -3282,7 +3293,7 @@
    "status": "placeholder",
    "source": "Five-assessment setting (issue 336)",
    "refresh": "by hand",
-   "gap": "Model setting, not yet editable: Advanced mode (#363)",
+   "gap": "Read-only: a grading rule for the five assessments, not an input to profit",
    "group": "H86-90",
    "rank": 204,
    "swing": 0
@@ -3349,10 +3360,10 @@
    "status": "placeholder",
    "source": "City MFTE fees",
    "refresh": "yearly",
-   "gap": "Not yet editable: Advanced mode (#363)",
    "group": "G76-78",
    "rank": 59,
-   "swing": 2581
+   "swing": 2581,
+   "field": "mfteFees"
   },
   {
    "path": "improved.priceGrowth",
@@ -3364,10 +3375,11 @@
    "source": "County: the last sale, grown at an assumed 4% a year, or the assessed land plus a placeholder $150 a sq. ft. for the building, whichever is higher",
    "sourceKey": "price",
    "refresh": "by hand",
-   "gap": "Not yet editable: Advanced mode (#363)",
    "group": "F61-64",
    "rank": 205,
-   "swing": 0
+   "swing": 0,
+   "field": "land",
+   "fieldNote": "sets the property's price, which the reader can type"
   },
   {
    "path": "improved.closing",
@@ -3409,10 +3421,11 @@
    "source": "County: the last sale, grown at an assumed 4% a year, or the assessed land plus a placeholder $150 a sq. ft. for the building, whichever is higher",
    "sourceKey": "price",
    "refresh": "by hand",
-   "gap": "Not yet editable: Advanced mode (#363)",
    "group": "F61-64",
    "rank": 208,
-   "swing": 0
+   "swing": 0,
+   "field": "land",
+   "fieldNote": "sets the property's price, which the reader can type"
   },
   {
    "path": "improved.abateBefore",
@@ -3583,13 +3596,13 @@
    "status": "placeholder",
    "source": "Rules of thumb",
    "refresh": "by hand",
-   "gap": "Not yet editable: Advanced mode (#363)",
    "range": [
     0.95,
     1.05
    ],
    "rank": 220,
-   "swing": 0
+   "swing": 0,
+   "field": "retailEff"
   },
   {
    "path": "retail.groundPremium",
@@ -3600,9 +3613,9 @@
    "status": "placeholder",
    "source": "Rules of thumb",
    "refresh": "by hand",
-   "gap": "Not yet editable: Advanced mode (#363)",
    "rank": 221,
-   "swing": 0
+   "swing": 0,
+   "field": "retailPremium"
   },
   {
    "path": "retail.capPremium",
@@ -3613,9 +3626,9 @@
    "status": "placeholder",
    "source": "Rules of thumb",
    "refresh": "by hand",
-   "gap": "Not yet editable: Advanced mode (#363)",
    "rank": 222,
-   "swing": 0
+   "swing": 0,
+   "field": "retailCap"
   },
   {
    "path": "plat.fees",
@@ -3833,11 +3846,11 @@
    "status": "placeholder",
    "source": "Placeholder inside the 15-40% builders report for moving from residential to commercial rules (Boston Indicators, July 2026); the lot test cannot measure it (issue 381, step 3b)",
    "refresh": "by hand",
-   "gap": "Not yet editable: Advanced mode (#363)",
    "path": "build.density.step.cost",
    "what": "Added cost a sq. ft. with 5 or more homes on a lot of fourplexes (commercial lending)",
    "units": "share of the type's cost a sq. ft.",
-   "note": "lot test, Dec 15: on walk-ups too, 15-40% swapped rentals for townhomes; fourplexes only, no change to the pick"
+   "note": "lot test, Dec 15: on walk-ups too, 15-40% swapped rentals for townhomes; fourplexes only, no change to the pick",
+   "field": "densStep"
   },
   {
    "kind": "law",
@@ -3856,10 +3869,10 @@
    "status": "placeholder",
    "source": "Placeholder: the lot test picks three floors alike at 10% and 20% (issue 381, step 3b)",
    "refresh": "by hand",
-   "gap": "Not yet editable: Advanced mode (#363)",
    "path": "build.density.floors.each",
    "what": "Added cost for each floor of a wood walk-up above the third",
-   "units": "share of the type's cost a sq. ft."
+   "units": "share of the type's cost a sq. ft.",
+   "field": "densFloor"
   },
   {
    "kind": "design",
@@ -3867,10 +3880,10 @@
    "status": "placeholder",
    "source": "Placeholder: Spokane's walk-ups are built three floors high (issue 381, step 3b)",
    "refresh": "by hand",
-   "gap": "Not yet editable: Advanced mode (#363)",
    "path": "build.density.floors.from",
    "what": "Floors a wood walk-up rises before each floor costs more",
-   "units": "floors"
+   "units": "floors",
+   "field": "densFrom"
   }
  ],
  "live": [

@@ -185,6 +185,7 @@
   const townCondo = (sc) => sc.type === "town" && sc.tenure === "sell" && sc.plat === "condo";
 
   function bounds(sc, ctx) {
+    ctx = tuneCtx(sc, ctx);
     const P = ctx.site.P, t = typeOf(ctx, sc.type), top = Math.min(t.floors[1], zFloors(P));
     const sizeTop = Math.min(t.size[1], Math.floor(gfaMax(P, top) * t.eff / t.units[0] / 10) * 10);
     return { t, floors: [t.floors[0], top], size: [t.size[0], Math.max(t.size[0], sizeTop)], units: [t.units[0], Math.max(t.units[0], maxHomes(P, t, sc.floors, sc.size, retailGross(sc, ctx)))] };
@@ -203,7 +204,74 @@
     return sc;
   }
   // Numbers that follow the building: they reset when the type changes, and stay with it otherwise.
-  const FOLLOW = ["cost", "rentHome", "saleHome", "tif", "hookups", "permits", "predev", "build", "lease", "opex"];
+  const FOLLOW = ["cost", "rentHome", "saleHome", "tif", "hookups", "permits", "predev", "build", "lease", "opex", "eff", "lotPerHome"];
+  // ---- the reader's model settings (issue 396, PR 7) --------------------------------------------------------------
+  // Numbers the model reads straight from data/proforma.json, wherever it needs them: a reader's figure (sc.ov[key])
+  // replaces the one at its path in a copy of the data, so every part of the model that reads it follows. [key, path,
+  // when it applies]; "[type]" in a path is the design's own building type. The defaults come from the data as loaded.
+  const TUNE = [
+    ["buyDown", "buyers.down"], ["buyIns", "buyers.insurance"], ["buyPmi", "buyers.pmi"], ["buyClose", "buyers.closing"], ["buyDues", "buyers.condoDues"],
+    ["buyShare", "buyers.share"], ["buyRate", "buyers.rate"], ["buyMiles", "buyers.radiusMi"],
+    ["dmCars", "demand.parkMissCars"], ["dmCover", "demand.parkMissCover"], ["fitBeds", "demand.fit.beds"], ["fitPark", "demand.fit.park"], ["fitLocal", "demand.fit.local"],
+    ["fitLease", "demand.fit.lease"], ["fitVac", "demand.fit.vac"], ["fitPrice", "demand.fit.price"],
+    ["newBeds0", "demand.newRenters.beds.0"], ["newBeds1", "demand.newRenters.beds.1"], ["newBeds2", "demand.newRenters.beds.2"], ["newBeds3", "demand.newRenters.beds.3"], ["newCars", "demand.newRenters.carsRatio"],
+    ["stCost", "stress.cost"], ["stPrice", "stress.price"], ["stMonths", "stress.months"], ["stNear", "stress.near"],
+    ["densStep", "build.density.step.cost", (sc, D) => (D.build.density.step.types || []).includes(sc.type)],
+    ["densFloor", "build.density.floors.each", (sc, D) => (D.build.density.floors.types || []).includes(sc.type)],
+    ["densFrom", "build.density.floors.from", (sc, D) => (D.build.density.floors.types || []).includes(sc.type)],
+    ["retailEff", "retail.eff"], ["retailPremium", "retail.groundPremium"], ["retailCap", "retail.capPremium"], ["mfteFees", "mfte.fees"],
+    ["eff", "types.[type].eff"], ["lotPerHome", "types.[type].lotPerHome"],
+    ["bedSize0", "bedrooms.sizes.0"], ["bedSize1", "bedrooms.sizes.1"], ["bedSize2", "bedrooms.sizes.2"], ["bedSize3", "bedrooms.sizes.3"],
+    ["bath0", "build.baths.0"], ["bath1", "build.baths.1"], ["bath2", "build.baths.2"], ["bath3", "build.baths.3"],
+    ["floorH", "build.floorH"], ["stairSqFt", "build.stairSqFt"], ["townDepth", "build.townDepth", (sc) => sc.type === "town"], ["townRow", "build.townRow", (sc) => sc.type === "town"],
+    ["pkSurface", "parking.sqFt.surface"], ["pkTuck", "parking.sqFt.tuck"], ["pkTuckAisle", "parking.sqFt.tuckAisle"], ["pkTuckFacing", "parking.sqFt.tuckFacing"],
+    ["pkPodium", "parking.sqFt.podium"], ["pkUnder", "parking.sqFt.under"], ["pkPad", "parking.sqFt.pad"], ["pkGarage1", "parking.garageSqFt.garage1"], ["pkGarage2", "parking.garageSqFt.garage2"],
+    ["pkOpen", "parking.openShare"], ["pkUnderShare", "parking.underShare"], ["pkUnderMonths", "parking.underMonths"], ["pkTuckDepth", "parking.tuckDepth"], ["pkCore", "parking.podiumCore"],
+    ["pkRamp", "parking.rampSqFt"], ["pkRampGround", "parking.rampGround"], ["pkRampMin", "parking.rampMin"], ["pkLevels", "parking.maxLevels"],
+  ];
+  const TUNE_BY = new Map(TUNE.map((x) => [x[0], x]));
+  const tunePath = (path, sc, D) => path.split(".").map((k) => (k === "[type]" ? D.types.findIndex((t) => t.id === sc.type) : /^\d+$/.test(k) ? +k : k));
+  const getAt = (o, ks) => ks.reduce((x, k) => (x == null ? undefined : x[k]), o);
+  function setAt(o, ks, v) {   // a copy of o with v at ks; only the objects on the way are copied
+    const c = Array.isArray(o) ? o.slice() : Object.assign({}, o);
+    c[ks[0]] = ks.length === 1 ? v : setAt(o[ks[0]] == null ? {} : o[ks[0]], ks.slice(1), v);
+    return c;
+  }
+  const TUNED = typeof WeakMap === "function" ? new WeakMap() : null;
+  // The context with the reader's model settings applied to the data; the same context when there are none. The
+  // snapshot as loaded stays at snap.S0, so the defaults (and a reader's Undo) are always the data's own figures.
+  function tuneCtx(sc, ctx) {
+    if (!ctx || !ctx.snap) return ctx;
+    const S = ctx.snap.S0 || ctx.snap, ov = (sc && sc.ov) || {};
+    const keys = Object.keys(ov).filter((k) => TUNE_BY.has(k) && typeof ov[k] === "number" && Number.isFinite(ov[k])).sort();
+    const sig = keys.length ? (keys.some((k) => TUNE_BY.get(k)[1].includes("[type]")) ? sc.type : "") + "|" + keys.map((k) => `${k}=${ov[k]}`).join("|") : "";
+    if ((ctx.snap.tuneSig || "") === sig) return ctx;
+    if (!sig) return Object.assign({}, ctx, { snap: S });
+    let memo = TUNED && TUNED.get(S);
+    if (TUNED && !memo) TUNED.set(S, (memo = new Map()));
+    let snap = memo && memo.get(sig);
+    if (!snap) {
+      let D = S.D;
+      for (const k of keys) {
+        const ks = tunePath(TUNE_BY.get(k)[1], sc, D);
+        if (ks.some((x) => x === -1)) continue;
+        D = setAt(D, ks, ov[k]);
+      }
+      snap = Object.assign({}, S, { D, S0: S, tuneSig: sig });
+      if (memo) { if (memo.size > 64) memo.clear(); memo.set(sig, snap); }
+    }
+    return Object.assign({}, ctx, { snap });
+  }
+  function tuneDefaults(sc, ctx) {   // the data's own figure for each setting that applies to this design
+    const S = ctx.snap.S0 || ctx.snap, D = S.D, out = {};
+    for (const [k, path, when] of TUNE) {
+      if (k === "buyRate") continue;
+      const v = getAt(D, tunePath(path, sc, D));
+      if (typeof v === "number" && (!when || when(sc, D))) out[k] = v;
+    }
+    if (D.buyers) out.buyRate = buyerRate(Object.assign({}, ctx, { snap: S })).rate;
+    return out;
+  }
   function pickType(sc, id, ctx) {
     const t = typeOf(ctx, id), ov = Object.assign({}, sc.ov);
     FOLLOW.forEach((k) => delete ov[k]);
@@ -397,6 +465,7 @@
   }
 
   function defaults(sc, ctx) {
+    ctx = tuneCtx(sc, ctx);
     const D = ctx.snap.D, P = ctx.site.P, t = typeOf(ctx, sc.type), u = sc.units, d = D.defaults, r = D.rates, R = ctx.snap.rents;
     const B = ctx.site.B, I = D.improved, mode = ctx.site.mode, base = sqftCost(sc.type, ctx).cost;
     const lot = B && I ? (() => {
@@ -427,7 +496,7 @@
       ltc: d.ltc, rate: r.sofr + r.constructionSpread, perm: r.t10 + r.permSpread, cap: d.cap, exit: d.exit,
       predev: t.predev, build: Math.round(buildMonths(sc.type, ctx).months) + Math.min(10, u > 40 ? Math.round((u - 40) / 25) : 0),
       lease: Math.min(sc.tenure === "rent" ? 24 : 30, Math.max(2, Math.ceil(u / (sc.tenure === "rent" ? d.leasePerMonth : d.salesPerMonth)))),
-      ...rangeDefaults(D, ctx.snap.ev, sc), ...demandDefaults(D),
+      ...rangeDefaults(D, ctx.snap.ev, sc), ...demandDefaults(D), ...tuneDefaults(sc, ctx),
       hold: d.hold, growth: R && R.five != null ? Math.round(R.five * 1000) / 1000 : d.growth, margin: d.margin,
       ...(D.parking ? { parkSurface: D.parking.surface, parkTuck: D.parking.tuck, parkPodium: D.parking.podium, parkUnder: D.parking.under, parkPad: D.parking.pad,
         parkGarage: D.parking.garagePerSqFt, parkFee: D.parking.fee, parkTake: 1, parkSale: D.parking.sale } : {}),
@@ -479,7 +548,7 @@
   // rents for the limit less what its tenant pays for utilities: the housing authority's allowance, the same monthly
   // figure the owner would pay (opWsg, opElecHome are a year). Nothing comes off where the owner pays.
   const tenantUtil = (a) => ((a.wsgBy === "tenant" ? a.opWsg || 0 : 0) + (a.elecBy === "tenant" ? a.opElecHome || 0 : 0)) / 12;
-  const assumptions = (sc, ctx) => Object.assign(defaults(sc, ctx), sc.ov);
+  const assumptions = (sc, ctx) => Object.assign(defaults(sc, ctx), sc.ov);   // defaults() applies the reader's model settings
   // Property tax: the lot's own tax code area, found by its school district (issue 324, step 3); null where the
   // district's rate isn't read yet, and the default (Spokane Public Schools) stands in.
   const levyOf = (ctx) => { const L = ctx.snap.D.levy, sd = ctx.site.P && ctx.site.P.sd; return (L && sd && (L.rates || []).find((x) => String(x.sd) === sd)) || null; };
@@ -512,6 +581,7 @@
     return { acc, van, extra: Math.ceil(((acc - van) * (A.carFt - A.stallFt) + van * (A.vanFt - A.stallFt)) / A.stallFt - 1e-9) };
   }
   function parking(sc, ctx) {
+    ctx = tuneCtx(sc, ctx);
     const K = ctx.snap.D.parking, P = ctx.site.P, t = typeOf(ctx, sc.type), fl = Math.max(1, sc.floors);
     const gfa = sc.units * sc.size / t.eff, want = wanted(sc), where = whereOf(sc);
     const out = { set: parkSet(sc) && !!K, where, want, fit: 0, have: 0, short: 0, inN: 0, inSqFt: 0, landSqFt: 0, lotSqFt: P.lotSqFt || 0, buildSqFt: gfa / fl,
@@ -784,6 +854,7 @@
   const constant = (rate, years) => { const r = rate / 12, n = years * 12; return 12 * (r > 0 ? r / (1 - Math.pow(1 + r, -n)) : 1 / n); };
 
   function model(sc, ctx, a) {
+    ctx = tuneCtx(sc, ctx);
     const D = ctx.snap.D, t = typeOf(ctx, sc.type), rent = sc.tenure === "rent";
     const units = sc.units, gfa = units * sc.size / t.eff, pk = parking(sc, ctx), park = parkCost(pk, sc, ctx, a);
     const underM = pk.have && pk.where === "under" ? D.parking.underMonths * pk.levels : 0;
@@ -923,6 +994,7 @@
 
   const marginOf = (sc, ctx) => model(sc, ctx, assumptions(sc, ctx)).margin;   // the margin alone, for quick solving
   function evaluate(sc, ctx) {
+    ctx = tuneCtx(sc, ctx);
     const a = assumptions(sc, ctx), m = model(sc, ctx, a);
     return Object.assign(m, { maxLand: maxLand(sc, ctx, a), cond: cond(sc) });
   }
@@ -1051,6 +1123,7 @@
   }
   function buyerRate(ctx) {
     const M = ctx.snap.mortgage, B = ctx.snap.D.buyers || {}, R = ctx.snap.D.rates;
+    if (B.rate > 0) return { rate: B.rate, week: null, live: false, mine: true };   // the reader's own (issue 396, PR 7)
     return M ? { rate: M.rate, week: M.week, live: true } : { rate: Math.round((R.t10 + (B.rateSpread ?? 0.017)) * 1e4) / 1e4, week: R.asOf, live: false };
   }
   const homeDues = (sc, ctx) => (sc.tenure === "sell" && sc.type !== "town" ? (ctx.snap.D.buyers || {}).condoDues || 0 : 0);
@@ -1077,6 +1150,7 @@
   }
   // For one design: what it must sell (or rent) for to meet the target, the nearby evidence, and who could pay it.
   function buyers(sc, ctx, o) {
+    ctx = tuneCtx(sc, ctx);
     const a = assumptions(sc, ctx), goal = (o && o.goal) ?? a.margin, B = ctx.snap.D.buyers || {}, near = nearby(ctx);
     if (sc.tenure === "rent") {
       // Three numbers, never mixed: the market benchmark (evidence only), the reader's assumption (if theirs differs),
@@ -1164,12 +1238,14 @@
   // ---- Step E: stress cases, what flips the answer, and a wider search -------------------------------
   // "Badly" and "well": the same tests for every design (data/proforma.json "stress"). Tests, not odds.
   function stressOv(sc, ctx, dir) {
+    ctx = tuneCtx(sc, ctx);
     const K = ctx.snap.D.stress || { cost: 0.1, price: 0.05, months: 3 }, a = assumptions(sc, ctx), s = dir === "bad" ? 1 : -1;
     return Object.assign({}, sc.ov, { cost: a.cost * (1 + s * K.cost), rentHome: a.rentHome * (1 - s * K.price), saleHome: a.saleHome * (1 - s * K.price),
       build: Math.max(1, a.build + s * K.months), lease: Math.max(1, a.lease + s * K.months) });
   }
   const atOv = (sc, ov) => Object.assign({}, sc, { ov });
   function stress(sc, ctx) {
+    ctx = tuneCtx(sc, ctx);
     return { bad: model(sc, ctx, assumptions(atOv(sc, stressOv(sc, ctx, "bad")), ctx)), good: model(sc, ctx, assumptions(atOv(sc, stressOv(sc, ctx, "good")), ctx)) };
   }
   // One word for the answer (Anthony, Dec 13: it mustn't always be "depends"):
@@ -1177,6 +1253,7 @@
   //  below: misses the target by more than a few points as expected (stress.near, 5 points);
   //  depends: in between; needs: an option we can't price yet; short: its parking doesn't fit.
   function verdict(sc, ctx, m, s) {
+    ctx = tuneCtx(sc, ctx);
     const goal = m.a.margin, near = (ctx.snap.D.stress || {}).near ?? 0.05;
     if (m.pk && m.pk.short) return "short";
     if (cond(sc)) return "needs";
@@ -1218,6 +1295,7 @@
   // one score. Evidence confidence sits beside them ("evidence"), not inside. Thresholds: data/proforma.json "assess".
   const LEVEL = { pass: 2, condition: 1, fail: 0 };
   function assess(sc, ctx, m, s) {
+    ctx = tuneCtx(sc, ctx);
     m = m || evaluate(sc, ctx); s = s || stress(sc, ctx);
     const K = ctx.snap.D.assess || {}, goal = m.a.margin, near = (ctx.snap.D.stress || {}).near ?? 0.05;
     const band = K.marketBand ?? 0.1, far = K.marketFar ?? 0.3, gapMost = K.gapShare ?? 0.1, depth = K.depthShare ?? 0.25;
@@ -1470,6 +1548,7 @@
   // each by its own weight: data/proforma.json "demand.fit" (calibrated on SEPA checklists and the pick backtest).
   const FIT0 = { beds: 0.5, park: 0.5, lease: 1, vac: 0.05, price: 0.1, local: 0.5 };
   function fit(sc, ctx) {
+    ctx = tuneCtx(sc, ctx);
     const K = Object.assign({}, FIT0, (ctx.snap.D.demand || {}).fit), u = Math.max(0, Math.round(sc.units || 0)), parts = {};
     if (!u) return null;
     const T = sc.tenure === "rent" && fitBeds(ctx, K);
@@ -1509,6 +1588,7 @@
     return out;
   }
   function demand(sc, ctx) {
+    ctx = tuneCtx(sc, ctx);
     const a = assumptions(sc, ctx), rent = sc.tenure === "rent", u = sc.units, out = {};
     const lvl = (v, watch, miss, up) => (up ? (v >= miss ? "miss" : v >= watch ? "watch" : "ok") : (v < miss ? "miss" : v < watch ? "watch" : "ok"));
     const R = rent && renterBeds(ctx);
@@ -1697,7 +1777,7 @@
     return Object.assign(base, { lo, hi, says: allin < lo * 0.85 ? "below" : allin > hi * 1.15 ? "above" : "near" });
   }
 
-  const E = { density, LAYOUTS, accessible, parkLayouts, fit, withFit, limitsOn, tenantUtil, explore, physKey, EXPLORE, costCheck, measured, MEASURED, demand, renterBeds, localMix, fitList, UKIND, unc, swings, scenario, draws, simulate, simStart, simRun, simEnd, order, rank, levyOf, assess, LEVEL, hasProg: has, mix, groups, newRatio, costTune, costGroup, tuned, sqftCost, COST_EV, resolveRent, buildMonths, mixRent, rentBenchmark, rentNeeded, bedSizes, capRent, beds, marginOf, retailOk, retailGross, townCondo, zipRent, snapshot, building, lotMode, propertyPrice, reet, rateOn, stress, verdict, flip, solveFor, search, pick, compare, waRules, rules, quoteCeiling, parking, parkFixes, parkBreakEven, cars, parkSteps, parts, restPerSqFt, siteWork, maxSite, runCosts, constant, maxRunCosts, refiRent, nearby, priceNeeded, buyerRate, buyerCost, households, buyers, carryPark, TOWN_PARK, site, settle, bounds, pickType, why, noLimit, zFloors, PROGRAMS, progNo, cond, target, zipRatio, saleKey, defaults, assumptions, evaluate, options, maxLand, FOLLOW };
+  const E = { density, LAYOUTS, accessible, parkLayouts, fit, withFit, limitsOn, tenantUtil, explore, physKey, EXPLORE, costCheck, measured, MEASURED, demand, renterBeds, localMix, fitList, UKIND, unc, swings, scenario, draws, simulate, simStart, simRun, simEnd, order, rank, levyOf, assess, LEVEL, hasProg: has, mix, groups, newRatio, costTune, costGroup, tuned, sqftCost, COST_EV, resolveRent, buildMonths, mixRent, rentBenchmark, rentNeeded, bedSizes, capRent, beds, marginOf, retailOk, retailGross, townCondo, zipRent, snapshot, building, lotMode, propertyPrice, reet, rateOn, stress, verdict, flip, solveFor, search, pick, compare, waRules, rules, quoteCeiling, parking, parkFixes, parkBreakEven, cars, parkSteps, parts, restPerSqFt, siteWork, maxSite, runCosts, constant, maxRunCosts, refiRent, nearby, priceNeeded, buyerRate, buyerCost, households, buyers, carryPark, TOWN_PARK, site, settle, bounds, pickType, why, noLimit, zFloors, PROGRAMS, progNo, cond, target, zipRatio, saleKey, defaults, assumptions, evaluate, options, maxLand, FOLLOW, TUNE, tuneCtx };
   if (typeof module !== "undefined" && module.exports) module.exports = E;
   else root.ProFormaEngine = E;
 })(this);
