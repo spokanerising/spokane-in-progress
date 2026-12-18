@@ -1,0 +1,2449 @@
+{
+ "about": "tools/replay.py: the card's search and pick on frozen lots (public data plan, session 1)",
+ "lots": [
+  {
+   "alternative": {
+    "beds": [
+     0,
+     5,
+     3,
+     4
+    ],
+    "checks": {
+     "financing": "fail",
+     "fit": "pass",
+     "market": "fail",
+     "resilience": "fail",
+     "return": "fail"
+    },
+    "cond": null,
+    "cost": 4668573,
+    "evidence": {
+     "benchmark": "proxy",
+     "cost": {
+      "id": "cost.sqft.walk",
+      "perSqFt": 180
+     },
+     "months": {
+      "id": "time.build.large",
+      "kind": "observed",
+      "value": 16.7
+     },
+     "rents": [
+      {
+       "beds": 1,
+       "id": "rent.1",
+       "kind": "uw",
+       "market": 1430,
+       "newRatio": 1.193,
+       "zip": 1.0226,
+       "zipBy": "safmr"
+      },
+      {
+       "beds": 2,
+       "id": "rent.2",
+       "kind": "uw",
+       "market": 1690,
+       "newRatio": 1.193,
+       "zip": 1.0189,
+       "zipBy": "safmr"
+      },
+      {
+       "beds": 3,
+       "id": "rent.3",
+       "kind": "proxy",
+       "market": 2315,
+       "newRatio": 1.193,
+       "zip": 1.0201,
+       "zipBy": "safmr"
+      }
+     ]
+    },
+    "floors": 4,
+    "land": 810000,
+    "margin": -0.4386,
+    "maxLand": 0,
+    "mix": [
+     0,
+     5,
+     3,
+     4
+    ],
+    "parking": "surface",
+    "profit": -2047543,
+    "prog": "mfte12",
+    "rentMonth": 21480,
+    "salePerHome": null,
+    "size": 880,
+    "stalls": 6,
+    "stallsWanted": 6,
+    "target": 0.15,
+    "tenure": "rent",
+    "type": "walk",
+    "units": 12,
+    "vacancy": 0.0572,
+    "value": 2621030
+   },
+   "alternativeKind": "another type or tenure",
+   "excluded": [
+    {
+     "type": "pod",
+     "why": "zoning allows 4 floors; it needs 5"
+    },
+    {
+     "type": "mid",
+     "why": "zoning allows 4 floors; it needs 7"
+    },
+    {
+     "type": "high",
+     "why": "downtown only"
+    }
+   ],
+   "key": "3817 S PERRY ST",
+   "leading": {
+    "beds": [
+     0,
+     0,
+     0,
+     5
+    ],
+    "checks": {
+     "financing": "pass",
+     "fit": "pass",
+     "market": "fail",
+     "resilience": "fail",
+     "return": "fail"
+    },
+    "cond": null,
+    "cost": 2944893,
+    "evidence": {
+     "benchmark": null,
+     "cost": {
+      "id": "cost.sqft.town",
+      "perSqFt": 193
+     },
+     "months": {
+      "id": "time.build.small",
+      "kind": "observed",
+      "value": 10.9
+     },
+     "rents": []
+    },
+    "floors": 3,
+    "land": 810000,
+    "margin": -0.1901,
+    "maxLand": 8785,
+    "mix": null,
+    "parking": "pad",
+    "profit": -559833,
+    "prog": "market",
+    "rentMonth": null,
+    "salePerHome": 477012,
+    "size": 1400,
+    "stalls": 5,
+    "stallsWanted": 5,
+    "target": 0.15,
+    "tenure": "sell",
+    "type": "town",
+    "units": 5,
+    "vacancy": null,
+    "value": 0
+   },
+   "left": {
+    "cond": 42,
+    "priced": 132,
+    "short": 27
+   },
+   "observed": true,
+   "role": "single-family zone infill",
+   "setAside": {
+    "margin": -0.1094,
+    "tenure": "sell",
+    "type": "town",
+    "units": 5,
+    "why": "misses local demand (E.demand)"
+   },
+   "site": {
+    "fam": "res",
+    "lotSqFt": 6327,
+    "mfte": "AHEA",
+    "qct": false,
+    "standing": {
+     "homes": 1,
+     "mode": "buy"
+    },
+    "tif": "South",
+    "tract": "53063004400",
+    "zip": "99203",
+    "zone": "R1"
+   },
+   "synthetic": false,
+   "tested": 200,
+   "unpriced": {
+    "cond": "condo",
+    "margin": -0.0467,
+    "tenure": "sell",
+    "type": "town"
+   }
+  },
+  {
+   "alternative": {
+    "beds": [
+     1,
+     5,
+     2,
+     7
+    ],
+    "checks": {
+     "financing": "fail",
+     "fit": "pass",
+     "market": "fail",
+     "resilience": "fail",
+     "return": "fail"
+    },
+    "cond": null,
+    "cost": 4882540,
+    "evidence": {
+     "benchmark": "proxy",
+     "cost": {
+      "id": "cost.sqft.walk",
+      "perSqFt": 180
+     },
+     "months": {
+      "id": "time.build.large",
+      "kind": "observed",
+      "value": 16.7
+     },
+     "rents": [
+      {
+       "beds": 0,
+       "id": "rent.0",
+       "kind": "proxy",
+       "market": 1230,
+       "newRatio": 1.193,
+       "zip": 0.9248,
+       "zipBy": "safmr"
+      },
+      {
+       "beds": 1,
+       "id": "rent.1",
+       "kind": "uw",
+       "market": 1300,
+       "newRatio": 1.193,
+       "zip": 0.9304,
+       "zipBy": "safmr"
+      },
+      {
+       "beds": 2,
+       "id": "rent.2",
+       "kind": "uw",
+       "market": 1535,
+       "newRatio": 1.193,
+       "zip": 0.9275,
+       "zipBy": "safmr"
+      },
+      {
+       "beds": 3,
+       "id": "rent.3",
+       "kind": "proxy",
+       "market": 2110,
+       "newRatio": 1.193,
+       "zip": 0.9291,
+       "zipBy": "safmr"
+      }
+     ]
+    },
+    "floors": 4,
+    "land": 269000,
+    "margin": -0.3381,
+    "maxLand": 0,
+    "mix": [
+     1,
+     5,
+     2,
+     7
+    ],
+    "parking": "tuck",
+    "profit": -1650629,
+    "prog": "mfte12",
+    "rentMonth": 25570,
+    "salePerHome": null,
+    "size": 920,
+    "stalls": 8,
+    "stallsWanted": 8,
+    "target": 0.15,
+    "tenure": "rent",
+    "type": "walk",
+    "units": 15,
+    "vacancy": 0.0568,
+    "value": 3231911
+   },
+   "alternativeKind": "another type or tenure",
+   "excluded": [
+    {
+     "type": "pod",
+     "why": "zoning allows 4 floors; it needs 5"
+    },
+    {
+     "type": "mid",
+     "why": "zoning allows 4 floors; it needs 7"
+    },
+    {
+     "type": "high",
+     "why": "downtown only"
+    }
+   ],
+   "key": "223 E MISSION AVE",
+   "leading": {
+    "beds": [
+     0,
+     0,
+     0,
+     5
+    ],
+    "checks": {
+     "financing": "pass",
+     "fit": "pass",
+     "market": "fail",
+     "resilience": "fail",
+     "return": "fail"
+    },
+    "cond": null,
+    "cost": 2607095,
+    "evidence": {
+     "benchmark": null,
+     "cost": {
+      "id": "cost.sqft.town",
+      "perSqFt": 193
+     },
+     "months": {
+      "id": "time.build.small",
+      "kind": "observed",
+      "value": 10.9
+     },
+     "rents": []
+    },
+    "floors": 3,
+    "land": 269000,
+    "margin": -0.2887,
+    "maxLand": 0,
+    "mix": null,
+    "parking": "pad",
+    "profit": -752570,
+    "prog": "market",
+    "rentMonth": null,
+    "salePerHome": 370905,
+    "size": 1800,
+    "stalls": 5,
+    "stallsWanted": 5,
+    "target": 0.15,
+    "tenure": "sell",
+    "type": "town",
+    "units": 5,
+    "vacancy": null,
+    "value": 0
+   },
+   "left": {
+    "cond": 47,
+    "priced": 184,
+    "short": 38
+   },
+   "observed": true,
+   "role": "multifamily zone infill",
+   "setAside": null,
+   "site": {
+    "fam": "res",
+    "lotSqFt": 7088,
+    "mfte": "STIA",
+    "qct": true,
+    "standing": {
+     "homes": 1,
+     "mode": "buy"
+    },
+    "tif": "Northeast",
+    "tract": "53063002501",
+    "zip": "99202",
+    "zone": "RMF"
+   },
+   "synthetic": false,
+   "tested": 269,
+   "unpriced": {
+    "cond": "condo",
+    "margin": -0.0706,
+    "tenure": "sell",
+    "type": "town"
+   }
+  },
+  {
+   "alternative": {
+    "beds": [
+     0,
+     3,
+     2,
+     4
+    ],
+    "checks": {
+     "financing": "fail",
+     "fit": "pass",
+     "market": "fail",
+     "resilience": "fail",
+     "return": "fail"
+    },
+    "cond": null,
+    "cost": 3134677,
+    "evidence": {
+     "benchmark": "proxy",
+     "cost": {
+      "id": "cost.sqft.walk",
+      "perSqFt": 180
+     },
+     "months": {
+      "id": "time.build.large",
+      "kind": "observed",
+      "value": 16.7
+     },
+     "rents": [
+      {
+       "beds": 1,
+       "id": "rent.1",
+       "kind": "uw",
+       "market": 1430,
+       "newRatio": 1.193,
+       "zip": 1.0226,
+       "zipBy": "safmr"
+      },
+      {
+       "beds": 2,
+       "id": "rent.2",
+       "kind": "uw",
+       "market": 1690,
+       "newRatio": 1.193,
+       "zip": 1.0189,
+       "zipBy": "safmr"
+      },
+      {
+       "beds": 3,
+       "id": "rent.3",
+       "kind": "proxy",
+       "market": 2315,
+       "newRatio": 1.193,
+       "zip": 1.0201,
+       "zipBy": "safmr"
+      }
+     ]
+    },
+    "floors": 4,
+    "land": 75000,
+    "margin": -0.3229,
+    "maxLand": 0,
+    "mix": [
+     0,
+     3,
+     2,
+     4
+    ],
+    "parking": "tuck",
+    "profit": -1012121,
+    "prog": "mfte8",
+    "rentMonth": 16930,
+    "salePerHome": null,
+    "size": 930,
+    "stalls": 5,
+    "stallsWanted": 5,
+    "target": 0.15,
+    "tenure": "rent",
+    "type": "walk",
+    "units": 9,
+    "vacancy": 0.0567,
+    "value": 2122555
+   },
+   "alternativeKind": "another type or tenure",
+   "excluded": [
+    {
+     "type": "pod",
+     "why": "zoning allows 4 floors; it needs 5"
+    },
+    {
+     "type": "mid",
+     "why": "zoning allows 4 floors; it needs 7"
+    },
+    {
+     "type": "high",
+     "why": "downtown only"
+    }
+   ],
+   "key": "6027 N MONROE ST",
+   "leading": {
+    "beds": [
+     0,
+     0,
+     0,
+     3
+    ],
+    "checks": {
+     "financing": "pass",
+     "fit": "pass",
+     "market": "fail",
+     "resilience": "fail",
+     "return": "fail"
+    },
+    "cond": null,
+    "cost": 1581956,
+    "evidence": {
+     "benchmark": null,
+     "cost": {
+      "id": "cost.sqft.town",
+      "perSqFt": 193
+     },
+     "months": {
+      "id": "time.build.small",
+      "kind": "observed",
+      "value": 10.9
+     },
+     "rents": []
+    },
+    "floors": 3,
+    "land": 75000,
+    "margin": -0.2859,
+    "maxLand": 0,
+    "mix": null,
+    "parking": "pad",
+    "profit": -452339,
+    "prog": "market",
+    "rentMonth": null,
+    "salePerHome": 376539,
+    "size": 1800,
+    "stalls": 3,
+    "stallsWanted": 3,
+    "target": 0.15,
+    "tenure": "sell",
+    "type": "town",
+    "units": 3,
+    "vacancy": null,
+    "value": 0
+   },
+   "left": {
+    "cond": 38,
+    "priced": 135,
+    "short": 30
+   },
+   "observed": true,
+   "role": "constrained infill (4,644 sq. ft.)",
+   "setAside": null,
+   "site": {
+    "fam": "res",
+    "lotSqFt": 4644,
+    "mfte": "STIA",
+    "qct": false,
+    "standing": null,
+    "tif": "Northwest",
+    "tract": "53063000600",
+    "zip": "99205",
+    "zone": "R1"
+   },
+   "synthetic": false,
+   "tested": 202,
+   "unpriced": {
+    "cond": "condo",
+    "margin": -0.1291,
+    "tenure": "sell",
+    "type": "tri"
+   }
+  },
+  {
+   "alternative": {
+    "beds": [
+     4,
+     38,
+     32,
+     14
+    ],
+    "checks": {
+     "financing": "fail",
+     "fit": "pass",
+     "market": "fail",
+     "resilience": "fail",
+     "return": "fail"
+    },
+    "cond": null,
+    "cost": 21441563,
+    "evidence": {
+     "benchmark": "proxy",
+     "cost": {
+      "id": "cost.sqft.walk",
+      "perSqFt": 180
+     },
+     "months": {
+      "id": "time.build.large",
+      "kind": "observed",
+      "value": 16.7
+     },
+     "rents": [
+      {
+       "beds": 0,
+       "id": "rent.0",
+       "kind": "proxy",
+       "market": 1365,
+       "newRatio": 1.193,
+       "zip": 1.0245,
+       "zipBy": "safmr"
+      },
+      {
+       "beds": 1,
+       "id": "rent.1",
+       "kind": "uw",
+       "market": 1430,
+       "newRatio": 1.193,
+       "zip": 1.0226,
+       "zipBy": "safmr"
+      },
+      {
+       "beds": 2,
+       "id": "rent.2",
+       "kind": "uw",
+       "market": 1700,
+       "newRatio": 1.193,
+       "zip": 1.0255,
+       "zipBy": "safmr"
+      },
+      {
+       "beds": 3,
+       "id": "rent.3",
+       "kind": "proxy",
+       "market": 2325,
+       "newRatio": 1.193,
+       "zip": 1.0249,
+       "zipBy": "safmr"
+      }
+     ]
+    },
+    "floors": 4,
+    "land": 1092000,
+    "margin": -0.1356,
+    "maxLand": 0,
+    "mix": [
+     4,
+     38,
+     32,
+     14
+    ],
+    "parking": "surface",
+    "profit": -2906471,
+    "prog": "mfte12",
+    "rentMonth": 146750,
+    "salePerHome": null,
+    "size": 830,
+    "stalls": 0,
+    "stallsWanted": 0,
+    "target": 0.15,
+    "tenure": "rent",
+    "type": "walk",
+    "units": 88,
+    "vacancy": 0.0591,
+    "value": 18535092
+   },
+   "alternativeKind": "another type or tenure",
+   "excluded": [
+    {
+     "type": "mid",
+     "why": "zoning allows 6 floors; it needs 7"
+    },
+    {
+     "type": "high",
+     "why": "downtown only"
+    }
+   ],
+   "key": "7920 N DIVISION ST",
+   "leading": {
+    "beds": [
+     0,
+     0,
+     0,
+     18
+    ],
+    "checks": {
+     "financing": "pass",
+     "fit": "pass",
+     "market": "fail",
+     "resilience": "fail",
+     "return": "fail"
+    },
+    "cond": null,
+    "cost": 7943717,
+    "evidence": {
+     "benchmark": null,
+     "cost": {
+      "id": "cost.sqft.town",
+      "perSqFt": 193
+     },
+     "months": {
+      "id": "time.build.small",
+      "kind": "observed",
+      "value": 10.9
+     },
+     "rents": []
+    },
+    "floors": 3,
+    "land": 1092000,
+    "margin": 0.0085,
+    "maxLand": 200591,
+    "mix": null,
+    "parking": "pad",
+    "profit": 67831,
+    "prog": "market",
+    "rentMonth": null,
+    "salePerHome": 445086,
+    "size": 1400,
+    "stalls": 18,
+    "stallsWanted": 18,
+    "target": 0.15,
+    "tenure": "sell",
+    "type": "town",
+    "units": 18,
+    "vacancy": null,
+    "value": 0
+   },
+   "left": {
+    "cond": 100,
+    "priced": 234,
+    "short": 48
+   },
+   "observed": true,
+   "role": "commercial corridor",
+   "setAside": {
+    "margin": 0.0754,
+    "tenure": "sell",
+    "type": "town",
+    "units": 18,
+    "why": "misses local demand (E.demand)"
+   },
+   "site": {
+    "fam": "com",
+    "lotSqFt": 22469,
+    "mfte": "STIA",
+    "qct": false,
+    "standing": {
+     "homes": 1,
+     "mode": "buy"
+    },
+    "tif": "Northeast",
+    "tract": "53063011102",
+    "zip": "99208",
+    "zone": "GC-70"
+   },
+   "synthetic": false,
+   "tested": 382,
+   "unpriced": null
+  },
+  {
+   "alternative": {
+    "beds": [
+     0,
+     0,
+     0,
+     25
+    ],
+    "checks": {
+     "financing": "pass",
+     "fit": "pass",
+     "market": "fail",
+     "resilience": "fail",
+     "return": "fail"
+    },
+    "cond": null,
+    "cost": 14320798,
+    "evidence": {
+     "benchmark": null,
+     "cost": {
+      "id": "cost.sqft.town",
+      "perSqFt": 193
+     },
+     "months": {
+      "id": "time.build.small",
+      "kind": "observed",
+      "value": 10.9
+     },
+     "rents": []
+    },
+    "floors": 3,
+    "land": 2781000,
+    "margin": -0.3378,
+    "maxLand": 0,
+    "mix": null,
+    "parking": "pad",
+    "profit": -4836898,
+    "prog": "market",
+    "rentMonth": null,
+    "salePerHome": 379356,
+    "size": 1800,
+    "stalls": 25,
+    "stallsWanted": 25,
+    "target": 0.15,
+    "tenure": "sell",
+    "type": "town",
+    "units": 25,
+    "vacancy": null,
+    "value": 0
+   },
+   "alternativeKind": "another type or tenure",
+   "excluded": [
+    {
+     "type": "high",
+     "why": "downtown only"
+    }
+   ],
+   "key": "901 S GRAND BLVD",
+   "leading": {
+    "beds": [
+     37,
+     40,
+     45,
+     8
+    ],
+    "checks": {
+     "financing": "fail",
+     "fit": "pass",
+     "market": "fail",
+     "resilience": "fail",
+     "return": "fail"
+    },
+    "cond": null,
+    "cost": 30779904,
+    "evidence": {
+     "benchmark": "proxy",
+     "cost": {
+      "id": "cost.sqft.walk",
+      "perSqFt": 180
+     },
+     "months": {
+      "id": "time.build.large",
+      "kind": "observed",
+      "value": 16.7
+     },
+     "rents": [
+      {
+       "beds": 0,
+       "id": "rent.0",
+       "kind": "proxy",
+       "market": 1230,
+       "newRatio": 1.193,
+       "zip": 0.9248,
+       "zipBy": "safmr"
+      },
+      {
+       "beds": 1,
+       "id": "rent.1",
+       "kind": "uw",
+       "market": 1300,
+       "newRatio": 1.193,
+       "zip": 0.9304,
+       "zipBy": "safmr"
+      },
+      {
+       "beds": 2,
+       "id": "rent.2",
+       "kind": "uw",
+       "market": 1535,
+       "newRatio": 1.193,
+       "zip": 0.9275,
+       "zipBy": "safmr"
+      },
+      {
+       "beds": 3,
+       "id": "rent.3",
+       "kind": "proxy",
+       "market": 2110,
+       "newRatio": 1.193,
+       "zip": 0.9291,
+       "zipBy": "safmr"
+      }
+     ]
+    },
+    "floors": 4,
+    "land": 2781000,
+    "margin": -0.288,
+    "maxLand": 0,
+    "mix": [
+     37,
+     40,
+     45,
+     8
+    ],
+    "parking": "surface",
+    "profit": -8864938,
+    "prog": "mfte12",
+    "rentMonth": 183465,
+    "salePerHome": null,
+    "size": 730,
+    "stalls": 0,
+    "stallsWanted": 0,
+    "target": 0.15,
+    "tenure": "rent",
+    "type": "walk",
+    "units": 130,
+    "vacancy": 0.0615,
+    "value": 21914967
+   },
+   "left": {
+    "cond": 131,
+    "priced": 255,
+    "short": 48
+   },
+   "observed": true,
+   "role": "larger podium (CB-70)",
+   "setAside": null,
+   "site": {
+    "fam": "com",
+    "lotSqFt": 30892,
+    "mfte": "STIA",
+    "qct": false,
+    "standing": {
+     "homes": 1,
+     "mode": "buy"
+    },
+    "tif": "Downtown",
+    "tract": "53063003200",
+    "zip": "99202",
+    "zone": "CB-70"
+   },
+   "synthetic": false,
+   "tested": 434,
+   "unpriced": {
+    "cond": "condo",
+    "margin": -0.0062,
+    "tenure": "sell",
+    "type": "walk"
+   }
+  },
+  {
+   "alternative": {
+    "beds": [
+     0,
+     0,
+     13,
+     7
+    ],
+    "checks": {
+     "financing": "fail",
+     "fit": "pass",
+     "market": "fail",
+     "resilience": "fail",
+     "return": "fail"
+    },
+    "cond": null,
+    "cost": 6075688,
+    "evidence": {
+     "benchmark": "proxy",
+     "cost": {
+      "id": "cost.sqft.walk",
+      "perSqFt": 180
+     },
+     "months": {
+      "id": "time.build.large",
+      "kind": "observed",
+      "value": 16.7
+     },
+     "rents": [
+      {
+       "beds": 2,
+       "id": "rent.2",
+       "kind": "uw",
+       "market": 1450,
+       "newRatio": 1.193,
+       "zip": 0.8752,
+       "zipBy": "safmr"
+      },
+      {
+       "beds": 3,
+       "id": "rent.3",
+       "kind": "proxy",
+       "market": 1990,
+       "newRatio": 1.193,
+       "zip": 0.8764,
+       "zipBy": "safmr"
+      }
+     ]
+    },
+    "floors": 3,
+    "land": 12000,
+    "margin": -0.3203,
+    "maxLand": 0,
+    "mix": null,
+    "parking": "tuck",
+    "profit": -1946100,
+    "prog": "mfte12",
+    "rentMonth": 32780,
+    "salePerHome": null,
+    "size": 1000,
+    "stalls": 10,
+    "stallsWanted": 10,
+    "target": 0.15,
+    "tenure": "rent",
+    "type": "walk",
+    "units": 20,
+    "vacancy": 0.0553,
+    "value": 4129588
+   },
+   "alternativeKind": "another type or tenure",
+   "excluded": [
+    {
+     "type": "pod",
+     "why": "zoning allows 4 floors; it needs 5"
+    },
+    {
+     "type": "mid",
+     "why": "zoning allows 4 floors; it needs 7"
+    },
+    {
+     "type": "high",
+     "why": "downtown only"
+    }
+   ],
+   "key": "3301 E SPRAGUE AVE",
+   "leading": {
+    "beds": [
+     0,
+     0,
+     0,
+     9
+    ],
+    "checks": {
+     "financing": "pass",
+     "fit": "pass",
+     "market": "fail",
+     "resilience": "fail",
+     "return": "fail"
+    },
+    "cond": null,
+    "cost": 4295262,
+    "evidence": {
+     "benchmark": null,
+     "cost": {
+      "id": "cost.sqft.town",
+      "perSqFt": 193
+     },
+     "months": {
+      "id": "time.build.small",
+      "kind": "observed",
+      "value": 10.9
+     },
+     "rents": []
+    },
+    "floors": 3,
+    "land": 12000,
+    "margin": -0.1854,
+    "maxLand": 0,
+    "mix": null,
+    "parking": "pad",
+    "profit": -796548,
+    "prog": "market",
+    "rentMonth": null,
+    "salePerHome": 388746,
+    "size": 1800,
+    "stalls": 9,
+    "stallsWanted": 9,
+    "target": 0.15,
+    "tenure": "sell",
+    "type": "town",
+    "units": 9,
+    "vacancy": null,
+    "value": 0
+   },
+   "left": {
+    "cond": 66,
+    "priced": 190,
+    "short": 52
+   },
+   "observed": true,
+   "role": "single-family zone, large lot",
+   "setAside": null,
+   "site": {
+    "fam": "res",
+    "lotSqFt": 11958,
+    "mfte": "STIA",
+    "qct": false,
+    "standing": null,
+    "tif": "Downtown",
+    "tract": "53063003601",
+    "zip": "99201",
+    "zone": "R1"
+   },
+   "synthetic": false,
+   "tested": 307,
+   "unpriced": {
+    "cond": "condo",
+    "margin": 0.1697,
+    "tenure": "sell",
+    "type": "town"
+   }
+  },
+  {
+   "alternative": {
+    "beds": [
+     2,
+     7,
+     18,
+     9
+    ],
+    "checks": {
+     "financing": "fail",
+     "fit": "pass",
+     "market": "fail",
+     "resilience": "fail",
+     "return": "fail"
+    },
+    "cond": null,
+    "cost": 10476857,
+    "evidence": {
+     "benchmark": "proxy",
+     "cost": {
+      "id": "cost.sqft.walk",
+      "perSqFt": 180
+     },
+     "months": {
+      "id": "time.build.large",
+      "kind": "observed",
+      "value": 16.7
+     },
+     "rents": [
+      {
+       "beds": 0,
+       "id": "rent.0",
+       "kind": "proxy",
+       "market": 1170,
+       "newRatio": 1.193,
+       "zip": 0.8794,
+       "zipBy": "safmr"
+      },
+      {
+       "beds": 1,
+       "id": "rent.1",
+       "kind": "uw",
+       "market": 1220,
+       "newRatio": 1.193,
+       "zip": 0.8718,
+       "zipBy": "safmr"
+      },
+      {
+       "beds": 2,
+       "id": "rent.2",
+       "kind": "uw",
+       "market": 1450,
+       "newRatio": 1.193,
+       "zip": 0.8752,
+       "zipBy": "safmr"
+      },
+      {
+       "beds": 3,
+       "id": "rent.3",
+       "kind": "proxy",
+       "market": 1990,
+       "newRatio": 1.193,
+       "zip": 0.8764,
+       "zipBy": "safmr"
+      }
+     ]
+    },
+    "floors": 4,
+    "land": 370000,
+    "margin": -0.34,
+    "maxLand": 0,
+    "mix": [
+     2,
+     7,
+     18,
+     9
+    ],
+    "parking": "surface",
+    "profit": -3561693,
+    "prog": "mfte12",
+    "rentMonth": 54890,
+    "salePerHome": null,
+    "size": 900,
+    "stalls": 18,
+    "stallsWanted": 18,
+    "target": 0.15,
+    "tenure": "rent",
+    "type": "walk",
+    "units": 36,
+    "vacancy": 0.0551,
+    "value": 6915164
+   },
+   "alternativeKind": "another type or tenure",
+   "excluded": [
+    {
+     "type": "pod",
+     "why": "zoning allows 4 floors; it needs 5"
+    },
+    {
+     "type": "mid",
+     "why": "zoning allows 4 floors; it needs 7"
+    },
+    {
+     "type": "high",
+     "why": "downtown only"
+    }
+   ],
+   "key": "3217 W BOONE AVE",
+   "leading": {
+    "beds": [
+     0,
+     0,
+     0,
+     14
+    ],
+    "checks": {
+     "financing": "pass",
+     "fit": "pass",
+     "market": "fail",
+     "resilience": "fail",
+     "return": "fail"
+    },
+    "cond": null,
+    "cost": 7115909,
+    "evidence": {
+     "benchmark": null,
+     "cost": {
+      "id": "cost.sqft.town",
+      "perSqFt": 193
+     },
+     "months": {
+      "id": "time.build.small",
+      "kind": "observed",
+      "value": 10.9
+     },
+     "rents": []
+    },
+    "floors": 3,
+    "land": 370000,
+    "margin": -0.2278,
+    "maxLand": 0,
+    "mix": null,
+    "parking": "pad",
+    "profit": -1620881,
+    "prog": "market",
+    "rentMonth": null,
+    "salePerHome": 392502,
+    "size": 1800,
+    "stalls": 14,
+    "stallsWanted": 14,
+    "target": 0.15,
+    "tenure": "sell",
+    "type": "town",
+    "units": 14,
+    "vacancy": null,
+    "value": 0
+   },
+   "left": {
+    "cond": 71,
+    "priced": 184,
+    "short": 49
+   },
+   "observed": true,
+   "role": "single-family zone, large lot",
+   "setAside": null,
+   "site": {
+    "fam": "res",
+    "lotSqFt": 17339,
+    "mfte": "STIA",
+    "qct": false,
+    "standing": {
+     "homes": 2,
+     "mode": "buy"
+    },
+    "tif": "Northwest",
+    "tract": "53063002300",
+    "zip": "99201",
+    "zone": "R1"
+   },
+   "synthetic": false,
+   "tested": 302,
+   "unpriced": {
+    "cond": "condo",
+    "margin": 0.1174,
+    "tenure": "sell",
+    "type": "town"
+   }
+  },
+  {
+   "alternative": {
+    "beds": [
+     1,
+     2,
+     4,
+     4
+    ],
+    "checks": {
+     "financing": "fail",
+     "fit": "pass",
+     "market": "fail",
+     "resilience": "fail",
+     "return": "fail"
+    },
+    "cond": null,
+    "cost": 3718423,
+    "evidence": {
+     "benchmark": "proxy",
+     "cost": {
+      "id": "cost.sqft.walk",
+      "perSqFt": 180
+     },
+     "months": {
+      "id": "time.build.large",
+      "kind": "observed",
+      "value": 16.7
+     },
+     "rents": [
+      {
+       "beds": 0,
+       "id": "rent.0",
+       "kind": "proxy",
+       "market": 1230,
+       "newRatio": 1.193,
+       "zip": 0.9248,
+       "zipBy": "safmr"
+      },
+      {
+       "beds": 1,
+       "id": "rent.1",
+       "kind": "uw",
+       "market": 1300,
+       "newRatio": 1.193,
+       "zip": 0.9304,
+       "zipBy": "safmr"
+      },
+      {
+       "beds": 2,
+       "id": "rent.2",
+       "kind": "uw",
+       "market": 1535,
+       "newRatio": 1.193,
+       "zip": 0.9275,
+       "zipBy": "safmr"
+      },
+      {
+       "beds": 3,
+       "id": "rent.3",
+       "kind": "proxy",
+       "market": 2110,
+       "newRatio": 1.193,
+       "zip": 0.9291,
+       "zipBy": "safmr"
+      }
+     ]
+    },
+    "floors": 3,
+    "land": 341000,
+    "margin": -0.3812,
+    "maxLand": 0,
+    "mix": [
+     1,
+     2,
+     4,
+     4
+    ],
+    "parking": "surface",
+    "profit": -1417285,
+    "prog": "mfte12",
+    "rentMonth": 18410,
+    "salePerHome": null,
+    "size": 920,
+    "stalls": 6,
+    "stallsWanted": 6,
+    "target": 0.15,
+    "tenure": "rent",
+    "type": "walk",
+    "units": 11,
+    "vacancy": 0.0549,
+    "value": 2301138
+   },
+   "alternativeKind": "another type or tenure",
+   "excluded": [
+    {
+     "type": "pod",
+     "why": "zoning allows 4 floors; it needs 5"
+    },
+    {
+     "type": "mid",
+     "why": "zoning allows 4 floors; it needs 7"
+    },
+    {
+     "type": "high",
+     "why": "downtown only"
+    }
+   ],
+   "key": "1503 E 10TH AVE",
+   "leading": {
+    "beds": [
+     0,
+     0,
+     0,
+     5
+    ],
+    "checks": {
+     "financing": "pass",
+     "fit": "pass",
+     "market": "fail",
+     "resilience": "fail",
+     "return": "fail"
+    },
+    "cond": null,
+    "cost": 2692256,
+    "evidence": {
+     "benchmark": null,
+     "cost": {
+      "id": "cost.sqft.town",
+      "perSqFt": 193
+     },
+     "months": {
+      "id": "time.build.small",
+      "kind": "observed",
+      "value": 10.9
+     },
+     "rents": []
+    },
+    "floors": 3,
+    "land": 341000,
+    "margin": -0.3129,
+    "maxLand": 0,
+    "mix": null,
+    "parking": "pad",
+    "profit": -842426,
+    "prog": "market",
+    "rentMonth": null,
+    "salePerHome": 369966,
+    "size": 1800,
+    "stalls": 5,
+    "stallsWanted": 5,
+    "target": 0.15,
+    "tenure": "sell",
+    "type": "town",
+    "units": 5,
+    "vacancy": null,
+    "value": 0
+   },
+   "left": {
+    "cond": 44,
+    "priced": 181,
+    "short": 34
+   },
+   "observed": true,
+   "role": "fourplex lot",
+   "setAside": null,
+   "site": {
+    "fam": "res",
+    "lotSqFt": 6881,
+    "mfte": "STIA",
+    "qct": false,
+    "standing": {
+     "homes": 1,
+     "mode": "buy"
+    },
+    "tif": "Downtown",
+    "tract": "53063003100",
+    "zip": "99202",
+    "zone": "R1"
+   },
+   "synthetic": false,
+   "tested": 259,
+   "unpriced": {
+    "cond": "condo",
+    "margin": -0.1026,
+    "tenure": "sell",
+    "type": "town"
+   }
+  },
+  {
+   "alternative": {
+    "beds": [
+     0,
+     0,
+     0,
+     40
+    ],
+    "checks": {
+     "financing": "fail",
+     "fit": "pass",
+     "market": "fail",
+     "resilience": "fail",
+     "return": "fail"
+    },
+    "cond": null,
+    "cost": 27860026,
+    "evidence": {
+     "benchmark": null,
+     "cost": {
+      "id": "cost.sqft.town",
+      "perSqFt": 193
+     },
+     "months": {
+      "id": "time.build.small",
+      "kind": "observed",
+      "value": 10.9
+     },
+     "rents": []
+    },
+    "floors": 3,
+    "land": 8074000,
+    "margin": -0.4688,
+    "maxLand": 0,
+    "mix": null,
+    "parking": "pad",
+    "profit": -13061386,
+    "prog": "market",
+    "rentMonth": null,
+    "salePerHome": 369966,
+    "size": 1800,
+    "stalls": 40,
+    "stallsWanted": 40,
+    "target": 0.15,
+    "tenure": "sell",
+    "type": "town",
+    "units": 40,
+    "vacancy": null,
+    "value": 0
+   },
+   "alternativeKind": "another type or tenure",
+   "excluded": [
+    {
+     "type": "pod",
+     "why": "zoning allows 3 floors; it needs 5"
+    },
+    {
+     "type": "mid",
+     "why": "zoning allows 3 floors; it needs 7"
+    },
+    {
+     "type": "high",
+     "why": "downtown only"
+    }
+   ],
+   "key": "817 S PERRY ST",
+   "leading": {
+    "beds": [
+     11,
+     37,
+     74,
+     63
+    ],
+    "checks": {
+     "financing": "fail",
+     "fit": "pass",
+     "market": "fail",
+     "resilience": "fail",
+     "return": "fail"
+    },
+    "cond": null,
+    "cost": 54415481,
+    "evidence": {
+     "benchmark": "proxy",
+     "cost": {
+      "id": "cost.sqft.walk",
+      "perSqFt": 180
+     },
+     "months": {
+      "id": "time.build.large",
+      "kind": "observed",
+      "value": 16.7
+     },
+     "rents": [
+      {
+       "beds": 0,
+       "id": "rent.0",
+       "kind": "proxy",
+       "market": 1230,
+       "newRatio": 1.193,
+       "zip": 0.9248,
+       "zipBy": "safmr"
+      },
+      {
+       "beds": 1,
+       "id": "rent.1",
+       "kind": "uw",
+       "market": 1300,
+       "newRatio": 1.193,
+       "zip": 0.9304,
+       "zipBy": "safmr"
+      },
+      {
+       "beds": 2,
+       "id": "rent.2",
+       "kind": "uw",
+       "market": 1535,
+       "newRatio": 1.193,
+       "zip": 0.9275,
+       "zipBy": "safmr"
+      },
+      {
+       "beds": 3,
+       "id": "rent.3",
+       "kind": "proxy",
+       "market": 2110,
+       "newRatio": 1.193,
+       "zip": 0.9291,
+       "zipBy": "safmr"
+      }
+     ]
+    },
+    "floors": 3,
+    "land": 8074000,
+    "margin": -0.2932,
+    "maxLand": 0,
+    "mix": [
+     11,
+     37,
+     74,
+     63
+    ],
+    "parking": "surface",
+    "profit": -15953059,
+    "prog": "mfte12",
+    "rentMonth": 308150,
+    "salePerHome": null,
+    "size": 920,
+    "stalls": 0,
+    "stallsWanted": 0,
+    "target": 0.15,
+    "tenure": "rent",
+    "type": "walk",
+    "units": 185,
+    "vacancy": 0.0572,
+    "value": 38462421
+   },
+   "left": {
+    "cond": 82,
+    "priced": 180,
+    "short": 48
+   },
+   "observed": true,
+   "role": "817 S Perry: the 72,000 sq. ft. South Perry lot",
+   "setAside": null,
+   "site": {
+    "fam": "cc",
+    "lotSqFt": 71998,
+    "mfte": "STIA",
+    "qct": false,
+    "standing": {
+     "homes": 1,
+     "mode": "buy"
+    },
+    "tif": "Downtown",
+    "tract": "53063003100",
+    "zip": "99202",
+    "zone": "CC1-NC"
+   },
+   "synthetic": false,
+   "tested": 310,
+   "unpriced": {
+    "cond": "condo",
+    "margin": -0.0268,
+    "tenure": "sell",
+    "type": "walk"
+   }
+  },
+  {
+   "alternative": {
+    "beds": [
+     0,
+     0,
+     15,
+     8
+    ],
+    "checks": {
+     "financing": "fail",
+     "fit": "pass",
+     "market": "fail",
+     "resilience": "fail",
+     "return": "fail"
+    },
+    "cond": null,
+    "cost": 6537193,
+    "evidence": {
+     "benchmark": "proxy",
+     "cost": {
+      "id": "cost.sqft.walk",
+      "perSqFt": 180
+     },
+     "months": {
+      "id": "time.build.large",
+      "kind": "observed",
+      "value": 16.7
+     },
+     "rents": [
+      {
+       "beds": 2,
+       "id": "rent.2",
+       "kind": "uw",
+       "market": 1450,
+       "newRatio": 1.193,
+       "zip": 0.8752,
+       "zipBy": "safmr"
+      },
+      {
+       "beds": 3,
+       "id": "rent.3",
+       "kind": "proxy",
+       "market": 1990,
+       "newRatio": 1.193,
+       "zip": 0.8764,
+       "zipBy": "safmr"
+      }
+     ]
+    },
+    "floors": 3,
+    "land": 144000,
+    "margin": -0.3013,
+    "maxLand": 0,
+    "mix": null,
+    "parking": "surface",
+    "profit": -1969919,
+    "prog": "mfte12",
+    "rentMonth": 37670,
+    "salePerHome": null,
+    "size": 1000,
+    "stalls": 0,
+    "stallsWanted": 0,
+    "target": 0.15,
+    "tenure": "rent",
+    "type": "walk",
+    "units": 23,
+    "vacancy": 0.0587,
+    "value": 4567273
+   },
+   "alternativeKind": "another type or tenure",
+   "excluded": [
+    {
+     "type": "pod",
+     "why": "zoning allows 4 floors; it needs 5"
+    },
+    {
+     "type": "mid",
+     "why": "zoning allows 4 floors; it needs 7"
+    },
+    {
+     "type": "high",
+     "why": "downtown only"
+    }
+   ],
+   "key": "synthetic:west-central-12000",
+   "leading": {
+    "beds": [
+     0,
+     0,
+     0,
+     10
+    ],
+    "checks": {
+     "financing": "pass",
+     "fit": "pass",
+     "market": "condition",
+     "resilience": "fail",
+     "return": "fail"
+    },
+    "cond": null,
+    "cost": 4557941,
+    "evidence": {
+     "benchmark": null,
+     "cost": {
+      "id": "cost.sqft.town",
+      "perSqFt": 193
+     },
+     "months": {
+      "id": "time.build.small",
+      "kind": "observed",
+      "value": 10.9
+     },
+     "rents": []
+    },
+    "floors": 3,
+    "land": 144000,
+    "margin": -0.1471,
+    "maxLand": 0,
+    "mix": null,
+    "parking": "pad",
+    "profit": -670481,
+    "prog": "market",
+    "rentMonth": null,
+    "salePerHome": 388746,
+    "size": 1800,
+    "stalls": 10,
+    "stallsWanted": 10,
+    "target": 0.15,
+    "tenure": "sell",
+    "type": "town",
+    "units": 10,
+    "vacancy": null,
+    "value": 0
+   },
+   "left": {
+    "cond": 67,
+    "priced": 190,
+    "short": 60
+   },
+   "observed": false,
+   "role": "West Central design exercise (the plan's worked case): 12,000 sq. ft., the RMF envelope of 1405 W Water Ave scaled to that area, nothing standing",
+   "setAside": null,
+   "site": {
+    "fam": "res",
+    "lotSqFt": 12000,
+    "mfte": "STIA",
+    "qct": false,
+    "standing": null,
+    "tif": "Downtown",
+    "tract": "53063003601",
+    "zip": "99201",
+    "zone": "RMF"
+   },
+   "synthetic": true,
+   "tested": 315,
+   "unpriced": {
+    "cond": "condo",
+    "margin": 0.2267,
+    "tenure": "sell",
+    "type": "town"
+   }
+  },
+  {
+   "excluded": [
+    {
+     "type": "tri",
+     "why": "too little floor area"
+    },
+    {
+     "type": "four",
+     "why": "too little floor area"
+    },
+    {
+     "type": "town",
+     "why": "too little floor area"
+    },
+    {
+     "type": "walk",
+     "why": "too little floor area"
+    },
+    {
+     "type": "pod",
+     "why": "zoning allows 4 floors; it needs 5"
+    },
+    {
+     "type": "mid",
+     "why": "zoning allows 4 floors; it needs 7"
+    },
+    {
+     "type": "high",
+     "why": "downtown only"
+    }
+   ],
+   "key": "synthetic:no-fit",
+   "observed": false,
+   "role": "no-fit lot: 3817 S Perry's R1 envelope shrunk to 1,000 sq. ft., where no building type fits",
+   "site": {
+    "fam": "res",
+    "lotSqFt": 1000,
+    "mfte": "AHEA",
+    "qct": false,
+    "standing": null,
+    "tif": "South",
+    "tract": "53063004400",
+    "zip": "99203",
+    "zone": "R1"
+   },
+   "skip": "no building type fits",
+   "synthetic": true
+  }
+ ],
+ "register": {
+  "engineRead": {
+   "cost.sqft.four": {
+    "status": "observed",
+    "value": 193
+   },
+   "cost.sqft.mid": {
+    "status": "observed",
+    "value": 292
+   },
+   "cost.sqft.pod": {
+    "status": "observed",
+    "value": 228
+   },
+   "cost.sqft.town": {
+    "status": "observed",
+    "value": 193
+   },
+   "cost.sqft.tri": {
+    "status": "observed",
+    "value": 193
+   },
+   "cost.sqft.walk": {
+    "status": "observed",
+    "value": 180
+   },
+   "range.build.large": {
+    "status": "observed",
+    "value": 0
+   },
+   "range.build.small": {
+    "status": "observed",
+    "value": 0
+   },
+   "range.price.rent": {
+    "status": "observed",
+    "value": 0.08
+   },
+   "range.price.sale": {
+    "status": "proxy",
+    "value": -0.019
+   },
+   "range.rate": {
+    "status": "proxy",
+    "value": 0.006
+   },
+   "rent.0": {
+    "status": "proxy",
+    "value": 1115.05
+   },
+   "rent.1": {
+    "status": "observed",
+    "value": 1172
+   },
+   "rent.2": {
+    "status": "observed",
+    "value": 1389
+   },
+   "rent.3": {
+    "status": "proxy",
+    "value": 1903.13
+   },
+   "rent.new": {
+    "status": "observed",
+    "value": 1.193
+   },
+   "time.build.large": {
+    "status": "observed",
+    "value": 16.7
+   },
+   "time.build.small": {
+    "status": "observed",
+    "value": 10.9
+   }
+  },
+  "evidenceBuilt": "2026-12-17",
+  "evidenceNotRead": [
+   "assume.build",
+   "assume.defaults",
+   "assume.operations",
+   "assume.parking",
+   "assume.rentPerSqFt750",
+   "assume.salePerSqFt1400",
+   "assume.site",
+   "buyer.rate",
+   "cost.labor",
+   "cost.materials",
+   "cost.sqft.high",
+   "income",
+   "odds.built.large",
+   "odds.built.small",
+   "range.review.large",
+   "range.review.small",
+   "rent.zip",
+   "sale.condo",
+   "sale.house",
+   "sale.new",
+   "sale.newVsNearby",
+   "sale.small",
+   "time.review.large",
+   "time.review.small",
+   "tune.cost.large",
+   "tune.cost.sell",
+   "tune.cost.small",
+   "value.built.large",
+   "value.built.small"
+  ],
+  "evidencePath": "data/evidence.json is generated by evidence.py in market.yml (monthly) and refreshed by no PR",
+  "note": "engineRead lists lookups in the evidence file only; sales, buyers, rates, Zillow and the survey also reach the engine from their own files (see run.dates)",
+  "overrides": "none: every lot runs with an empty reader scenario (ov {}), as the card opens",
+  "readNotInRegister": [
+   "range.build.large",
+   "range.build.small",
+   "range.price.rent",
+   "range.price.sale",
+   "range.rate"
+  ],
+  "registerNotInEvidence": [],
+  "registerNotRead": [
+   "assume.build",
+   "assume.defaults",
+   "assume.operations",
+   "assume.parking",
+   "assume.site",
+   "buyer.rate",
+   "cost.sqft.high",
+   "income",
+   "rent.zip",
+   "sale.condo",
+   "sale.house",
+   "sale.new",
+   "sale.newVsNearby",
+   "sale.small",
+   "time.review.large",
+   "time.review.small"
+  ],
+  "tuneCost": "tune.cost.* is published by evidence.py but the engine no longer applies it (costTune is exported, never called, since PR 403); the register names no tune id"
+ },
+ "rules": {
+  "frozen": "2026-12-17",
+  "path": "proforma/scoring.json",
+  "sha": "9257e24d4490ecb4"
+ },
+ "run": {
+  "dates": {
+   "evidence": {
+    "live": true,
+    "observed": "2026-12-17",
+    "stale": false
+   },
+   "growth": {
+    "live": true,
+    "observed": "2026-10",
+    "stale": false
+   },
+   "income": {
+    "live": true,
+    "observed": "2025",
+    "stale": false
+   },
+   "limits": {
+    "live": true,
+    "observed": "2026-06-15",
+    "stale": false
+   },
+   "market": {
+    "live": true,
+    "observed": "2026-10",
+    "stale": false
+   },
+   "mortgage": {
+    "live": true,
+    "observed": "2026-12-10",
+    "stale": false
+   },
+   "rates": {
+    "live": true,
+    "observed": "2026-12-14",
+    "stale": false
+   },
+   "sales": {
+    "live": true,
+    "observed": "2026-12-11",
+    "stale": false
+   },
+   "utilities": {
+    "live": true,
+    "observed": "2026-01-01",
+    "stale": false
+   },
+   "uw": {
+    "live": true,
+    "observed": "2026-09-30",
+    "stale": false
+   }
+  },
+  "engineSha": "09c9fdcce6349d9c",
+  "frozenAt": {
+   "commit": "ba7a09a",
+   "frozen": "2026-12-17",
+   "sources": {
+    "benefits": {
+     "path": "data/benefits.json",
+     "sha": "5032580e38a87196"
+    },
+    "buyers": {
+     "path": "data/buyers.json",
+     "sha": "da5a5d02732741b4"
+    },
+    "evidence": {
+     "path": "data/evidence.json",
+     "sha": "ada3079f62c8e99a"
+    },
+    "market": {
+     "path": "data/market.json",
+     "sha": "fbbb628a937e973b"
+    },
+    "mfte": {
+     "path": "layers/mfte.geojson",
+     "sha": "09d8ff52573cc6b1"
+    },
+    "performance": {
+     "path": "data/performance.json",
+     "sha": "9e0084014c0c4a0a"
+    },
+    "proforma": {
+     "path": "data/proforma.json",
+     "sha": "1f73d9be07493e69"
+    },
+    "qct": {
+     "path": "layers/qct.geojson",
+     "sha": "3aae2cf6d8afc8d4"
+    },
+    "rates": {
+     "path": "data/rates.json",
+     "sha": "379fa70d073c1b62"
+    },
+    "sales": {
+     "path": "data/sales.json",
+     "sha": "4cf30242a05dff1b"
+    },
+    "tifs": {
+     "path": "layers/impact-fees.geojson",
+     "sha": "f0d998448af731cd"
+    },
+    "tracts": {
+     "path": "layers/tracts.geojson",
+     "sha": "9ebba185b2024658"
+    },
+    "uw": {
+     "path": "data/uw-rents.json",
+     "sha": "a10c458ed9ae3d50"
+    },
+    "zips": {
+     "path": "layers/zips.geojson",
+     "sha": "4f21bfc76b047b74"
+    }
+   }
+  },
+  "inputSha": {
+   "benefits": "f1257aabc1d7ecb0",
+   "buyers": "07dbc77af5a88504",
+   "evidence": "4286ef6e2a003e5e",
+   "market": "ebf936fb9c434633",
+   "mfte": "efe4cdd2c1e8bc2d",
+   "performance": "2dd8c74eed541985",
+   "proforma": "2904d520b7bf8773",
+   "qct": "af2ff28a12501793",
+   "rates": "127a3a00de9f586a",
+   "sales": "3b8a4d931ea2d287",
+   "tifs": "f6c2daeed58ffb44",
+   "tracts": "daa4089e516669cf",
+   "uw": "9e9cc05797e6b174",
+   "zips": "31752ae91691424e"
+  },
+  "inputs": "frozen tests/fixtures/replay/inputs/",
+  "missing": [],
+  "search": {
+   "parkingStart": "none set (surface, per null)",
+   "reader": "no reader numbers (ov {})",
+   "start": "the last building type that fits, as proforma.js attach() opens the card"
+  },
+  "seed": "none: the search and pick draw no random numbers",
+  "today": "2026-12-17"
+ },
+ "scoring": {
+  "check.newHomes": {
+   "adjustedBetter": false,
+   "adjustedError": 0.087,
+   "holdout": [
+    "2025-12-11",
+    "2026-12-11"
+   ],
+   "measures": "nearby sale median vs held-out new house sales; validates neither condos nor individual townhome sales",
+   "n": 46,
+   "plainError": 0.085,
+   "state": "observed"
+  },
+  "check.proforma": {
+   "measures": "the backtest margin's ordering of projects that went ahead vs stalled, as proposed; not developer profit",
+   "n": 67,
+   "observed": "2026-12-17",
+   "order": 0.388,
+   "stalled": 45,
+   "stalledAt": {
+    "Applied": 1,
+    "Pre-Application": 44
+   },
+   "state": "observed",
+   "went": 22
+  },
+  "lots": {
+   "path": "data/performance-lots.json",
+   "state": "unmeasured",
+   "why": "no file: performance.py makes it in a scheduled workflow, and none was on main at the freeze"
+  },
+  "pick": {
+   "asOf": "2026-12-15",
+   "measures": "pick vs permits filed (went ahead or not), margin method",
+   "n": 71,
+   "order": 0.57,
+   "path": "data/performance-pick.json",
+   "pickIsBuilt": 0.527,
+   "state": "present",
+   "type": 0.927
+  }
+ },
+ "workPackages": {
+  "A": {
+   "calls": [
+    "corrected",
+    "deferred",
+    "existing"
+   ],
+   "rows": [
+    {
+     "basis": "mixed",
+     "by": "PR 383: HUD Small Area FMR by bedroom replaced Zillow's ZIP ratio (a South Hill studio priced near a two-bed)",
+     "call": "corrected",
+     "items": "A1-4",
+     "state": "calibrated",
+     "topic": "Rent by bedroom, size and vintage"
+    },
+    {
+     "basis": "unsupported",
+     "call": "deferred",
+     "items": "A5-6",
+     "state": "not started",
+     "topic": "Asking vs. effective vs. gross rent; concessions, fees, tenant utilities"
+    },
+    {
+     "basis": "mixed",
+     "call": "existing",
+     "items": "A7-10",
+     "state": "implemented",
+     "topic": "Unit-mix alternatives, vacancy by group, implied income"
+    }
+   ]
+  },
+  "B": {
+   "calls": [
+    "deferred",
+    "existing",
+    "scenario"
+   ],
+   "rows": [
+    {
+     "basis": "observed",
+     "call": "existing",
+     "items": "B11-13",
+     "state": "implemented",
+     "topic": "Vehicle availability by tenure"
+    },
+    {
+     "basis": "unsupported",
+     "call": "deferred",
+     "items": "B14-16",
+     "state": "not started",
+     "topic": "Transit, grocery and job access"
+    },
+    {
+     "basis": "scenario",
+     "call": "scenario",
+     "items": "B17-20",
+     "state": "implemented",
+     "topic": "Spaces per home, fit and lost homes"
+    },
+    {
+     "basis": "scenario",
+     "call": "scenario",
+     "items": "B21",
+     "state": "implemented",
+     "topic": "Paid parking take-up and break-even fee"
+    }
+   ]
+  },
+  "C": {
+   "calls": [
+    "corrected",
+    "deferred",
+    "existing"
+   ],
+   "rows": [
+    {
+     "basis": "observed",
+     "call": "existing",
+     "items": "C22-25",
+     "state": "validated",
+     "topic": "Form vs. title vs. tenure; matched comparisons"
+    },
+    {
+     "basis": "observed",
+     "by": "PR 359: the new-home premium dropped from sales after the holdout (plain median 8.5% vs 8.7% error)",
+     "call": "corrected",
+     "items": "C26-28",
+     "state": "validated",
+     "topic": "New-home and garage effects; HOA dues"
+    },
+    {
+     "basis": "unsupported",
+     "call": "deferred",
+     "items": "C29-32",
+     "state": "not started",
+     "topic": "Permits to deeds; closing pace; unsold homes"
+    }
+   ]
+  },
+  "D": {
+   "calls": [
+    "existing"
+   ],
+   "rows": [
+    {
+     "basis": "observed",
+     "call": "existing",
+     "items": "D33-36",
+     "state": "implemented",
+     "topic": "Buyer's monthly cost and income needed"
+    },
+    {
+     "basis": "observed",
+     "call": "existing",
+     "items": "D37-40",
+     "state": "implemented",
+     "topic": "Market depth: required share of sales"
+    }
+   ]
+  },
+  "E": {
+   "calls": [
+    "corrected",
+    "deferred",
+    "scenario"
+   ],
+   "rows": [
+    {
+     "basis": "mixed",
+     "by": "PR 403: building cost a sq. ft. from public sources; the cost tune (x0.6) no longer applied",
+     "call": "corrected",
+     "items": "E41-45",
+     "state": "calibrated",
+     "topic": "Construction by part"
+    },
+    {
+     "basis": "scenario",
+     "call": "scenario",
+     "items": "E46-50",
+     "state": "implemented",
+     "topic": "Circulation, stairs, elevators, accessibility thresholds"
+    },
+    {
+     "basis": "unsupported",
+     "call": "deferred",
+     "items": "E51-52",
+     "state": "not started",
+     "topic": "Escalation and contingency"
+    }
+   ]
+  },
+  "F": {
+   "calls": [
+    "existing"
+   ],
+   "rows": [
+    {
+     "basis": "mixed",
+     "call": "existing",
+     "items": "F53-56",
+     "state": "implemented",
+     "topic": "Slope, grading, frontage, alley"
+    },
+    {
+     "basis": "mixed",
+     "call": "existing",
+     "items": "F57-60",
+     "state": "implemented",
+     "topic": "Water and sewer mains; connection and stormwater fees"
+    },
+    {
+     "basis": "mixed",
+     "call": "existing",
+     "items": "F61-64",
+     "state": "implemented",
+     "topic": "Demolition, flood, cleanup, platting"
+    }
+   ]
+  },
+  "G": {
+   "calls": [
+    "existing",
+    "scenario"
+   ],
+   "rows": [
+    {
+     "basis": "scenario",
+     "call": "scenario",
+     "items": "G65-70",
+     "state": "implemented",
+     "topic": "Operating costs line by line"
+    },
+    {
+     "basis": "scenario",
+     "call": "scenario",
+     "items": "G71-75",
+     "state": "implemented",
+     "topic": "Insurance, reserves, elevators, upkeep"
+    },
+    {
+     "basis": "mixed",
+     "call": "existing",
+     "items": "G76-78",
+     "state": "implemented",
+     "topic": "Property tax, exemptions, lease-up costs"
+    }
+   ]
+  },
+  "H": {
+   "calls": [
+    "scenario"
+   ],
+   "rows": [
+    {
+     "basis": "scenario",
+     "call": "scenario",
+     "items": "H79-81",
+     "state": "implemented",
+     "topic": "Permanent loan sizing (LTV and DSCR)"
+    },
+    {
+     "basis": "scenario",
+     "call": "scenario",
+     "items": "H82-85",
+     "state": "implemented",
+     "topic": "Refinance gap and monthly equity"
+    },
+    {
+     "basis": "scenario",
+     "call": "scenario",
+     "items": "H86-90",
+     "state": "implemented",
+     "topic": "Return measures"
+    }
+   ]
+  },
+  "I": {
+   "calls": [
+    "deferred",
+    "existing"
+   ],
+   "rows": [
+    {
+     "basis": "mixed",
+     "call": "existing",
+     "items": "I91-94",
+     "state": "calibrated",
+     "topic": "Permit and construction durations; competing deliveries"
+    },
+    {
+     "basis": "scenario",
+     "call": "deferred",
+     "items": "I95-98",
+     "state": "not started",
+     "topic": "Absorption, phasing, closings"
+    },
+    {
+     "basis": "unsupported",
+     "call": "deferred",
+     "items": "I99-100",
+     "state": "not started",
+     "topic": "Delay sensitivity"
+    }
+   ]
+  }
+ }
+}
