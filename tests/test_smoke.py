@@ -58,6 +58,8 @@ PAGES.insert(PAGES.index(next(x for x in PAGES if x[0] == "/admin/")), ("/wrappe
 os.makedirs(os.path.join(site, "data", "capacity"), exist_ok=True)
 json.dump({"checked": "2026-12-09", "z": 15, "tiles": [], "totals": {"parcels": 0, "modeled": 0, "floorAreaSqFt": 0, "homes": [0, 0]}},
           open(os.path.join(site, "data", "capacity", "index.json"), "w"))
+os.makedirs(os.path.join(site, "data", "roofs"), exist_ok=True)   # and no roofs yet (roofs.py)
+json.dump({"built": "2026-12-18", "tiles": [], "buildings": 0, "withRoof": 0}, open(os.path.join(site, "data", "roofs", "index.json"), "w"))
 PAGES.insert(PAGES.index(next(x for x in PAGES if x[0] == "/admin/")), ("/atlas.html", "window.atlasMap && atlasMap.loaded() && document.getElementById('legend').children.length > 5"))
 
 with sync_playwright() as pw:
