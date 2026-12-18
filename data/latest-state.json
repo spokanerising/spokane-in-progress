@@ -2,6 +2,36 @@
  "held": [],
  "log": [
   {
+   "date": "2026-12-17",
+   "detected": true,
+   "from": "Pre-Application",
+   "homes": 4,
+   "id": "stalled:city-b25m0061pdev:2026-12-17",
+   "kind": "stalled",
+   "name": "Courtland Cottages",
+   "neighborhood": "North Hill",
+   "project": "city-b25m0061pdev",
+   "source": "city",
+   "stage": "Stalled",
+   "stalledFrom": "Pre-Application",
+   "text": "Courtland Cottages, four homes in North Hill, has stalled: no city filings in 18 months."
+  },
+  {
+   "date": "2026-12-17",
+   "detected": true,
+   "from": "Pre-Application",
+   "homes": 4,
+   "id": "stalled:city-b24m0117pdev:2026-12-17",
+   "kind": "stalled",
+   "name": "Jones Short Plat",
+   "neighborhood": "West Hills",
+   "project": "city-b24m0117pdev",
+   "source": "city",
+   "stage": "Stalled",
+   "stalledFrom": "Pre-Application",
+   "text": "Jones Short Plat, four homes in West Hills, has stalled: no city filings in 18 months."
+  },
+  {
    "date": "2026-12-15",
    "detected": true,
    "homes": 2,
@@ -1176,20 +1206,7 @@
    "text": "Construction finished on 6206 N Smith St, one home in Hillyard."
   }
  ],
- "pending": {
-  "city-b24m0117pdev": {
-   "status": {
-    "seen": "2026-12-17",
-    "value": "Stalled"
-   }
-  },
-  "city-b25m0061pdev": {
-   "status": {
-    "seen": "2026-12-17",
-    "value": "Stalled"
-   }
-  }
- },
+ "pending": {},
  "since": "2026-12-06",
  "snapshot": {
   "city-b21m0114pdev": {
@@ -1831,8 +1848,8 @@
     "https://static.spokanecity.org/documents/projects/jones-preliminary-short-plat/jones-preliminary-short-plat-decision.pdf"
    ],
    "permits": {},
-   "stalledFrom": "",
-   "status": "Pre-Application",
+   "stalledFrom": "Pre-Application",
+   "status": "Stalled",
    "units": 4
   },
   "city-b24m0121pdev": {
@@ -2433,8 +2450,8 @@
   "city-b25m0061pdev": {
    "docs": [],
    "permits": {},
-   "stalledFrom": "",
-   "status": "Pre-Application",
+   "stalledFrom": "Pre-Application",
+   "status": "Stalled",
    "units": 4
   },
   "city-b25m0066pdev": {

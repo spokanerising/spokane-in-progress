@@ -25,6 +25,36 @@
  ],
  "posts": [
   {
+   "date": "2026-12-17",
+   "detected": true,
+   "from": "Pre-Application",
+   "homes": 4,
+   "id": "stalled:city-b25m0061pdev:2026-12-17",
+   "kind": "stalled",
+   "name": "Courtland Cottages",
+   "neighborhood": "North Hill",
+   "project": "city-b25m0061pdev",
+   "source": "city",
+   "stage": "Stalled",
+   "stalledFrom": "Pre-Application",
+   "text": "Courtland Cottages, four homes in North Hill, has stalled: no city filings in 18 months."
+  },
+  {
+   "date": "2026-12-17",
+   "detected": true,
+   "from": "Pre-Application",
+   "homes": 4,
+   "id": "stalled:city-b24m0117pdev:2026-12-17",
+   "kind": "stalled",
+   "name": "Jones Short Plat",
+   "neighborhood": "West Hills",
+   "project": "city-b24m0117pdev",
+   "source": "city",
+   "stage": "Stalled",
+   "stalledFrom": "Pre-Application",
+   "text": "Jones Short Plat, four homes in West Hills, has stalled: no city filings in 18 months."
+  },
+  {
    "context": "Issued 6 months after its first permit was filed.",
    "date": "2026-12-15",
    "detected": true,
@@ -3590,6 +3620,13 @@
    "name": "Cancer Can't Lodge",
    "neighborhood": "West Central",
    "stage": "Approved"
+  },
+  "city-b24m0117pdev": {
+   "homes": 4,
+   "name": "Jones Short Plat",
+   "neighborhood": "West Hills",
+   "stage": "Stalled",
+   "stalledFrom": "Pre-Application"
   },
   "city-b2500821bldc": {
    "homes": 36,
