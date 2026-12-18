@@ -66,7 +66,7 @@
     if (lim) prov.limits = { live: true, observed: lim.from, stale: !!today && days(lim.from, today) > STALE.limits };
     if (lim && lim.utilities) prov.utilities = { live: true, observed: lim.utilities.from, stale: !!today && days(lim.utilities.from, today) > STALE.limits };
     return { D: Object.assign({}, D0, { rates }, lim ? { rentLimits: lim.rentLimits, utilities: lim.utilities } : {}), market: mk, rents, prov, today, uw, ev, perf,
-      sales: sl ? { from: sl.from, to: sl.to, newSince: sl.newSince, audit: sl.audit, rows: sl.sales } : null, mortgage: mo, income: inc };
+      sales: sl ? { from: sl.from, to: sl.to, newSince: sl.newSince, audit: sl.audit, parcelPermit: sl.fields?.[5] === "parcelPermit", rows: sl.sales } : null, mortgage: mo, income: inc };
   }
   // uw_rents.py's file: the newest quarter's Spokane County rents and vacancy for one- and two-bedroom apartments.
   function uwRents(f) {
@@ -1162,10 +1162,13 @@
     if (!S || !ll) return null;
     const r = miles ?? B.radiusMi ?? 0.5, min = B.minSales ?? 5, kx = 69.05 * Math.cos(ll[1] * Math.PI / 180);
     const house = [], small = [], condo = [];
-    for (const [x, y, price, kind, day] of S.rows) {
+    // Legacy callers read new.n. Count flags at the original radius only, never pool prices.
+    const permits = { n: 0, miles: r, match: S.parcelPermit ? "parcel" : "unverified" };
+    for (const [x, y, price, kind, day, flag] of S.rows) {
       const group = kind === "h" ? house : kind === "s" ? small : kind === "c" ? condo : null;
       if (!group || !day || day < S.from || day > S.to || !(price > 0)) continue;
       const distance = Math.hypot((x - ll[0]) * kx, (y - ll[1]) * 69.05);
+      if (distance <= r && flag) permits.n++;
       if (distance <= 2 * r) group.push([distance, price]);
     }
     function summary(group) {
@@ -1175,7 +1178,7 @@
       const q = f => Math.round(quant(prices, f) / 1000) * 1000;
       return ctx.snap.prov.sales.stale || prices.length < min ? result : { ...result, lo: q(.25), med: q(.5), hi: q(.75) };
     }
-    return { miles: r, from: S.from, to: S.to, audit: S.audit,
+    return { miles: r, from: S.from, to: S.to, audit: S.audit, new: permits,
       house: summary(house), small: summary(small), condo: summary(condo) };
   }
   // The sale price a home must fetch for the design to meet a profit target; null if 4x today's doesn't.

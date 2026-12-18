@@ -550,7 +550,7 @@ check(noLayers.mfte === null && !noLayers.qct && noLayers.zip === null, "no laye
   check(E.nearby(none) === null && E.households(80000, none) === null && !E.buyerRate(none).live, "without the files: nothing claimed, and the rate is an estimate");
   check(close(E.buyerRate(none).rate, RAW.rates.t10 + RAW.buyers.rateSpread, 1e-4), "the estimate: the 10-year Treasury plus a spread");
   const n = E.nearby(ctx), inHalf = SL.sales.filter((r) => r[3] === "h" && Math.hypot((r[0] - site.ll[0]) * 69.05 * Math.cos(site.ll[1] * Math.PI / 180), (r[1] - site.ll[1]) * 69.05) <= 0.5);
-  check(n.house.n === inHalf.length && n.house.n < SL.sales.filter((r) => r[3] === "h").length && n.small.n === 2 && !n.small.med && n.condo.n === 0 && !n.new && n.house.miles === 0.5 && n.condo.miles === 1, `sales within half a mile, by kind (${n.house.n})`);
+  check(n.house.n === inHalf.length && n.house.n < SL.sales.filter((r) => r[3] === "h").length && n.small.n === 2 && !n.small.med && n.condo.n === 0 && n.new.n === 1 && n.new.match === "unverified" && !n.new.med && n.house.miles === 0.5 && n.condo.miles === 1, `sales within half a mile, by kind (${n.house.n})`);
   check(n.house.lo <= n.house.med && n.house.med <= n.house.hi && n.house.med === 359000, `median and middle half (${n.house.lo}, ${n.house.med}, ${n.house.hi})`);
   const t = E.settle({ type: "town", tenure: "sell", prog: "market", size: 1400, units: 1e6, floors: 3, ov: {}, park: { where: "garage1" } }, ctx);
   const goal = E.assumptions(t, ctx).margin, need = E.priceNeeded(t, ctx, goal);
