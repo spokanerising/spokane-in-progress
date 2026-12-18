@@ -63,6 +63,8 @@ for r in rows:
     check(sum(k in r for k in ("field", "rule", "gap")) == 1, f"{p}: one of field (the reader can change it), rule (law), or gap (why not yet)")
     if "field" in r:
         check(r["field"] in FIELDS or r["field"] == "units", f"{p}: field {r['field']} is in Your numbers")
+    if "gap" in r:
+        check(r["gap"].startswith("Read-only: ") and len(r["gap"]) > 40, f"{p}: a read-only number says why ({r['gap'][:40]})")
     if "rule" in r:
         check(r["kind"] == "law", f"{p}: only laws cite a rule instead of a field")
     if "sourceKey" in r:
@@ -84,7 +86,7 @@ for r in rows:
             check(r["tier"] == "Spokane" and r["status"] == "observed", f"{r['path']}: sourced in Spokane, or a scenario")
 
 # The ratchet: numbers a reader can't change yet. Lower MOST_GAPS as Advanced mode (issue 363) adds fields.
-MOST_GAPS = 95   # Dec 16: +2 for costs that rise with density (issue 381, 3b). Dec 15: +10 for the demand fit and parking miss (issue 381), +9 for parking layouts (issue 329); backend only until Advanced mode (#363)
+MOST_GAPS = 31   # Dec 18 (issue 396, PR 7): 64 got fields; the 31 left are read-only, each with its reason. Before: 95
 gaps = [r["path"] for r in rows if "gap" in r]
 check(len(gaps) <= MOST_GAPS, f"{len(gaps)} numbers a reader can't change, up from {MOST_GAPS}: give the new ones a field")
 
@@ -97,4 +99,4 @@ for k in EV["items"]:
 ranks = sorted([r["rank"] for r in rows if "rank" in r] + [r["rank"] for r in A.get("live", [])])
 check(ranks == list(range(1, len(ranks) + 1)), "sensitivity ranks run 1..n")
 
-print(f"test_assumptions: {ok} checks passed ({len(rows)} rows, {len(rows) - len(gaps)} changeable or set by law, {len(gaps)} not yet)")
+print(f"test_assumptions: {ok} checks passed ({len(rows)} rows, {len(rows) - len(gaps)} changeable or set by law, {len(gaps)} read-only, each with its reason)")
