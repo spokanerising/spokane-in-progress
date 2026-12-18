@@ -1221,7 +1221,7 @@
       more: rent ? `Cap rate ${pct(a.cap, 2)}` : "",
       wi: "Costs, sales, size, rates",
       cmp: cx ? `Rent ${pct(cx.rent.margin, 1).replace("-", "−")}, sell ${pct(cx.sell.margin, 1).replace("-", "−")} on cost` : "",
-      by: bx && bx.need ? (bx.tenure === "sell" ? `Needs about ${usd(bx.need)} a home${bx.gap != null ? `, ${pct(Math.abs(bx.gap))} ${bx.gap < 0 ? "below" : "above"} nearby sales` : ""}` : `Rent needed about $${n0(bx.need)} a month`) : "",
+      by: bx && bx.need ? (bx.tenure === "sell" ? `Needs about ${usd(bx.need)} a home${bx.gap != null ? `, ${pct(Math.abs(bx.gap))} ${bx.gap < 0 ? "below" : "above"} ${bx.proxy ? "nearby house sales (proxy)" : "nearby condo sales"}` : ""}` : `Rent needed about $${n0(bx.need)} a month`) : "",
       tl: `${m.P0 + m.C + m.L} months to ${rent ? "fill" : "sell"}; ${m.back <= m.eqIn ? "investors lose money" : m.irr == null ? `${usd(m.back)} back` : `about ${pct(m.irr)} a year`}`,
     };
     // Issue 396, PR 3: seven sections in a developer's order, each a heading with its key figure; every part of the
@@ -1455,7 +1455,7 @@
     return `${n0(sc.units)} ${t.name.toLowerCase()} ${sc.tenure === "rent" ? "to rent" : sc.type === "town" ? "for sale" : "as condos"}`;
   }
   function buyersHtml(m, num) {
-    if (!SNAP.sales && !SNAP.income) return "";
+    if (st.tenure !== "sell" && !SNAP.sales && !SNAP.income) return "";
     const B = D.buyers || {}, down = BDOWN ?? B.down ?? 0.1, b = E.buyers(st, ctx(), { down }), near = b.near || E.nearby(ctx());
     const span = near ? `${dayName(near.from)} to ${dayName(near.to)}` : "";
     const who = (w) => (w ? `About <strong>${pct(w.share)}</strong> of Spokane households earn that much, roughly ${n0(Math.round(w.count / 1000) * 1000)} of ${n0(Math.round(w.total / 1000) * 1000)}.` : "");
@@ -1465,19 +1465,19 @@
       : `<span class="pf__src"><b class="pf__tier pf__tier--est">Estimate</b> The 10-year Treasury plus ${n0((B.rateSpread ?? 0.017) * 100 * 10) / 10} points, until this week’s mortgage rate loads.</span>`;
     let body = "";
     if (b.tenure === "sell") {
-      const row = (lab, x) => `<tr><td>${lab}</td><td>${n0(x.n)}</td>${x.med ? `<td>${usd(x.lo)}–${usd(x.hi)}</td><td><strong>${usd(x.med)}</strong></td>` : `<td colspan="2" class="pf__mut">${x.n ? "Too few to summarize" : "None sold"}</td>`}</tr>`;
+      const row = (lab, x) => `<tr><td>${lab} · ${x.miles} mi</td><td>${n0(x.n)}</td>${x.med ? `<td>${usd(x.lo)}–${usd(x.hi)}</td><td><strong>${usd(x.med)}</strong></td>` : `<td colspan="2" class="pf__mut">${SNAP.prov.sales.stale ? "Older records" : x.n ? "Too few to summarize" : "No matching records"}</td>`}</tr>`;
       const table = near ? `<p class="by__lab">What homes sell for nearby</p>
-        <table class="by__t"><thead><tr><th scope="col">Sold within ${near.miles === 0.5 ? "half a mile" : `${near.miles} miles`}</th><th scope="col">Sales</th><th scope="col">Middle half</th><th scope="col">Median</th></tr></thead><tbody>
-        ${row("Houses", near.house)}${row("Two to four homes on a lot", near.small)}${row("Condos", near.condo)}${row(`New homes, permitted since ${near.newSince.slice(0, 4)}`, near.new)}</tbody></table>
-        <span class="pf__src"><b class="pf__tier pf__tier--local">Spokane</b> Spokane County Assessor, sales recorded ${span}: prices over $100,000; a deed covering several lots is left out, since it has no price per home. County records don’t list a home’s size, so there’s no price per square foot. New homes are those we could match to a city permit.${SNAP.prov.sales.stale ? OLD : ""}</span>` : "";
+        <table class="by__t"><thead><tr><th scope="col">Property and radius</th><th scope="col">Sales</th><th scope="col">Middle half</th><th scope="col">Median</th></tr></thead><tbody>
+        ${row("Houses", near.house)}${row("Two to four homes (whole lot)", near.small)}${row("Condos", near.condo)}</tbody></table>
+        <span class="pf__src"><b class="pf__tier pf__tier--local">Spokane</b> Spokane County Assessor, sales recorded ${span}: prices of $100,000 or more; a deed covering several lots is left out, since it has no price per home. County records don’t list a home’s size, so there’s no price per square foot. ${near.audit ? `Across the full area, we excluded ${n0(near.audit.inputRows - SNAP.sales.rows.length)} records, including ${n0(near.audit.excluded.belowFloor)} below $100,000, ${n0(near.audit.excluded.bulk)} on bulk deeds and ${n0(near.audit.excluded.duplicate)} duplicates.` : ""}${SNAP.prov.sales.stale ? OLD : ""}</span>` : "";
       const ev = near && near[b.evidenceKind], evName = b.evidenceKind === "house" ? "house" : "condo";
       const lo = ev && ev.med ? Math.min(ev.lo, b.need || ev.lo) : 0, hi = ev && ev.med ? Math.max(ev.hi, b.need || ev.hi) : 0, at = (v) => `${((v - lo) / ((hi - lo) || 1) * 84 + 8).toFixed(1)}%`;
       const lab = (v, text, cls) => { const x = (v - lo) / ((hi - lo) || 1) * 84 + 8; return `<span${cls ? ` class="${cls}"` : ""} style="left:${x.toFixed(1)}%;transform:translateX(${x > 75 ? -100 : x < 25 ? 0 : -50}%)">${text}</span>`; };
-      const bar = ev && ev.med && b.need ? `<div class="by__bar" aria-hidden="true"><div class="by__bl">${lab(ev.med, `Median ${usd(ev.med)}`)}${lab(b.need, `Needed ${usd(b.need)}`, "is-need")}</div>
+      const bar = b.evidence && b.need ? `<div class="by__bar" aria-hidden="true"><div class="by__bl">${lab(ev.med, `Median ${usd(ev.med)}`)}${lab(b.need, `Needed ${usd(b.need)}`, "is-need")}</div>
           <div class="by__track"><i class="by__rng" style="left:${at(ev.lo)};width:calc(${at(ev.hi)} - ${at(ev.lo)})"></i><i class="by__med" style="left:${at(ev.med)}"></i><i class="by__dot" style="left:${at(b.need)}"></i></div>
           <div class="by__bl">${lab(ev.lo, usd(ev.lo))}${lab(ev.hi, usd(ev.hi))}</div></div>` : "";
       const needTxt = !b.need ? `<p class="by__say">No price we tested reaches your ${pct(m.a.margin)} target.</p>`
-        : `<p class="by__say">Your ${n0(st.units)} ${st.units === 1 ? "home needs" : "homes need"} to sell for <strong>${usd(b.need)}</strong> each to clear your ${pct(m.a.margin)} target${b.gap != null ? `: <strong>${pct(Math.abs(b.gap))} ${b.gap >= 0 ? "more" : "less"}</strong> than the typical ${evName} sold nearby${b.above ? ", and more than three in four of them" : ""}.` : `. There are too few ${evName} sales nearby to compare.`}</p>`;
+        : `<p class="by__say">Your ${n0(st.units)} ${st.units === 1 ? "home needs" : "homes need"} to sell for <strong>${usd(b.need)}</strong> each to clear your ${pct(m.a.margin)} target${b.gap != null ? `: <strong>${pct(Math.abs(b.gap))} ${b.gap >= 0 ? "more" : "less"}</strong> than the typical ${evName} sold nearby${b.above ? ", and more than three in four of them" : ""}.` : `. There are too few current ${evName} sales nearby to compare.`}</p>`;
       const c = b.cost;
       const afford = c ? `<p class="by__lab">Who could afford it</p>
         <div class="pk__row"><span class="pk__lab" id="by-down">Down payment</span><div class="pf__chips" role="group" aria-labelledby="by-down">${(B.downs || [0.05, 0.1, 0.2]).map((v) => `<button type="button" class="pf__chip" data-bdown="${v}" aria-pressed="${v === down}">${pct(v)}</button>`).join("")}</div></div>
@@ -1491,8 +1491,10 @@
         <p class="by__say">At ${pct(B.share || 0.3)} of income, that takes about <strong>${usd(Math.round(c.income / 1000) * 1000)} a year</strong>. ${who(b.who)} Buyers also need about <strong>${usd(Math.round(c.cash / 1000) * 1000)}</strong> in cash at closing.</p>
         ${b.base ? `<p class="by__fine">The typical ${evName} nearby, at ${usd(b.base.price)}, takes about ${usd(Math.round(b.base.income / 1000) * 1000)} a year${b.baseWho ? `: ${pct(b.baseWho.share)} of households` : ""}.</p>` : ""}
         ${srcRate} ${srcInc}` : "";
-      const depth = ev && ev.n ? `<div class="by__box"><p><strong>${n0(st.units)} ${st.units === 1 ? "sale is" : "sales are"}</strong> ${pct(st.units / ev.n)} of the ${n0(ev.n)} ${evName === "house" ? "houses" : "condos"} sold nearby in the last 12 months.</p></div>` : "";
-      body = `${table}<p class="by__lab">Price needed</p>${needTxt}${bar}${b.need ? `<p class="by__fine">A premium the design needs, not a forecast that buyers will pay it.</p>` : ""}${afford}${depth}`;
+      const depth = b.evidence ? `<div class="by__box"><p><strong>${n0(st.units)} ${st.units === 1 ? "sale is" : "sales are"}</strong> ${pct(st.units / ev.n)} of the ${n0(ev.n)} ${evName === "house" ? "houses" : "condos"} sold nearby in the last 12 months.</p></div>` : "";
+      const proxy = b.proxy ? '<p class="by__fine">House sales are a proxy for separately platted townhomes.</p>' : "";
+      const quote = b.unquoted ? `<p class="by__fine">The target excludes an outstanding condo warranty or liability insurance quote. At the assumed sale price, the project has ${b.ceiling > 0 ? usd(Math.floor(b.ceiling)) : "no room"} for that cost.</p>` : "";
+      body = `${table}${proxy}<p class="by__lab">Price needed</p>${needTxt}${quote}${bar}${b.need ? `<p class="by__fine">A premium the design needs, not a forecast that buyers will pay it.</p>` : ""}${afford}${depth}`;
     } else if (b.need) {
       body = `<p class="by__lab">Rent needed</p>
         <p class="by__say">Your homes need to rent for an average of <strong>$${n0(b.need)} a month</strong> to clear your ${pct(m.a.margin)} target. At ${pct(B.share || 0.3)} of income, that takes about <strong>${usd(Math.round(b.income / 1000) * 1000)} a year</strong>. ${who(b.who)}</p>
@@ -1508,7 +1510,7 @@
       <p class="by__fine" style="margin-top:0">Each at the price or rent that clears your ${pct(m.a.margin)} target.</p>
       <table class="by__t by__cmp"><thead><tr><th scope="col">Design</th><th scope="col">Needs</th><th scope="col">Nearby evidence</th><th scope="col">Gap</th><th scope="col">Could pay it</th></tr></thead><tbody>
       ${rows.map(([sc, r]) => `<tr${sc === st ? ` class="is-mine"` : ""}><td>${designName(sc)}</td><td>${!r.need ? "Out of reach" : r.tenure === "rent" ? `$${n0(r.need)} a month` : usd(r.need)}</td>
-        <td>${r.evidence ? `${r.tenure === "rent" ? (r.evidenceKind === "uw" ? "Survey" : "Estimate") : r.evidenceKind === "house" ? "Houses" : "Condos"}: ${r.tenure === "rent" ? `$${n0(r.evidence)}` : usd(r.evidence)}` : `<span class="pf__mut">${r.tenure === "rent" ? "No survey rent" : `No ${r.evidenceKind} sales nearby`}</span>`}</td>
+        <td>${r.evidence ? `${r.tenure === "rent" ? (r.evidenceKind === "uw" ? "Survey" : "Estimate") : r.evidenceKind === "house" ? "Houses (proxy)" : "Condos"}: ${r.tenure === "rent" ? `$${n0(r.evidence)}` : usd(r.evidence)}` : `<span class="pf__mut">${r.tenure === "rent" ? "No survey rent" : `Too few current ${r.evidenceKind} sales nearby`}</span>`}</td>
         <td>${r.gap == null ? `<span class="pf__mut">Unknown</span>` : `<span class="${r.gap > 0 ? "by__neg" : ""}">${r.gap >= 0 ? "+" : "−"}${pct(Math.abs(r.gap))}</span>`}</td>
         <td>${r.who ? `<strong>${pct(r.who.share)}</strong><em>${usd(Math.round(r.income / 1000) * 1000)}${r.cost && r.cost.dues ? `, with ${usd(r.cost.dues)} dues` : " income"}</em>` : "—"}</td></tr>`).join("")}
       </tbody></table>

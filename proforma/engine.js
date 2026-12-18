@@ -66,7 +66,7 @@
     if (lim) prov.limits = { live: true, observed: lim.from, stale: !!today && days(lim.from, today) > STALE.limits };
     if (lim && lim.utilities) prov.utilities = { live: true, observed: lim.utilities.from, stale: !!today && days(lim.utilities.from, today) > STALE.limits };
     return { D: Object.assign({}, D0, { rates }, lim ? { rentLimits: lim.rentLimits, utilities: lim.utilities } : {}), market: mk, rents, prov, today, uw, ev, perf,
-      sales: sl ? { from: sl.from, to: sl.to, newSince: sl.newSince, rows: sl.sales } : null, mortgage: mo, income: inc };
+      sales: sl ? { from: sl.from, to: sl.to, newSince: sl.newSince, audit: sl.audit, rows: sl.sales } : null, mortgage: mo, income: inc };
   }
   // uw_rents.py's file: the newest quarter's Spokane County rents and vacancy for one- and two-bedroom apartments.
   function uwRents(f) {
@@ -1154,21 +1154,29 @@
   }
 
   // ---- who could buy (issue 336, step 3) ------------------------------------------------------
-  // Sales the county recorded in the last 12 months within a radius of the lot (sales.py): by kind, the count and,
-  // with enough of them, the median and middle half. "new": homes matched to a permit since 2021.
+  // One date window. Each product widens independently and only when the inner sample is sparse.
+  const saleProduct = sc => saleKey(sc) === "value" ? "house" : "condo";
   const quant = (xs, q) => { const a = xs.slice().sort((x, y) => x - y), i = (a.length - 1) * q, lo = Math.floor(i); return a[lo] + (a[Math.min(lo + 1, a.length - 1)] - a[lo]) * (i - lo); };
   function nearby(ctx, miles) {
     const S = ctx.snap.sales, ll = ctx.site && ctx.site.ll, B = ctx.snap.D.buyers || {};
     if (!S || !ll) return null;
     const r = miles ?? B.radiusMi ?? 0.5, min = B.minSales ?? 5, kx = 69.05 * Math.cos(ll[1] * Math.PI / 180);
-    const got = { h: [], s: [], c: [], n: [] };
-    for (const [x, y, price, kind, , isNew] of S.rows) {
-      if (Math.hypot((x - ll[0]) * kx, (y - ll[1]) * 69.05) > r) continue;
-      if (got[kind]) got[kind].push(price);
-      if (isNew) got.n.push(price);
+    const house = [], small = [], condo = [];
+    for (const [x, y, price, kind, day] of S.rows) {
+      const group = kind === "h" ? house : kind === "s" ? small : kind === "c" ? condo : null;
+      if (!group || !day || day < S.from || day > S.to || !(price > 0)) continue;
+      const distance = Math.hypot((x - ll[0]) * kx, (y - ll[1]) * 69.05);
+      if (distance <= 2 * r) group.push([distance, price]);
     }
-    const sum = (xs) => ({ n: xs.length, ...(xs.length >= min ? { lo: Math.round(quant(xs, 0.25) / 1000) * 1000, med: Math.round(quant(xs, 0.5) / 1000) * 1000, hi: Math.round(quant(xs, 0.75) / 1000) * 1000 } : {}) });
-    return { miles: r, from: S.from, to: S.to, newSince: S.newSince, house: sum(got.h), small: sum(got.s), condo: sum(got.c), new: sum(got.n) };
+    function summary(group) {
+      const inner = group.filter(([d]) => d <= r), wider = inner.length < min;
+      const prices = (wider ? group : inner).map(([, price]) => price);
+      const result = { n: prices.length, miles: wider ? 2 * r : r, innerN: inner.length };
+      const q = f => Math.round(quant(prices, f) / 1000) * 1000;
+      return ctx.snap.prov.sales.stale || prices.length < min ? result : { ...result, lo: q(.25), med: q(.5), hi: q(.75) };
+    }
+    return { miles: r, from: S.from, to: S.to, audit: S.audit,
+      house: summary(house), small: summary(small), condo: summary(condo) };
   }
   // The sale price a home must fetch for the design to meet a profit target; null if 4x today's doesn't.
   function priceNeeded(sc, ctx, goal) {
@@ -1183,7 +1191,7 @@
     if (B.rate > 0) return { rate: B.rate, week: null, live: false, mine: true };   // the reader's own (issue 396, PR 7)
     return M ? { rate: M.rate, week: M.week, live: true } : { rate: Math.round((R.t10 + (B.rateSpread ?? 0.017)) * 1e4) / 1e4, week: R.asOf, live: false };
   }
-  const homeDues = (sc, ctx) => (sc.tenure === "sell" && sc.type !== "town" ? (ctx.snap.D.buyers || {}).condoDues || 0 : 0);
+  const homeDues = (sc, ctx) => (sc.tenure === "sell" && saleProduct(sc) === "condo" ? (ctx.snap.D.buyers || {}).condoDues || 0 : 0);
   // A buyer's month at a price: 30-year loan, property tax, insurance, mortgage insurance under 20% down, dues;
   // the income that takes at the housing share, and the cash at closing. A budget comparison, not loan approval.
   function buyerCost(price, ctx, o) {
@@ -1218,13 +1226,15 @@
       return { tenure: "rent", need, evidence: base, evidenceKind: bm ? bm.kind : null, far: bm ? bm.far : [], gap: need && base ? need / base - 1 : null,
         mine, mineGap: need && mine ? need / mine - 1 : null, income, who: income ? households(income, ctx) : null };
     }
-    const need = priceNeeded(sc, ctx, goal), kind = sc.type === "town" ? "house" : "condo", ev = near && near[kind];
-    const med = ev && ev.med ? ev.med : null, dues = homeDues(sc, ctx);
+    const need = priceNeeded(sc, ctx, goal), kind = saleProduct(sc), ev = near && near[kind];
+    const med = ev?.med ?? null, dues = homeDues(sc, ctx);
     const cost = need ? buyerCost(need, ctx, { down: o && o.down, dues }) : null;
     const base = med ? buyerCost(med, ctx, { down: o && o.down, dues: kind === "condo" ? dues : 0 }) : null;
-    return { tenure: "sell", need, near, evidenceKind: kind, evidence: med, gap: need && med ? need / med - 1 : null, cost, income: cost ? cost.income : null,
+    const unquoted = kind === "condo" && sc.ov?.quote == null;
+    return { tenure: "sell", need, near, proxy: kind === "house", unquoted,
+      ceiling: unquoted && !o?.skipCeiling ? quoteCeiling(sc, ctx, goal) : null, evidenceKind: kind, evidence: med, gap: need && med ? need / med - 1 : null, cost, income: cost ? cost.income : null,
       who: cost ? households(cost.income, ctx) : null, base, baseWho: base ? households(base.income, ctx) : null,
-      above: need && ev && ev.hi ? need > ev.hi : null, share: ev && ev.n ? sc.units / ev.n : null };
+      above: need && med && ev.hi ? need > ev.hi : null, share: med ? sc.units / ev.n : null };
   }
 
   // Cars nearby (issue 336, step 2): homes by vehicles available in the lot's Census tract (ACS B25044, via layers.py),
@@ -1273,8 +1283,8 @@
 
   // The most a project could pay for a cost nobody has quoted (condo warranty or liability insurance) and still make
   // its target: the whole model rerun at each trial. 0 when it misses the target already.
-  function quoteCeiling(sc, ctx) {
-    const a0 = assumptions(sc, ctx), goal = a0.margin, at = (q) => model(sc, ctx, Object.assign({}, a0, { quote: q })).margin;
+  function quoteCeiling(sc, ctx, targetMargin) {
+    const a0 = assumptions(sc, ctx), goal = targetMargin ?? a0.margin, at = (q) => model(sc, ctx, Object.assign({}, a0, { quote: q })).margin;
     if (!(at(0) >= goal)) return 0;
     let lo = 0, hi = 1e5;
     for (let i = 0; i < 40 && at(hi) >= goal; i++) hi *= 2;
@@ -1376,7 +1386,7 @@
       : { s: "pass", why: "fits the lot under today's zoning" };
     out.return = { s: m.margin >= goal ? "pass" : m.margin >= goal - near ? "condition" : "fail", margin: m.margin, goal,
       why: m.margin >= goal ? "meets the profit target" : m.margin >= goal - near ? "within a few points of the target" : "misses the profit target" };
-    const b = buyers(sc, ctx, { goal }), weak = sc.tenure === "rent" ? b.evidenceKind !== "uw" : false;
+    const b = buyers(sc, ctx, { goal, skipCeiling: true }), weak = sc.tenure === "rent" ? b.evidenceKind !== "uw" : b.proxy;
     if (b.need == null) out.market = { s: "fail", why: "no price within reach meets the target" };
     else if (b.evidence == null) out.market = { s: "condition", why: "no market evidence nearby", need: b.need };
     else {
@@ -1666,7 +1676,7 @@
       const n = mix(sc, ctx), top = n.indexOf(Math.max(...n)), share = n[top] / u, r = R.shares[top];
       out.beds = { s: share >= 0.5 ? lvl(r, a.dmBedsWatch, a.dmBedsMiss, false) : "ok", mix: n, top, share, renters: R.shares, homes: R.homes, tract: R.tract };
     }
-    const bm = rent ? (rentBenchmark(sc, ctx) || {}).rent : ((nearby(ctx) || {})[sc.type === "town" ? "house" : "condo"] || {}).med;
+    const bm = rent ? (rentBenchmark(sc, ctx) || {}).rent : ((nearby(ctx) || {})[saleProduct(sc)] || {}).med;
     if (bm) {
       const K = ctx.snap.D.assess || {}, v = rent ? a.rentHome : a.saleHome, gap = v / bm - 1;
       out.price = { s: lvl(gap, K.marketBand ?? 0.1, K.marketFar ?? 0.3, true), asks: v, nearby: bm, gap };
