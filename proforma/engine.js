@@ -620,11 +620,11 @@
   const TOWN_PARK = ["none", "pad", "garage1", "garage2"], LAYOUTS = ["surface", "tuck", "podium", "under"];
   const isTown = (sc) => sc.type === "town";
   const whereOf = (sc) => { const w = sc.park ? sc.park.where : "none"; return w === "inside" ? "podium" : w; };
-  const parkSet = (sc) => !!sc.park && (isTown(sc) ? sc.park.where !== "none" && TOWN_PARK.includes(sc.park.where) : sc.park.per != null || sc.park.count != null);
+  const parkSet = (sc) => !!sc.park && (isTown(sc) && !sc.park.shared ? sc.park.where !== "none" && TOWN_PARK.includes(sc.park.where) : sc.park.per != null || sc.park.count != null);
   function wanted(sc) {   // spaces the reader asked for: a ratio rounds up to whole spaces (13 homes × 0.75 → 10)
     const k = sc.park;
     if (!parkSet(sc)) return 0;
-    if (isTown(sc)) return sc.units * (k.where === "garage2" ? 2 : 1);
+    if (isTown(sc) && !k.shared) return sc.units * (k.where === "garage2" ? 2 : 1);
     if (k.count != null) return Math.max(0, Math.round(k.count));
     return Math.max(0, Math.ceil(Math.round(k.per * sc.units * 1e6) / 1e6));
   }
@@ -1860,7 +1860,7 @@
     return Object.assign(base, { lo, hi, says: allin < lo * 0.85 ? "below" : allin > hi * 1.15 ? "above" : "near" });
   }
 
-  const E = { compareRents, density, LAYOUTS, accessible, parkLayouts, fit, withFit, limitsOn, tenantUtil, explore, physKey, EXPLORE, costCheck, measured, MEASURED, demand, renterBeds, localMix, fitList, UKIND, unc, swings, scenario, draws, simulate, simStart, simRun, simEnd, order, rank, levyOf, assess, LEVEL, hasProg: has, mix, groups, newRatio, costTune, costGroup, tuned, sqftCost, COST_EV, resolveRent, buildMonths, mixRent, rentBenchmark, rentNeeded, bedSizes, capRent, beds, marginOf, retailOk, retailGross, townCondo, zipRent, snapshot, building, lotMode, propertyPrice, reet, rateOn, stress, verdict, flip, solveFor, search, pick, compare, waRules, rules, quoteCeiling, parking, parkFixes, parkBreakEven, cars, parkSteps, parts, restPerSqFt, siteWork, maxSite, runCosts, constant, maxRunCosts, refiRent, nearby, priceNeeded, buyerRate, buyerCost, households, buyers, carryPark, TOWN_PARK, site, settle, bounds, pickType, why, noLimit, zFloors, PROGRAMS, progNo, cond, target, zipRatio, saleKey, defaults, assumptions, evaluate, options, maxLand, FOLLOW, TUNE, tuneCtx };
+  const E = { vintage, stressOv, maxHomes, saleProduct, compareRents, density, LAYOUTS, accessible, parkLayouts, fit, withFit, limitsOn, tenantUtil, explore, physKey, EXPLORE, costCheck, measured, MEASURED, demand, renterBeds, localMix, fitList, UKIND, unc, swings, scenario, draws, simulate, simStart, simRun, simEnd, order, rank, levyOf, assess, LEVEL, hasProg: has, mix, groups, newRatio, costTune, costGroup, tuned, sqftCost, COST_EV, resolveRent, buildMonths, mixRent, rentBenchmark, rentNeeded, bedSizes, capRent, beds, marginOf, retailOk, retailGross, townCondo, zipRent, snapshot, building, lotMode, propertyPrice, reet, rateOn, stress, verdict, flip, solveFor, search, pick, compare, waRules, rules, quoteCeiling, parking, parkFixes, parkBreakEven, cars, parkSteps, parts, restPerSqFt, siteWork, maxSite, runCosts, constant, maxRunCosts, refiRent, nearby, priceNeeded, buyerRate, buyerCost, households, buyers, carryPark, TOWN_PARK, site, settle, bounds, pickType, why, noLimit, zFloors, PROGRAMS, progNo, cond, target, zipRatio, saleKey, defaults, assumptions, evaluate, options, maxLand, FOLLOW, TUNE, tuneCtx };
   if (typeof module !== "undefined" && module.exports) module.exports = E;
   else root.ProFormaEngine = E;
 })(this);
