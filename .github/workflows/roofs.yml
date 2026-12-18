@@ -1,0 +1,50 @@
+name: Roof shapes
+
+# Real roofs for the Atlas's buildings (issue 298, LoD 2.2): roofs.py reads the
+# USGS's 2022 lidar over each map tile and runs Roofer (the free program behind
+# the Netherlands' 3D building map, in Docker) on the county's outlines in the
+# tile, then saves the roofs in data/roofs/. Each morning, after the capacity
+# check, it looks for tiles whose outlines are new or changed and does only
+# those; the first run does the whole city (a few hours). Run it by hand
+# (Actions > Roof shapes > Run workflow) to fill in what's missing.
+on:
+  workflow_dispatch:        # the "Run workflow" button
+  schedule:
+    - cron: "47 14 * * *"   # every morning, about 6:45am Pacific in winter, after the capacity check
+
+permissions:
+  contents: write
+
+concurrency:
+  group: refresh            # shares the daily build's queue, so commits never collide
+  cancel-in-progress: false
+
+jobs:
+  roofs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.ref_name }}   # the newest commit, not the one that started this run (#79)
+      - name: Due?
+        id: due
+        run: echo "run=$(python3 roofs.py --due)" >> "$GITHUB_OUTPUT"
+      - if: steps.due.outputs.run == 'yes'
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - if: steps.due.outputs.run == 'yes'
+        run: pip install --quiet numpy==2.5.5 laspy==2.7.0 lazrs==0.9.0   # this workflow only; exact versions (#79)
+      - if: steps.due.outputs.run == 'yes'
+        run: python3 roofs.py           # pulls Roofer's Docker image, pinned in roofs.py
+      - name: Save the roofs
+        if: steps.due.outputs.run == 'yes'
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@github.com"
+          git add -A data/roofs/
+          git diff --staged --quiet && exit 0
+          git commit -m "Refresh roof shapes from lidar"
+          git pull --rebase origin "$GITHUB_REF_NAME"
+          git push
