@@ -1,6 +1,6 @@
 {
  "about": "Issue 336's 100 assumptions, in the plan's ranges, and where each stands. Kept by hand; update it in the PR that changes a row. state: not started, implemented (in the model, any basis), calibrated (fitted to Spokane evidence), validated (tested on held-out evidence). basis: observed, proxy, scenario, unsupported, or mixed. evidence: ids in data/evidence.json (evidence.py checks they exist).",
- "asOf": "2026-12-14",
+ "asOf": "2026-12-18",
  "rows": [
   {
    "items": "A1-4",
@@ -21,7 +21,7 @@
     352,
     358
    ],
-   "gap": "Only 1- and 2-bed are measured, for older county stock; studios and 3-beds are HUD-ratio proxies. A new building now rents for the survey times Spokane's measured step for homes built since 2020 (Census B25111, 2024: $1,779 vs. $1,341, x1.33), ZIP over county as before. No size curve. Rents can't be validated: no public rent by home; the backtest (check.proforma) is the test."
+   "gap": "Only 1- and 2-bed are measured, for older county stock; studios and 3-beds are HUD-ratio proxies. A new building rents for the survey times Spokane's gross-rent step for homes built since 2020 (rent.new, Census B25111 2025: x1.193), ZIP over county as before. That ratio mixes building types and utilities and is not checked against an independent price (public data plan, sessions 2 and 6): Find what pencils now names it (\"The result depends on a 19.3% premium\") and shows the survey benchmark beside the rent needed. No size curve. Rents can't be validated: no public rent by home; the backtest (check.proforma) is the test."
   },
   {
    "items": "A5-6",

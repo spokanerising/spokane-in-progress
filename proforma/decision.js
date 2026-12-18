@@ -1,5 +1,10 @@
-// Offline only. Leave search, pick and the published card on the frozen policy.
-const E = require("./engine.js");
+// Session 4's comparison. The card uses it only when proforma/answer.js selects the "decision" policy;
+// search and pick stay the default (session 5 held every ranking change). Loads in Node and in the browser.
+(function (root, factory) {
+  if (typeof module !== "undefined" && module.exports) module.exports = factory(require("./engine.js"));
+  else root.ProFormaDecision = factory(root.ProFormaEngine);
+})(this, function (E) {
+"use strict";
 const family = s => s.type + "/" + s.tenure;
 const identity = (s, k) => JSON.stringify([s.type, s.tenure, s.prog, s.floors, s.units, s.size,
   s.mix || null, s.ground || "homes", s.type === "town" && s.tenure === "sell" ? s.plat || "lots" : null, k.have, k.have ? k.where : "none"]);
@@ -230,4 +235,5 @@ function worked(ctx) {
       lostFit: !b, homesChange: (redesign[r.tenure].best?.units ?? 0) - r.units };
   }) };
 }
-module.exports = { identity, finalists, financial, record, rank, compare, report, worked };
+return { identity, finalists, financial, record, rank, compare, report, worked, threshold };
+});
