@@ -542,6 +542,29 @@ def permit_cases(rows, records, city, places, projects):
     return out
 
 
+def accuracy_cases(today):
+    """Read the same cached public filings as run(), keeping dates for the offline 24-month audit.
+    No refresh, no status inferred from pre-applications, no inferred family used as ground truth.
+    """
+    records, projects = stage_odds.load()
+    city = cr.load_json(cr.CACHE_PATH, {}).get("records", {})
+    exports = cr.load_json(accela.ARCHIVE, {}).get("records", {})
+    sample = forecast.permits(records, city, {}, exports, today, since=SINCE)
+    units = {pid.upper(): p["units"] for p in projects if (p.get("units") or 0) >= 2
+             for pid in p.get("permitNumbers") or []}
+    rows = projects_of(sample, units)
+    places = cr.load_json(PLACES, {})
+    cases = {p["id"]: p for p in permit_cases(rows, records, city, places, projects)}
+    known = {pid.upper(): p for p in projects for pid in p.get("permitNumbers") or []}
+    tiles = {}
+    for r in rows:
+        key = "permit:" + r["key"]
+        p = cases.get(key)
+        tracked = next((known[i.upper()] for i in r["ids"] if i.upper() in known), {})
+        yield dict(r, key=key, p=lot_of(p, tiles) if p else None,
+                   type=engine_type(tracked) if tracked else None)
+
+
 def lot_of(p, tiles):
     """The project's parcel from the Atlas tiles, with its ring in lng/lat, or None. Matched by parcel number, or,
     for a project with none, the parcel under its point."""
