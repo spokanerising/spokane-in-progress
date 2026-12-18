@@ -29,15 +29,15 @@
     }
    },
    "market": {
-    "outscores": 0.542,
+    "outscores": 0.528,
     "stalled": {
      "condition": 11,
      "fail": 17,
      "pass": 17
     },
     "went": {
-     "condition": 13,
-     "fail": 3,
+     "condition": 12,
+     "fail": 4,
      "pass": 6
     }
    },
@@ -112,15 +112,15 @@
      }
     },
     "market": {
-     "outscores": 0.543,
+     "outscores": 0.535,
      "stalled": {
       "condition": 8,
       "fail": 6,
       "pass": 2
      },
      "went": {
-      "condition": 24,
-      "fail": 20,
+      "condition": 23,
+      "fail": 21,
       "pass": 13
      }
     },
@@ -3562,7 +3562,7 @@
     "checks": {
      "financing": "pass",
      "fit": "pass",
-     "market": "condition",
+     "market": "fail",
      "resilience": "fail",
      "return": "fail"
     },
