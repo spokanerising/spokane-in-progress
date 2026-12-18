@@ -1,8 +1,8 @@
 {
-  "builtAt": "2026-12-18T06:31:18.501522+00:00",
+  "builtAt": "2026-12-18T06:46:00.282955+00:00",
   "sourceDates": {
     "monthlyTables": "2026-08-01",
-    "cityRecords": "2026-12-18T06:29:45+00:00",
+    "cityRecords": "2026-12-18T06:44:27+00:00",
     "weeklyReport": "2026-11-22",
     "zoning": "2026-11-27",
     "transit": "2026-12-13"
@@ -17108,16 +17108,6 @@
         "Z25-461BLA",
         "B2516032PRKG",
         "P2505664PDEV",
-        "P2604973SEFC",
-        "P2604974SEBL",
-        "P2604975SEBL",
-        "P2604976SEBL",
-        "P2604977WTAP",
-        "P2604978WMTR",
-        "P2604979WTAP",
-        "P2604980WMTR",
-        "P2604981WTAP",
-        "P2604982WMTR",
         "P2604958SEFC",
         "P2604959SEBL",
         "P2604960SEBL",
@@ -17128,6 +17118,16 @@
         "P2604967WTAP",
         "P2604968WMTR",
         "P2604969WMTR",
+        "P2604973SEFC",
+        "P2604974SEBL",
+        "P2604975SEBL",
+        "P2604976SEBL",
+        "P2604977WTAP",
+        "P2604978WMTR",
+        "P2604979WTAP",
+        "P2604980WMTR",
+        "P2604981WTAP",
+        "P2604982WMTR",
         "B2612927ELEC"
       ],
       "permits": [
@@ -17229,76 +17229,6 @@
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=25PDE&capID2=00000&capID3=00054&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
-          "id": "P2604973SEFC",
-          "type": "Sewer Full Connect",
-          "status": "Issued",
-          "opened": "2026-08-28",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=26PSB&capID2=00000&capID3=01820&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
-          "id": "P2604974SEBL",
-          "type": "Sewer Building Line",
-          "status": "Final",
-          "opened": "2026-08-28",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=26PSB&capID2=00000&capID3=01821&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
-          "id": "P2604975SEBL",
-          "type": "Sewer Building Line",
-          "status": "Final",
-          "opened": "2026-08-28",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=26PSB&capID2=00000&capID3=01822&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
-          "id": "P2604976SEBL",
-          "type": "Sewer Building Line",
-          "status": "Issued",
-          "opened": "2026-08-28",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=26PSB&capID2=00000&capID3=01823&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
-          "id": "P2604977WTAP",
-          "type": "Water Tap Permit",
-          "status": "Final",
-          "opened": "2026-08-28",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=26PWT&capID2=00000&capID3=00444&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
-          "id": "P2604978WMTR",
-          "type": "Water Meter Permit",
-          "status": "Issued",
-          "opened": "2026-08-28",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=26PWM&capID2=00000&capID3=00285&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
-          "id": "P2604979WTAP",
-          "type": "Water Tap Permit",
-          "status": "Final",
-          "opened": "2026-08-28",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=26PWT&capID2=00000&capID3=00445&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
-          "id": "P2604980WMTR",
-          "type": "Water Meter Permit",
-          "status": "Issued",
-          "opened": "2026-08-28",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=26PWM&capID2=00000&capID3=00286&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
-          "id": "P2604981WTAP",
-          "type": "Water Tap Permit",
-          "status": "Final",
-          "opened": "2026-08-28",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=26PWT&capID2=00000&capID3=00446&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
-          "id": "P2604982WMTR",
-          "type": "Water Meter Permit",
-          "status": "Issued",
-          "opened": "2026-08-28",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=26PWM&capID2=00000&capID3=00287&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
           "id": "P2604958SEFC",
           "type": "Sewer Full Connect",
           "status": "Issued",
@@ -17367,6 +17297,76 @@
           "status": "Issued",
           "opened": "2026-08-28",
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=26PWM&capID2=00000&capID3=00284&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "P2604973SEFC",
+          "type": "Sewer Full Connect",
+          "status": "Issued",
+          "opened": "2026-08-28",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=26PSB&capID2=00000&capID3=01820&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "P2604974SEBL",
+          "type": "Sewer Building Line",
+          "status": "Final",
+          "opened": "2026-08-28",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=26PSB&capID2=00000&capID3=01821&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "P2604975SEBL",
+          "type": "Sewer Building Line",
+          "status": "Final",
+          "opened": "2026-08-28",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=26PSB&capID2=00000&capID3=01822&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "P2604976SEBL",
+          "type": "Sewer Building Line",
+          "status": "Issued",
+          "opened": "2026-08-28",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=26PSB&capID2=00000&capID3=01823&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "P2604977WTAP",
+          "type": "Water Tap Permit",
+          "status": "Final",
+          "opened": "2026-08-28",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=26PWT&capID2=00000&capID3=00444&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "P2604978WMTR",
+          "type": "Water Meter Permit",
+          "status": "Issued",
+          "opened": "2026-08-28",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=26PWM&capID2=00000&capID3=00285&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "P2604979WTAP",
+          "type": "Water Tap Permit",
+          "status": "Final",
+          "opened": "2026-08-28",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=26PWT&capID2=00000&capID3=00445&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "P2604980WMTR",
+          "type": "Water Meter Permit",
+          "status": "Issued",
+          "opened": "2026-08-28",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=26PWM&capID2=00000&capID3=00286&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "P2604981WTAP",
+          "type": "Water Tap Permit",
+          "status": "Final",
+          "opened": "2026-08-28",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=26PWT&capID2=00000&capID3=00446&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "P2604982WMTR",
+          "type": "Water Meter Permit",
+          "status": "Issued",
+          "opened": "2026-08-28",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=26PWM&capID2=00000&capID3=00287&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
           "id": "B2612927ELEC",
@@ -18579,12 +18579,12 @@
       "permitNumbers": [
         "B2515401BLDC",
         "B2515403BLDC",
-        "P2604656SEFC",
-        "P2604657WTAP",
-        "P2604658WMTR",
         "P2604653WTAP",
         "P2604654WMTR",
         "P2604655SEFC",
+        "P2604656SEFC",
+        "P2604657WTAP",
+        "P2604658WMTR",
         "B2612205ELEC",
         "B2613860PLMB",
         "B2613861MECH",
@@ -18610,27 +18610,6 @@
           "issued": "2026-07-27"
         },
         {
-          "id": "P2604656SEFC",
-          "type": "Sewer Full Connect",
-          "status": "Pending",
-          "opened": "2026-08-14",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=26PSB&capID2=00000&capID3=01713&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
-          "id": "P2604657WTAP",
-          "type": "Water Tap Permit",
-          "status": "Pending",
-          "opened": "2026-08-14",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=26PWT&capID2=00000&capID3=00431&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
-          "id": "P2604658WMTR",
-          "type": "Water Meter Permit",
-          "status": "Pending",
-          "opened": "2026-08-14",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=26PWM&capID2=00000&capID3=00267&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
           "id": "P2604653WTAP",
           "type": "Water Tap Permit",
           "status": "Final",
@@ -18650,6 +18629,27 @@
           "status": "Final",
           "opened": "2026-08-14",
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=26PSB&capID2=00000&capID3=01712&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "P2604656SEFC",
+          "type": "Sewer Full Connect",
+          "status": "Pending",
+          "opened": "2026-08-14",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=26PSB&capID2=00000&capID3=01713&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "P2604657WTAP",
+          "type": "Water Tap Permit",
+          "status": "Pending",
+          "opened": "2026-08-14",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=26PWT&capID2=00000&capID3=00431&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "P2604658WMTR",
+          "type": "Water Meter Permit",
+          "status": "Pending",
+          "opened": "2026-08-14",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=26PWM&capID2=00000&capID3=00267&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
           "id": "B2612205ELEC",
@@ -33420,24 +33420,24 @@
           "count": 6,
           "docs": [
             {
+              "date": "2025-04-17",
               "title": "Decision",
-              "url": "https://static.spokanecity.org/documents/projects/spofford-duplexes-preliminary-short-plat/spofford-duplexes-preliminary-short-plat-staff-report-and-decision-04-17-2025-signed.pdf",
-              "date": "2025-04-17"
+              "url": "https://static.spokanecity.org/documents/projects/spofford-duplexes-preliminary-short-plat/spofford-duplexes-preliminary-short-plat-staff-report-and-decision-04-17-2025-signed.pdf"
             },
             {
+              "date": "",
               "title": "General application",
-              "url": "https://static.spokanecity.org/documents/projects/spofford-duplexes-preliminary-short-plat/spofford-duplexes-preliminary-short-plat-general-application.pdf",
-              "date": ""
+              "url": "https://static.spokanecity.org/documents/projects/spofford-duplexes-preliminary-short-plat/spofford-duplexes-preliminary-short-plat-general-application.pdf"
             },
             {
+              "date": "",
               "title": "Preliminary short plat supplemental application",
-              "url": "https://static.spokanecity.org/documents/projects/spofford-duplexes-preliminary-short-plat/spofford-duplexes-preliminary-short-plat-application.pdf",
-              "date": ""
+              "url": "https://static.spokanecity.org/documents/projects/spofford-duplexes-preliminary-short-plat/spofford-duplexes-preliminary-short-plat-application.pdf"
             },
             {
+              "date": "",
               "title": "Preliminary plat map",
-              "url": "https://static.spokanecity.org/documents/projects/spofford-duplexes-preliminary-short-plat/spofford-duplexes-preliminary-short-plat-map.pdf",
-              "date": ""
+              "url": "https://static.spokanecity.org/documents/projects/spofford-duplexes-preliminary-short-plat/spofford-duplexes-preliminary-short-plat-map.pdf"
             }
           ]
         },
@@ -33449,24 +33449,24 @@
           "count": 5,
           "docs": [
             {
-              "date": "",
               "title": "Decision",
-              "url": "https://static.spokanecity.org/documents/projects/west-mission-ave-preliminary-short-plat/west-mission-ave-preliminary-short-plat-decision.pdf"
+              "url": "https://static.spokanecity.org/documents/projects/west-mission-ave-preliminary-short-plat/west-mission-ave-preliminary-short-plat-decision.pdf",
+              "date": ""
             },
             {
-              "date": "",
               "title": "General application",
-              "url": "https://static.spokanecity.org/documents/projects/west-mission-ave-preliminary-short-plat/west-mission-ave-general-application.pdf"
+              "url": "https://static.spokanecity.org/documents/projects/west-mission-ave-preliminary-short-plat/west-mission-ave-general-application.pdf",
+              "date": ""
             },
             {
-              "date": "",
               "title": "Preliminary short plat supplemental application",
-              "url": "https://static.spokanecity.org/documents/projects/west-mission-ave-preliminary-short-plat/west-mission-ave-preliminary-short-plat-application.pdf"
+              "url": "https://static.spokanecity.org/documents/projects/west-mission-ave-preliminary-short-plat/west-mission-ave-preliminary-short-plat-application.pdf",
+              "date": ""
             },
             {
-              "date": "",
               "title": "Preliminary plat map",
-              "url": "https://static.spokanecity.org/documents/projects/west-mission-ave-preliminary-short-plat/west-mission-ave-preliminary-short-plat-maps.pdf"
+              "url": "https://static.spokanecity.org/documents/projects/west-mission-ave-preliminary-short-plat/west-mission-ave-preliminary-short-plat-maps.pdf",
+              "date": ""
             }
           ]
         }
@@ -37642,24 +37642,24 @@
           "count": 4,
           "docs": [
             {
+              "date": "",
               "title": "Request for comments",
-              "url": "https://static.spokanecity.org/documents/projects/pacific-ave-townhouse-unit-lot-short-plat/pacific-ave-townhouse-unit-lot-short-plat-request-for-comments.pdf",
-              "date": ""
+              "url": "https://static.spokanecity.org/documents/projects/pacific-ave-townhouse-unit-lot-short-plat/pacific-ave-townhouse-unit-lot-short-plat-request-for-comments.pdf"
             },
             {
+              "date": "",
               "title": "General application",
-              "url": "https://static.spokanecity.org/documents/projects/pacific-ave-townhouse-unit-lot-short-plat/pacific-ave-townhouse-unit-lot-short-plat-general-application.pdf",
-              "date": ""
+              "url": "https://static.spokanecity.org/documents/projects/pacific-ave-townhouse-unit-lot-short-plat/pacific-ave-townhouse-unit-lot-short-plat-general-application.pdf"
             },
             {
+              "date": "",
               "title": "Preliminary short plat application",
-              "url": "https://static.spokanecity.org/documents/projects/pacific-ave-townhouse-unit-lot-short-plat/pacific-ave-townhouse-unit-lot-short-plat-psp-application.pdf",
-              "date": ""
+              "url": "https://static.spokanecity.org/documents/projects/pacific-ave-townhouse-unit-lot-short-plat/pacific-ave-townhouse-unit-lot-short-plat-psp-application.pdf"
             },
             {
+              "date": "",
               "title": "Preliminary plat map",
-              "url": "https://static.spokanecity.org/documents/projects/pacific-ave-townhouse-unit-lot-short-plat/pacific-ave-townhouse-unit-lot-short-plat-psp-map.pdf",
-              "date": ""
+              "url": "https://static.spokanecity.org/documents/projects/pacific-ave-townhouse-unit-lot-short-plat/pacific-ave-townhouse-unit-lot-short-plat-psp-map.pdf"
             }
           ]
         }
@@ -39354,23 +39354,23 @@
         "B2510514BLDR",
         "B2510834BLDR",
         "B2510838BLDR",
-        "P2507070SEFC",
-        "P2507072WTAP",
-        "P2507073WTAP",
         "P2507068SEFC",
         "P2507071WTAP",
         "P2507074WMTR",
         "P2507075WMTR",
         "P2507076WMTR",
+        "P2507070SEFC",
+        "P2507072WTAP",
+        "P2507073WTAP",
         "B2601486ELEC",
-        "B2605083MECH",
-        "B2605082MECH",
         "B2605081MECH",
+        "B2605082MECH",
+        "B2605083MECH",
         "B2606350ELEC",
         "B2606351ELEC",
-        "B2607121PLMB",
+        "B2607119PLMB",
         "B2607120PLMB",
-        "B2607119PLMB"
+        "B2607121PLMB"
       ],
       "permits": [
         {
@@ -39396,27 +39396,6 @@
           "opened": "2025-07-01",
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BRN&capID2=00000&capID3=00752&agencyCode=SPOKANE&IsToShowInspection=",
           "issued": "2025-11-14"
-        },
-        {
-          "id": "P2507070SEFC",
-          "type": "Sewer Full Connect",
-          "status": "Final",
-          "opened": "2025-12-29",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=25PSB&capID2=00000&capID3=02589&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
-          "id": "P2507072WTAP",
-          "type": "Water Tap Permit",
-          "status": "Final",
-          "opened": "2025-12-29",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=25PWT&capID2=00000&capID3=00661&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
-          "id": "P2507073WTAP",
-          "type": "Water Tap Permit",
-          "status": "Final",
-          "opened": "2025-12-29",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=25PWT&capID2=00000&capID3=00662&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
           "id": "P2507068SEFC",
@@ -39454,6 +39433,27 @@
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=25PWM&capID2=00000&capID3=00495&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
+          "id": "P2507070SEFC",
+          "type": "Sewer Full Connect",
+          "status": "Final",
+          "opened": "2025-12-29",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=25PSB&capID2=00000&capID3=02589&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "P2507072WTAP",
+          "type": "Water Tap Permit",
+          "status": "Final",
+          "opened": "2025-12-29",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=25PWT&capID2=00000&capID3=00661&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "P2507073WTAP",
+          "type": "Water Tap Permit",
+          "status": "Final",
+          "opened": "2025-12-29",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Engineering&TabName=Engineering&capID1=25PWT&capID2=00000&capID3=00662&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
           "id": "B2601486ELEC",
           "type": "Electrical ePermit-New Bldgs & Addtns",
           "status": "Issued",
@@ -39461,11 +39461,11 @@
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BEL&capID2=00000&capID3=00542&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
-          "id": "B2605083MECH",
+          "id": "B2605081MECH",
           "type": "Mechanical Permit",
           "status": "Issued",
           "opened": "2026-04-09",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BME&capID2=00000&capID3=01380&agencyCode=SPOKANE&IsToShowInspection="
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BME&capID2=00000&capID3=01378&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
           "id": "B2605082MECH",
@@ -39475,11 +39475,11 @@
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BME&capID2=00000&capID3=01379&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
-          "id": "B2605081MECH",
+          "id": "B2605083MECH",
           "type": "Mechanical Permit",
           "status": "Issued",
           "opened": "2026-04-09",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BME&capID2=00000&capID3=01378&agencyCode=SPOKANE&IsToShowInspection="
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BME&capID2=00000&capID3=01380&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
           "id": "B2606350ELEC",
@@ -39496,11 +39496,11 @@
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BEL&capID2=00000&capID3=02305&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
-          "id": "B2607121PLMB",
+          "id": "B2607119PLMB",
           "type": "Plumbing Permit",
           "status": "Issued",
           "opened": "2026-05-14",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BPL&capID2=00000&capID3=00426&agencyCode=SPOKANE&IsToShowInspection="
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BPL&capID2=00000&capID3=00424&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
           "id": "B2607120PLMB",
@@ -39510,11 +39510,11 @@
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BPL&capID2=00000&capID3=00425&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
-          "id": "B2607119PLMB",
+          "id": "B2607121PLMB",
           "type": "Plumbing Permit",
           "status": "Issued",
           "opened": "2026-05-14",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BPL&capID2=00000&capID3=00424&agencyCode=SPOKANE&IsToShowInspection="
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BPL&capID2=00000&capID3=00426&agencyCode=SPOKANE&IsToShowInspection="
         }
       ],
       "drbFile": "",
@@ -42037,16 +42037,16 @@
       "permitNumbers": [
         "B2511463BLDR",
         "B2511464BLDR",
-        "B2600534ELEC",
         "B2600529ELEC",
-        "B2602270MECH",
-        "B2602272MECH",
+        "B2600534ELEC",
         "B2602267MECH",
         "B2602269MECH",
-        "B2603503PLMB",
+        "B2602270MECH",
+        "B2602272MECH",
         "B2603502PLMB",
-        "B2608550MECH",
-        "B2608548MECH"
+        "B2603503PLMB",
+        "B2608548MECH",
+        "B2608550MECH"
       ],
       "permits": [
         {
@@ -42066,13 +42066,6 @@
           "issued": "2025-09-08"
         },
         {
-          "id": "B2600534ELEC",
-          "type": "Electrical ePermit-New Bldgs & Addtns",
-          "status": "Final",
-          "opened": "2026-01-14",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BEL&capID2=00000&capID3=00187&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
           "id": "B2600529ELEC",
           "type": "Electrical ePermit-New Bldgs & Addtns",
           "status": "Final",
@@ -42080,18 +42073,11 @@
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BEL&capID2=00000&capID3=00183&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
-          "id": "B2602270MECH",
-          "type": "Mechanical Permit",
+          "id": "B2600534ELEC",
+          "type": "Electrical ePermit-New Bldgs & Addtns",
           "status": "Final",
-          "opened": "2026-02-16",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BME&capID2=00000&capID3=00654&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
-          "id": "B2602272MECH",
-          "type": "Mechanical Permit",
-          "status": "Final",
-          "opened": "2026-02-16",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BME&capID2=00000&capID3=00655&agencyCode=SPOKANE&IsToShowInspection="
+          "opened": "2026-01-14",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BEL&capID2=00000&capID3=00187&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
           "id": "B2602267MECH",
@@ -42108,11 +42094,18 @@
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BME&capID2=00000&capID3=00653&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
-          "id": "B2603503PLMB",
-          "type": "Plumbing Permit",
+          "id": "B2602270MECH",
+          "type": "Mechanical Permit",
           "status": "Final",
-          "opened": "2026-03-12",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BPL&capID2=00000&capID3=00238&agencyCode=SPOKANE&IsToShowInspection="
+          "opened": "2026-02-16",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BME&capID2=00000&capID3=00654&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "B2602272MECH",
+          "type": "Mechanical Permit",
+          "status": "Final",
+          "opened": "2026-02-16",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BME&capID2=00000&capID3=00655&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
           "id": "B2603502PLMB",
@@ -42122,11 +42115,11 @@
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BPL&capID2=00000&capID3=00237&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
-          "id": "B2608550MECH",
-          "type": "Mechanical Permit",
+          "id": "B2603503PLMB",
+          "type": "Plumbing Permit",
           "status": "Final",
-          "opened": "2026-06-09",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BME&capID2=00000&capID3=02193&agencyCode=SPOKANE&IsToShowInspection="
+          "opened": "2026-03-12",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BPL&capID2=00000&capID3=00238&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
           "id": "B2608548MECH",
@@ -42134,6 +42127,13 @@
           "status": "Final",
           "opened": "2026-06-09",
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BME&capID2=00000&capID3=02191&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "B2608550MECH",
+          "type": "Mechanical Permit",
+          "status": "Final",
+          "opened": "2026-06-09",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BME&capID2=00000&capID3=02193&agencyCode=SPOKANE&IsToShowInspection="
         }
       ],
       "drbFile": "",
@@ -43567,24 +43567,24 @@
           "count": 4,
           "docs": [
             {
-              "date": "",
               "title": "Request for comments",
-              "url": "https://static.spokanecity.org/documents/projects/york-duplexes-preliminary-short-plat/york-duplexes-preliminary-short-plat-request-for-comments.pdf"
+              "url": "https://static.spokanecity.org/documents/projects/york-duplexes-preliminary-short-plat/york-duplexes-preliminary-short-plat-request-for-comments.pdf",
+              "date": ""
             },
             {
-              "date": "",
               "title": "General application",
-              "url": "https://static.spokanecity.org/documents/projects/york-duplexes-preliminary-short-plat/york-duplexes-preliminary-short-plat-general-application.pdf"
+              "url": "https://static.spokanecity.org/documents/projects/york-duplexes-preliminary-short-plat/york-duplexes-preliminary-short-plat-general-application.pdf",
+              "date": ""
             },
             {
-              "date": "",
               "title": "Preliminary short plat supplemental application",
-              "url": "https://static.spokanecity.org/documents/projects/york-duplexes-preliminary-short-plat/york-duplexes-preliminary-short-plat-application.pdf"
+              "url": "https://static.spokanecity.org/documents/projects/york-duplexes-preliminary-short-plat/york-duplexes-preliminary-short-plat-application.pdf",
+              "date": ""
             },
             {
-              "date": "",
               "title": "Preliminary plat map",
-              "url": "https://static.spokanecity.org/documents/projects/york-duplexes-preliminary-short-plat/york-duplexes-preliminary-short-plat-map.pdf"
+              "url": "https://static.spokanecity.org/documents/projects/york-duplexes-preliminary-short-plat/york-duplexes-preliminary-short-plat-map.pdf",
+              "date": ""
             }
           ]
         }
@@ -50650,24 +50650,24 @@
           "count": 20,
           "docs": [
             {
+              "date": "2025-12-29",
               "title": "Staff report and exhibits \u2013 december 29, 2025",
-              "url": "https://static.spokanecity.org/documents/projects/strong-road-residential-development-preliminary-long-plat/strong-road-staff-report.pdf",
-              "date": "2025-12-29"
+              "url": "https://static.spokanecity.org/documents/projects/strong-road-residential-development-preliminary-long-plat/strong-road-staff-report.pdf"
             },
             {
+              "date": "2025-11-11",
               "title": "Technically complete letter \u2013 november 11, 2025",
-              "url": "https://static.spokanecity.org/documents/projects/strong-road-residential-development-preliminary-long-plat/strong-road-residential-development-preliminary-long-plat-tech-complete ltr-2025-11-11.pdf",
-              "date": "2025-11-11"
+              "url": "https://static.spokanecity.org/documents/projects/strong-road-residential-development-preliminary-long-plat/strong-road-residential-development-preliminary-long-plat-tech-complete ltr-2025-11-11.pdf"
             },
             {
+              "date": "2025-10-24",
               "title": "Preliminary long plat map \u2013 revised october 24, 2025",
-              "url": "https://static.spokanecity.org/documents/projects/strong-road-residential-development-preliminary-long-plat/strong-road-residential-development-preliminary-long-plat-map-2025-10-24.pdf",
-              "date": "2025-10-24"
+              "url": "https://static.spokanecity.org/documents/projects/strong-road-residential-development-preliminary-long-plat/strong-road-residential-development-preliminary-long-plat-map-2025-10-24.pdf"
             },
             {
+              "date": "2025-10-01",
               "title": "Request for comments \u2013 2nd RFC",
-              "url": "https://static.spokanecity.org/documents/projects/strong-road-residential-development-preliminary-long-plat/strong-road-residential-development-preliminary-long-plat-request-for-comments-2025-10-01.pdf",
-              "date": "2025-10-01"
+              "url": "https://static.spokanecity.org/documents/projects/strong-road-residential-development-preliminary-long-plat/strong-road-residential-development-preliminary-long-plat-request-for-comments-2025-10-01.pdf"
             }
           ]
         }
@@ -52609,24 +52609,24 @@
           "count": 4,
           "docs": [
             {
+              "date": "",
               "title": "Request for comments",
-              "url": "https://static.spokanecity.org/documents/projects/lincoln-duplexes-preliminary-short-plat/lincoln-duplexes-preliminary-short-plat-request-for-comments.pdf",
-              "date": ""
+              "url": "https://static.spokanecity.org/documents/projects/lincoln-duplexes-preliminary-short-plat/lincoln-duplexes-preliminary-short-plat-request-for-comments.pdf"
             },
             {
+              "date": "",
               "title": "General application",
-              "url": "https://static.spokanecity.org/documents/projects/lincoln-duplexes-preliminary-short-plat/lincoln-duplexes-preliminary-short-plat-general-application.pdf",
-              "date": ""
+              "url": "https://static.spokanecity.org/documents/projects/lincoln-duplexes-preliminary-short-plat/lincoln-duplexes-preliminary-short-plat-general-application.pdf"
             },
             {
+              "date": "",
               "title": "Preliminary short plat supplemental application",
-              "url": "https://static.spokanecity.org/documents/projects/lincoln-duplexes-preliminary-short-plat/lincoln-duplexes-preliminary-short-plat-application.pdf",
-              "date": ""
+              "url": "https://static.spokanecity.org/documents/projects/lincoln-duplexes-preliminary-short-plat/lincoln-duplexes-preliminary-short-plat-application.pdf"
             },
             {
+              "date": "",
               "title": "Preliminary plat map",
-              "url": "https://static.spokanecity.org/documents/projects/lincoln-duplexes-preliminary-short-plat/lincoln-duplexes-preliminary-short-plat-map.pdf",
-              "date": ""
+              "url": "https://static.spokanecity.org/documents/projects/lincoln-duplexes-preliminary-short-plat/lincoln-duplexes-preliminary-short-plat-map.pdf"
             }
           ]
         }
@@ -57029,24 +57029,24 @@
           "count": 6,
           "docs": [
             {
-              "date": "",
               "title": "Notice of application and public hearing",
-              "url": "https://static.spokanecity.org/documents/projects/riverpoint-village-pud-amendment/riverpoint-village-pud-amendment-notice-of-application-and-public-hearing.pdf"
+              "url": "https://static.spokanecity.org/documents/projects/riverpoint-village-pud-amendment/riverpoint-village-pud-amendment-notice-of-application-and-public-hearing.pdf",
+              "date": ""
             },
             {
-              "date": "",
               "title": "General application",
-              "url": "https://static.spokanecity.org/documents/projects/riverpoint-village-pud-amendment/riverpoint-village-pud-amendment-general-application.pdf"
+              "url": "https://static.spokanecity.org/documents/projects/riverpoint-village-pud-amendment/riverpoint-village-pud-amendment-general-application.pdf",
+              "date": ""
             },
             {
-              "date": "",
               "title": "Site map",
-              "url": "https://static.spokanecity.org/documents/projects/riverpoint-village-pud-amendment/riverpoint-village-pud-amendment-site-map.pdf"
+              "url": "https://static.spokanecity.org/documents/projects/riverpoint-village-pud-amendment/riverpoint-village-pud-amendment-site-map.pdf",
+              "date": ""
             },
             {
-              "date": "",
               "title": "Notification map",
-              "url": "https://static.spokanecity.org/documents/projects/riverpoint-village-pud-amendment/riverpoint-village-pud-amendment-notification-map.pdf"
+              "url": "https://static.spokanecity.org/documents/projects/riverpoint-village-pud-amendment/riverpoint-village-pud-amendment-notification-map.pdf",
+              "date": ""
             }
           ]
         }
@@ -57556,8 +57556,8 @@
         "B2506949ELEC",
         "B2506923PLMB",
         "B2507854MECH",
-        "B2508056MECH",
         "B2508054MECH",
+        "B2508056MECH",
         "B2508009MECH",
         "B2508055MECH",
         "B2508035PLMB",
@@ -57566,9 +57566,9 @@
         "B2510199PLMB",
         "B2510200PLMB",
         "B2510705PLMB",
-        "B2513552MECH",
         "B2513514ELEC",
         "B2513553MECH",
+        "B2513552MECH",
         "B2513846ELEC",
         "B2513845ELEC",
         "B2513969ELEC",
@@ -58282,18 +58282,18 @@
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BME&capID2=00000&capID3=01905&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
-          "id": "B2508056MECH",
-          "type": "Mechanical Permit",
-          "status": "Final",
-          "opened": "2025-05-19",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BME&capID2=00000&capID3=01958&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
           "id": "B2508054MECH",
           "type": "Mechanical Permit",
           "status": "Final",
           "opened": "2025-05-19",
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BME&capID2=00000&capID3=01956&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "B2508056MECH",
+          "type": "Mechanical Permit",
+          "status": "Final",
+          "opened": "2025-05-19",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BME&capID2=00000&capID3=01958&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
           "id": "B2508009MECH",
@@ -58352,13 +58352,6 @@
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BPL&capID2=00000&capID3=00667&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
-          "id": "B2513552MECH",
-          "type": "Mechanical Permit",
-          "status": "Final",
-          "opened": "2025-08-12",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BME&capID2=00000&capID3=03411&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
           "id": "B2513514ELEC",
           "type": "Electrical ePermit-New Bldgs & Addtns",
           "status": "Final",
@@ -58371,6 +58364,13 @@
           "status": "Final",
           "opened": "2025-08-12",
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BME&capID2=00000&capID3=03412&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "B2513552MECH",
+          "type": "Mechanical Permit",
+          "status": "Final",
+          "opened": "2025-08-12",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BME&capID2=00000&capID3=03411&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
           "id": "B2513846ELEC",
@@ -59332,24 +59332,24 @@
           "count": 8,
           "docs": [
             {
-              "date": "",
               "title": "Notice of application and public hearing",
-              "url": "https://static.spokanecity.org/documents/projects/the-falls-shoreline-conditional-use-permit/the-falls-shoreline-conditional-use-permit-notice-of-application-and-public-hearing.pdf"
+              "url": "https://static.spokanecity.org/documents/projects/the-falls-shoreline-conditional-use-permit/the-falls-shoreline-conditional-use-permit-notice-of-application-and-public-hearing.pdf",
+              "date": ""
             },
             {
-              "date": "",
               "title": "General application",
-              "url": "https://static.spokanecity.org/documents/projects/the-falls-shoreline-conditional-use-permit/the-falls-shoreline-conditional-use-permit-general-application.pdf"
+              "url": "https://static.spokanecity.org/documents/projects/the-falls-shoreline-conditional-use-permit/the-falls-shoreline-conditional-use-permit-general-application.pdf",
+              "date": ""
             },
             {
-              "date": "",
               "title": "Shoreline conditional use permit application",
-              "url": "https://static.spokanecity.org/documents/projects/the-falls-shoreline-conditional-use-permit/the-falls-shoreline-conditional-use-permit-application.pdf"
+              "url": "https://static.spokanecity.org/documents/projects/the-falls-shoreline-conditional-use-permit/the-falls-shoreline-conditional-use-permit-application.pdf",
+              "date": ""
             },
             {
-              "date": "",
               "title": "Critical areas checklist",
-              "url": "https://static.spokanecity.org/documents/projects/the-falls-shoreline-conditional-use-permit/the-falls-shoreline-conditional-use-permit-critical-areas-checklist.pdf"
+              "url": "https://static.spokanecity.org/documents/projects/the-falls-shoreline-conditional-use-permit/the-falls-shoreline-conditional-use-permit-critical-areas-checklist.pdf",
+              "date": ""
             }
           ]
         }
@@ -65119,24 +65119,24 @@
           "count": 10,
           "docs": [
             {
+              "date": "",
               "title": "Notice of application, SEPA and public hearing",
-              "url": "https://static.spokanecity.org/documents/projects/oak-bridge-pocket-residential-preliminary-long-plat/oak-bridge-pocket-residential-preliminary-long-plat-notice-of-application-letter.pdf",
-              "date": ""
+              "url": "https://static.spokanecity.org/documents/projects/oak-bridge-pocket-residential-preliminary-long-plat/oak-bridge-pocket-residential-preliminary-long-plat-notice-of-application-letter.pdf"
             },
             {
+              "date": "",
               "title": "General application",
-              "url": "https://static.spokanecity.org/documents/projects/oak-bridge-pocket-residential-preliminary-long-plat/oak-bridge-pocket-residential-preliminary-long-plat-general-application.pdf",
-              "date": ""
+              "url": "https://static.spokanecity.org/documents/projects/oak-bridge-pocket-residential-preliminary-long-plat/oak-bridge-pocket-residential-preliminary-long-plat-general-application.pdf"
             },
             {
+              "date": "",
               "title": "Preliminary long plat application",
-              "url": "https://static.spokanecity.org/documents/projects/oak-bridge-pocket-residential-preliminary-long-plat/oak-bridge-pocket-residential-preliminary-long-plat-application.pdf",
-              "date": ""
+              "url": "https://static.spokanecity.org/documents/projects/oak-bridge-pocket-residential-preliminary-long-plat/oak-bridge-pocket-residential-preliminary-long-plat-application.pdf"
             },
             {
+              "date": "",
               "title": "Preliminary plat map",
-              "url": "https://static.spokanecity.org/documents/projects/oak-bridge-pocket-residential-preliminary-long-plat/oak-bridge-pocket-residential-preliminary-long-plat-map.pdf",
-              "date": ""
+              "url": "https://static.spokanecity.org/documents/projects/oak-bridge-pocket-residential-preliminary-long-plat/oak-bridge-pocket-residential-preliminary-long-plat-map.pdf"
             }
           ]
         }
@@ -66022,24 +66022,24 @@
           "count": 26,
           "docs": [
             {
+              "date": "",
               "title": "Planning director decision \u2013 preliminary plat \u2013 approved with conditions",
-              "url": "https://static.spokanecity.org/documents/projects/red-band-preliminary-short-plat/z23-117psp-staff-report-and-decision.pdf",
-              "date": ""
+              "url": "https://static.spokanecity.org/documents/projects/red-band-preliminary-short-plat/z23-117psp-staff-report-and-decision.pdf"
             },
             {
+              "date": "2023-11-13",
               "title": "Combine notice of application and SEPA review",
-              "url": "https://static.spokanecity.org/documents/projects/red-band-preliminary-short-plat/z23-117psp-notice-of-application-letter-with-map-2023-11-13.pdf",
-              "date": "2023-11-13"
+              "url": "https://static.spokanecity.org/documents/projects/red-band-preliminary-short-plat/z23-117psp-notice-of-application-letter-with-map-2023-11-13.pdf"
             },
             {
+              "date": "2023-10-25",
               "title": "Revised map october 2023",
-              "url": "https://static.spokanecity.org/documents/projects/red-band-preliminary-short-plat/z23-117psp-revised-map-2023-10-25.pdf",
-              "date": "2023-10-25"
+              "url": "https://static.spokanecity.org/documents/projects/red-band-preliminary-short-plat/z23-117psp-revised-map-2023-10-25.pdf"
             },
             {
+              "date": "2023-08-29",
               "title": "Revised map august 29, 2023",
-              "url": "https://static.spokanecity.org/documents/projects/red-band-preliminary-short-plat/z23-117psp-revised-map-2023-08-29.pdf",
-              "date": "2023-08-29"
+              "url": "https://static.spokanecity.org/documents/projects/red-band-preliminary-short-plat/z23-117psp-revised-map-2023-08-29.pdf"
             }
           ]
         }
