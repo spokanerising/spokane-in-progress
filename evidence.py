@@ -406,8 +406,8 @@ def buyers(bf):
         out["rent.new"] = item("How much more homes built since 2020 rent for than all homes (median gross rent)", "observed",
                                f"Census {n['survey']} {n['table']}", str(n["year"]), value=round(r, 3), lo=round(r - 1.645 * se, 3), hi=round(r + 1.645 * se, 3),
                                unit="ratio", geo=n["geography"], newRent=n["new"], allRent=n["all"],
-                               fits="the step from surveyed rents of older apartments to a new building's",
-                               notFor="any one building; it mixes houses and apartments, and gross rent includes utilities")
+                               fits="alternate vintage sensitivity only, compared with a neutral multiplier of 1",
+                               notFor="validating a contract rent premium. Gross rent includes utilities and mixes houses and apartments")
     else:
         out["rent.new"] = item("How much more new homes rent for", "unsupported", None, None, why="no Census figure in buyers.json")
     return out
