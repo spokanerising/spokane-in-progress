@@ -34,7 +34,7 @@ recs = {r["id"]: r for r in cap.compute(parcels, zones, blds, [], zr.load())}
 site, _ = make_site(with_facts=False)
 shutil.copy(os.path.join(REPO, "proforma", "assumptions.json"), os.path.join(site, "proforma", "assumptions.json"))   # the worksheet's Model settings (issue 363)
 shutil.copy(os.path.join(REPO, "proforma", "cost-evidence.json"), os.path.join(site, "proforma", "cost-evidence.json"))   # public cost figures (issue 324, step 5)
-for f in ("atlas.html", "atlas.js", "atlas.css", "proforma.js", "proforma.css"):
+for f in ("atlas.html", "atlas.js", "atlas-roofs.js", "atlas.css", "proforma.js", "proforma.css"):
     shutil.copy(os.path.join(REPO, f), site)
 shutil.copy(os.path.join(REPO, "proforma", "explore.js"), os.path.join(site, "proforma", "explore.js"))   # Explore more designs' worker (issue 329, step 4)
 shutil.copy(os.path.join(HERE, "fixtures", "benefits-rent.json"), os.path.join(site, "data", "benefits.json"))   # Zillow rents, for rent growth
@@ -69,6 +69,8 @@ recs[HOUSE].update(bldgSqFt=1420, bldgHomes=1, bldgUse="Single Unit", salePrice=
 # lot_site.py's measurements (issue 336, step 5b), made up for the test lot: a sewer main far enough off to need extending.
 recs["b2418"].update(groundFallFt=4.2, sidewalkGapFt=0, waterMainFt=30, sewerMainFt=200)
 index = cap.write_tiles(list(recs.values()), os.path.join(site, "data", "capacity"), None, blds)
+os.makedirs(os.path.join(site, "data", "roofs"), exist_ok=True)   # no roofs (roofs.py); test_atlas_roofs.py makes its own
+json.dump({"built": "2026-12-18", "tiles": [], "buildings": 0, "withRoof": 0}, open(os.path.join(site, "data", "roofs", "index.json"), "w"))
 t = index["totals"]
 
 r = recs["b2418"]                       # 1503 E 10th Ave, R1

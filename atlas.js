@@ -7,12 +7,16 @@
    the tile's top-left corner, each point a step from the last (unpack()).
    Buildings today: the county's outlines with heights from the USGS's 2022
    lidar (lidar_heights.py), saved in each tile as "today"; until those
-   exist, OpenStreetMap's, from the base map's own tiles.
+   exist, OpenStreetMap's, from the base map's own tiles. Real roofs (roofs.py,
+   data/roofs/) load from zoom ROOFS_FROM in and are drawn by atlas-roofs.js;
+   a building with a roof leaves the flat boxes.
    Colors come only from brand tokens (brand.css). */
 (function () {
   "use strict";
 
   const DATA = "/data/capacity/";
+  const ROOFS = "/data/roofs/";
+  const ROOFS_FROM = 16;        // roofs load from this zoom in (they are bigger than the boxes)
   const BASEMAP = "https://tiles.openfreemap.org/styles/positron";
   const Z = 15;                 // the tiles' zoom (capacity.Z)
   const LOTS_FROM = 14;         // lots load and draw from this zoom in
@@ -44,6 +48,9 @@
   const available = new Set();   // "x-y" tiles that exist
   const loaded = new Map();      // "x-y" -> [parcel]
   const todayByTile = new Map(); // "x-y" -> [GeoJSON feature]: buildings today, with lidar heights
+  const roofTiles = new Set();   // "x-y" tiles with roofs (data/roofs/index.json)
+  const roofsAsked = new Set();  // "x-y" roofs fetched or on their way
+  let roofs = null;              // AtlasRoofs: the roof layer
   const UNKNOWN_M = 4;           // a building the lidar didn't see (built since 2022): drawn one storey
   const byId = new Map();        // id -> parcel
   let selected = null;
@@ -101,16 +108,49 @@
           p.blocksLL = (p.blocks || []).map(([base, top, ring]) => ({ base, top, ring: unpack(ring, c) }));
           byId.set(String(p.id), p);
         });
-        todayByTile.set(k, (t.today || []).map(([dm, ring]) => ({ type: "Feature", properties: { h: dm ? dm / 10 : UNKNOWN_M, known: dm ? 1 : 0 },
-                                                                   geometry: { type: "Polygon", coordinates: [unpack(ring, c)] } })));
+        todayByTile.set(k, (t.today || []).map(([dm, ring], i) => ({ type: "Feature",
+          properties: { h: dm ? dm / 10 : UNKNOWN_M, known: dm ? 1 : 0, r: roofs && roofs.has(k, i) ? 1 : 0 },
+          geometry: { type: "Polygon", coordinates: [unpack(ring, c)] } })));
         loaded.set(k, t.parcels);
       } catch (error) {
         loaded.delete(k);   // try again on the next pan
       }
     }));
     redraw();
+    loadRoofs();
     if (wantLot && byId.has(wantLot)) { const id = wantLot; wantLot = null; pendingPoint = null; select(id); }
     else if (pendingPoint) pickAt(pendingPoint);
+  }
+
+  // Roofs for the loaded tiles on screen, once zoomed in. A tile's roofs are used only while its
+  // building count still matches the capacity tile's (roofs.py redoes a tile when its outlines change).
+  async function loadRoofs() {
+    if (!roofs || !map || map.getZoom() < ROOFS_FROM) return;
+    const b = map.getBounds();
+    const [x0, y0] = tileOf(b.getWest(), b.getNorth());
+    const [x1, y1] = tileOf(b.getEast(), b.getSouth());
+    const keys = [];
+    for (let x = x0; x <= x1; x++) for (let y = y0; y <= y1; y++) {
+      const k = `${x}-${y}`;
+      if (roofTiles.has(k) && todayByTile.has(k) && !roofsAsked.has(k)) keys.push(k);
+    }
+    if (!keys.length) return;
+    keys.forEach((k) => roofsAsked.add(k));
+    await Promise.all(keys.slice(0, 12).map(async (k) => {
+      try {
+        const r = await fetch(`${ROOFS}${k}.json`);
+        if (!r.ok) throw new Error(`HTTP ${r.status}`);
+        const t = await r.json();
+        const today = todayByTile.get(k) || [];
+        if (t.n !== today.length || !t.roofs.length) return;
+        roofs.add(k, corner(t.x, t.y), t.roofs);
+        today.forEach((f, i) => { f.properties.r = roofs.has(k, i) ? 1 : 0; });
+      } catch (error) {
+        roofsAsked.delete(k);   // try again on the next pan
+      }
+    }));
+    keys.slice(12).forEach((k) => roofsAsked.delete(k));
+    if (map.getSource("today")) map.getSource("today").setData({ type: "FeatureCollection", features: [...todayByTile.values()].flat() });
   }
 
   function redraw() {
@@ -187,8 +227,12 @@
                  "fill-extrusion-height": ["max", ["coalesce", ["get", "render_height"], 0], 4],
                  "fill-extrusion-base": ["coalesce", ["get", "render_min_height"], 0], "fill-extrusion-opacity": 0.9 } });
     }
-    map.addLayer({ id: "atlas-today-own", type: "fill-extrusion", source: "today", minzoom: LOTS_FROM,
+    map.addLayer({ id: "atlas-today-own", type: "fill-extrusion", source: "today", minzoom: LOTS_FROM, filter: ["!=", ["get", "r"], 1],
       paint: { "fill-extrusion-color": css("ink-2"), "fill-extrusion-height": ["get", "h"], "fill-extrusion-opacity": 0.9 } });
+    if (window.AtlasRoofs) {
+      roofs = roofs || window.AtlasRoofs(map, css);
+      map.addLayer(roofs.layer);   // after the boxes, under the see-through "allowed" blocks
+    }
     map.addLayer({ id: "atlas-blocks", type: "fill-extrusion", source: "blocks", minzoom: LOTS_FROM,
       paint: { "fill-extrusion-color": famColor(), "fill-extrusion-base": ["get", "base"],
                "fill-extrusion-height": ["get", "top"], "fill-extrusion-opacity": 0.6 } });
@@ -210,6 +254,7 @@
     map.setPaintProperty("atlas-selline", "line-color", css("link"));
     if (map.getLayer("atlas-today")) map.setPaintProperty("atlas-today", "fill-extrusion-color", css("ink-2"));
     map.setPaintProperty("atlas-today-own", "fill-extrusion-color", css("ink-2"));
+    if (roofs) roofs.recolor();
   }
 
   function show(v) {
@@ -219,6 +264,7 @@
     vis("atlas-sel", v !== "today");
     vis("atlas-today", v !== "allowed" && !ownToday());
     vis("atlas-today-own", v !== "allowed" && ownToday());
+    if (roofs) roofs.show(v !== "allowed" && ownToday());
   }
 
   function hint() {
@@ -412,13 +458,14 @@
       pitch: tilt ? PITCH : 0, maxPitch: 70,
     });
     window.atlasMap = map;
+    window.atlasRoofs = () => roofs;   // for tests
     map.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), "top-right");
     let styled = false, plain = false;
     const fallBack = () => { if (styled || plain) return; plain = true; map.setStyle(plainStyle()); };
     map.on("error", () => { if (!styled) fallBack(); });
     setTimeout(fallBack, 8000);
     map.on("style.load", () => { styled = true; captureBase(); addLayers(); paintBase(); loadTiles(); });
-    map.on("moveend", () => { hint(); loadTiles(); });
+    map.on("moveend", () => { hint(); loadTiles(); loadRoofs(); });
     const clickable = ["atlas-blocks", "atlas-lot"];
     map.on("click", (e) => {
       const hit = map.queryRenderedFeatures(e.point, { layers: clickable.filter((l) => map.getLayer(l)) })[0];
@@ -437,6 +484,10 @@
     fetch(`${DATA}index.json`).then((r) => (r.ok ? r.json() : null)).catch(() => null).then((ix) => {
       index = ix;
       (ix && ix.tiles || []).forEach(([x, y]) => available.add(`${x}-${y}`));
+      fetch(`${ROOFS}index.json`).then((r) => (r.ok ? r.json() : null)).catch(() => null).then((ri) => {
+        (ri && ri.tiles || []).forEach(([x, y, nr]) => { if (nr) roofTiles.add(`${x}-${y}`); });
+        loadRoofs();
+      });
       totals();
       hint();
       show(document.querySelector("input[name=show]:checked").value);
