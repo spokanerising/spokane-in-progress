@@ -113,13 +113,18 @@ def location(mk):
         warning="applied to a county survey figure until Zillow's county index loads (market.py)")}
 
 
+def parcel_permits(sl):
+    # Legacy "new" combined exact matches with adjacent permits. Never promote that flag.
+    return (sl.get("fields") or [])[5:6] == ["parcelPermit"]
+
+
 def sales(sl):
     """Sales by kind, citywide, last 12 months: count, middle half, median. The card reads the rows for a radius."""
     out = {}
     if not sl or not sl.get("sales"):
         return {"sale.house": item("Sales, houses", "unsupported", None, None, why="the sales file is missing")}
     rows = sl["sales"]
-    names = {"h": ("house", "Houses sold"), "s": ("small", "Two to four homes on a lot, sold"), "c": ("condo", "Condos sold")}
+    names = {"h": ("house", "Houses sold"), "s": ("small", "Two to four homes, whole property sold"), "c": ("condo", "Condos sold")}
     for k, (key, what) in names.items():
         p = [r[2] for r in rows if r[3] == k]
         out[f"sale.{key}"] = item(
@@ -127,12 +132,11 @@ def sales(sl):
             geo="City of Spokane and its edge", span=[sl.get("from"), sl.get("to")],
             **({"value": int(round(quart(p, 0.5), -3)), "lo": int(round(quart(p, 0.25), -3)), "hi": int(round(quart(p, 0.75), -3))} if len(p) >= 5 else {"why": "fewer than five sales"}),
             notFor="price per sq. ft. (county records carry no size or year built)")
-    p = [r[2] for r in rows if r[5]]
     out["sale.new"] = item(
-        f"Sales of homes we matched to a permit since {str(sl.get('newSince', ''))[:4]}", "observed" if len(p) >= 5 else "unsupported",
-        sl.get("source"), sl.get("to"), unit="dollars", n=len(p), geo="City of Spokane",
-        **({"value": int(round(quart(p, 0.5), -3)), "lo": int(round(quart(p, 0.25), -3)), "hi": int(round(quart(p, 0.75), -3))} if len(p) >= 5 else {}),
-        notFor="a new-home premium: not yet matched against similar older homes nearby (issue 336, calibration)")
+        "Sales with a prior permit on the same parcel", "unsupported", sl.get("source"), sl.get("to"),
+        n=sum(bool(r[5]) for r in rows) if parcel_permits(sl) else None, audit=sl.get("audit"),
+        why="a permit does not establish completion" if parcel_permits(sl) else "permit matches may include adjacent lots",
+        notFor="a new-home premium or per-home price across different property types")
     return out
 
 
@@ -142,10 +146,13 @@ def mi(a, b):
 
 
 def new_vs_nearby(sl, radius=0.5, least=5, same=0.06):
-    """Each new home's price over the median older house sold within half a mile in the same 12 months. Sales within
+    """Compare parcel-matched houses to unmatched houses within half a mile in the same 12 months. Sales within
     about 100 m of each other count as one project (their median), so a 12-home plat is one vote, not twelve."""
     if not sl or not sl.get("sales"):
         return {}
+    if not parcel_permits(sl):
+        return {"sale.newVsNearby": item("House sales with parcel permits", "unsupported", sl.get("source"), sl.get("to"),
+                                         why="permit matches may include adjacent lots")}
     rows = [r for r in sl["sales"] if r[3] == "h"]
     old = [r for r in rows if not r[5]]
     ratios = []
@@ -162,14 +169,14 @@ def new_vs_nearby(sl, radius=0.5, least=5, same=0.06):
         else:
             groups.append([(r, x)])
     per = [quart([x for _, x in g], 0.5) for g in groups]
-    what = "New homes' sale price over the median older house sold within half a mile"
+    what = "Houses with a parcel permit vs. unmatched houses within half a mile"
     if len(per) < 10:
         return {"sale.newVsNearby": item(what, "unsupported", sl.get("source"), sl.get("to"), n=len(ratios), projects=len(per), why="fewer than 10 projects")}
     return {"sale.newVsNearby": item(
         what, "observed", sl.get("source"), sl.get("to"), value=round(quart(per, 0.5), 2), lo=round(quart(per, 0.25), 2), hi=round(quart(per, 0.75), 2),
         unit="ratio", n=len(ratios), projects=len(per), geo="City of Spokane", span=[sl.get("from"), sl.get("to")],
-        fits="new homes (matched to a permit since 2021) sold as houses on their own lots, against older houses nearby",
-        notFor="a premium per sq. ft.: county records carry no size, and many new homes are smaller than the houses around them")}
+        fits="house sales by parcel permit match only",
+        notFor="proof of completion or a premium per sq. ft.")}
 
 
 class Near:
@@ -199,30 +206,31 @@ def errors(pairs):
 
 def validate(hist, radius=0.5, least=5):
     """Hold out the last 12 months of county sales and predict each with only what was known before them.
-    1. Older houses: the median of older houses sold within half a mile in the 12 months before the holdout.
-    2. New homes: that same nearby median, plain (the simple baseline) and times the new-to-nearby ratio fitted on
-       new homes sold before the holdout (the calibrated model). Reported side by side; promote only if better."""
+    1. Unmatched houses (all houses for legacy feeds) against the prior year's nearby median.
+    2. Same-parcel permit matches against that median, with and without the earlier permit ratio.
+       The permit is a proxy only. Legacy proximity flags cannot define this group."""
     if not hist or not hist.get("sales"):
         return {}
     rows = [r for r in hist["sales"] if r[3] == "h"]
     end = date.fromisoformat(hist["to"])
     cut = (end - timedelta(days=365)).isoformat()
     start = (end - timedelta(days=730)).isoformat()
-    old = Near([r for r in rows if not r[5]])
+    exact = parcel_permits(hist)
+    old = Near([r for r in rows if not exact or not r[5]])
     what = "Holdout test: last 12 months of house sales, predicted from the 12 months before"
     if not any(r[4] < cut for r in rows):
         return {"check.sales": item(what, "unsupported", hist.get("source"), hist.get("to"), why="no sales before the holdout year")}
     pairs = []
     for r in rows:
-        if r[5] or r[4] < cut:
+        if (exact and r[5]) or r[4] < cut:
             continue
         p = old.prices(r, radius, start, cut)
         if len(p) >= least:
             pairs.append((r[2], quart(p, 0.5), quart(p, 0.25), quart(p, 0.75)))
-    # The new-home ratio, fitted only on new homes sold before the holdout (each against the year before its sale).
+    # The permit ratio, fitted only on matched houses sold before the holdout (each against the year before its sale).
     fit = []
     for r in rows:
-        if r[5] and r[4] < cut:
+        if exact and r[5] and r[4] < cut:
             d = date.fromisoformat(r[4])
             p = old.prices(r, radius, (d - timedelta(days=365)).isoformat(), r[4])
             if len(p) >= least:
@@ -230,7 +238,7 @@ def validate(hist, radius=0.5, least=5):
     ratio = quart(fit, 0.5) if len(fit) >= 10 else None
     plain, model = [], []
     for r in rows:
-        if r[5] and r[4] >= cut:
+        if exact and r[5] and r[4] >= cut:
             p = old.prices(r, radius, start, cut)
             if len(p) >= least:
                 m = quart(p, 0.5)
@@ -242,7 +250,7 @@ def validate(hist, radius=0.5, least=5):
                                fits="the nearby-median benchmark the card shows for houses",
                                notFor="any one home: the error is typical across the city, and county records carry no size")}
     out["check.newHomes"] = item(
-        "Holdout test: new homes in the last 12 months, nearby median plain vs. times the earlier new-home ratio",
+        "Holdout test for houses with same-parcel permits, without proof of completion",
         "observed" if len(plain) >= 10 else "unsupported", hist.get("source"), hist.get("to"), holdout=[cut, hist["to"]],
         ratio=round(ratio, 3) if ratio else None, ratioFrom=len(fit), plain=errors(plain), model=errors(model) if ratio else None,
         better=(errors(model)["absError"] < errors(plain)["absError"]) if ratio and model else None)

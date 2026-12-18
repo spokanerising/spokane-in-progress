@@ -2,13 +2,12 @@
 
   python3 sales.py --sales    data/sales.json: every sale the county recorded in the
                               last 12 months inside the city's box, one row each
-                              [lng, lat, price, kind, date, new]. kind: "h" house,
+                              [lng, lat, price, kind, date, parcelPermit]. kind: "h" house,
                               "s" two to four homes on a lot, "c" condo. A deed that
                               covers several parcels has no price per home, so it is
                               left out (a bulk sale), as are sales under $100,000.
-                              new = 1 when the sale matches a home permitted since
-                              2021: a project's own parcel, or within 20 m of a
-                              project or a new house, recorded after the permit.
+                              parcelPermit = 1 only for a same-parcel permit since
+                              2021 by the sale date. Proximity is counted separately.
   python3 sales.py --history  data/sales-history.json: the same rows for every year since
                               2021, so evidence.py can test the model on sales it
                               hasn't seen. Not read by the site.
@@ -19,7 +18,7 @@
 
 Source: Spokane County Assessor, OpenData/Property sales layers (one per year). The
 county's records carry no home size or year built, so there is no price per square
-foot and "new" comes from our own permit records. Runs monthly on GitHub
+foot and a permit does not establish completion. Runs monthly on GitHub
 (market.yml). A source that fails keeps the last good file.
 """
 import csv
@@ -89,27 +88,50 @@ def fetch_layer(layer, since, post=site_facts.post_json):
         offset += len(feats)
 
 
-def tidy(features, since):
-    """Rows [lng, lat, price, kind, date] for single-parcel sales of homes; a deed (excise number)
-    listed on more than one parcel is a bulk sale and is left out."""
-    seen, by_deed = set(), {}
+def tidy(features, since, excluded=None):
+    """Group before filtering so a nonresidential parcel still disqualifies a bulk deed.
+    Each excluded input row counts once. A conflicting repeat has no reliable price or kind.
+    """
+    counts = excluded if excluded is not None else {}
+    counts.update(dict.fromkeys(("missingDeed", "missingParcel", "bulk", "duplicate", "conflict",
+                                 "unknownKind", "invalidPrice", "belowFloor", "date", "geometry"), 0))
+    deeds = {}
     for f in features:
         a = f.get("attributes") or {}
-        key = (str(a.get("excise_nbr") or "").strip(), str(a.get("Parcel") or "").strip())
-        if key in seen:   # the same parcel on the same deed, listed twice
+        deed = str(a.get("excise_nbr") or "").strip()
+        if not deed:
+            counts["missingDeed"] += 1
             continue
-        seen.add(key)
-        by_deed.setdefault(key[0] or f"?{key[1]}", []).append(f)
+        pin = str(a.get("Parcel") or "").strip()
+        deeds.setdefault(deed, {}).setdefault(pin, []).append(f)
     rows = []
-    for deed, fs in by_deed.items():
-        if len(fs) != 1:
+    for parcels in deeds.values():
+        if "" in parcels or len(parcels) != 1:
+            counts["missingParcel" if "" in parcels else "bulk"] += sum(map(len, parcels.values()))
             continue
-        a, f = fs[0].get("attributes") or {}, fs[0]
-        kind, price, when = KIND.get(str(a.get("prop_use_code") or "").strip()), a.get("gross_sale_price"), parcel_facts.epoch_date(a.get("document_date"))
-        pt = centroid(f.get("geometry"))
-        if not kind or not isinstance(price, (int, float)) or price < MIN_PRICE or not when or when < since or not pt:
+        pin, copies = next(iter(parcels.items()))
+        a = copies[0]["attributes"]
+        if any(any(f["attributes"].get(k) != a.get(k) for k in
+                   ("prop_use_code", "gross_sale_price", "document_date")) for f in copies[1:]):
+            counts["conflict"] += len(copies)
             continue
-        rows.append([pt[0], pt[1], int(round(price)), kind, when, str(a.get("Parcel") or "").strip()])
+        counts["duplicate"] += len(copies) - 1
+        kind = KIND.get(str(a.get("prop_use_code") or "").strip())
+        price = a.get("gross_sale_price")
+        when = parcel_facts.epoch_date(a.get("document_date"))
+        pt = centroid(copies[0].get("geometry"))
+        if not kind:
+            counts["unknownKind"] += 1
+        elif not isinstance(price, (int, float)) or not math.isfinite(price):
+            counts["invalidPrice"] += 1
+        elif price < MIN_PRICE:
+            counts["belowFloor"] += 1
+        elif not when or when < since:
+            counts["date"] += 1
+        elif not pt:
+            counts["geometry"] += 1
+        else:
+            rows.append([*pt, int(round(price)), kind, when, pin])
     return rows
 
 
@@ -136,12 +158,20 @@ def permitted(projects, houses):
     return parcels, points
 
 
-def mark_new(rows, parcels, points):
-    """Append 1 to a sale of a home permitted before it sold, else 0; drop the parcel number."""
+def mark_new(rows, parcels, points, matches=None):
+    """Keep only exact matches in slot six. Nearby permits are diagnostic counts only."""
+    counts = matches if matches is not None else {}
+    counts.update(parcel=0, proximityOnly=0, unmatched=0)
     out = []
     for lng, lat, price, kind, when, pin in rows:
-        new = (pin in parcels and parcels[pin] <= when) or any(d <= when and metres((lng, lat), (x, y)) <= NEAR_M for x, y, d in points)
-        out.append([lng, lat, price, kind, when, 1 if new else 0])
+        exact = pin in parcels and parcels[pin] <= when
+        if exact:
+            counts["parcel"] += 1
+        elif any(d <= when and metres((lng, lat), (x, y)) <= NEAR_M for x, y, d in points):
+            counts["proximityOnly"] += 1
+        else:
+            counts["unmatched"] += 1
+        out.append([lng, lat, price, kind, when, int(exact)])
     return out
 
 
@@ -178,49 +208,50 @@ def sales_layers(years):
 
 
 def collect(since, years):
-    """Single-home sales since a date from the yearly layers, marked new or not, oldest first."""
+    """Single-parcel transfers and filter counts across all years."""
     layers = sales_layers(years)
     if not layers:
         raise SystemExit(f"no sales layers for {sorted(years)}")
     feats = []
     for layer in layers:
         feats += fetch_layer(layer, since)
-    rows = tidy(feats, since)
+    audit = {"inputRows": len(feats), "excluded": {}, "permits": {}}
+    rows = tidy(feats, since, audit["excluded"])
     projects = read_json("projects.json", {}).get("projects", [])
     houses = read_json("houses.json", {}).get("homes", [])
-    rows = mark_new(rows, *permitted(projects, houses))
+    rows = mark_new(rows, *permitted(projects, houses), audit["permits"])
     rows.sort(key=lambda r: (r[4], r[0], r[1]))
-    return rows
+    return rows, audit
 
 
-def write(path, since, rows, today):
+def write(path, since, rows, today, audit):
     out = {"source": "Spokane County Assessor, OpenData/Property sales layers", "fetched": today.isoformat(),
            "from": since, "to": max(r[4] for r in rows), "minPrice": MIN_PRICE, "newSince": NEW_SINCE,
            "kinds": {"h": "house", "s": "two to four homes on a lot", "c": "condo"},
-           "fields": ["lng", "lat", "price", "kind", "date", "new"], "sales": rows}
+           "fields": ["lng", "lat", "price", "kind", "date", "parcelPermit"], "audit": audit, "sales": rows}
     with open(path, "w", encoding="utf-8") as f:
         json.dump(out, f, separators=(",", ":"))
-    print(f"{path}: {len(rows)} sales, {sum(r[5] for r in rows)} new, {since} to {out['to']}")
+    print(f"{path}: {len(rows)} sales, {sum(r[5] for r in rows)} parcel matches, {since} to {out['to']}")
 
 
 def run_sales(today=None):
     today = today or date.today()
     since = (today - timedelta(days=365)).isoformat()
-    rows = collect(since, {str(today.year), str(today.year - 1)})
+    rows, audit = collect(since, {str(today.year), str(today.year - 1)})
     if len(rows) < 1000:   # a city-wide year has several thousand; fewer means the service misbehaved
         raise SystemExit(f"only {len(rows)} sales; keeping the last good file")
-    write(SALES_OUT, since, rows, today)
+    write(SALES_OUT, since, rows, today, audit)
 
 
 def run_history(today=None):
     """Every year since HISTORY_FROM, for testing the model on sales it hasn't seen (evidence.py, issue 336).
     Not read by the site."""
     today = today or date.today()
-    rows = collect(HISTORY_FROM, {str(y) for y in range(int(HISTORY_FROM[:4]), today.year + 1)})
+    rows, audit = collect(HISTORY_FROM, {str(y) for y in range(int(HISTORY_FROM[:4]), today.year + 1)})
     years = today.year - int(HISTORY_FROM[:4]) + 1
     if len(rows) < 1000 * (years - 1):   # each year has several thousand
         raise SystemExit(f"only {len(rows)} sales over {years} years; keeping the last good file")
-    write(HISTORY_OUT, HISTORY_FROM, rows, today)
+    write(HISTORY_OUT, HISTORY_FROM, rows, today, audit)
 
 
 # ---- buyers --------------------------------------------------------------------

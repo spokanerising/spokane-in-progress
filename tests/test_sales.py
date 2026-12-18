@@ -23,7 +23,13 @@ feats = [f("1.01", "A", 350000, "11", "2026-03-01"),
          f("5.01", "E", 60000, "11", "2026-05-01"),                         # under $100,000
          f("6.01", "F", 2000000, "13", "2026-05-01"),                       # five or more homes: not a home sale
          f("7.01", "G", 400000, "11", "2025-01-01")]                        # before the window
-rows = sales.tidy(feats, "2025-12-01")
+excluded = {}
+rows = sales.tidy(feats, "2025-12-01", excluded)
+check(excluded["duplicate"] == 1 and excluded["bulk"] == 2 and excluded["belowFloor"] == 1
+      and sum(excluded.values()) + len(rows) == len(feats), excluded)
+check(not sales.tidy([feats[0], f("1.01", "A", 400000, "14", "2026-03-01"),
+                      f("2", "", 300000, "11", "2026-03-01"), f("", "H", 300000, "11", "2026-03-01")],
+                     "2025-12-01"), "conflicting or unidentified sales")
 check(len(rows) == 3 and sorted(r[3] for r in rows) == ["c", "h", "s"], rows)
 h = next(r for r in rows if r[3] == "h")
 check(h[2] == 350000 and h[4] == "2026-03-01" and h[5] == "1.01" and abs(h[0] - -117.39995) < 1e-6 and abs(h[1] - 47.66005) < 1e-6, f"a house sale, placed at its lot: {h}")
@@ -36,9 +42,12 @@ parcels, points = sales.permitted(projects, houses)
 check(parcels == {"1.01": "2024-05-01"} and len(points) == 2, (parcels, points))
 near = [[-117.39, 47.66, 500000, "h", "2026-01-02", "9.01"], [-117.39, 47.6604, 300000, "h", "2026-01-02", "9.02"],
         [-117.39, 47.66, 500000, "h", "2025-05-01", "9.03"]]
-marked = sales.mark_new(rows + near, parcels, points)
-check([r[5] for r in marked] == [1, 0, 0, 1, 0, 0] and all(len(r) == 6 for r in marked),
-      f"new: its own project's parcel, or within 20 m of a house permitted before the sale: {[r[5] for r in marked]}")
+matches = {}
+marked = sales.mark_new(rows + near, parcels, points, matches)
+check(matches == {"parcel": 1, "proximityOnly": 1, "unmatched": 4}, matches)
+check(marked[len(rows)][5] == 0, "an adjacent permit is not a parcel match")
+check([r[5] for r in marked] == [1, 0, 0, 0, 0, 0] and all(len(r) == 6 for r in marked),
+      f"permit on the same parcel only: {[r[5] for r in marked]}")
 check(round(sales.metres((-117.39, 47.66), (-117.39, 47.6604))) == 44, "distances in metres")
 
 csv_text = "date,pmms30,pmms15\n12/03/2026,7.19,6.40\n12/10/2026,7.23,6.44\n,,\n"
