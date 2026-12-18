@@ -1,13 +1,24 @@
 /* The Development Atlas pro forma (proforma.js, issue 314): the "Does it pencil?"
    and "Your numbers" tabs on a lot's card. Brand tokens only; numbers in tabular figures. */
-.atlas__card.pf-on { width: clamp(420px, calc(100vw - 420px), 560px); }   /* the same width on every tab; wider on big screens */
+.atlas__card.pf-on, .atlas__card.pf-will { width: clamp(420px, calc(100vw - 420px), 560px); }   /* the same width on every tab; wider on big screens */
+.pf__body, .pf__main { display: contents; }   /* under 1,200 px the card scrolls as one; the frame below is for wide screens */
+.pf__rail[hidden] { display: none; }
+@media (min-width: 641px) { .atlas__card.pf-will { height: calc(100% - 32px); } }   /* one height on every tab */
 .pf, .pf__zoning { font-variant-numeric: tabular-nums; }
 
-/* Tabs: a full-width switch, so the three views are plain to see */
-.pf__tabs { display: grid; grid-template-columns: repeat(3, 1fr); margin: 2px 0 16px; padding: 3px; border-radius: 8px; background: var(--paper-2); box-shadow: inset 0 0 0 1px var(--rule); }
-.pf__tabs button { padding: 7px 4px; border: 0; border-radius: 6px; background: none; font-family: var(--sans); font-size: var(--fs-sm); font-weight: 600; color: var(--ink-2); cursor: pointer; white-space: nowrap; }
-.pf__tabs button:hover { color: var(--ink); background: var(--paper-3); }
-.pf__tabs button[aria-selected="true"] { background: var(--ink); color: var(--surface); }
+/* Tabs (issue 409, PR 2): text tabs on a hairline, the open one underlined in ink, as on the site's own menu */
+.pf__tabs { display: flex; gap: 24px; margin: 4px 0 16px; border-bottom: 1px solid var(--rule); }
+.pf__tabs button { margin-bottom: -1px; padding: 10px 0 9px; border: 0; border-bottom: 3px solid transparent; border-radius: 0; background: none; font: 600 var(--fs-ui)/1.2 var(--sans); color: var(--muted); cursor: pointer; white-space: nowrap; }
+.pf__tabs button:hover { color: var(--ink); }
+.pf__tabs button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--ink); }
+/* Opening and switching (issue 409, PR 2): the card slides in at its full size; a tab's page fades across. */
+@keyframes pf-card-in { from { opacity: 0; transform: translateX(16px); } }
+@keyframes pf-card-up { from { opacity: 0; transform: translateY(16px); } }
+@keyframes pf-fade { from { opacity: .3; } }
+@media (prefers-reduced-motion: no-preference) {
+  .atlas__card.pf-will:not([hidden]) { animation: pf-card-in .18s ease-out; }
+  .pf__main.pf-in > .pf, .pf__main.pf-in > .pf__zoning { animation: pf-fade .12s ease-out; }
+}
 .pf__tabs button:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
 
 /* The recommendation */
@@ -162,10 +173,12 @@
 .pf__res td { color: var(--ink); }
 
 @media (max-width: 640px) {
-  .atlas__card.pf-on { width: auto; max-height: 70%; }
+  .atlas__card.pf-on, .atlas__card.pf-will { width: auto; max-height: 70%; }
+  @media (prefers-reduced-motion: no-preference) { .atlas__card.pf-will:not([hidden]) { animation-name: pf-card-up; } }
   .pf__bar { top: -12px; margin: 0 -16px 12px; padding: 6px 16px 6px 11px; }
   .pf__barl b { font-size: 19px; }
-  .pf__tabs button { font-size: 14px; padding: 8px 2px; }
+  .pf__tabs { gap: 0; }
+  .pf__tabs button { flex: 1; font-size: 14px; padding: 10px 2px 9px; }
   .pf__sliders--3 { gap: 10px; }
   .pf__adv th { width: 38%; }
   .pf__in, .pf__sel { font-size: 16px; }   /* under 16px, iPhones zoom the page on focus */
@@ -254,7 +267,7 @@
 .cmp__fine { margin: 8px 0 0; font-size: var(--fs-xs); color: var(--muted); line-height: 1.45; }
 
 /* Step E (issue 320): Find what pencils, the answer with its range, what if, and Compare */
-.atlas__card.pf-wide { width: min(1000px, calc(100vw - 92px)); z-index: 3; }
+.atlas__card.pf-wide { z-index: 3; }   /* the same frame as every tab (issue 409, PR 2) */
 .pf__lbl { margin: 0 0 4px; font: 600 var(--fs-2xs)/1.3 var(--sans); text-transform: uppercase; letter-spacing: var(--ls-caps); color: var(--muted); }
 .pf__q { margin: 0 0 14px; padding-bottom: 12px; border-bottom: 1px solid var(--rule); font-size: var(--fs-sm); color: var(--ink-2); }
 .pf__qb { padding: 0; border: 0; background: none; font: inherit; color: var(--ink); text-decoration: underline dotted var(--muted); text-underline-offset: 3px; cursor: pointer; }
@@ -336,7 +349,7 @@
 .pf__vd i { display: inline-block; width: 8px; height: 8px; margin-right: 6px; border-radius: 50%; background: var(--verdict-close); }
 .pf__vd.is-good i { background: var(--verdict-good); }
 .pf__vd.is-bad i { background: var(--verdict-bad); }
-@media (max-width: 640px) { .atlas__card.pf-wide { width: auto; } .pf__figs { gap: 18px; } }
+@media (max-width: 640px) { .pf__figs { gap: 18px; } }
 @media (max-width: 420px) { .pf__tabs button { font-size: 12px; padding-left: 2px; padding-right: 2px; } }
 
 /* Lots with a building on them (issue 320, step F) */
@@ -688,7 +701,7 @@ button.pf__ib:focus-visible { outline: 2px solid var(--link); outline-offset: 1p
 .pf__vtools { display: flex; flex-wrap: wrap; gap: 4px 16px; }
 .pf__vtools .pf__link { min-height: 24px; font-size: var(--fs-xs); }
 .pf__ss { display: grid; gap: 24px; }
-@media (min-width: 900px) { .pf-wide .pf__ss { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 36px; align-items: start; } .pf-wide .pf__ssout { position: sticky; top: 72px; } }
+@media (min-width: 1200px) { .pf-wide .pf__ss { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 36px; align-items: start; } .pf-wide .pf__ssout { position: sticky; top: 0; } }
 .pf__ssh2 { margin: 0 0 6px; font-family: var(--display); font-size: 20px; font-weight: 500; color: var(--ink); }
 .pf__ssin .pf__intro { margin: 0 0 12px; }
 .pf__ssx { margin: 0 0 14px; }
@@ -746,10 +759,20 @@ button.pf__ib:focus-visible { outline: 2px solid var(--link); outline-offset: 1p
 .pf__left > .pf__acts { order: 5; }
 .pf__left > .atlas__fine { order: 6; }
 @media (min-width: 1200px) {
-  .atlas__card.pf-two { display: flex; flex-direction: column; width: min(900px, calc(100vw - 360px)); height: calc(100% - 32px); overflow: hidden; padding-bottom: 0; }
-  .pf-two > .pf { flex: 1; min-height: 0; display: flex; flex-direction: column; }
-  .pf-two .pf__modebar { margin-bottom: 12px; }
-  .pf-two .pf__cols { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) 360px; margin: 0 -18px; border-top: 1px solid var(--rule); }
+  /* Issue 409, PR 2: one frame on every tab. The card opens at this size and keeps it; inside, the tab's page scrolls on
+     the left and the answer on the right (Zoning and Find what pencils: the rail; Test my building: its own column). */
+  .atlas__card.pf-will, .atlas__card.pf-on { width: min(920px, calc(100vw - 360px)); height: calc(100% - 32px); max-height: none; padding-bottom: 0; }
+  .atlas__card.pf-on:not([hidden]) { display: flex; flex-direction: column; overflow: hidden; }
+  .pf-on .pf__tabs { margin-bottom: 0; }
+  .pf-on > .pf__body { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr); margin: 0 -18px; }
+  .pf-on.pf-rail > .pf__body { grid-template-columns: minmax(0, 1fr) 360px; }
+  .pf-on .pf__main { display: block; min-height: 0; overflow: auto; overscroll-behavior: contain; padding: 16px 24px 16px 18px; }
+  .pf-on .pf__rail { min-height: 0; overflow: auto; overscroll-behavior: contain; padding: 16px 18px 16px 20px; border-left: 1px solid var(--rule); background: var(--paper); }
+  .pf-on .pf__rail .pf__acts { margin-top: 16px; }
+  .pf-two .pf__main { display: flex; flex-direction: column; overflow: hidden; padding: 12px 0 0; }
+  .pf-two .pf { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+  .pf-two .pf__modebar { margin: 0 24px 12px 18px; }
+  .pf-two .pf__cols { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) 360px; border-top: 1px solid var(--rule); }
   .pf-two .pf__left, .pf-two .pf__right { display: block; min-height: 0; overflow: auto; overscroll-behavior: contain; }
   .pf-two .pf__left { padding: 12px 24px 16px 18px; }
   .pf-two .pf__right { padding: 16px 18px 16px 20px; border-left: 1px solid var(--rule); background: var(--paper); }

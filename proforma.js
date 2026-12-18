@@ -1949,6 +1949,7 @@
     body.innerHTML = tab === "a" ? `${barHtml(model())}${advHtml()}` : tab === "c" ? cmpHtml() : tab === "f" ? findHtml() : simpleHtml();
     card.classList.toggle("pf-wide", tab === "c" || tab === "a");
     card.classList.toggle("pf-two", tab === "p");   // two columns on wide screens (proforma.css)
+    if (tab === "f") railDraw();
     card.scrollTop = y;
     [".pf__left", ".pf__right"].forEach((c, i) => { const x = body.querySelector(c); if (x) x.scrollTop = cols[i]; });
     if (focus && focus.startsWith("pf-")) { const el = document.getElementById(focus); if (el) el.focus(); }
@@ -2096,7 +2097,33 @@
     body.querySelectorAll("[data-reset]").forEach((x) => x.addEventListener("click", () => { if (x.dataset.reset === "*") st.ov = {}; else delete st.ov[x.dataset.reset]; draw(); }));
     body.querySelectorAll("[data-tab-go]").forEach((x) => x.addEventListener("click", () => { if ("ac".includes(x.dataset.tabGo) && "fp".includes(tab)) BACK = tab; setTab(x.dataset.tabGo); }));
   }
+  // Each tab keeps its own scroll (issue 409, PR 2), so going back to a tab returns the reader where they were.
+  let SCROLL = {};
+  const scrollers = () => [card, ...card.querySelectorAll(".pf__main, .pf__left, .pf__right, .pf__rail")];
+  const keepScroll = () => { SCROLL[tab] = scrollers().map((x) => x.scrollTop); };
+  const putScroll = () => { const v = SCROLL[tab] || []; scrollers().forEach((x, i) => { x.scrollTop = v[i] || 0; }); };
+  const WIDE = window.matchMedia ? window.matchMedia("(min-width: 1200px)") : { matches: false };
+  if (WIDE.addEventListener) WIDE.addEventListener("change", () => { if (card && card.isConnected) railDraw(); });
+  function railDraw() {   // the answer beside Zoning and Find what pencils, at 1,200 px and up
+    const rail = card && card.querySelector(".pf__rail");
+    if (!rail) return;
+    const on = WIDE.matches && "zf".includes(tab);
+    rail.hidden = !on;
+    card.classList.toggle("pf-rail", on);
+    if (!on) { rail.innerHTML = ""; return; }
+    settle();
+    const m = model();
+    rail.innerHTML = `<div class="pf__answ">${answerHtml(st, m, tab === "z" ? "Likeliest to pencil" : "Your design")}</div>${costBar(m)}
+      <p class="pf__acts"><button type="button" class="pf__btn" data-tab-go="p">Test this building</button></p>`;
+  }
+  function fadeIn() {   // a quick fade as a tab's page changes; none for readers who ask for less motion (proforma.css)
+    const main = card.querySelector(".pf__main");
+    if (!main) return;
+    main.classList.remove("pf-in"); void main.offsetWidth; main.classList.add("pf-in");
+  }
   function setTab(k) {
+    if (card && k !== tab) keepScroll();
+    const was = tab;
     tab = k;
     const shown = "ac".includes(k) ? BACK : k;   // The spreadsheet and Compare open from a tab, which stays marked
     card.querySelectorAll(".pf__tabs [role=tab]").forEach((x) => { const on = x.dataset.tab === shown; x.setAttribute("aria-selected", String(on)); x.tabIndex = on ? 0 : -1; });
@@ -2104,13 +2131,16 @@
     card.querySelector(".pf__zoning").hidden = k !== "z";
     card.querySelector(".pf").hidden = k === "z";
     card.querySelector(".pf").setAttribute("aria-labelledby", `pf-tab-${shown}`);
+    if (was !== k) fadeIn();
+    railDraw();
     if (k === "f" && foundKey() !== FOUNDKEY) {   // the search takes a moment on a phone: show the tab first, then search
       const body = card.querySelector(".pf");
-      body.innerHTML = `<p class="pf__mlwait" role="status">Searching designs…</p>`; card.scrollTop = 0;
-      requestAnimationFrame(() => setTimeout(() => { if (tab === "f" && card.querySelector(".pf") === body) { found(); draw(); } }, 0));
+      body.innerHTML = `<p class="pf__mlwait" role="status">Searching designs…</p>`;
+      requestAnimationFrame(() => setTimeout(() => { if (tab === "f" && card.querySelector(".pf") === body) { found(); draw(); putScroll(); } }, 0));
       return;
     }
-    if (k !== "z") { draw(); card.scrollTop = 0; card.querySelectorAll(".pf__left, .pf__right").forEach((x) => { x.scrollTop = 0; }); }
+    if (k !== "z") draw();
+    putScroll();
   }
 
   // The county's map data has only the land value; its SCOUT page also has the market total, so the
@@ -2158,7 +2188,14 @@
       const pf = document.createElement("div");
       pf.className = "pf"; pf.hidden = true; pf.id = "pf-panel"; pf.tabIndex = -1; pf.setAttribute("role", "tabpanel");
       rest.id = "pf-zoning"; rest.setAttribute("role", "tabpanel"); rest.setAttribute("aria-labelledby", "pf-tab-z");
-      head.after(tabs, rest, pf);
+      // Issue 409, PR 2: one frame for every tab. At 1,200 px and up the card keeps one size: the tab's page on the left,
+      // the answer on the right (Test my building brings its own; Zoning and Find what pencils get the rail).
+      const frame = document.createElement("div"), main = document.createElement("div"), rail = document.createElement("aside");
+      frame.className = "pf__body"; main.className = "pf__main"; rail.className = "pf__rail"; rail.setAttribute("aria-label", "The answer"); rail.hidden = true;
+      main.append(rest, pf); frame.append(main, rail);
+      head.after(tabs, frame);
+      rail.addEventListener("click", (e) => { const b = e.target.closest("[data-tab-go]"); if (b) setTab(b.dataset.tabGo); });
+      SCROLL = {};
       tabs.addEventListener("click", (e) => { const b = e.target.closest("[data-tab]"); if (b) setTab(b.dataset.tab); });
       tabs.addEventListener("keydown", (e) => {
         if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
@@ -2166,6 +2203,7 @@
         setTab(keys[i]); tabs.querySelector(`[data-tab="${keys[i]}"]`).focus();
       });
       if (tab !== "z") setTab("ac".includes(tab) ? BACK : tab);   // stay on the tab the reader was using
+      else railDraw();
     });
   }
 

@@ -326,13 +326,19 @@
     if (!p) { card.hidden = true; card.innerHTML = ""; return; }
     card.innerHTML = cardHtml(p);
     card.dataset.lot = id;
+    // Issue 409, PR 2: a lot the pro forma can price opens at the card's full size, so it doesn't grow once the tabs arrive
+    card.classList.remove("pf-on", "pf-two", "pf-wide", "pf-rail");   // proforma.js sets them again for a lot it prices
+    card.classList.toggle("pf-will", !!window.ProForma && !p.skip && !!p.floorAreaSqFt && p.fam !== "ind");
     card.hidden = false;
     if (window.ProForma) window.ProForma.attach(p, card);   // the pro forma tabs (proforma.js, issue 314)
     card.querySelector(".atlas__close").addEventListener("click", () => select(null));
     const c = p.ringLL[0];
+    const mid = p.ringLL.slice(1).reduce((a, q) => [a[0] + q[0] / (p.ringLL.length - 1), a[1] + q[1] / (p.ringLL.length - 1)], [0, 0]);
     if (phone()) {   // keep the lot in view between the intro and the sheet
-      const mid = p.ringLL.slice(1).reduce((a, q) => [a[0] + q[0] / (p.ringLL.length - 1), a[1] + q[1] / (p.ringLL.length - 1)], [0, 0]);
       map.easeTo({ center: mid, offset: [0, ($("intro").offsetHeight + 8 - card.offsetHeight) / 2], duration: 400 });
+    } else {   // issue 409, PR 2: a lot under the card eases into the space beside it
+      const left = card.getBoundingClientRect().left - map.getContainer().getBoundingClientRect().left;
+      if (map.project(mid).x > left - 40) map.easeTo({ center: mid, offset: [-(map.getContainer().clientWidth - left) / 2, 0], duration: 400 });
     }
     const q = new URLSearchParams(location.search);
     q.set("lot", id);

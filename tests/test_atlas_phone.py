@@ -120,6 +120,7 @@ with sync_playwright() as pw:
                     if t == "f" and not simple:
                         pg.wait_for_function("!document.querySelector('[data-ml] .pf__mlwait')", timeout=60000)
                     pg.evaluate("document.querySelectorAll('#card details').forEach((d) => { d.open = true })")
+                    pg.wait_for_function("document.getAnimations().every((x) => x.playState !== 'running')")   # a tab's page fades in (issue 409): measure after
                     v = pg.evaluate("""async () => (await axe.run(document.querySelector('#card'), { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'] } }))
                         .violations.map((x) => x.id + ': ' + x.nodes.slice(0, 2).map((n) => n.target.join(' ')).join(', '))""")
                     label = f"{scheme}, {'Simple' if simple else 'Advanced'}, tab {t}"
