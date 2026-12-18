@@ -1,8 +1,8 @@
-# Latest: dry run (2026-12-17)
+# Latest: dry run (2026-12-18)
 
 What the Latest page (issue 242) would show for the last 30 days. Nothing on the site reads this yet.
 
-Watching since 2026-12-06. 75 posts.
+Watching since 2026-12-06. 74 posts.
 
 - 2026-12-17 (noticed) · stalled · Courtland Cottages, four homes in North Hill, has stalled: no city filings in 18 months.
 - 2026-12-17 (noticed) · stalled · Jones Short Plat, four homes in West Hills, has stalled: no city filings in 18 months.
@@ -78,4 +78,3 @@ Watching since 2026-12-06. 75 posts.
 - 2026-11-18 · predev · Pre-development conference filed for UDV 1st Ave, 24 homes in East Central.
 - 2026-11-18 · issued · Building permit issued for MHIG Sinto Multi-Family, nine homes in Emerson/Garfield.
 - 2026-11-18 · filed · Building permit filed for Two 9th Avenue Sixplexes, 12 homes in Cliff-Cannon.
-- 2026-11-17 · issued · Building permit issued for 4332 W Indian Trail Rd Duplex, two homes in Balboa/South Indian Trail.
