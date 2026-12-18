@@ -65,6 +65,11 @@ for (const q of input.lots) {
     const types = snap.D.types, why = (t) => E.why(t, site.P);
     row.excluded = types.filter((t) => why(t)).map((t) => ({ type: t.id, why: why(t) }));
     const fits = types.filter((t) => !why(t));
+    if (input.decisions) {
+      const D = require("./decision.js");
+      row.decision = D.report({ ov: {}, park: { where: "surface" } }, ctx);
+      if (q.key === "synthetic:west-central-12000") row.worked = D.worked(ctx);
+    }
     if (!fits.length) { row.skip = "no building type fits"; out.lots.push(row); continue; }
     const st = { ov: {}, park: { per: null, count: null, where: "surface" } };
     const sc0 = E.pickType(st, fits[fits.length - 1].id, ctx), list = E.search(sc0, ctx, {}), P = E.pick(list, ctx);
@@ -77,6 +82,7 @@ for (const q of input.lots) {
     row.unpriced = P.cond ? { type: P.cond.id, tenure: P.cond.tenure, margin: r4(P.cond.margin), cond: P.cond.cond } : null;
     row.setAside = P.aside ? { type: P.aside.id, tenure: P.aside.tenure, units: P.aside.units, margin: r4(P.aside.margin), why: "misses local demand (E.demand)" } : null;
   } catch (e) {
+    if (input.decisions) throw e;
     row.skip = "error: " + String(e.message || e);
   }
   out.lots.push(row);
