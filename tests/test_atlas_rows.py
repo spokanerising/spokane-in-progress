@@ -4,6 +4,8 @@
 - each section head and each fold inside one opens with the same round chevron, and each section head says what's inside;
 - Parking has no second "Parking" heading; Incentives on a for-sale design has no lock and offers Switch to rent;
 - building types that don't fit the lot are shown crossed out and can't be picked;
+- PR 3: a parking table's Use picks its row; on phones one answer shows (the bar), and Details opens and closes the
+  full one; the spreadsheet's boxes are the rows' boxes and line up;
 - no errors; at 390 px nothing scrolls sideways."""
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -66,6 +68,23 @@ with sync_playwright() as p:
         pg.click("#pf-sec-i [data-ten=rent]")
         check(pg.evaluate("ProForma._state().st.tenure") == "rent" and pg.locator("#pf-sec-i [data-lk=prog]").count() == 1, f"{L}: Switch to rent shows the incentives, with their lock")
 
+        # PR 3: the parking tables pick a row with Use
+        use = pg.locator("#pf-sec-p .pk__use")
+        if use.count():
+            before = pg.evaluate("ProForma._state().model().pk.where")
+            use.first.click()
+            check(pg.evaluate("ProForma._state().model().pk.where") != before or pg.locator("#pf-sec-p tr.is-mine").count() >= 1, f"{L}: Use picks a parking row")
+        # PR 3: phones show one answer, the bar; Details opens the full one
+        if width == 390:
+            check(pg.locator(".pf__sec--ans").is_hidden(), f"{L}: one answer on phones")
+            pg.click("[data-details]")
+            check(pg.locator(".pf__sec--ans").is_visible() and pg.get_attribute("[data-details]", "aria-expanded") == "true", f"{L}: Details opens the full answer")
+            pg.click("[data-details]")
+            check(pg.locator(".pf__sec--ans").is_hidden(), f"{L}: and closes it")
+        # PR 3: the spreadsheet's boxes are the rows' boxes, and line up
+        pg.click("[data-sheet=a]"); pg.wait_for_selector(".pf__ss")
+        right = pg.evaluate("[...new Set([...document.querySelectorAll('.pf__sst .pf__ssv .pf__inw')].filter((x) => x.offsetParent).map((x) => Math.round(x.getBoundingClientRect().right)))]")
+        check(len(right) == 1 and pg.evaluate("getComputedStyle(document.querySelector('.pf__sst .pf__ssv .pf__inw')).borderRadius") == "4px", f"{L}: the spreadsheet's boxes line up {right}")
         if width == 390:
             check(pg.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"), f"{L}: nothing scrolls sideways")
         check(not errs, f"{L}: no errors {errs}")

@@ -39,7 +39,7 @@ with sync_playwright() as p:
             if t == "a":
                 pg.click("[data-sheet=a]"); pg.wait_for_selector(".pf__ss")
             else:
-                pg.click(f".pf__tabs [data-tab={t}]"); pg.wait_for_selector(".pf__ans" if t == "f" else ".pf__verdict")
+                pg.click(f".pf__tabs [data-tab={t}]"); pg.wait_for_selector(".pf__ans" if t == "f" else ".pf__verdict", state="attached")
             pg.wait_for_function(SETTLED)
             boxes[t] = pg.evaluate(BOX)
             if width == 1440 and t == "f":

@@ -86,7 +86,7 @@ with sync_playwright() as pw:
         pg.focus(f".pf {sel}"); pg.keyboard.press("Enter"); pg.wait_for_timeout(200)
         check(sel.split("=")[1].rstrip("]") in pg.evaluate(AE), f"{sel}: focus stays on the button after the card redraws ({pg.evaluate(AE)})")
     # the card's own Show it: focus moves to the panel, not the page
-    pg.focus(".pf [data-show=best]"); pg.keyboard.press("Enter"); pg.wait_for_selector(".pf__verdict")
+    pg.focus(".pf [data-show=best]"); pg.keyboard.press("Enter"); pg.wait_for_selector(".pf__verdict", state="attached")
     check(pg.evaluate(AE) == "DIV#pf-panel", f"a button that changes tabs leaves focus on the panel: {pg.evaluate(AE)}")
     check(not pg.problems, f"no script errors: {pg.problems}")
     pg.close()
@@ -116,7 +116,7 @@ with sync_playwright() as pw:
                     if t == "a":
                         pg.click("[data-sheet=a]"); pg.wait_for_selector(".pf__ss")
                     else:
-                        pg.click(f".pf__tabs [data-tab={t}]"); pg.wait_for_selector(".pf__ans" if t == "f" else ".pf__verdict")
+                        pg.click(f".pf__tabs [data-tab={t}]"); pg.wait_for_selector(".pf__ans" if t == "f" else ".pf__verdict", state="attached")
                     if t == "f" and not simple:
                         pg.wait_for_function("!document.querySelector('[data-ml] .pf__mlwait')", timeout=60000)
                     pg.evaluate("document.querySelectorAll('#card details').forEach((d) => { d.open = true })")

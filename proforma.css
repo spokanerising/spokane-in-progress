@@ -164,8 +164,9 @@
 .pf__adv tr + tr th, .pf__adv tr + tr td { border-top: 1px solid var(--rule); }
 .pf__adv tr.is-mine th { color: var(--ink); font-weight: 600; }
 .pf__inw { display: inline-flex; align-items: center; gap: 6px; }
-.pf__in { width: 96px; padding: 3px 6px; border: 1px solid var(--rule); border-radius: 3px; background: var(--surface); color: var(--ink); font-family: var(--sans); font-size: var(--fs-sm); font-variant-numeric: tabular-nums; text-align: right; }
-.pf__in:focus-visible { outline: 2px solid var(--link); outline-offset: 1px; }
+/* Issue 409, PR 3: every typed number, here and in the spreadsheet, is the same box as a number row's (.pf__nrv) */
+.pf__in { width: 112px; height: 34px; padding: 0 10px; border: 1px solid var(--rule); border-radius: 4px; background: var(--surface); color: var(--ink); font: 600 15px/1 var(--sans); font-variant-numeric: tabular-nums; text-align: right; }
+.pf__in:focus-visible { outline: 0; border-color: var(--link); box-shadow: 0 0 0 2px color-mix(in srgb, var(--link) 30%, transparent); }
 .pf__adv tr.is-mine .pf__in { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
 .pf__in:disabled { opacity: .5; }
 .pf__u { font-size: var(--fs-xs); color: var(--muted); }
@@ -244,6 +245,10 @@
 .pk__alts thead th { font-weight: 600; color: var(--muted); border-top: 0; }
 .pk__alts em { display: block; font-style: normal; color: var(--muted); }
 .pk__alts tr.is-mine > * { background: var(--paper-2); }
+/* Issue 409, PR 3: the parking tables pick a row with one small Use button; the row in use has an ink edge */
+.pk .pk__use { display: inline-block; margin-top: 4px; padding: 3px 10px; border: 1px solid var(--ink); border-radius: 4px; background: var(--surface); color: var(--ink); font: 600 var(--fs-xs)/1.2 var(--sans); text-decoration: none; }
+.pk .pk__use:hover { background: var(--paper-2); }
+.pk tr.is-mine > th:first-child { box-shadow: inset 3px 0 0 var(--ink); padding-left: 8px; }
 .pk__alts .pf__link { margin-top: 3px; }
 .pk__note { margin: 10px 0 0; padding: 8px 10px; background: var(--paper-2); color: var(--ink-2); font-size: var(--fs-xs); line-height: 1.45; }
 .pk__note b { color: var(--ink); }
@@ -416,7 +421,7 @@
 .pf__step button:disabled { opacity: .35; cursor: default; }
 .pf__step button:focus-visible { outline: 2px solid var(--link); outline-offset: 1px; }
 .pf__step b { min-width: 16px; text-align: center; }
-.pf__in--rent { width: 72px; padding: 2px 4px; font-size: var(--fs-xs); }
+.pf__in--rent { width: 88px; height: 30px; padding: 0 8px; font-size: var(--fs-sm); }
 .pf__need { margin: 10px 0 0; color: var(--ink-2); }
 .pf__need strong { color: var(--ink); }
 @media (max-width: 500px) { .pf__mixt tbody th { width: 22%; } .pf__step { gap: 3px; } }
@@ -709,15 +714,24 @@ button.pf__ib:focus-visible { outline: 2px solid var(--link); outline-offset: 1p
 .pf__ssh::-webkit-details-marker { display: none; }
 .pf__ssh .pf__sxt { font-family: var(--sans); font-size: var(--fs-sm); font-weight: 700; }
 .pf__ssc { margin-left: auto; font-size: var(--fs-xs); color: var(--link); white-space: nowrap; }
-.pf__ssc::before { content: "▸ "; }
-.pf__ssx[open] .pf__ssc::before { content: "▾ "; }
+.pf__ssc { display: inline-flex; align-items: center; gap: 8px; color: var(--muted); }
+.pf__ssc::after { content: ""; width: 26px; height: 26px; border: 1px solid var(--rule); border-radius: 50%; background: var(--surface) var(--icon-chevron) center / 10px 6px no-repeat; transition: transform .15s; }
+.pf__ssx[open] .pf__ssc::after { transform: rotate(180deg); }
 .pf__sst th { width: 40%; padding: 6px 8px 6px 0; }
-.pf__sst td.pf__ssv { width: 1%; padding: 3px 8px; background: var(--paper-2); text-align: right; white-space: nowrap; }
+.pf__sst td.pf__ssv { width: 174px; padding: 4px 16px 4px 0; text-align: right; white-space: nowrap; }
+.pf__sst .pf__ssv .pf__inw { display: flex; align-items: center; gap: 4px; width: 158px; min-height: 34px; padding: 0 10px; border: 1px solid var(--rule); border-radius: 4px; background: var(--surface); }
+.pf__sst .pf__ssv .pf__u { min-width: 0; white-space: normal; font-size: var(--fs-xs); line-height: 1.2; }
+.pf__sst .pf__ssv .pf__in, .pf__sst .pf__ssv .pf__in:focus-visible { flex: 1 0 6ch; width: 0; min-width: 6ch; height: auto; padding: 0; border: 0; background: none; box-shadow: none; outline: 0; -moz-appearance: textfield; }
+.pf__in::-webkit-outer-spin-button, .pf__in::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.pf__sst .pf__ssv .pf__inw:focus-within { border-color: var(--link); box-shadow: 0 0 0 2px color-mix(in srgb, var(--link) 30%, transparent); }
+.pf__sst .pf__ssv .pf__in:disabled { opacity: 1; color: var(--muted); }
+.pf__sst .pf__ssel { width: 150px; }
+.pf__sst tr.is-mine .pf__inw, .pf__sst tr.is-mine .pf__ssel { border-color: color-mix(in srgb, var(--link) 55%, var(--rule)); box-shadow: inset 3px 0 0 var(--link); }
 .pf__sst td.pf__ssn { padding: 6px 0 6px 10px; font-size: var(--fs-xs); color: var(--muted); }
 .pf__sst .pf__src { display: inline; margin: 0; }
 .pf__ssg th { padding: 10px 0 3px; font-size: var(--fs-xs); font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); text-align: left; }
 .pf__adv tr + tr.pf__ssg th { border-top: 0; }
-.pf__ssel { max-width: 12em; padding: 3px 4px; border: 1px solid var(--rule); border-radius: 3px; background: var(--surface); color: var(--link); font: 600 var(--fs-sm) var(--sans); text-align: right; }
+.pf__ssel { max-width: 12em; height: 34px; padding: 0 8px; border: 1px solid var(--rule); border-radius: 4px; background: var(--surface); color: var(--ink); font: 600 var(--fs-ui) var(--sans); text-align: right; }
 .pf__ssel:disabled { color: var(--muted); }
 .pf__how { table-layout: fixed; font-variant-numeric: tabular-nums; }
 .pf__how thead > tr > :first-child { width: 38%; }
@@ -803,3 +817,7 @@ button.pf__ib:focus-visible { outline: 2px solid var(--link); outline-offset: 1p
 .pf__fmenu .pf__in { width: 120px; }
 .pf__fn { margin: 8px 0 0; font-size: var(--fs-xs); color: var(--muted); }
 @media (max-width: 640px) { .pf__fchip { font-size: 14px; padding: 6px 12px; } }
+
+/* Phones (issue 409, PR 3): one answer. The bar says it in a line; Details opens the full answer under it. */
+@media (max-width: 640px) { .pf-two:not(.pf-ans) .pf__sec--ans { display: none; } }
+.pf-on .pf__main > .pf > .pf__bar { top: -16px; }   /* sticks flush with the frame's top edge (issue 409) */
