@@ -312,8 +312,16 @@
     else if (MLK.has(k)) MLK.delete(k); else MLK.add(k);
   }
   const LOCK_SVG = `<svg class="pf__lki" viewBox="0 0 12 14" aria-hidden="true"><rect x="1" y="6" width="10" height="7.5" rx="1.2"/><path d="M3.2 6V4.2a2.8 2.8 0 0 1 5.6 0V6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>`;
-  const lockBtn = (k, name, word) => { const on = isLocked(k);
-    return `<button type="button" class="pf__lock${on ? " is-on" : ""}" data-lk="${k}" aria-pressed="${on}" aria-label="${on ? "Unlock" : "Lock"} ${esc(name)}" title="${on ? "Locked: Make it pencil, Find what pencils and a new building type leave it alone" : "Lock, so Make it pencil, Find what pencils and a new building type leave it alone"}">${LOCK_SVG}${on ? (word ? `${cap(word)} locked` : "Locked") : ""}</button>`; };
+  const UNLOCK_SVG = `<svg class="pf__lki" viewBox="0 0 12 14" aria-hidden="true"><rect x="1.6" y="6.6" width="8.8" height="6.4" rx="1" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M3.2 6.6V4.2a2.8 2.8 0 0 1 5.6 0" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>`;
+  const PEN_SVG = `<svg class="pf__pni" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.2"/><circle cx="8" cy="8" r="3.2"/><circle cx="8" cy="8" r="1" fill="currentColor"/></svg>`;
+  // Issue 409: a lock is an icon in a row's second action slot, the same everywhere; its name is for screen readers.
+  const lockBtn = (k, name) => { const on = isLocked(k);
+    return `<button type="button" class="pf__lock pf__ib${on ? " is-on" : ""}" data-lk="${k}" aria-pressed="${on}" aria-label="${on ? "Unlock" : "Lock"} ${esc(name)}" title="${on ? "Locked: Make it pencil, Find what pencils and a new building type leave it alone" : "Lock, so Make it pencil, Find what pencils and a new building type leave it alone"}">${on ? LOCK_SVG : UNLOCK_SVG}</button>`; };
+  const SLOT = `<span class="pf__ib" aria-hidden="true"></span>`;   // an empty action slot, so every lock lines up
+  // A row that holds a choice rather than a number: its label and note, the control, and the same two action slots.
+  const choiceRow = (key, label, note, ctl, lock, wide) => `<div class="pf__nr pf__nr--ch${wide ? " pf__nr--wide" : ""}" data-row="${key}">
+      <div class="pf__nrl"><span class="pf__nrt">${label}</span>${note ? `<em>${note}</em>` : ""}</div>
+      ${ctl ? `<div class="pf__nrc">${ctl}</div>` : ""}<span class="pf__nra">${SLOT}${lock || SLOT}</span></div>`;
   const parkOn = () => (locks.park == null ? E.parking(st, ctx()).set : locks.park);
   const foundKey = () => JSON.stringify([lot && lot.P.id, lot && lot.mode, lot && lot.B && lot.B.total, st.ov, st.park, locks, parkOn(), [...MLK], MLK.size ? [st.type, st.tenure, lockOv()] : 0]);
   function found() {
@@ -652,19 +660,22 @@
   function numRow(k, label, note, value, unit, min, max, step, ovKey, range) {
     const key = ovKey || (k.startsWith("ov.") ? k.slice(3) : k), mine = (k.startsWith("ov.") || ovKey) && key in st.ov, pc = isPct(key), locked = max != null && min >= max;
     const id = `pf-n-${k.replace("ov.", "")}`, shown = figure(value, pc, step);
-    const pre = unit === "" && (k === "ov.land" || /^ov\.(rentHome|saleHome|parkSale)$/.test(k) || k === "costSf") ? "$" : "";
+    const pre = k === "costSf" || (unit === "" && (k === "ov.land" || /^ov\.(rentHome|saleHome|parkSale)$/.test(k))) ? "$" : "";
     const lk = ROWLOCK[key], pk = lk && PENS[lk] && !MLK.has(lk) && !locked ? lk : null, below = pk && model().margin < target();
-    const tools = `${mine ? `<button type="button" class="pf__link pf__undo" data-reset="${key}">Undo</button>` : ""}${below ? `<button type="button" class="pf__link pf__penb" data-pen="${pk}" aria-expanded="${PEN === pk}">Make it pencil</button>` : ""}${lk && !locked ? lockBtn(lk, label) : ""}`;
+    // Issue 409: two fixed action slots (Make it pencil, then the lock); a change marks the box and puts Undo on the note's
+    // line, so nothing on the row moves when the reader types, changes, locks or undoes.
+    const tools = `${below ? `<button type="button" class="pf__ib pf__penb${PEN === pk ? " is-on" : ""}" data-pen="${pk}" aria-expanded="${PEN === pk}" aria-label="Make it pencil: ${esc(label.toLowerCase())}" title="Make it pencil: what this number would need to be">${PEN_SVG}</button>` : SLOT}${lk && !locked ? lockBtn(lk, label) : SLOT}`;
+    const sub = [note, mine ? `Yours <button type="button" class="pf__link pf__undo" data-reset="${key}">Undo</button>` : ""].filter(Boolean).join(" · ");
     return `<div class="pf__nr${mine ? " is-mine" : ""}${locked ? " is-locked" : ""}${lk && isLocked(lk) ? " is-held" : ""}" data-row="${key}">
-      <label class="pf__nrl" for="${id}">${label}${note ? `<em>${note}</em>` : ""}</label>
+      <div class="pf__nrl"><label class="pf__nrt" for="${id}">${label}</label>${sub ? `<em>${sub}</em>` : ""}</div>
       <span class="pf__nrv">${pre ? `<span class="pf__u">${pre}</span>` : ""}<input class="pf__nri" id="${id}" type="text" inputmode="decimal" size="${Math.max(2, shown.length)}" data-k="${k}"${pc ? " data-pct" : ""} value="${shown}"${min != null && !pc ? ` min="${min}"` : ""}${max != null && !pc ? ` max="${max}"` : ""} step="${pc ? step * 100 : step}"${locked ? " disabled" : ""}>${unit && unit !== "$" ? `<span class="pf__u">${unit === "%" ? "%" : unit}</span>` : ""}</span>
-      ${tools ? `<span class="pf__nra">${tools}</span>` : ""}${range || ""}${pk && PEN === pk ? penBox(pk) : ""}</div>`;
+      <span class="pf__nra">${tools}</span>${range || ""}${pk && PEN === pk ? penBox(pk) : ""}</div>`;
   }
   const ROWLOCK = { units: "units", size: "size", floors: "floors", land: "land", cost: "cost", soft: "soft", rentHome: "price", saleHome: "price", rate: "rate" };
   function slider(k, label, val, min, max, step, value, note, ovKey) {   // a number row with a slider (val: the old label's figure, unused)
     const locked = min >= max, key = ovKey || k.slice(3);
     const range = `<input type="range" class="pf__nrr" id="pf-sl-${k.replace("ov.", "")}" data-k="${k}" min="${min}" max="${locked ? min + step : max}" step="${step}" value="${value}" aria-label="${esc(label)}"${locked ? " disabled" : ""}>`;
-    return numRow(k, label, note, value, isPct(key) ? "%" : "", locked ? 0 : null, locked ? 0 : null, step, ovKey, range).replace('class="pf__nr', 'class="pf__nr pf__nr--sl');
+    return numRow(k, label, note, value, isPct(key) ? "%" : k === "costSf" ? "a sq. ft." : "", locked ? 0 : null, locked ? 0 : null, step, ovKey, range).replace('class="pf__nr', 'class="pf__nr pf__nr--sl');
   }
 
 
@@ -1141,7 +1152,7 @@
   let MODE = (() => { try { return localStorage.getItem("pfMode") === "adv" ? "adv" : "simple"; } catch (e) { return "simple"; } })();
   const OPEN = new Set();
   const adv = () => MODE === "adv";
-  const fold = (key, title, sum, html) => (html ? `<details class="pf__fold" data-fold="${key}"${adv() || OPEN.has(key) ? " open" : ""}><summary><span class="pf__ft">${title}</span><span class="pf__fs">${sum}</span></summary><div class="pf__fb">${html}</div></details>` : "");
+  const fold = (key, title, sum, html) => (html ? `<details class="pf__fold" data-fold="${key}"${adv() || OPEN.has(key) ? " open" : ""}><summary><span class="pf__ft">${title}</span><span class="pf__fs">${sum}</span><span class="pf__chev" aria-hidden="true"></span></summary><div class="pf__fb">${html}</div></details>` : "");
   function foldSec(html, key, sum) {   // a whole section as one fold, its heading (to the question mark) the title; Advanced keeps the section
     if (adv()) return html || "";
     const x = /^\s*<section class="([^"]*)"><h3 class="pf__h"><span>[^<]*<\/span>([^<]*)<\/h3>([\s\S]*)<\/section>\s*$/.exec(html || "");
@@ -1233,13 +1244,10 @@
     };
     const incB = (/^\s*<section class="[^"]*"><h3 class="pf__h"><span>[^<]*<\/span>[^<]*<\/h3>([\s\S]*)<\/section>\s*$/.exec(incHtml(m)) || [, ""])[1];
     const S = [
-      ["b", "Building", `${n0(st.units)} ${st.units === 1 ? "home" : "homes"} · ${n0(m.gfa)} sq. ft.`, "What kind, how many, how big, and for rent or sale", `
-        <div class="pf__chips" role="group" aria-label="Building">${fit.map((x) => `<button type="button" class="pf__chip" data-type="${x.id}" aria-pressed="${x.id === st.type}">${x.name}</button>`).join("")}</div>
+      ["b", "Building", `${n0(st.units)} ${st.units === 1 ? "home" : "homes"} · ${n0(m.gfa)} sq. ft.`, "type, rent or sell, size, floors, bedrooms, ground floor, lots", `
+        ${choiceRow("type", "Building type", nofit.length ? `Crossed out: ${nofit.map((x) => `${x.name.toLowerCase()} (${why(x)})`).join("; ")}.` : "", `<div class="pf__chips pf__chips--grid" role="group" aria-label="Building type">${fit.map((x) => `<button type="button" class="pf__chip" data-type="${x.id}" aria-pressed="${x.id === st.type}">${x.name}</button>`).join("")}${nofit.map((x) => `<button type="button" class="pf__nofit" disabled title="${esc(why(x))}">${x.name}</button>`).join("")}</div>`, lockBtn("type", "building type"), true)}
         ${adv() ? `<p class="pf__what"><b>${t.name}.</b> ${esc(t.what)}</p>` : ""}
-        <div class="pf__row2">
-          <div class="pf__seg2" role="group" aria-label="Rent or sell"><button type="button" data-ten="rent" aria-pressed="${rent}">Rent</button><button type="button" data-ten="sell" aria-pressed="${!rent}">${t.id === "town" ? "Sell" : "Sell as condos"}</button></div>
-          <span class="pf__lks">${lockBtn("type", "building type", "type")}${lockBtn("tenure", rent ? "renting" : "selling", rent ? "rent" : "sale")}</span>
-        </div>
+        ${choiceRow("tenure", "Rent or sell", "", `<div class="pf__seg2" role="group" aria-label="Rent or sell"><button type="button" data-ten="rent" aria-pressed="${rent}">Rent</button><button type="button" data-ten="sell" aria-pressed="${!rent}">${t.id === "town" ? "Sell" : "Sell as condos"}</button></div>`, lockBtn("tenure", rent ? "renting" : "selling"))}
         ${cond() ? `<p class="pf__no pf__no--warn">${COND[cond()][1]}</p>` : ""}
         ${noLimit() ? `<p class="pf__use">Zoning sets no height limit here.</p>`
           : `<p class="pf__use">${n0(st.units)} homes of about ${n0(st.size)} sq. ft. use ${used}% of the floor area zoning allows.${used >= 97 ? ` <span class="pf__max">Maxed out</span>` : ""}</p>
@@ -1249,27 +1257,27 @@
           ${numRow("size", "Size", "a home, on average", st.size, "sq. ft.", b.size[0], b.size[1], 10)}
           ${numRow("floors", "Floors", b.floors[1] < t.floors[1] ? `zoning allows ${b.floors[1]}` : "", st.floors, "", b.floors[0], b.floors[1], 1)}
         </div>
-        ${nofit.length ? `<p class="pf__no">Won’t fit here: ${nofit.map((x) => `${x.name.toLowerCase()} (${why(x)})`).join("; ")}.</p>` : ""}
         ${fold("mix", "Homes by bedroom", sum.mix, mixHtml(m))}
         ${fold("ground", "Ground floor", sum.ground, groundHtml(m))}
         ${fold("plat", "Own lots or condos", sum.plat, platHtml(st))}`],
-      ["p", "Parking", k.have ? `${n0(k.have)} ${k.have === 1 ? "space" : "spaces"} · ${usd(m.park)}` : "None set", "How many cars, where they go, and what they earn", `${k.set ? `<p class="pf__lks">${lockBtn("park", "parking", "parking")}</p>` : ""}${parkHtml(m)}`],
-      ["i", "Incentives", PROG_SHORT[st.prog] ? (PROGRAMS.find((g) => g.id === st.prog) || {}).name : "None picked", "MFTE, Parking 2 People and tax credits, alone or together", `<p class="pf__lks">${lockBtn("prog", "incentives", "incentives")}</p><div class="pf__inc">${incB}</div>`],
-      ["c", "Costs", usd(m.tdc), "Land, building, site prep, design, fees and tax", `${lotHtml(m)}<div class="pf__rows">
+      ["p", "Parking", k.have ? `${n0(k.have)} ${k.have === 1 ? "space" : "spaces"} · ${usd(m.park)}` : "None set", "where cars go, spaces, cost, cars nearby", `${k.set ? choiceRow("park", "Keep my parking choices", "", "", lockBtn("park", "parking")) : ""}${parkHtml(m).replace(/<p class="pk__h">Parking(.*?)<\/p>/, (x, b) => (b ? `<p class="pk__h pk__h--clr">${b.trim()}</p>` : ""))}`],
+      ["i", "Incentives", !rent ? "Rentals only" : PROG_SHORT[st.prog] ? (PROGRAMS.find((g) => g.id === st.prog) || {}).name : "None picked", "MFTE, Parking 2 People, tax credits", rent ? `${choiceRow("prog", "Keep my incentives", "", "", lockBtn("prog", "incentives"))}<div class="pf__inc">${incB}</div>`
+        : `<p class="pf__no pf__no--rent">MFTE, Parking 2 People and tax credits apply to rentals; this design is for sale. <button type="button" class="pf__link" data-ten="rent">Switch to rent</button></p>`],
+      ["c", "Costs", usd(m.tdc), "land, building cost, design, construction parts, site prep", `${lotHtml(m)}<div class="pf__rows">
           ${lot.B ? "" : numRow("ov.land", "Land", "the lot’s price", a.land ?? m.land, "", 0, null, 1000)}
           ${((c) => slider("costSf", "Building cost", "", 120, Math.max(500, Math.ceil(c / 5) * 5), 5, c, "a sq. ft. of floor, this design", "cost"))(costSf(m))}
           ${numRow("ov.soft", "Design, engineering, and legal", "of building cost", a.soft, "%", 0, null, 0.5)}
         </div>
         ${fold("build", "Construction", sum.build, buildHtml(m))}
         ${fold("site", "Site prep", sum.site, siteHtml(m))}`],
-      ["n", "Income", rent ? `$${n0(a.rentHome)} a month` : `${usd(a.saleHome)} a home`, rent ? "Rent, who could rent it, running costs and the cap rate" : "Sale price and who could buy it", `<div class="pf__rows">
+      ["n", "Income", rent ? `$${n0(a.rentHome)} a month` : `${usd(a.saleHome)} a home`, rent ? "rent, cap rate, running costs, who could rent it" : "sale price, who could buy it", `<div class="pf__rows">
           ${rent ? slider("ov.rentHome", "Rent", `$${n0(a.rentHome)}`, Math.round(d.rentHome * 0.5 / 25) * 25, Math.round(d.rentHome * 1.6 / 25) * 25, 25, a.rentHome, "a month, on average")
                  : slider("ov.saleHome", "Sale price", usd(a.saleHome), Math.round(d.saleHome * 0.5 / 5000) * 5000, Math.round(d.saleHome * 1.6 / 5000) * 5000, 5000, a.saleHome, "a home")}
           ${rent ? slider("ov.cap", "Cap rate", pct(a.cap, 2), 0.045, 0.08, 0.0025, a.cap, "a typical assumption") : ""}
         </div>
         ${fold("ops", "Operating costs", sum.ops, opsHtml(m))}
         ${inner(byH, "by", sum.by)}`],
-      ["m", "Money and time", `${months} months`, "Loans, timeline, paying off the loan, investors’ return", `
+      ["m", "Money and time", `${months} months`, `loan rate, profit needed${rent ? ", sell after" : ""}, timeline, returns`, `
         <div class="pf__tlbar" aria-hidden="true">${tl.map(([, v, c]) => `<i class="pf__tl pf__tl--${c}" style="width:${(v / span * 100).toFixed(2)}%"></i>`).join("")}</div>
         <p class="pf__key">${tl.map(([l, v, c]) => `<span><i class="pf__tl--${c}"></i>${l}, ${c === "hold" ? `${m.holdYrs} years` : `${v} months`}</span>`).join("")}</p>
         <p class="pf__ret">${ret}${sale}</p>
@@ -1279,7 +1287,7 @@
           ${rent ? slider("ov.hold", "Sell after", `${m.holdYrs} years`, 3, 15, 1, m.holdYrs, "changes the investors’ return, not the verdict") : ""}
         </div>
         ${refiHtml(m)}`],
-      ["s", "Stress test", `${minus(pct(Math.min(sv.bad.margin, sv.good.margin)))} to ${minus(pct(Math.max(sv.bad.margin, sv.good.margin)))}`, "What if, scenarios, and rent or sell compared", `
+      ["s", "Stress test", `${minus(pct(Math.min(sv.bad.margin, sv.good.margin)))} to ${minus(pct(Math.max(sv.bad.margin, sv.good.margin)))}`, "what if, good and bad times, rent or sell", `
         ${adv() ? movesHtml() : ""}
         ${adv() ? fold("scn", "Scenarios", "Downturn, upturn, slow sales, rate shock", scenHtml(m)) : fold("wi", "What if", sum.wi, whatIfHtml(m))}
         ${inner(cmpH, "cmp", sum.cmp)}`],
@@ -1293,7 +1301,7 @@
       <nav class="pf__jump" aria-label="Sections">${S.map(([key, title], i) => `<button type="button" class="pf__link" data-jump="${key}"><b>${i + 1}</b> ${title === "Money and time" ? "Money" : title}</button>`).join("")}</nav>
       <div class="pf__tmb${adv() ? " is-adv" : ""}">
       ${S.map(([key, title, fig, what, body], i) => `<details class="pf__sx" data-sec="${key}" id="pf-sec-${key}"${secOpen(key) ? " open" : ""}>
-        <summary class="pf__sxh"><span class="pf__sxn" aria-hidden="true">${i + 1}</span><span class="pf__sxt">${title}</span><span class="pf__sxf">${fig}</span><span class="pf__sxo" aria-hidden="true"></span><span class="pf__sxw">${what}</span></summary>
+        <summary class="pf__sxh"><span class="pf__sxn" aria-hidden="true">${i + 1}</span><span class="pf__sxt">${title}</span><span class="pf__sxf">${fig}</span><span class="pf__chev" aria-hidden="true"></span><span class="pf__sxw"><span class="pf__sxi">Inside:</span> ${what}</span></summary>
         <div class="pf__sxb">${body}</div></details>`).join("")}
       </div>
       <div class="pf__acts"><button type="button" class="pf__btn" data-pin>Pin to compare</button><button type="button" class="pf__link" data-tab-go="a">${nOv ? `Spreadsheet (${nOv} of your own ${nOv === 1 ? "number" : "numbers"})` : "Spreadsheet"}</button><button type="button" class="pf__link" data-tab-go="f">Find something better</button>${PINS.length ? `<button type="button" class="pf__link" data-tab-go="c">Compare ${PINS.length} pinned</button>` : ""}</div>
@@ -1892,7 +1900,7 @@
     const nOv = Object.keys(st.ov).length;
     return `<div class="pf__modebar"><div class="pf__view" role="group" aria-label="View">${[["p", "Guided"], ["a", "Spreadsheet"]].map(([k, l]) => `<button type="button" data-sheet="${k}" aria-pressed="${(tab === "a") === (k === "a")}">${VIEW_ICON[k]}${l}</button>`).join("")}</div>
       <div class="pf__vtools">${tab === "a" ? `${nOv ? `<button type="button" class="pf__link" data-reset="*">Reset all ${nOv}</button>` : ""}<button type="button" class="pf__link" data-csv-sheet>Download CSV</button><button type="button" class="pf__link" data-xlsx>Download Excel</button>`
-        : `<button type="button" class="pf__link" data-view="${adv() ? "simple" : "adv"}">${adv() ? "Close every section" : "Open every section"}</button>`}</div></div>`;
+        : `<span class="pf__keyl" aria-hidden="true"><span>${PEN_SVG}Make it pencil</span><span>${UNLOCK_SVG}Lock</span></span><button type="button" class="pf__link" data-view="${adv() ? "simple" : "adv"}">${adv() ? "Close every section" : "Open every section"}</button>`}</div></div>`;
   }
   // The read-only numbers, one row for each kind (the site prep thresholds, each type's drawing), with a count.
   const gapRows = (gaps) => { const by = new Map(); gaps.forEach((x) => { const k = x.what + "|" + x.gap; by.set(k, [by.has(k) ? by.get(k)[0] : x, (by.has(k) ? by.get(k)[1] : 0) + 1]); }); return [...by.values()]; };
