@@ -14,6 +14,10 @@ const input = JSON.parse(fs.readFileSync(0, "utf8"));
 const read = (f) => { try { return f ? JSON.parse(fs.readFileSync(f, "utf8")) : null; } catch (e) { return null; } };
 const F = {};
 for (const [k, f] of Object.entries(input.files)) F[k] = read(f);
+// The accuracy run must not use outcomes to set either arm's costs.
+if (input.accuracy && F.evidence?.items) {
+  for (const key of Object.keys(F.evidence.items)) if (key.startsWith("tune.cost.")) delete F.evidence.items[key];
+}
 const snap0 = E.snapshot(F, input.today);
 if (!snap0) { process.stdout.write(JSON.stringify({ error: "no proforma.json" })); process.exit(0); }
 
@@ -60,6 +64,7 @@ for (const q of input.lots) {
   const row = { key: q.key, role: q.role, observed: !!q.observed, synthetic: !!q.synthetic };
   try {
     const site = E.site(q.p, layers, snap), ctx = { snap, site };
+    if (q.proposal && input.accuracy) { site.B = null; site.mode = null; }
     row.site = { lotSqFt: site.P.lotSqFt, zone: q.p.label || null, fam: site.P.fam, zip: site.zip, tract: site.tract ? site.tract.geoid : null,
       mfte: site.mfte, qct: site.qct, tif: site.tif, standing: site.B ? { homes: site.B.homes ?? null, mode: site.mode } : null };
     const types = snap.D.types, why = (t) => E.why(t, site.P);
@@ -77,6 +82,10 @@ for (const q of input.lots) {
     row.left = { short: list.filter((o) => o.short).length, cond: list.filter((o) => o.cond).length, priced: list.filter((o) => !o.short && !o.cond).length };
     if (!P) { row.skip = "nothing could be tested"; out.lots.push(row); continue; }
     row.leading = design(P.best, ctx);
+    if (input.accuracy && row.leading) {
+      row.leading.margin = P.best.margin;
+      row.leading.id = require("./decision.js").identity(P.best.scenario, E.parking(P.best.scenario, ctx));
+    }
     row.alternative = design(P.other || P.runner, ctx);
     row.alternativeKind = P.other ? "another type or tenure" : P.runner ? "the same type done another way" : null;
     row.unpriced = P.cond ? { type: P.cond.id, tenure: P.cond.tenure, margin: r4(P.cond.margin), cond: P.cond.cond } : null;

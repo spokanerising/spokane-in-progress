@@ -230,4 +230,4 @@ function worked(ctx) {
       lostFit: !b, homesChange: (redesign[r.tenure].best?.units ?? 0) - r.units };
   }) };
 }
-module.exports = { finalists, financial, record, rank, compare, report, worked };
+module.exports = { identity, finalists, financial, record, rank, compare, report, worked };
