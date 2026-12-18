@@ -96,6 +96,34 @@
   ],
   "tries": 1
  },
+ "https://khq.com/news/ferguson-proposes-1-1-billion-for-housing-in-washington-budget/article_84b35f2b-d454-5f87-b1cb-7f2fe470c46d.html": {
+  "addresses": [],
+  "addressesNoDir": [],
+  "capIds": [],
+  "crime": false,
+  "date": "2026-12-17",
+  "devs": [],
+  "firstSeen": "2026-12-18",
+  "headline": "Ferguson proposes $1.1 billion for housing in Washington budget",
+  "housing": true,
+  "housingNear": [],
+  "image": "https://bloximages.newyork1.vip.townnews.com/khq.com/content/tncms/custom/image/25213ec8-88d5-11ee-bbe6-a7582bd2bf06.jpg?resize=600%2C264",
+  "lead": {
+   "addresses": [],
+   "addressesNoDir": [],
+   "names": []
+  },
+  "link": "https://www.khq.com/news/ferguson-proposes-1-1-billion-for-housing-in-washington-budget/article_84b35f2b-d454-5f87-b1cb-7f2fe470c46d.html",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "KHQ",
+  "permits": [],
+  "read": "ok",
+  "scope": "article",
+  "spokane": false,
+  "streets": [],
+  "tries": 1
+ },
  "https://khq.com/news/spokane-developer-s-400-000-claim-against-city-is-denied/article_45220ca2-966f-4f7b-b097-a85be8bd2568.html": {
   "addresses": [
    "1526 w riverside"
@@ -215,6 +243,38 @@
   "spokane": false,
   "streets": [
    "government"
+  ],
+  "tries": 1
+ },
+ "https://khq.com/news/syndicated/another-year-another-weird-economy-let-s-unpack/article_84c3b7cb-3834-5bae-aa04-53883b26c909.html": {
+  "addresses": [],
+  "addressesNoDir": [],
+  "capIds": [],
+  "crime": false,
+  "date": "2026-12-17",
+  "devs": [],
+  "firstSeen": "2026-12-18",
+  "headline": "Another year, another weird economy. Let’s unpack.",
+  "housing": true,
+  "housingNear": [],
+  "image": "https://bloximages.newyork1.vip.townnews.com/khq.com/content/tncms/custom/image/25213ec8-88d5-11ee-bbe6-a7582bd2bf06.jpg?resize=600%2C264",
+  "lead": {
+   "addresses": [],
+   "addressesNoDir": [],
+   "names": []
+  },
+  "link": "https://www.khq.com/news/syndicated/another-year-another-weird-economy-let-s-unpack/article_84c3b7cb-3834-5bae-aa04-53883b26c909.html",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "KHQ",
+  "permits": [],
+  "read": "ok",
+  "scope": "article",
+  "spokane": false,
+  "streets": [
+   "government",
+   "strong",
+   "york"
   ],
   "tries": 1
  },
@@ -606,6 +666,61 @@
   ],
   "tries": 0
  },
+ "https://krem.com/article/news/politics/gov-bob-ferguson-unveils-2027-29-capital-budget-including-record-investment-in-housing/293-0bb02860-00cb-4912-8749-2d9a039af30e": {
+  "addresses": [],
+  "addressesNoDir": [],
+  "capIds": [],
+  "crime": false,
+  "date": "2026-12-18",
+  "devs": [],
+  "firstSeen": "2026-12-18",
+  "headline": "Gov. Bob Ferguson unveils 2027-29 Capital Budget, including record investment in housing",
+  "housing": true,
+  "housingNear": [],
+  "link": "https://www.krem.com/article/news/politics/gov-bob-ferguson-unveils-2027-29-capital-budget-including-record-investment-in-housing/293-0bb02860-00cb-4912-8749-2d9a039af30e",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "KREM",
+  "permits": [],
+  "read": "headline only",
+  "spokane": false,
+  "streets": [],
+  "tries": 0
+ },
+ "https://kxly.com/lifestyle/how-moving-to-prague-in-his-fifties-helped-this-lonely-american-turn-his-life-around/article_dd57c326-d10e-5b38-ba49-a7fc0fe69dcd.html": {
+  "addresses": [],
+  "addressesNoDir": [],
+  "capIds": [],
+  "crime": false,
+  "date": "2026-12-17",
+  "devs": [],
+  "firstSeen": "2026-12-18",
+  "headline": "How moving to Prague in his fifties helped this lonely American turn his life around",
+  "housing": true,
+  "housingNear": [],
+  "image": "https://bloximages.newyork1.vip.townnews.com/kxly.com/content/tncms/custom/image/38113d50-603e-11ed-a31e-f38c773c2bba.jpg?resize=600%2C315",
+  "lead": {
+   "addresses": [],
+   "addressesNoDir": [],
+   "names": []
+  },
+  "link": "https://www.kxly.com/lifestyle/how-moving-to-prague-in-his-fifties-helped-this-lonely-american-turn-his-life-around/article_dd57c326-d10e-5b38-ba49-a7fc0fe69dcd.html",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "KXLY",
+  "permits": [],
+  "read": "ok",
+  "scope": "article",
+  "spokane": false,
+  "streets": [
+   "christmas",
+   "grand",
+   "old",
+   "post",
+   "york"
+  ],
+  "tries": 1
+ },
  "https://kxly.com/lifestyle/laughter-and-slow-reading-proust-how-one-artist-tackles-life-s-toughest-moments/article_5f79f62c-d721-5717-8878-5e825850b7ac.html": {
   "addresses": [],
   "addressesNoDir": [],
@@ -653,6 +768,27 @@
   "streets": [
    "wall"
   ],
+  "tries": 1
+ },
+ "https://kxly.com/news/national-and-world-news/israeli-defense-minister-orders-crackdown-on-extremist-settlers-in-west-bank/article_8242394b-82dd-5cd4-8295-eb9bd3df9dec.html": {
+  "addresses": [],
+  "addressesNoDir": [],
+  "capIds": [],
+  "crime": false,
+  "date": "2026-12-17",
+  "devs": [],
+  "firstSeen": "2026-12-18",
+  "headline": "Israeli defense minister orders crackdown on extremist settlers in West Bank",
+  "housing": true,
+  "housingNear": [],
+  "link": "https://www.kxly.com/news/national-and-world-news/israeli-defense-minister-orders-crackdown-on-extremist-settlers-in-west-bank/article_8242394b-82dd-5cd4-8295-eb9bd3df9dec.html",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "KXLY",
+  "permits": [],
+  "read": "failed: 429",
+  "spokane": false,
+  "streets": [],
   "tries": 1
  },
  "https://kxly.com/news/national-and-world-news/waves-of-handmade-bombs-have-rocked-rome-and-it-is-unclear-who-is-behind-them/article_fb8b8461-8fd8-58d2-bcd9-f03a82b3c7e5.html": {
@@ -1357,6 +1493,110 @@
    "hamilton",
    "monroe",
    "rowan",
+   "spokane"
+  ],
+  "tries": 1
+ },
+ "https://my.spokanecity.org/news/releases/2026/12/17/flags-lowered-in-memory-of-washington-state-patrol-chief": {
+  "addresses": [
+   "808 w spokane"
+  ],
+  "addressesNoDir": [],
+  "capIds": [],
+  "crime": false,
+  "date": "2026-12-17",
+  "devs": [],
+  "firstSeen": "2026-12-18",
+  "headline": "Flags Lowered in Memory of Washington State Patrol Chief",
+  "housing": false,
+  "housingNear": [],
+  "image": "https://static.spokanecity.org/photos/2015/06/11/clock-tower-and-pavilion/16x10/Full/clock-tower-and-pavilion.jpg",
+  "lead": {
+   "addresses": [],
+   "addressesNoDir": [],
+   "names": []
+  },
+  "link": "https://my.spokanecity.org/news/releases/2026/12/17/flags-lowered-in-memory-of-washington-state-patrol-chief/",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "City of Spokane",
+  "permits": [],
+  "read": "ok",
+  "scope": "page",
+  "spokane": true,
+  "streets": [
+   "falls",
+   "grace",
+   "spokane"
+  ],
+  "tries": 1
+ },
+ "https://my.spokanecity.org/news/releases/2026/12/17/spokane-city-council-approve-tenant-winter-protections": {
+  "addresses": [
+   "808 w spokane"
+  ],
+  "addressesNoDir": [],
+  "capIds": [],
+  "crime": true,
+  "date": "2026-12-17",
+  "devs": [],
+  "firstSeen": "2026-12-18",
+  "headline": "Spokane City Council Approve Tenant Winter Protections",
+  "housing": true,
+  "housingNear": [],
+  "image": "https://static.spokanecity.org/photos/2015/06/11/clock-tower-and-pavilion/16x10/Full/clock-tower-and-pavilion.jpg",
+  "lead": {
+   "addresses": [],
+   "addressesNoDir": [],
+   "names": []
+  },
+  "link": "https://my.spokanecity.org/news/releases/2026/12/17/spokane-city-council-approve-tenant-winter-protections/",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "City of Spokane",
+  "permits": [],
+  "read": "ok",
+  "scope": "page",
+  "spokane": true,
+  "streets": [
+   "falls",
+   "gardner",
+   "government",
+   "spokane"
+  ],
+  "tries": 1
+ },
+ "https://my.spokanecity.org/news/releases/2026/12/18/city-closures-planned-for-the-holidays": {
+  "addresses": [
+   "808 w spokane"
+  ],
+  "addressesNoDir": [],
+  "capIds": [],
+  "crime": false,
+  "date": "2026-12-18",
+  "devs": [],
+  "firstSeen": "2026-12-18",
+  "headline": "City Closures Planned for the Holidays",
+  "housing": true,
+  "housingNear": [],
+  "image": "https://static.spokanecity.org/photos/2015/06/11/clock-tower-and-pavilion/16x10/Full/clock-tower-and-pavilion.jpg",
+  "lead": {
+   "addresses": [],
+   "addressesNoDir": [],
+   "names": []
+  },
+  "link": "https://my.spokanecity.org/news/releases/2026/12/18/city-closures-planned-for-the-holidays/",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "City of Spokane",
+  "permits": [],
+  "read": "ok",
+  "scope": "page",
+  "spokane": true,
+  "streets": [
+   "christmas",
+   "falls",
+   "government",
    "spokane"
   ],
   "tries": 1
