@@ -1,0 +1,860 @@
+{
+ "_about": "Frozen lots for tools/replay.py (public data plan, session 1). Observed lots come from the Atlas capacity tiles by address; synthetic ones are labeled and never count as outcomes. Inputs in inputs/ are copies of the files named in meta.sources at that commit (layers cut to the shapes under these lots).",
+ "meta": {
+  "frozen": "2026-12-17",
+  "commit": "ba7a09a",
+  "sources": {
+   "proforma": {
+    "path": "data/proforma.json",
+    "sha": "1f73d9be07493e69"
+   },
+   "rates": {
+    "path": "data/rates.json",
+    "sha": "379fa70d073c1b62"
+   },
+   "market": {
+    "path": "data/market.json",
+    "sha": "fbbb628a937e973b"
+   },
+   "benefits": {
+    "path": "data/benefits.json",
+    "sha": "5032580e38a87196"
+   },
+   "uw": {
+    "path": "data/uw-rents.json",
+    "sha": "a10c458ed9ae3d50"
+   },
+   "sales": {
+    "path": "data/sales.json",
+    "sha": "4cf30242a05dff1b"
+   },
+   "buyers": {
+    "path": "data/buyers.json",
+    "sha": "da5a5d02732741b4"
+   },
+   "evidence": {
+    "path": "data/evidence.json",
+    "sha": "ada3079f62c8e99a"
+   },
+   "performance": {
+    "path": "data/performance.json",
+    "sha": "9e0084014c0c4a0a"
+   },
+   "mfte": {
+    "path": "layers/mfte.geojson",
+    "sha": "09d8ff52573cc6b1"
+   },
+   "qct": {
+    "path": "layers/qct.geojson",
+    "sha": "3aae2cf6d8afc8d4"
+   },
+   "tifs": {
+    "path": "layers/impact-fees.geojson",
+    "sha": "f0d998448af731cd"
+   },
+   "zips": {
+    "path": "layers/zips.geojson",
+    "sha": "4f21bfc76b047b74"
+   },
+   "tracts": {
+    "path": "layers/tracts.geojson",
+    "sha": "9ebba185b2024658"
+   }
+  }
+ },
+ "lots": [
+  {
+   "key": "3817 S PERRY ST",
+   "role": "single-family zone infill",
+   "observed": true,
+   "p": {
+    "addr": "3817 S PERRY ST",
+    "bldgHomes": 1,
+    "bldgSqFt": 4730.0,
+    "bldgUse": "Single Unit",
+    "floorAreaSqFt": 13279,
+    "floors": 4,
+    "footprintSqFt": 3412,
+    "groundFallFt": 2.4,
+    "id": "35333.0309",
+    "label": "R1",
+    "landValue": 100000,
+    "limitFt": 40,
+    "lotSqFt": 6327,
+    "salePrice": 292000,
+    "saleYear": 2019,
+    "sd": "81",
+    "sewerMainFt": 106,
+    "sidewalkGapFt": 0,
+    "waterMainFt": 26,
+    "heightFt": 40,
+    "zoneName": "Residential 1",
+    "homes": [
+     10,
+     16
+    ],
+    "coverMax": 0.65,
+    "coverToday": 0.374,
+    "tallTodayFt": 21,
+    "ringLL": [
+     [
+      -117.38946634375,
+      47.61934641515848
+     ],
+     [
+      -117.38946834375,
+      47.619516415158486
+     ],
+     [
+      -117.38967034375,
+      47.619516415158486
+     ],
+     [
+      -117.38988234375,
+      47.619516415158486
+     ],
+     [
+      -117.38988034375,
+      47.619345415158485
+     ],
+     [
+      -117.38946634375,
+      47.61934641515848
+     ]
+    ],
+    "fam": "res"
+   }
+  },
+  {
+   "key": "223 E MISSION AVE",
+   "role": "multifamily zone infill",
+   "observed": true,
+   "p": {
+    "addr": "223 E MISSION AVE",
+    "bldgHomes": 1,
+    "bldgSqFt": 1290.0,
+    "bldgUse": "Single Unit",
+    "floorAreaSqFt": 17720,
+    "floors": 4,
+    "footprintSqFt": 4430,
+    "groundFallFt": 0.8,
+    "id": "35083.2311",
+    "label": "RMF",
+    "landValue": 75000,
+    "limitFt": 40,
+    "lotSqFt": 7088,
+    "salePrice": 130000,
+    "saleYear": 2012,
+    "sd": "81",
+    "sewerMainFt": 10,
+    "sidewalkGapFt": 0,
+    "waterMainFt": 26,
+    "heightFt": 40,
+    "zoneName": "Residential Multifamily",
+    "homes": [
+     14,
+     21
+    ],
+    "coverMax": 1.0,
+    "coverToday": 0.182,
+    "tallTodayFt": 13,
+    "ringLL": [
+     [
+      -117.406693671875,
+      47.6718476757654
+     ],
+     [
+      -117.406694671875,
+      47.672237675765395
+     ],
+     [
+      -117.406896671875,
+      47.672237675765395
+     ],
+     [
+      -117.406896671875,
+      47.671846675765394
+     ],
+     [
+      -117.406693671875,
+      47.6718476757654
+     ]
+    ],
+    "fam": "res"
+   }
+  },
+  {
+   "key": "6027 N MONROE ST",
+   "role": "constrained infill (4,644 sq. ft.)",
+   "observed": true,
+   "p": {
+    "addr": "6027 N MONROE ST",
+    "floorAreaSqFt": 10751,
+    "floors": 4,
+    "footprintSqFt": 2915,
+    "groundFallFt": 0.7,
+    "id": "36312.0413",
+    "label": "R1",
+    "landValue": 75000,
+    "limitFt": 40,
+    "lotSqFt": 4644,
+    "sd": "81",
+    "sewerMainFt": 11,
+    "sidewalkGapFt": 95,
+    "waterMainFt": 31,
+    "heightFt": 40,
+    "zoneName": "Residential 1",
+    "homes": [
+     8,
+     13
+    ],
+    "coverMax": 0.8,
+    "coverToday": 0.085,
+    "tallTodayFt": 11,
+    "ringLL": [
+     [
+      -117.425488328125,
+      47.71321257016647
+     ],
+     [
+      -117.425488328125,
+      47.71325257016647
+     ],
+     [
+      -117.425488328125,
+      47.713253570166465
+     ],
+     [
+      -117.425488328125,
+      47.71332257016647
+     ],
+     [
+      -117.425959328125,
+      47.71333357016647
+     ],
+     [
+      -117.425959328125,
+      47.713264570166466
+     ],
+     [
+      -117.425959328125,
+      47.71322357016647
+     ],
+     [
+      -117.425488328125,
+      47.71321257016647
+     ]
+    ],
+    "fam": "res"
+   }
+  },
+  {
+   "key": "7920 N DIVISION ST",
+   "role": "commercial corridor",
+   "observed": true,
+   "p": {
+    "addr": "7920 N DIVISION ST",
+    "bldgSqFt": 3380.0,
+    "bldgUse": "Retail - Eating",
+    "floorAreaSqFt": 134813,
+    "floors": 6,
+    "footprintSqFt": 22469,
+    "groundFallFt": 1.3,
+    "id": "36203.0106",
+    "label": "GC-70",
+    "landValue": 585000,
+    "limitFt": 70,
+    "lotSqFt": 22469,
+    "salePrice": 800000,
+    "saleYear": 2019,
+    "sd": "354",
+    "sewerMainFt": 186,
+    "sidewalkGapFt": 0,
+    "waterMainFt": 25,
+    "heightFt": 64,
+    "zoneName": "General Commercial",
+    "homes": [
+     89,
+     138
+    ],
+    "coverMax": 1.0,
+    "coverToday": 0.15,
+    "tallTodayFt": 11,
+    "ringLL": [
+     [
+      -117.410653,
+      47.730381479491754
+     ],
+     [
+      -117.410653,
+      47.73038747949175
+     ],
+     [
+      -117.411161,
+      47.73038747949175
+     ],
+     [
+      -117.411161,
+      47.73034647949176
+     ],
+     [
+      -117.411159,
+      47.730119479491755
+     ],
+     [
+      -117.411158,
+      47.72989347949176
+     ],
+     [
+      -117.41065,
+      47.729894479491755
+     ],
+     [
+      -117.410651,
+      47.73007047949176
+     ],
+     [
+      -117.410653,
+      47.730381479491754
+     ]
+    ],
+    "fam": "com"
+   }
+  },
+  {
+   "key": "901 S GRAND BLVD",
+   "role": "larger podium (CB-70)",
+   "observed": true,
+   "p": {
+    "addr": "901 S GRAND BLVD",
+    "bldgSqFt": 13990.0,
+    "bldgUse": "Retail - General Mrchds",
+    "floorAreaSqFt": 202596,
+    "floors": 7,
+    "footprintSqFt": 28942,
+    "id": "35194.3101",
+    "label": "CB-70",
+    "landValue": 682130,
+    "limitFt": 75,
+    "lotSqFt": 30892,
+    "salePrice": 450000,
+    "saleYear": 2007,
+    "sd": "81",
+    "sewerMainFt": 20,
+    "sidewalkGapFt": 0,
+    "waterMainFt": 27,
+    "heightFt": 74,
+    "zoneName": "Community Business",
+    "homes": [
+     138,
+     213
+    ],
+    "coverMax": 1.0,
+    "coverToday": 0.227,
+    "tallTodayFt": 20,
+    "ringLL": [
+     [
+      -117.412154,
+      47.64698157118734
+     ],
+     [
+      -117.412498,
+      47.64705557118734
+     ],
+     [
+      -117.41261,
+      47.64708357118734
+     ],
+     [
+      -117.41283,
+      47.64713957118734
+     ],
+     [
+      -117.413231,
+      47.64724057118734
+     ],
+     [
+      -117.413506,
+      47.647239571187335
+     ],
+     [
+      -117.413484,
+      47.64722157118734
+     ],
+     [
+      -117.413425,
+      47.64717257118734
+     ],
+     [
+      -117.413163,
+      47.646955571187334
+     ],
+     [
+      -117.413035,
+      47.64684957118734
+     ],
+     [
+      -117.412907,
+      47.646743571187336
+     ],
+     [
+      -117.412778,
+      47.646637571187334
+     ],
+     [
+      -117.412307,
+      47.64689757118734
+     ],
+     [
+      -117.412154,
+      47.64698157118734
+     ]
+    ],
+    "fam": "com"
+   }
+  },
+  {
+   "key": "3301 E SPRAGUE AVE",
+   "role": "single-family zone, large lot",
+   "observed": true,
+   "p": {
+    "addr": "3301 E SPRAGUE AVE",
+    "floorAreaSqFt": 34033,
+    "floors": 4,
+    "footprintSqFt": 8508,
+    "groundFallFt": 8.3,
+    "id": "25231.0701",
+    "label": "R1",
+    "landValue": 12000,
+    "limitFt": 40,
+    "lotSqFt": 11958,
+    "sd": "81",
+    "sewerMainFt": 157,
+    "sidewalkGapFt": 0,
+    "waterMainFt": 330,
+    "heightFt": 40,
+    "zoneName": "Residential 1",
+    "flood": "AE",
+    "homes": [
+     27,
+     41
+    ],
+    "coverMax": 0.8,
+    "ringLL": [
+     [
+      -117.4607213125,
+      47.656667988142274
+     ],
+     [
+      -117.4605183125,
+      47.65666698814228
+     ],
+     [
+      -117.4603153125,
+      47.656664988142275
+     ],
+     [
+      -117.4603033125,
+      47.656993988142275
+     ],
+     [
+      -117.4605063125,
+      47.65699498814227
+     ],
+     [
+      -117.4607093125,
+      47.656996988142275
+     ],
+     [
+      -117.4607213125,
+      47.656667988142274
+     ]
+    ],
+    "fam": "res"
+   }
+  },
+  {
+   "key": "3217 W BOONE AVE",
+   "role": "single-family zone, large lot",
+   "observed": true,
+   "p": {
+    "addr": "3217 W BOONE AVE",
+    "bldgHomes": 2,
+    "bldgSqFt": 1890.0,
+    "bldgUse": "Two-to-Four Unit",
+    "floorAreaSqFt": 40767,
+    "floors": 4,
+    "footprintSqFt": 10929,
+    "groundFallFt": 33.7,
+    "id": "25141.0014",
+    "label": "R1",
+    "landValue": 80000,
+    "limitFt": 40,
+    "lotSqFt": 17339,
+    "salePrice": 190000,
+    "saleYear": 2009,
+    "sd": "81",
+    "sewerMainFt": 14,
+    "sidewalkGapFt": 43,
+    "waterMainFt": 12,
+    "heightFt": 40,
+    "zoneName": "Residential 1",
+    "homes": [
+     32,
+     50
+    ],
+    "coverMax": 0.8,
+    "coverToday": 0.109,
+    "tallTodayFt": 12,
+    "ringLL": [
+     [
+      -117.4587523125,
+      47.667909675765394
+     ],
+     [
+      -117.4587533125,
+      47.6680346757654
+     ],
+     [
+      -117.4594713125,
+      47.668038675765395
+     ],
+     [
+      -117.4594713125,
+      47.6680346757654
+     ],
+     [
+      -117.4594703125,
+      47.6679916757654
+     ],
+     [
+      -117.4607143125,
+      47.667990675765395
+     ],
+     [
+      -117.4607133125,
+      47.667908675765396
+     ],
+     [
+      -117.4600843125,
+      47.667908675765396
+     ],
+     [
+      -117.4594703125,
+      47.667909675765394
+     ],
+     [
+      -117.4587523125,
+      47.667909675765394
+     ]
+    ],
+    "fam": "res"
+   }
+  },
+  {
+   "key": "1503 E 10TH AVE",
+   "role": "fourplex lot",
+   "observed": true,
+   "p": {
+    "addr": "1503 E 10TH AVE",
+    "bldgHomes": 1,
+    "bldgSqFt": 740.0,
+    "bldgUse": "Single Unit",
+    "floorAreaSqFt": 15577,
+    "floors": 4,
+    "footprintSqFt": 4452,
+    "groundFallFt": 4.2,
+    "id": "35213.2418",
+    "label": "R1",
+    "landValue": 90000,
+    "limitFt": 40,
+    "lotSqFt": 6881,
+    "salePrice": 315000,
+    "saleYear": 2024,
+    "sd": "81",
+    "sewerMainFt": 40,
+    "sidewalkGapFt": 0,
+    "waterMainFt": 18,
+    "heightFt": 40,
+    "zoneName": "Residential 1",
+    "homes": [
+     12,
+     19
+    ],
+    "coverMax": 0.8,
+    "coverToday": 0.054,
+    "tallTodayFt": 16,
+    "ringLL": [
+     [
+      -117.388105015625,
+      47.64643257118734
+     ],
+     [
+      -117.388107015625,
+      47.64680657118734
+     ],
+     [
+      -117.388309015625,
+      47.64680657118734
+     ],
+     [
+      -117.388309015625,
+      47.646803571187334
+     ],
+     [
+      -117.388313015625,
+      47.646431571187335
+     ],
+     [
+      -117.388105015625,
+      47.64643257118734
+     ]
+    ],
+    "fam": "res"
+   }
+  },
+  {
+   "key": "817 S PERRY ST",
+   "role": "817 S Perry: the 72,000 sq. ft. South Perry lot",
+   "observed": true,
+   "p": {
+    "addr": "817 S PERRY ST",
+    "bldgSqFt": 49010.0,
+    "bldgUse": "Retail - General Mrchds",
+    "floorAreaSqFt": 207772,
+    "floors": 3,
+    "footprintSqFt": 69257,
+    "groundFallFt": 2.0,
+    "id": "35213.2318",
+    "label": "CC1-NC",
+    "landValue": 722130,
+    "limitFt": 55,
+    "lotSqFt": 71998,
+    "sd": "81",
+    "sewerMainFt": 29,
+    "sidewalkGapFt": 0,
+    "waterMainFt": 6,
+    "heightFt": 34,
+    "zoneName": "Center and Corridor 1",
+    "homes": [
+     110,
+     170
+    ],
+    "coverMax": 1.0,
+    "coverToday": 0.34,
+    "tallTodayFt": 21,
+    "ringLL": [
+     [
+      -117.38872534375,
+      47.64772257118734
+     ],
+     [
+      -117.38872734375,
+      47.64809157118734
+     ],
+     [
+      -117.38893134375,
+      47.64809057118734
+     ],
+     [
+      -117.38911434375,
+      47.64809057118734
+     ],
+     [
+      -117.38929734375,
+      47.648089571187334
+     ],
+     [
+      -117.38978434375,
+      47.64808857118734
+     ],
+     [
+      -117.38991134375,
+      47.64808757118734
+     ],
+     [
+      -117.38989034375,
+      47.648047571187334
+     ],
+     [
+      -117.38987034375,
+      47.64800657118734
+     ],
+     [
+      -117.38985234375,
+      47.64796457118734
+     ],
+     [
+      -117.38983634375,
+      47.64792457118734
+     ],
+     [
+      -117.38982134375,
+      47.647883571187336
+     ],
+     [
+      -117.38980834375,
+      47.64784257118734
+     ],
+     [
+      -117.38979634375,
+      47.64780157118734
+     ],
+     [
+      -117.38978534375,
+      47.647760571187334
+     ],
+     [
+      -117.38977634375,
+      47.64771957118734
+     ],
+     [
+      -117.38976434375,
+      47.64765757118734
+     ],
+     [
+      -117.38975634375,
+      47.647596571187336
+     ],
+     [
+      -117.38975134375,
+      47.647534571187336
+     ],
+     [
+      -117.38974934375,
+      47.64747357118734
+     ],
+     [
+      -117.38975034375,
+      47.64733657118734
+     ],
+     [
+      -117.38929234375,
+      47.64733857118734
+     ],
+     [
+      -117.38910834375,
+      47.64733857118734
+     ],
+     [
+      -117.38892534375,
+      47.64733957118734
+     ],
+     [
+      -117.38872234375,
+      47.647340571187335
+     ],
+     [
+      -117.38872534375,
+      47.64772257118734
+     ]
+    ],
+    "fam": "cc"
+   }
+  },
+  {
+   "key": "synthetic:west-central-12000",
+   "role": "West Central design exercise (the plan's worked case): 12,000 sq. ft., the RMF envelope of 1405 W Water Ave scaled to that area, nothing standing",
+   "observed": false,
+   "synthetic": true,
+   "basis": "25134.3934",
+   "p": {
+    "label": "RMF",
+    "limitFt": 40,
+    "floors": 4,
+    "sd": "81",
+    "fam": "res",
+    "zoneName": "Residential Multifamily",
+    "heightFt": 40,
+    "lotSqFt": 12000,
+    "footprintSqFt": 9489,
+    "floorAreaSqFt": 37955,
+    "ringLL": [
+     [
+      -117.4330984,
+      47.6591814
+     ],
+     [
+      -117.4330973,
+      47.659319
+     ],
+     [
+      -117.4330963,
+      47.6596044
+     ],
+     [
+      -117.4332015,
+      47.6596044
+     ],
+     [
+      -117.4333067,
+      47.6596055
+     ],
+     [
+      -117.433413,
+      47.6596065
+     ],
+     [
+      -117.433414,
+      47.65932
+     ],
+     [
+      -117.4334151,
+      47.6591835
+     ],
+     [
+      -117.4330984,
+      47.6591814
+     ]
+    ],
+    "id": "synthetic:west-central-12000"
+   }
+  },
+  {
+   "key": "synthetic:no-fit",
+   "role": "no-fit lot: 3817 S Perry's R1 envelope shrunk to 1,000 sq. ft., where no building type fits",
+   "observed": false,
+   "synthetic": true,
+   "basis": "35333.0309",
+   "p": {
+    "label": "R1",
+    "limitFt": 40,
+    "floors": 4,
+    "sd": "81",
+    "fam": "res",
+    "zoneName": "Residential 1",
+    "heightFt": 40,
+    "lotSqFt": 1000,
+    "footprintSqFt": 539,
+    "floorAreaSqFt": 2099,
+    "ringLL": [
+     [
+      -117.3895912,
+      47.6194077
+     ],
+     [
+      -117.389592,
+      47.6194753
+     ],
+     [
+      -117.3896723,
+      47.6194753
+     ],
+     [
+      -117.3897566,
+      47.6194753
+     ],
+     [
+      -117.3897558,
+      47.6194073
+     ],
+     [
+      -117.3895912,
+      47.6194077
+     ]
+    ],
+    "id": "synthetic:no-fit"
+   }
+  }
+ ]
+}

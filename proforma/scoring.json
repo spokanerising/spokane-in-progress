@@ -1,0 +1,40 @@
+{
+ "about": "How session 5 of the public data plan scores a change to the Atlas pick, frozen before any default changes (session 1). Engineering safeguards proposed in the plan, not findings. Change this file only on purpose: tests/test_replay.py pins its hash, so a change shows in review with its reason.",
+ "frozen": "2026-12-17",
+ "incumbent": "the engine and inputs of tests/fixtures/replay/ (tools/replay.py); rerun it, never quote an old score",
+ "population": {
+  "proposals": "permits for 2+ homes filed since 2020 with complete follow-up; filed building permits and pre-applications scored as separate series",
+  "horizon": "advanced (issued or built) within 24 months of filing; only cohorts filed at least 24 months before the run",
+  "matched": "old and candidate scored on the identical records; exclusions listed with reasons",
+  "381": "if this changes issue 381's cohort, report it as a separate series"
+ },
+ "rent": {
+  "test": "walk forward one quarter at a time for each bedroom, using only previously released observations, against the last published UW value",
+  "metrics": ["dollar error", "median absolute percentage error", "signed bias"],
+  "minimum": {"unseenQuarters": 4},
+  "rule": "keep the simpler baseline unless the challenger improves; county results cannot validate ZIP, new-build or unit-level adjustments"
+ },
+ "sales": {
+  "test": "train on the preceding 12 months, test on the following 12; exclude the same project, transaction and parcel from training; compare identical held-out homes to the simple matched median; count abstentions",
+  "minimum": {"developmentsPerCohort": 30},
+  "rule": "require lower median absolute percentage error, no worse absolute median signed error and no loss of coverage; otherwise keep the simpler method or a conditional result"
+ },
+ "ordering": {
+  "test": "on the same mature proposals, old vs candidate ordering of advanced vs stalled projects; a correct pair scores 1, a tie 0.5",
+  "also": ["exact family match", "unit error", "share conditional", "exclusions"],
+  "target381": {"value": 0.581, "only": "issue 381's original comparable test"},
+  "rule": "require improvement over the rerun incumbent too; never substitute the built-versus-random-lot test"
+ },
+ "stability": {
+  "test": "resample whole developments together, a fixed seed; the middle 95% of paired differences, split by tenure where supported; count every changed winner on the fixture lots",
+  "resamples": 1000,
+  "seed": 381,
+  "rule": "if improvement is inconclusive, ship the explanation and alternatives and keep the incumbent ranking; correct documented accounting errors on their own"
+ },
+ "guards": [
+  "refit any outcome-derived cost tuning inside each training period, or disable it in both arms",
+  "label a run a present-day replay when historical zoning, prices or publication dates are missing",
+  "a previously inspected holdout is a regression test; reserve the next untouched period for confirmation",
+  "a missing report (such as performance-lots.json) is unmeasured, never zero, and must not break the card"
+ ]
+}
