@@ -76,6 +76,9 @@ for yr, f in (("2025", 1.0), ("2026", 1.1)):
         rows.append([round(x, 5), round(y, 5), int(360000 * f), "h", f"{yr}-{random.randint(1, 11):02d}-20", 1])
 rows += [[-117.40, 47.67, 300000, "c", "2026-03-01", 0]]   # condos aren't in the house test
 hist = {"fields": fields, "source": "x", "from": "2025-01-01", "to": "2026-11-30", "sales": sorted(rows, key=lambda r: r[4])}
+legacy = ev.validate(dict(hist, fields=fields[:5] + ["new"]))
+check(legacy["check.newHomes"]["status"] == "unsupported" and legacy["check.newHomes"]["ratio"] is None,
+      "no historical premium learned from proximity flags")
 V = ev.validate(hist)
 c, nh = V["check.sales"], V["check.newHomes"]
 check(c["status"] == "observed" and c["n"] > 300 and 0.05 < c["bias"] < 0.15 and 0.3 < c["inBand"] < 0.7, f"houses: the holdout year's 10% rise shows as bias ({c})")

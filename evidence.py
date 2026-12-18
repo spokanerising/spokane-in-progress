@@ -146,7 +146,7 @@ def mi(a, b):
 
 
 def new_vs_nearby(sl, radius=0.5, least=5, same=0.06):
-    """Each new home's price over the median older house sold within half a mile in the same 12 months. Sales within
+    """Compare parcel-matched houses to unmatched houses within half a mile in the same 12 months. Sales within
     about 100 m of each other count as one project (their median), so a 12-home plat is one vote, not twelve."""
     if not sl or not sl.get("sales"):
         return {}
@@ -206,9 +206,9 @@ def errors(pairs):
 
 def validate(hist, radius=0.5, least=5):
     """Hold out the last 12 months of county sales and predict each with only what was known before them.
-    1. Older houses: the median of older houses sold within half a mile in the 12 months before the holdout.
-    2. New homes: that same nearby median, plain (the simple baseline) and times the new-to-nearby ratio fitted on
-       new homes sold before the holdout (the calibrated model). Reported side by side; promote only if better."""
+    1. Unmatched houses (all houses for legacy feeds) against the prior year's nearby median.
+    2. Same-parcel permit matches against that median, with and without the earlier permit ratio.
+       The permit is a proxy only. Legacy proximity flags cannot define this group."""
     if not hist or not hist.get("sales"):
         return {}
     rows = [r for r in hist["sales"] if r[3] == "h"]
@@ -227,7 +227,7 @@ def validate(hist, radius=0.5, least=5):
         p = old.prices(r, radius, start, cut)
         if len(p) >= least:
             pairs.append((r[2], quart(p, 0.5), quart(p, 0.25), quart(p, 0.75)))
-    # The new-home ratio, fitted only on new homes sold before the holdout (each against the year before its sale).
+    # The permit ratio, fitted only on matched houses sold before the holdout (each against the year before its sale).
     fit = []
     for r in rows:
         if exact and r[5] and r[4] < cut:
