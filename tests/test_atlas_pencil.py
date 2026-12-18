@@ -38,6 +38,9 @@ with sync_playwright() as p:
         L = f"{width}px"
         m0 = pg.evaluate(f"[{M}.margin, {M}.a.margin]")
         check(m0[0] < m0[1], f"{L}: townhomes for sale start below target {m0}")
+        if width == 390:   # on phones the full answer opens from the bar (issue 409, PR 3)
+            check(pg.locator(".pf__pens").is_hidden(), f"{L}: one answer on phones: the bar")
+            pg.click("[data-details]")
         items = pg.locator(".pf__pens li")
         check(1 <= items.count() <= 3, f"{L}: the answer lists up to three ways to make it pencil")
         tries = pg.locator(".pf__pens [data-pen-try]")

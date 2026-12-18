@@ -893,7 +893,7 @@
     return `<p class="pk__lab2 pk__lay-h">Four ways to park ${spaces(m.pk.want).replace("spaces", "cars").replace("space", "car")} here</p>
       <table class="pk__alts pk__lay"><thead><tr><th scope="col">Layout</th><th scope="col">Spaces</th><th scope="col">A space</th><th scope="col">Floors</th><th scope="col">Profit</th></tr></thead><tbody>
       ${L.map((r, i) => { const mine = r.where === cur && r.floors === st.floors;
-        return `<tr${mine ? ` class="is-mine"` : ""}><th scope="row"><div class="pk__lw">${layoutIcon(r.where)}<span>${WHERE[r.where]}${(r.where === "tuck" || r.where === "podium") && r.pk.inN && r.pk.have > r.pk.inN ? ", plus a lot" : ""}<em>${mine ? "Shown here" : r.where === "tuck" && !r.pk.inN && r.have ? "None needed: all fit outside" : LAYOUT_SUB[r.where]}</em>${mine ? "" : `<button type="button" class="pf__link" data-playout="${i}" aria-label="Show ${name(r.where)} parking">Show it</button>`}</span></div></th>
+        return `<tr${mine ? ` class="is-mine"` : ""}><th scope="row"><div class="pk__lw">${layoutIcon(r.where)}<span>${WHERE[r.where]}${(r.where === "tuck" || r.where === "podium") && r.pk.inN && r.pk.have > r.pk.inN ? ", plus a lot" : ""}<em>${mine ? "Shown here" : r.where === "tuck" && !r.pk.inN && r.have ? "None needed: all fit outside" : LAYOUT_SUB[r.where]}</em>${mine ? "" : `<button type="button" class="pf__link pk__use" data-playout="${i}" aria-label="Use ${name(r.where)} parking">Use</button>`}</span></div></th>
           <td${r.short ? ` class="pk__no"` : ""}>${r.short ? `${n0(r.have)} of ${n0(r.want)}` : `all ${n0(r.want)}`}</td><td>${r.have ? usd(Math.round(r.each / 100) * 100) : "—"}</td><td>${r.floors}${r.months > 0 ? `<em>+${r.months} mo.</em>` : ""}</td>
           <td${!r.short && r.margin >= goal ? ` class="pk__ok"` : ""}>${r.short ? "can’t be built" : pct(r.margin, 1)}</td></tr>`; }).join("")}
       </tbody></table>
@@ -925,7 +925,7 @@
     if (!rows.length || !st.units) return "";
     const fit = rows[rows.length - 1].fit;
     return `<table class="pk__alts pk__steps"><thead><tr><th scope="col">Spaces per home</th><th scope="col">Spaces</th><th scope="col">Fit</th><th scope="col">Cost</th><th scope="col">Profit on cost</th></tr></thead><tbody>
-      ${rows.map((r) => `<tr${r.per === cur ? ` class="is-mine"` : ""}><th scope="row">${r.per === 0 ? "None" : perTxt(r.per)}${r.per === cur ? "" : ` <button type="button" class="pf__link" data-pper="${r.per}">Show it</button>`}</th><td>${n0(r.want)}</td><td>${r.short ? `<span class="pk__short">${n0(r.short)} short</span>` : "fits"}</td><td>${usd(r.park)}</td><td>${pct(r.margin, 1)}</td></tr>`).join("")}
+      ${rows.map((r) => `<tr${r.per === cur ? ` class="is-mine"` : ""}><th scope="row">${r.per === 0 ? "None" : perTxt(r.per)}${r.per === cur ? "" : ` <button type="button" class="pf__link pk__use" data-pper="${r.per}">Use</button>`}</th><td>${n0(r.want)}</td><td>${r.short ? `<span class="pk__short">${n0(r.short)} short</span>` : "fits"}</td><td>${usd(r.park)}</td><td>${pct(r.margin, 1)}</td></tr>`).join("")}
       </tbody></table>
       <p class="pk__fine">${(p.where || "surface") === "surface" ? `${n0(fit)} surface ${fit === 1 ? "space fits" : "spaces fit"} beside the building.` : ""} Shortfalls are counted, never priced as if they fit.</p>`;
   }
@@ -954,7 +954,7 @@
         <div class="pk__row"><span class="pk__lab">Where cars go</span><div class="pf__chips" role="group" aria-label="Where cars go">${E.TOWN_PARK.map((w) => `<button type="button" class="pf__chip" data-pwhere="${w}" aria-pressed="${w === cur}">${TOWNW[w][0]}</button>`).join("")}</div></div>
         <p class="pk__res">${res}${k.short ? ` <span class="pk__short">The garages don’t fit in the floor area zoning allows.</span>` : ""}</p>
         <table class="pk__alts"><thead><tr><th scope="col">Parking</th><th scope="col">Spaces</th><th scope="col">Parking cost</th><th scope="col">Profit</th></tr></thead><tbody>
-        ${rows.map(([w, r]) => `<tr${w === cur ? ` class="is-mine"` : ""}><th scope="row">${TOWNW[w][0]}<em>${w === cur ? "Shown here" : TOWNW[w][1]}</em>${w === cur ? "" : `<button type="button" class="pf__link" data-pwhere="${w}">Show it</button>`}</th><td>${r.pk.short ? "Won’t fit" : n0(r.pk.have)}</td><td>${r.park ? usd(r.park) : "—"}</td><td>${pct(r.margin, 1)}</td></tr>`).join("")}
+        ${rows.map(([w, r]) => `<tr${w === cur ? ` class="is-mine"` : ""}><th scope="row">${TOWNW[w][0]}<em>${w === cur ? "Shown here" : TOWNW[w][1]}</em>${w === cur ? "" : `<button type="button" class="pf__link pk__use" data-pwhere="${w}">Use</button>`}</th><td>${r.pk.short ? "Won’t fit" : n0(r.pk.have)}</td><td>${r.park ? usd(r.park) : "—"}</td><td>${pct(r.margin, 1)}</td></tr>`).join("")}
         </tbody></table>${sellParkHtml(m)}</div>`;
     }
     const mode = p.count != null ? "count" : "per", set = p.per != null || p.count != null;
@@ -978,7 +978,7 @@
         : [x.scenario.park.per != null ? `${perTxt(x.scenario.park.per)} per home` : `${spaces(x.spaces)}`, `Fits, but relaxes your ${mine}.`];
       fixes = `<table class="pk__alts"><thead><tr><th scope="col">Ways to get there</th><th scope="col">Homes</th><th scope="col">Spaces</th><th scope="col">Parking cost</th><th scope="col">Profit</th></tr></thead><tbody>
         <tr class="is-mine"><th scope="row">Your plan as set<em>${spaces(k.short)} short; can’t be built as drawn</em></th><td>${n0(st.units)}</td><td>${n0(k.have)} of ${n0(k.want)}</td><td>—</td><td>—</td></tr>
-        ${f.map((x) => { const [a1, a2] = lab(x); return `<tr><th scope="row">${a1}<em>${a2}</em><button type="button" class="pf__link" data-pfix="${x.i}">Show it</button></th><td>${n0(x.units)}</td><td>${n0(x.spaces)}</td><td>${usd(x.park)}</td><td>${pct(x.margin, 1)}</td></tr>`; }).join("")}
+        ${f.map((x) => { const [a1, a2] = lab(x); return `<tr><th scope="row">${a1}<em>${a2}</em><button type="button" class="pf__link pk__use" data-pfix="${x.i}">Use</button></th><td>${n0(x.units)}</td><td>${n0(x.spaces)}</td><td>${usd(x.park)}</td><td>${pct(x.margin, 1)}</td></tr>`; }).join("")}
         </tbody></table>`;
     }
     return `<div class="pk"><p class="pk__h">Parking${set ? ` <button type="button" class="pf__link pk__undo" data-preset>Clear</button>` : ""}</p>
@@ -1082,13 +1082,14 @@
       <button type="button" class="pf__link" data-reset-all>Reset all</button>` : "";
     // on phones the bar is one line (.pf__barp); beside the answer column (1,200 px and up) only what changed shows (is-quiet: nothing has)
     return `<div class="pf__bar ${tone}${step || n ? "" : " is-quiet"}" data-v="${v}">
-      <div class="pf__barh"><p class="pf__barl"><b>${minus(pct(m.margin, 1))}</b> <span class="pf__barw">profit on cost · ${loss}</span><span class="pf__barp">on cost · ${word.toLowerCase()}</span></p>${tab === "p" ? `<button type="button" class="pf__link pf__bard" data-details>Details</button>` : ""}</div>
+      <div class="pf__barh"><p class="pf__barl"><b>${minus(pct(m.margin, 1))}</b> <span class="pf__barw">profit on cost · ${loss}</span><span class="pf__barp">on cost · ${word.toLowerCase()}</span></p>${tab === "p" ? `<button type="button" class="pf__link pf__bard" data-details aria-expanded="${ANS_OPEN}">${ANS_OPEN ? "Hide details" : "Details"}</button>` : ""}</div>
       <p class="pf__bars">${word} · target ${pct(m.a.margin)}</p>
       <div class="pf__barx"></div>
       ${step}${n ? `<div class="pf__chgs">${list}</div>` : ""}
     </div>`;
   }
-  let CHG_OPEN = false;
+  let CHG_OPEN = false, ANS_OPEN = false;   // ANS_OPEN: on phones the full answer opens from the bar (issue 409, PR 3)
+  const PHONE = window.matchMedia ? window.matchMedia("(max-width: 640px)") : { matches: false };
   const SEC = new Set(["b"]);
 
   // ---- issue 396, PR 5: Make it pencil, one number at a time ---------------------------------------
@@ -2093,7 +2094,10 @@
     body.querySelectorAll("[data-undo-step]").forEach((x) => x.addEventListener("click", () => { if (!STEP) return; restore(STEP.prev); LOG = STEP.log; STEP = null; parkCustom = false; settle(); LAST = snap(); draw(); }));
     body.querySelectorAll("[data-reset-all]").forEach((x) => x.addEventListener("click", () => { restore(BASE); LOG = []; STEP = null; parkCustom = false; settle(); LAST = snap(); CHG_OPEN = false; draw(); }));
     body.querySelectorAll(".pf__chg").forEach((x) => x.addEventListener("toggle", () => { CHG_OPEN = x.open; }));
-    body.querySelectorAll("[data-details]").forEach((x) => x.addEventListener("click", () => { const a = body.querySelector("#pf-ans"); if (a) { a.scrollIntoView({ block: "start" }); a.focus({ preventScroll: true }); } }));
+    body.querySelectorAll("[data-details]").forEach((x) => x.addEventListener("click", () => {
+      if (PHONE.matches) { ANS_OPEN = !ANS_OPEN; card.classList.toggle("pf-ans", ANS_OPEN); draw(); if (!ANS_OPEN) return; }
+      const a = body.querySelector("#pf-ans"); if (a) { a.scrollIntoView({ block: "start" }); a.focus({ preventScroll: true }); }
+    }));
     body.querySelectorAll("[data-reset]").forEach((x) => x.addEventListener("click", () => { if (x.dataset.reset === "*") st.ov = {}; else delete st.ov[x.dataset.reset]; draw(); }));
     body.querySelectorAll("[data-tab-go]").forEach((x) => x.addEventListener("click", () => { if ("ac".includes(x.dataset.tabGo) && "fp".includes(tab)) BACK = tab; setTab(x.dataset.tabGo); }));
   }
@@ -2170,7 +2174,7 @@
       card = el;
       el.classList.add("pf-on");   // one width for every tab
       delete st.ov.land;   // a reader's other numbers (rates, margin, and so on) follow them from lot to lot
-      delete st.mix; PREV = null; BASE = null; CHG_OPEN = false; PEN = null;
+      delete st.mix; PREV = null; BASE = null; CHG_OPEN = false; PEN = null; ANS_OPEN = false; el.classList.remove("pf-ans");
       DLK.forEach((x) => { locks[x] = null; }); MLK.clear();
       pickType(fits[fits.length - 1].id);
       PINS.length = 0; WI = null;
