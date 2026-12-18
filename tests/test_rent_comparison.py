@@ -34,6 +34,12 @@ near(q.netArea, 9100);
 near(m.gfa * m.t.eff, q.netArea);
 near(m.units * m.rentAvg * (1 - m.a.vac), 14880);
 assert.match(q.geography[0], /no compatible/);
+// Check the actual operating statement, including a separate initial lease-up scenario.
+const lease = { ...local, snap: { ...local.snap, D: { ...snap.D, leaseUp: { vacancy: .2, concession: 1 } } } };
+const leased = E.evaluate({ ...mix, ov: { parkFee: 0, growth: .04 } }, lease);
+near(leased.concessions, 16000);
+near(leased.noi * (1 + leased.a.tax / leased.a.cap) + leased.ops.total, 14880 * 12);
+near(E.compareRents(mix, lease).neutral.monthly, 14880);
 const goal = E.evaluate({ ...sc, ov: { rentHome: 1350 } }, local).margin;
 const threshold = E.compareRents({ ...sc, ov: { margin: goal } }, local);
 near(threshold.reference, 1200);
