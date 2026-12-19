@@ -195,6 +195,9 @@ def wire(page, site_dir, geocode_fail=False, csp=None):
         route.fulfill(status=200, body=open(full, "rb").read(), content_type=kind, headers=extra if kind == "text/html" else None)
     extra = {"Content-Security-Policy": csp} if csp else None
     page.route(f"{SITE}/**", site)
+    # functions/ask.js (issue 296) as deployed without its AI binding: off.
+    # tests/test_ask.py answers /ask itself.
+    page.route(f"{SITE}/ask", lambda r: r.fulfill(status=200, body='{"on": false}', content_type="application/json"))
     # The site no longer loads anything from unpkg; a request there is a bug.
     page.route("https://unpkg.com/**", lambda r: r.fulfill(status=404, body="unpkg is not used"))
     page.route("https://tiles.openfreemap.org/**", lambda r: r.fulfill(status=200, body=json.dumps(STYLE), content_type="application/json"))

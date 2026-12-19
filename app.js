@@ -4975,6 +4975,7 @@ let glossTerms = [];
 
 function suggestions(q) {
   const out = [];
+  if (!q) return askOn ? ASK_EXAMPLES.map((x) => ({ group: "Try asking the map", kind: "ask", label: x, value: x })) : [];
   if (looksLikeAddress(q)) out.push({ group: "Near an address", kind: "near", label: `Projects near ${q}`, value: q });
   const name = (p) => words(p.name).join(" ");
   const first = words(q)[0] || "";
@@ -4999,7 +5000,100 @@ function suggestions(q) {
       note: `${[...e.roles].sort().reverse().join(" and ")} · ${plural(e.n.size, "project", "projects")}`, value: s }));
   glossTerms.filter((t) => wordsHit(t.term, q)).slice(0, SUGGEST_MAX.terms).forEach((t) =>
     out.push({ group: "Glossary", kind: "term", label: t.term, note: "What it means", value: t.id }));
+  if (askOn && looksLikeQuestion(q)) {
+    const ask = { group: "Ask the map", kind: "ask", label: `Ask: “${q}”`, note: "Sets the filters for you", value: q };
+    if (hits.length) out.push(ask); else out.unshift(ask);   // first when word search finds nothing
+  }
   return out;
+}
+
+// ---- Ask the map (issue 296) ----------------------------------------------------
+// A question in plain English ("apartments over 100 homes approved this year
+// near Division") goes to /ask (functions/ask.js), which answers only with
+// filters chosen from the ones below. They're set like any other, so the
+// pills show what was picked and the reader can change it. The model never
+// writes an answer. If /ask is off or fails, the words become a plain search.
+
+const ASK_LABELS = {
+  stage: "Stage", type: "Building type", size: "Number of homes", filed: "First filed",
+  since: "Reached its current stage", district: "City council district", hood: "Neighborhood council",
+  transit: "Distance to frequent transit", zone: "Zoning", density: "Homes per acre",
+  desig: "Special areas", mfte: "Tax-exemption (MFTE) areas", incentive: "Incentives",
+};
+const ASK_EXAMPLES = [
+  "Apartments with 100 or more homes approved this year",
+  "Middle housing filed in the past 3 months",
+  "Projects near Division and Wellesley, biggest first",
+];
+const looksLikeQuestion = (q) => q.trim().split(/\s+/).length >= 3;
+let askOn = null;   // null until /ask says whether it's switched on
+let asking = false;
+
+let askCheck = null;
+function checkAsk() {
+  askCheck = askCheck || fetch("/ask", { signal: AbortSignal.timeout(5000) }).then((r) => (r.ok ? r.json() : {}))
+    .then((a) => { askOn = !!a.on; }).catch(() => { askOn = false; });
+  return askCheck;
+}
+
+function askCatalog() {
+  const out = {};
+  FILTER_ORDER.forEach((key) => {
+    const F = FILTERS[key];
+    if (F.opts && F.opts.length) out[key] = { param: F.param, label: ASK_LABELS[key] || key, options: F.opts.map((o) => [o.key, o.label]) };
+  });
+  return out;
+}
+
+async function askMap(q) {
+  if (asking) return;
+  asking = true;
+  el.search.setAttribute("aria-busy", "true");
+  Share.toast("Choosing filters for your question…", 15000);
+  try {
+    const r = await fetch("/ask", {
+      method: "POST", headers: { "content-type": "application/json" },
+      body: JSON.stringify({ q, filters: askCatalog() }), signal: AbortSignal.timeout(15000),
+    });
+    const a = await r.json().catch(() => ({}));
+    if (!r.ok || typeof a.params !== "string") throw new Error(a.error || "");
+    await applyAsk(a);
+  } catch (error) {
+    state.query = q; el.search.value = q; render();
+    Share.toast(`${error.message || "Asking didn’t work just now."} Showing a word search instead.`, 4000);
+  } finally {
+    asking = false;
+    el.search.removeAttribute("aria-busy");
+  }
+}
+
+// /ask's answer, as filters: everything else is cleared first, so the map
+// shows just what the question asked for. Map layers and the view stay.
+async function applyAsk(a) {
+  const params = new URLSearchParams(a.params);
+  state.query = ""; el.search.value = "";
+  state.who = null; state.near = null;
+  setInViewOnly(false);
+  FILTER_ORDER.forEach((key) => {
+    const F = FILTERS[key];
+    setAll(key, true);
+    const known = new Set(F.opts.map((o) => o.key));
+    const on = (params.get(F.param) || "").split(",").filter((k) => known.has(k));
+    if (on.length) state.sel[key] = new Set(on);
+  });
+  if (a.sort && SORTS[a.sort]) { state.sort = a.sort; document.getElementById("sort").value = a.sort; }
+  render();
+  let note = "Filters set from your question. Change or clear them any time.";
+  const place = a.near ? await geocode(a.near) : null;
+  if (place) setNear({ ...place, miles: RADII.some((x) => x[0] === a.miles) ? a.miles : 0.5 });
+  else {
+    if (a.near) note = `Filters set, but “${a.near}” couldn’t be found on the map.`;
+    drawNear(false);
+    syncNearPanel();
+    if (filterOn("hood") || filterOn("district")) drawOutlines(true);
+    else { drawOutlines(false); fitProjects(visible()); }
+  }
+  Share.toast(note, 4000);
 }
 
 function fitProjects(list) {
@@ -5036,7 +5130,7 @@ function wireSuggest() {
   };
   const open = () => {
     const q = input.value.trim();
-    items = q.length >= 2 ? suggestions(q) : [];
+    items = q.length >= 2 || !q ? suggestions(q) : [];
     if (!items.length) return close();
     let html = "", group = "";
     items.forEach((s, i) => {
@@ -5058,6 +5152,7 @@ function wireSuggest() {
     close();
     if (s.kind === "project") return select(s.value, true);
     if (s.kind === "term") { location.href = `/glossary#g-${encodeURIComponent(s.value)}`; return; }
+    if (s.kind === "ask") { input.value = s.value; return askMap(s.value); }
     state.query = ""; input.value = "";
     if (s.kind === "who") return showWho(s.value);
     if (s.kind === "district" || s.kind === "hood") {
@@ -5077,7 +5172,10 @@ function wireSuggest() {
   };
 
   input.addEventListener("input", open);
-  input.addEventListener("focus", () => { if (input.value.trim().length >= 2) open(); });
+  input.addEventListener("focus", () => {
+    if (input.value.trim().length >= 2) open();
+    checkAsk().then(() => { if (askOn && document.activeElement === input) open(); });   // a question typed before /ask answered
+  });
   input.addEventListener("blur", () => setTimeout(() => { if (document.activeElement !== input) close(); }, 120));
   input.addEventListener("keydown", (e) => {
     if (e.key === "ArrowDown" || e.key === "ArrowUp") {
@@ -5088,7 +5186,11 @@ function wireSuggest() {
       mark(e.key === "ArrowDown" ? (at + 1) % n : (at <= 0 ? n - 1 : at - 1));
     } else if (e.key === "Enter") {
       if (at >= 0 && items[at]) { e.preventDefault(); pick(items[at]); }
-      else close();
+      else {
+        close();
+        const q = input.value.trim();
+        if (looksLikeQuestion(q) && !visible().length) checkAsk().then(() => { if (askOn && input.value.trim() === q) askMap(q); });
+      }
     } else if (e.key === "Escape" && !box.hidden) {
       e.preventDefault(); e.stopPropagation(); close();
     }
