@@ -2,10 +2,11 @@
 
 What the Latest page (issue 242) would show for the last 30 days. Nothing on the site reads this yet.
 
-Watching since 2026-12-06. 71 posts.
+Watching since 2026-12-06. 72 posts.
 
 - 2026-12-17 (noticed) · stalled · Courtland Cottages, four homes in North Hill, has stalled: no city filings in 18 months.
 - 2026-12-17 (noticed) · stalled · Jones Short Plat, four homes in West Hills, has stalled: no city filings in 18 months.
+- 2026-12-16 · council · City Council approved a multifamily tax exemption (MFTE) contract for 4111 Longfellow Multifamily, four homes in Hillyard.
 - 2026-12-15 (noticed) · issued · Building permit issued for Queen Avenue, two homes in Northwest.
 - 2026-12-15 (noticed) · homes · The city’s records now show one home for 1611 N Adams St in West Central, down from two.
 - 2026-12-15 (noticed) · homes · The city’s records now show one home for 1107 S Greene St in Lincoln Heights, down from two.

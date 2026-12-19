@@ -58,21 +58,15 @@
  },
  "gazette": {
   "indexUrl": "https://my.spokanecity.org/gazettes/",
-  "latest": "2026-12-09",
-  "count": 10,
-  "latestUrl": "https://static.spokanecity.org/documents/officialgazettes/2026/12/official-gazette-2026-12-09.pdf",
+  "latest": "2026-12-16",
+  "count": 11,
+  "latestUrl": "https://static.spokanecity.org/documents/officialgazettes/2026/12/official-gazette-2026-12-16.pdf",
   "next": {
-   "date": "2026-12-16",
-   "url": "https://static.spokanecity.org/documents/officialgazettes/2026/12/official-gazette-2026-12-16.pdf"
+   "date": "2026-12-23",
+   "url": "https://static.spokanecity.org/documents/officialgazettes/2026/12/official-gazette-2026-12-23.pdf"
   },
   "expected": "2026-12-16",
-  "overdue": true,
-  "missing": [
-   {
-    "date": "2026-12-16",
-    "label": "Dec. 16, 2026",
-    "url": "https://static.spokanecity.org/documents/officialgazettes/2026/12/official-gazette-2026-12-16.pdf"
-   }
-  ]
+  "overdue": false,
+  "missing": []
  }
 }

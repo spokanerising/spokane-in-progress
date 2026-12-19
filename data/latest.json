@@ -55,6 +55,19 @@
    "text": "Jones Short Plat, four homes in West Hills, has stalled: no city filings in 18 months."
   },
   {
+   "date": "2026-12-16",
+   "homes": 4,
+   "id": "council:city-b26m0099pdev:2026-12-16:mfte",
+   "kind": "council",
+   "name": "4111 Longfellow Multifamily",
+   "neighborhood": "Hillyard",
+   "program": "mfte",
+   "project": "city-b26m0099pdev",
+   "source": "council",
+   "stage": "Pre-Application",
+   "text": "City Council approved a multifamily tax exemption (MFTE) contract for 4111 Longfellow Multifamily, four homes in Hillyard."
+  },
+  {
    "context": "Issued 6 months after its first permit was filed.",
    "date": "2026-12-15",
    "detected": true,
