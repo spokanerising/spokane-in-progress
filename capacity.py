@@ -311,6 +311,56 @@ def outline(parts):
     return rings
 
 
+def merge_lots(rings, tol=0.3):
+    """Neighbouring lots (counter-clockwise rings, metres) joined into one site (issue 331).
+    Corners closer than tol are made one point and a corner lying on another lot's edge
+    splits that edge, so lot lines drawn a few centimetres apart still meet. Returns
+    (outer rings of the union, {(i, j): metres of lot line lots i and j share}). The page
+    does the same in JavaScript (atlas-combine.js); the two are tested against each other."""
+    reps, snap = [], []
+
+    def rep(p):
+        for q in reps:
+            if abs(q[0] - p[0]) <= tol and abs(q[1] - p[1]) <= tol and math.dist(p, q) <= tol:
+                return q
+        reps.append(p)
+        return p
+    for r in rings:
+        out = []
+        for p in r:
+            q = rep(tuple(p))
+            if not out or out[-1] != q:
+                out.append(q)
+        if len(out) > 1 and out[0] == out[-1]:
+            out.pop()
+        snap.append(out)
+    split = []
+    for i, r in enumerate(snap):
+        ring = []
+        for k in range(len(r)):
+            a, b = r[k], r[(k + 1) % len(r)]
+            L = math.dist(a, b)
+            ring.append(a)
+            if L < 1e-9:
+                continue
+            on = sorted((((q[0] - a[0]) * (b[0] - a[0]) + (q[1] - a[1]) * (b[1] - a[1])) / L / L, q)
+                        for j, o in enumerate(snap) if j != i for q in o
+                        if q != a and q != b and abs(_turn(a, b, q)) / L <= tol)
+            ring += [q for t, q in on if 0 < t < 1 and q not in ring]
+        split.append(ring)
+    segs = {}
+    for i, r in enumerate(split):
+        for k in range(len(r)):
+            segs.setdefault((r[k], r[(k + 1) % len(r)]), set()).add(i)
+    shared = {}
+    for (a, b), who in segs.items():
+        for j in segs.get((b, a), ()):
+            for i in who:
+                if i < j:
+                    shared[(i, j)] = shared.get((i, j), 0.0) + math.dist(a, b)
+    return [r for r in (tidy(r, tol) for r in outline(split)) if len(r) >= 3], shared   # and the few-centimetre jogs left smoothed out
+
+
 class Grid:
     """Bucket items by bounding box, for 'what's near here'."""
     def __init__(self, cell=100.0):
@@ -642,6 +692,8 @@ def compute(parcels, zones, buildings=(), bonus_areas=(), data=None, site=None, 
                                         f"shown with {alt['code'] + ' standards' if pick_alt else 'the base zone'}")
             if names:
                 rec["overlays"] = sorted(names)
+                if "CC3" in names and lot.get("center"):
+                    rec["center"] = lot["center"]   # the CC standards' height depends on it (joining lots, issue 331)
             if env is None:
                 rec["skip"] = "odd lot shape"
             else:
@@ -918,7 +970,8 @@ KEEP = ("id", "addr", "label", "zoneName", "skip", "lotSqFt", "landValue", "foot
         "floorAreaSqFt", "homes", "coverMax", "coverToday", "tallTodayFt", "bonus", "setbacksFt", "stepIn", "stepDown", "cite", "flags",
         "bldgSqFt", "bldgHomes", "bldgUse", "salePrice", "saleYear",   # the building there now (issue 320, step F)
         "sidewalkGapFt", "waterMainFt", "sewerMainFt", "flood", "groundFallFt",   # getting the lot ready (issue 336, step 5b)
-        "sd")   # school district, for the property tax rate (issue 324, step 3)
+        "sd",   # school district, for the property tax rate (issue 324, step 3)
+        "overlays", "center")   # overlay zones and the zoning layer's center type, for joining lots on the page (issue 331)
 
 ZERO_OK = ("sidewalkGapFt", "groundFallFt")   # a measured zero is news: no sidewalk gap, flat ground
 
@@ -959,7 +1012,8 @@ def write_tiles(recs, folder=OUT, box=None, buildings=()):
         keep.add(name)
         corner = tile_corner(x, y)
         with open(os.path.join(folder, name), "w") as h:
-            tile = {"z": Z, "x": x, "y": y, "parcels": [pack(r, corner) for r in sorted(rs, key=lambda r: str(r["id"]))]}
+            tile = {"z": Z, "x": x, "y": y, "ov": 1,   # ov: parcels list their overlays (issue 331)
+                    "parcels": [pack(r, corner) for r in sorted(rs, key=lambda r: str(r["id"]))]}
             if today.get((x, y)):
                 tile["today"] = [[dm, pack_ring(ring, corner)] for dm, ring in sorted(today[(x, y)], key=lambda b: b[1][0])]
             json.dump(tile, h, separators=(",", ":"))
