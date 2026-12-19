@@ -96,6 +96,37 @@
   ],
   "tries": 1
  },
+ "https://khq.com/news/body-found-in-ditch-south-of-mattawa-detectives-investigating/article_4bef0f5b-eb34-43c3-92a0-f6a23c4bd1a6.html": {
+  "addresses": [],
+  "addressesNoDir": [],
+  "capIds": [],
+  "crime": true,
+  "date": "2026-12-18",
+  "devs": [],
+  "firstSeen": "2026-12-19",
+  "headline": "Body found in ditch south of Mattawa, detectives investigating",
+  "housing": false,
+  "housingNear": [],
+  "image": "https://bloximages.newyork1.vip.townnews.com/khq.com/content/tncms/assets/v3/editorial/3/bd/3bd2946c-7653-5bac-bc0e-044e22d584de/6a984e1e11ae9.image.jpg?crop=1763%2C926%2C0%2C124&resize=1200%2C630&order=crop%2Cresize",
+  "lead": {
+   "addresses": [],
+   "addressesNoDir": [],
+   "names": []
+  },
+  "link": "https://www.khq.com/news/body-found-in-ditch-south-of-mattawa-detectives-investigating/article_4bef0f5b-eb34-43c3-92a0-f6a23c4bd1a6.html",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "KHQ",
+  "permits": [],
+  "read": "ok",
+  "scope": "page",
+  "spokane": false,
+  "streets": [
+   "christmas",
+   "south"
+  ],
+  "tries": 1
+ },
  "https://khq.com/news/ferguson-proposes-1-1-billion-for-housing-in-washington-budget/article_84b35f2b-d454-5f87-b1cb-7f2fe470c46d.html": {
   "addresses": [],
   "addressesNoDir": [],
@@ -122,6 +153,37 @@
   "scope": "article",
   "spokane": false,
   "streets": [],
+  "tries": 1
+ },
+ "https://khq.com/news/moses-lake-quincy-projects-advance-in-house-water-bill/article_45020781-34e0-585b-b6a1-a835e638bb65.html": {
+  "addresses": [],
+  "addressesNoDir": [],
+  "capIds": [],
+  "crime": false,
+  "date": "2026-12-18",
+  "devs": [],
+  "firstSeen": "2026-12-19",
+  "headline": "Moses Lake, Quincy projects advance in House water bill",
+  "housing": true,
+  "housingNear": [],
+  "image": "https://bloximages.newyork1.vip.townnews.com/khq.com/content/tncms/assets/v3/editorial/b/f3/bf301788-b2d9-56e6-a272-98d17191d526/691d169471f96.image.jpg?crop=1320%2C693%2C0%2C313&resize=1200%2C630&order=crop%2Cresize",
+  "lead": {
+   "addresses": [],
+   "addressesNoDir": [],
+   "names": []
+  },
+  "link": "https://www.khq.com/news/moses-lake-quincy-projects-advance-in-house-water-bill/article_45020781-34e0-585b-b6a1-a835e638bb65.html",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "KHQ",
+  "permits": [],
+  "read": "ok",
+  "scope": "page",
+  "spokane": false,
+  "streets": [
+   "christmas",
+   "river"
+  ],
   "tries": 1
  },
  "https://khq.com/news/spokane-developer-s-400-000-claim-against-city-is-denied/article_45220ca2-966f-4f7b-b097-a85be8bd2568.html": {
@@ -507,6 +569,70 @@
   ],
   "tries": 1
  },
+ "https://khq.com/online_features/press_releases/gptproto-launches-gpt-6-3-astra-vs-gpt-6-2-astra-guide-for-api-developers/article_a1f823c2-c137-547b-95ff-b29c5f9b0176.html": {
+  "addresses": [],
+  "addressesNoDir": [
+   "105 chatham"
+  ],
+  "capIds": [],
+  "crime": false,
+  "date": "2026-12-18",
+  "devs": [],
+  "firstSeen": "2026-12-19",
+  "headline": "GPTProto Launches GPT-6.3 Astra vs GPT-6.2 Astra Guide for API Developers",
+  "housing": true,
+  "housingNear": [],
+  "image": "https://bloximages.newyork1.vip.townnews.com/khq.com/content/tncms/assets/v3/editorial/b/7f/b7f01715-3015-5710-9dce-ef033f552471/6b265ccf6d3cc.image.jpg?crop=900%2C473%2C0%2C17",
+  "lead": {
+   "addresses": [],
+   "addressesNoDir": [],
+   "names": []
+  },
+  "link": "https://www.khq.com/online_features/press_releases/gptproto-launches-gpt-6-3-astra-vs-gpt-6-2-astra-guide-for-api-developers/article_a1f823c2-c137-547b-95ff-b29c5f9b0176.html",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "KHQ",
+  "permits": [],
+  "read": "ok",
+  "scope": "article",
+  "spokane": false,
+  "streets": [
+   "chatham",
+   "south"
+  ],
+  "tries": 1
+ },
+ "https://khq.com/online_features/press_releases/kick-it-3v3-soccer-ceo-dan-stratford-featured-on-underway-podcast-to-discuss-youth-soccer/article_2f197030-4a6e-5c34-9d7c-d77bfe61833b.html": {
+  "addresses": [],
+  "addressesNoDir": [],
+  "capIds": [],
+  "crime": false,
+  "date": "2026-12-18",
+  "devs": [],
+  "firstSeen": "2026-12-19",
+  "headline": "Kick It 3v3 Soccer CEO Dan Stratford Featured on Underway Podcast to Discuss Youth Soccer Development",
+  "housing": true,
+  "housingNear": [],
+  "image": "https://bloximages.newyork1.vip.townnews.com/khq.com/content/tncms/assets/v3/editorial/3/53/3537d4de-03e1-5ec2-be74-afe852a202d4/6b265cdec5c68.image.jpg?crop=1920%2C1008%2C0%2C35&resize=1200%2C630&order=crop%2Cresize",
+  "lead": {
+   "addresses": [],
+   "addressesNoDir": [],
+   "names": []
+  },
+  "link": "https://www.khq.com/online_features/press_releases/kick-it-3v3-soccer-ceo-dan-stratford-featured-on-underway-podcast-to-discuss-youth-soccer/article_2f197030-4a6e-5c34-9d7c-d77bfe61833b.html",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "KHQ",
+  "permits": [],
+  "read": "ok",
+  "scope": "article",
+  "spokane": false,
+  "streets": [
+   "denver",
+   "mission"
+  ],
+  "tries": 1
+ },
  "https://khq.com/online_features/press_releases/laravel-strengthens-its-developer-ecosystem-in-germany-with-laramate-gmbh/article_fd900fa7-99d1-595b-98ea-7bf437435719.html": {
   "addresses": [],
   "addressesNoDir": [],
@@ -643,6 +769,27 @@
   ],
   "tries": 0
  },
+ "https://krem.com/article/news/nation-world/trump-administration-ban-new-oil-gas-development-historic-chaco-park/507-0410ea50-b89c-4c52-8e91-8ac55c5c7808": {
+  "addresses": [],
+  "addressesNoDir": [],
+  "capIds": [],
+  "crime": false,
+  "date": "2026-12-19",
+  "devs": [],
+  "firstSeen": "2026-12-19",
+  "headline": "Trump administration to keep ban on new oil and gas development near historic Chaco park",
+  "housing": true,
+  "housingNear": [],
+  "link": "https://www.krem.com/article/news/nation-world/trump-administration-ban-new-oil-gas-development-historic-chaco-park/507-0410ea50-b89c-4c52-8e91-8ac55c5c7808",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "KREM",
+  "permits": [],
+  "read": "headline only",
+  "spokane": false,
+  "streets": [],
+  "tries": 0
+ },
  "https://krem.com/article/news/nation-world/woman-tossed-baby-from-balcony-south-carolina-apartment-fire/507-85a39e30-1c78-4c9f-af60-862755aef60c": {
   "addresses": [],
   "addressesNoDir": [],
@@ -744,6 +891,36 @@
    "haven",
    "indian",
    "york"
+  ],
+  "tries": 1
+ },
+ "https://kxly.com/news/detectives-are-investigating-a-body-found-in-a-ditch-this-morning-in-grant-county/article_aea67734-e53f-4a1e-bfd0-c2802fa67a59.html": {
+  "addresses": [],
+  "addressesNoDir": [],
+  "capIds": [],
+  "crime": true,
+  "date": "2026-12-18",
+  "devs": [],
+  "firstSeen": "2026-12-19",
+  "headline": "Detectives are investigating a body found in a ditch this morning in Grant County",
+  "housing": false,
+  "housingNear": [],
+  "image": "https://bloximages.newyork1.vip.townnews.com/kxly.com/content/tncms/assets/v3/editorial/9/ad/9adaf5cc-8f46-4560-89e8-b84cc9fbe35e/67e31632d88d2.image.png?crop=1600%2C840%2C0%2C29&resize=1200%2C630&order=crop%2Cresize",
+  "lead": {
+   "addresses": [],
+   "addressesNoDir": [],
+   "names": []
+  },
+  "link": "https://www.kxly.com/news/detectives-are-investigating-a-body-found-in-a-ditch-this-morning-in-grant-county/article_aea67734-e53f-4a1e-bfd0-c2802fa67a59.html",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "KXLY",
+  "permits": [],
+  "read": "ok",
+  "scope": "page",
+  "spokane": false,
+  "streets": [
+   "south"
   ],
   "tries": 1
  },
@@ -22707,6 +22884,37 @@
   ],
   "tries": 1
  },
+ "https://spokanepublicradio.org/regional-news/2026-12-18/ferguson-pitches-1-3b-to-build-more-housing": {
+  "addresses": [],
+  "addressesNoDir": [],
+  "capIds": [],
+  "crime": false,
+  "date": "2026-12-19",
+  "devs": [],
+  "firstSeen": "2026-12-19",
+  "headline": "Ferguson pitches $1.3B to build more housing",
+  "housing": true,
+  "housingNear": [],
+  "image": "",
+  "lead": {
+   "addresses": [],
+   "addressesNoDir": [],
+   "names": []
+  },
+  "link": "https://www.spokanepublicradio.org/regional-news/2026-12-18/ferguson-pitches-1-3b-to-build-more-housing",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "Spokane Public Radio",
+  "permits": [],
+  "read": "ok",
+  "scope": "article",
+  "spokane": true,
+  "streets": [
+   "college",
+   "government"
+  ],
+  "tries": 1
+ },
  "https://spokesman.com/stories/2024/dec/08/the-dirt-new-office-space-for-clearwater-paper-in-": {
   "addresses": [
    "1228 s grand",
@@ -26801,6 +27009,34 @@
   "streets": [
    "government"
   ],
+  "tries": 1
+ },
+ "https://spokesman.com/stories/2026/dec/19/this-day-in-history-first-woman-president-of-spoka": {
+  "addresses": [],
+  "addressesNoDir": [],
+  "capIds": [],
+  "crime": false,
+  "date": "2026-12-19",
+  "devs": [],
+  "firstSeen": "2026-12-19",
+  "headline": "This day in history: First woman president of Spokane NAACP said minorities faced employment, housing discrimination. Will of Spokane brewer directed fortune to Jewish charities.",
+  "housing": true,
+  "housingNear": [],
+  "image": "https://thumb.spokesman.com/9Iq4zmB7HvhRybuijNzWJ-UP_EM=/2400x1260/smart/filters:format(jpeg):fill(white)/media.spokesman.com/photos/2026/12/18/6b25eabc63636.hires.png",
+  "lead": {
+   "addresses": [],
+   "addressesNoDir": [],
+   "names": []
+  },
+  "link": "https://www.spokesman.com/stories/2026/dec/19/this-day-in-history-first-woman-president-of-spoka/",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "The Spokesman-Review",
+  "permits": [],
+  "read": "ok",
+  "scope": "article",
+  "spokane": true,
+  "streets": [],
   "tries": 1
  },
  "https://spokesman.com/stories/2026/feb/01/the-dirt-infamous-apartment-building-gets-new-life": {
