@@ -2178,6 +2178,10 @@
   ],
   "city-b25m0066pdev": [
    [
+    "2026-12-19",
+    "Stalled after exploring: no city filings in 18 months"
+   ],
+   [
     "2026-11-28",
     "Home count added: 6"
    ]
@@ -5765,7 +5769,7 @@
    "permits": {
     "B25M0066PDEV": "Final"
    },
-   "status": "Pre-Application",
+   "status": "Stalled",
    "units": 6
   },
   "city-b25m0067pdev": {

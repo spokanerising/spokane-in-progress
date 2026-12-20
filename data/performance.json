@@ -1,13 +1,13 @@
 {
- "asOf": "2026-12-19",
+ "asOf": "2026-12-20",
  "backtest": {
   "checks": {
    "financing": {
-    "outscores": 0.396,
+    "outscores": 0.392,
     "stalled": {
      "condition": 9,
      "fail": 7,
-     "pass": 29
+     "pass": 30
     },
     "went": {
      "condition": 9,
@@ -16,11 +16,11 @@
     }
    },
    "fit": {
-    "outscores": 0.532,
+    "outscores": 0.53,
     "stalled": {
      "condition": 9,
      "fail": 0,
-     "pass": 36
+     "pass": 37
     },
     "went": {
      "condition": 3,
@@ -29,9 +29,9 @@
     }
    },
    "market": {
-    "outscores": 0.528,
+    "outscores": 0.529,
     "stalled": {
-     "condition": 11,
+     "condition": 12,
      "fail": 17,
      "pass": 17
     },
@@ -42,11 +42,11 @@
     }
    },
    "resilience": {
-    "outscores": 0.447,
+    "outscores": 0.439,
     "stalled": {
      "condition": 2,
      "fail": 36,
-     "pass": 7
+     "pass": 8
     },
     "went": {
      "condition": 0,
@@ -55,11 +55,11 @@
     }
    },
    "return": {
-    "outscores": 0.436,
+    "outscores": 0.428,
     "stalled": {
      "condition": 2,
      "fail": 35,
-     "pass": 8
+     "pass": 9
     },
     "went": {
      "condition": 0,
@@ -70,19 +70,19 @@
   },
   "conditions": {
    "rates": {
-    "filing": 65,
+    "filing": 66,
     "today": 2
    },
    "rents": {
-    "filing": 65,
+    "filing": 66,
     "today": 2
    },
    "sales": {
-    "filing": 65,
+    "filing": 66,
     "today": 2
    }
   },
-  "outscores": 0.388,
+  "outscores": 0.379,
   "permits": {
    "checks": {
     "financing": {
@@ -2807,9 +2807,26 @@
    "stalled": 43,
    "went": 21
   },
-  "projects": 73,
+  "projects": 74,
   "resized": 12,
   "rows": [
+   {
+    "checks": {
+     "financing": "pass",
+     "fit": "pass",
+     "market": "condition",
+     "resilience": "pass",
+     "return": "pass"
+    },
+    "filed": "2025-06-20",
+    "group": "stalled",
+    "id": "city-b25m0066pdev",
+    "margin": 0.245,
+    "tuned": 0.245,
+    "type": "town",
+    "units": 6,
+    "verdict": "meets"
+   },
    {
     "checks": {
      "financing": "pass",
@@ -3950,19 +3967,20 @@
     "verdict": "below"
    }
   ],
-  "scored": 67,
+  "scored": 68,
   "skipped": 6,
   "stalled": {
-   "medianMargin": -0.459,
-   "n": 45,
+   "medianMargin": -0.457,
+   "n": 46,
    "verdicts": {
     "below": 44,
-    "depends": 1
+    "depends": 1,
+    "meets": 1
    }
   },
   "stalledAt": {
    "Applied": 1,
-   "Pre-Application": 44
+   "Pre-Application": 45
   },
   "thin": false,
   "tune": {
@@ -3990,8 +4008,8 @@
   },
   "tuned": {
    "stalled": {
-    "medianMargin": -0.006,
-    "n": 45
+    "medianMargin": -0.004,
+    "n": 46
    },
    "went": {
     "medianMargin": -0.043,
@@ -4219,12 +4237,12 @@
    },
    "5+": {
     "finished": 7,
-    "hi": 17.6,
+    "hi": 17.5,
     "lo": -8.3,
     "median": 16.7,
     "n": 88,
     "p10": 8.4,
-    "p90": 34.3
+    "p90": 34.2
    }
   },
   "horizon": 18,
@@ -4272,7 +4290,7 @@
    },
    "5+": {
     "hi": 16.8,
-    "issued": 0.751,
+    "issued": 0.75,
     "lo": -4.2,
     "median": 5.7,
     "n": 126,
@@ -4331,15 +4349,15 @@
    "trend": 0.014
   },
   "99201": {
-   "houseHi": 505000,
-   "houseLo": 270000,
+   "houseHi": 500000,
+   "houseLo": 275000,
    "houseMedian": 335500,
-   "houseSales": 114,
+   "houseSales": 112,
    "households": 8898,
    "newSales": 1,
    "opening": {
-    "12": 262,
-    "24": 455
+    "12": 263,
+    "24": 457
    },
    "pipelineHomes": 823,
    "pipelinePerHousehold": 0.0925,
@@ -4357,8 +4375,8 @@
    "households": 8925,
    "newSales": 3,
    "opening": {
-    "12": 72,
-    "24": 127
+    "12": 73,
+    "24": 129
    },
    "pipelineHomes": 301,
    "pipelinePerHousehold": 0.0337,
@@ -4371,8 +4389,8 @@
   "99203": {
    "houseHi": 675000,
    "houseLo": 410000,
-   "houseMedian": 518500,
-   "houseSales": 316,
+   "houseMedian": 519000,
+   "houseSales": 315,
    "households": 8842,
    "newSales": 1,
    "opening": {
@@ -4396,7 +4414,7 @@
    "newSales": 1,
    "opening": {
     "12": 17,
-    "24": 30
+    "24": 28
    },
    "pipelineHomes": 47,
    "pipelinePerHousehold": 0.0085,
@@ -4409,8 +4427,8 @@
   "99205": {
    "houseHi": 366000,
    "houseLo": 265000,
-   "houseMedian": 317000,
-   "houseSales": 770,
+   "houseMedian": 318000,
+   "houseSales": 763,
    "households": 15496,
    "newSales": 5,
    "opening": {
@@ -4429,12 +4447,12 @@
    "houseHi": 310000,
    "houseLo": 215000,
    "houseMedian": 270000,
-   "houseSales": 456,
+   "houseSales": 455,
    "households": 10049,
    "newSales": 7,
    "opening": {
     "12": 67,
-    "24": 101
+    "24": 102
    },
    "pipelineHomes": 150,
    "pipelinePerHousehold": 0.0149,
@@ -4448,7 +4466,7 @@
    "houseHi": 555000,
    "houseLo": 360000,
    "houseMedian": 446950,
-   "houseSales": 667,
+   "houseSales": 665,
    "households": 18193,
    "newSales": 1,
    "opening": {
@@ -4487,7 +4505,7 @@
    "households": 10071,
    "newSales": 1,
    "opening": {
-    "12": 90,
+    "12": 92,
     "24": 170
    },
    "pipelineHomes": 259,
@@ -4499,10 +4517,10 @@
    "trend": 0.023
   },
   "99218": {
-   "houseHi": 590000,
+   "houseHi": 595000,
    "houseLo": 409500,
-   "houseMedian": 478450,
-   "houseSales": 156,
+   "houseMedian": 479900,
+   "houseSales": 155,
    "households": 2577,
    "newSales": 0,
    "opening": null,
@@ -4522,8 +4540,8 @@
    "households": 13869,
    "newSales": 5,
    "opening": {
-    "12": 99,
-    "24": 165
+    "12": 98,
+    "24": 164
    },
    "pipelineHomes": 255,
    "pipelinePerHousehold": 0.0184,
@@ -4536,13 +4554,13 @@
   "99224": {
    "houseHi": 600000,
    "houseLo": 399900,
-   "houseMedian": 483150,
-   "houseSales": 242,
+   "houseMedian": 481300,
+   "houseSales": 241,
    "households": 12017,
    "newSales": 27,
    "opening": {
-    "12": 51,
-    "24": 75
+    "12": 52,
+    "24": 76
    },
    "pipelineHomes": 103,
    "pipelinePerHousehold": 0.0086,
@@ -4550,7 +4568,7 @@
    "renters": 3303,
    "smallSales": 2,
    "thin": false,
-   "trend": 0.011
+   "trend": 0.01
   }
  },
  "tracked": [
@@ -4575,11 +4593,11 @@
     "Applied": 7,
     "Approved": 9,
     "Complete": 4,
-    "Pre-Application": 11,
-    "Stalled": 17,
+    "Pre-Application": 10,
+    "Stalled": 18,
     "Under Construction": 6
    },
-   "stalledShare": 0.315,
+   "stalledShare": 0.333,
    "type": "Townhomes"
   },
   {
