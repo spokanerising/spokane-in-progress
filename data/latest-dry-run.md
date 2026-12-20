@@ -1,8 +1,8 @@
-# Latest: dry run (2026-12-19)
+# Latest: dry run (2026-12-20)
 
 What the Latest page (issue 242) would show for the last 30 days. Nothing on the site reads this yet.
 
-Watching since 2026-12-06. 73 posts.
+Watching since 2026-12-06. 72 posts.
 
 - 2026-12-19 (noticed) · stalled · Hogan St Townhomes, six homes in Lincoln Heights, has stalled: no city filings in 18 months.
 - 2026-12-17 (noticed) · stalled · Courtland Cottages, four homes in North Hill, has stalled: no city filings in 18 months.
@@ -76,4 +76,3 @@ Watching since 2026-12-06. 73 posts.
 - 2026-12-06 · news · The Spokesman-Review: [The Dirt: Marijuana dispensary to replace Enterprise location](https://www.spokesman.com/stories/2026/dec/06/the-dirt-marijuana-dispensary-to-replace-enterpris/) → Garnet 4-Plex
 - 2026-11-29 · news · The Spokesman-Review: [The Dirt: Riverfront apartments planned near Gonzaga](https://www.spokesman.com/stories/2026/nov/29/the-dirt-riverfront-apartments-planned/) → Perry Street Fourplex
 - 2026-11-24 · predev · Pre-development conference filed for Beacon Hill 55+ Mixed Use Site in Hillyard.
-- 2026-11-19 · news · The Spokesman-Review: [The Dirt: Catholic Charities to renovate downtown building](https://www.spokesman.com/stories/2026/nov/19/the-dirt-catholic-charities-to-renovate-downtown-b/) → Rud Mixed Use Building, Riverside Village

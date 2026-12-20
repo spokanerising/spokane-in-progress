@@ -1,5 +1,5 @@
 {
- "built": "2026-12-19",
+ "built": "2026-12-20",
  "held": [],
  "mostCovered": [
   {
@@ -4435,7 +4435,7 @@
   "days": 28,
   "filed": 0,
   "finished": 62,
-  "from": "2026-11-22",
+  "from": "2026-11-23",
   "permitted": 16,
   "proposals": 2,
   "stories": 2
@@ -4491,11 +4491,11 @@
     "month": "2026-12"
    }
   ],
-  "finished": 6,
-  "from": "2026-12-13",
+  "finished": 4,
+  "from": "2026-12-14",
   "permitted": 2,
   "proposals": 0,
   "sentence": "November’s 52 homes filed is below the monthly average of 94 since January.",
-  "to": "2026-12-19"
+  "to": "2026-12-20"
  }
 }
