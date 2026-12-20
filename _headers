@@ -76,3 +76,15 @@
   X-Frame-Options: SAMEORIGIN
   Strict-Transport-Security: max-age=31536000
   Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self'; connect-src 'self' https://tiles.openfreemap.org https://services.spokanegis.org https://nominatim.openstreetmap.org https://server.arcgisonline.com https://cloudflareinsights.com; worker-src 'self' blob:; frame-src https://www.google.com https://challenges.cloudflare.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; report-uri /oops
+
+# Embeds (embed/, issue 335): the one place other sites may show this site in
+# a frame. After the /* block on purpose: "! Name" removes a header an earlier
+# rule set, so these pages swap SAMEORIGIN and frame-ancestors 'self' for
+# "any site". Their own policy is tighter than the rest of the site: only
+# this site's scripts, styles, fonts and data, so no analytics or anything
+# else from outside, and no forms. Kept out of search results.
+/embed/*
+  ! X-Frame-Options
+  ! Content-Security-Policy
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors *; report-uri /oops
+  X-Robots-Tag: noindex

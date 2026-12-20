@@ -89,6 +89,19 @@ check(d["stageSince"] is None and d["stageSinceEstimated"] is True, "a bad date 
 check(d["milestones"] == [{"date": "2026-01-02", "label": "Permit issued", "estimated": True}], "estimated milestones kept")
 check(O.build(odd, HOMES)["summary.json"]["unknownUnits"] >= 1, "projects with unknown units are counted")
 
+# ---- "Tidied by AI", as on the project page ---------------------------------
+ai = copy.deepcopy(DATA)
+ai["projects"][0].update(description="Four homes.", descriptionCity="NEW 4PLEX")
+ai["projects"][1].update(description="Same words.", descriptionCity="Same words.")
+ai["projects"][2].pop("descriptionCity", None)
+fa = O.build(ai, HOMES)
+one = lambda i: fa[f"projects/{ai['projects'][i]['id']}.json"]["project"]
+check(one(0)["descriptionTidiedByAI"] is True and one(0)["cityDescription"] == "NEW 4PLEX", "AI rewrite flagged, city text kept")
+check(one(1)["descriptionTidiedByAI"] is False and one(1)["cityDescription"] is None, "city text as is: no flag")
+check(one(2)["descriptionTidiedByAI"] is False and one(2)["cityDescription"] is None, "no city text: no flag")
+st_list = files["summary.json"]["stages"]
+check([x["code"] for x in st_list] == O.ALL_CODES and [x["step"] for x in st_list] == [0, 1, 2, 3, 4, 0, 1], "stage steps")
+
 # ---- stages ------------------------------------------------------------------
 st = copy.deepcopy(DATA)
 for x, frm in zip(st["projects"][:3], ["Pre-Application", "Applied", None]):
@@ -131,7 +144,7 @@ check(any("mixed" in e for e in O.validate(mixed)), "mixed snapshots are caught"
 V1 = {
     "project": "id name address url stage stageSince stageSinceEstimated units unitsEstimated buildingType middleHousing "
                "stories neighborhoodCouncil councilDistrict lat lng parcel firstFiled lastActivity revision",
-    "projectDetail": "description zoning lotAcres homesPerAcre milesToFrequentTransit people permits milestones incentives sources",
+    "projectDetail": "description descriptionTidiedByAI cityDescription zoning lotAcres homesPerAcre milesToFrequentTransit people permits milestones incentives sources",
     "home": "id kind stage address lat lng filed neighborhoodCouncil councilDistrict permitUrl",
 }
 sch = files["schema.json"]["definitions"]
