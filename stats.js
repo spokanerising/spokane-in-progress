@@ -692,7 +692,7 @@ async function historyLine() {
   fig.hidden = false;
   fig.innerHTML = `<figcaption class="chart__title">${esc(title)}</figcaption>
     <ul class="legend legend--small">${HISTORY_SERIES.map((s) => `<li><i style="background:${seriesColor(s)}"></i>${esc(s.label)}</li>`).join("")}</ul>
-    <div class="linechart" aria-hidden="true">${lineSvgInner(rows, 640, 240, 13, true, notesFor("history"))}</div>
+    ${lineBox("history", title, lineSvgInner(rows, 640, 240, 13, true, notesFor("history")))}
     ${srTable(`${title} (weekly)`, ["Date", ...HISTORY_SERIES.map((x) => x.label)],
       rows.filter((r, i) => i % 7 === 0 || i === rows.length - 1).map((r) => [apDate(r.date), ...HISTORY_SERIES.map((x) => fmt(x.value(r)))]))}
     ${pageNote(note)}`;
@@ -733,6 +733,8 @@ function lineSvgInner(rows, w, h, size, standalone, notes = []) {
     parts.push(`<line x1="${x.toFixed(1)}" x2="${x.toFixed(1)}" y1="${top}" y2="${top + ph}" stroke="${INK2}" stroke-width="1" stroke-dasharray="3 3"/>`);
     parts.push(`<text x="${(x + (right ? -5 : 5)).toFixed(1)}" y="${(top + size).toFixed(1)}" font-family="${esc(SANS)}" font-size="${size}" fill="${INK2}" text-anchor="${right ? "end" : "start"}">${esc(n.text)}</text>`);
   });
+  if (standalone) parts.push(lineStops(rows.map((r) => ({ x: X(r.date), head: apDate(r.date),
+    rows: HISTORY_SERIES.map((s) => ({ color: s.stage ? colorOf(s.stage) : INK, text: `${s.label}: ${plural(s.value(r), "home", "homes")}`, y: Y(s.value(r)) })) })), top, ph));
   const body = parts.join("");
   return standalone ? `<svg viewBox="0 0 ${w} ${h}" width="100%" preserveAspectRatio="xMidYMid meet" aria-hidden="true">${body}</svg>` : body;
 }
@@ -2311,7 +2313,7 @@ function drawRent() {
   fig.innerHTML = `<figcaption class="chart__title">${esc(title)}</figcaption>
     ${chartDek(dek)}
     <ul class="legend legend--small">${RENT_BARS.map((b) => `<li><i style="background:${b.css}"></i>${esc(b.label)}</li>`).join("")}<li><i class="legend__line" style="border-top-style:solid;border-top-width:2.5px"></i>Median rent, ${base} dollars</li></ul>
-    <div class="linechart" aria-hidden="true">${narrow ? rentSvgInner(rows, 420, 300, 12, true) : rentSvgInner(rows, 640, 300, 12, true)}</div>
+    ${lineBox("rent", title, narrow ? rentSvgInner(rows, 420, 300, 12, true) : rentSvgInner(rows, 640, 300, 12, true))}
     ${srTable(title, ["Year", `Median rent (${base} dollars)`, "Homes in buildings of 2+", "Single-unit homes"],
       rows.map((r) => [String(r.year), r.real ? `$${fmt(r.real)}` : "–", r.u2plus != null ? fmt(r.u2plus) : "–", r.u1 != null ? fmt(r.u1) : "–"]))}
     <p class="source">${noteSpan(note)} ${esc(source)}</p>`;
@@ -2370,11 +2372,18 @@ function rentSvgInner(rows, w, h, size, standalone) {
   parts.push(txt(X(a.year) - size * 0.4, R(a.real) - size * 0.9, `$${fmt(a.real)}`, "start", INK));
   parts.push(txt(X(z.year), R(z.real) - size * 0.9, `$${fmt(z.real)}`, "end", INK, 700));
   // Hover: one strip per year with its numbers.
-  if (standalone) rows.forEach((r) => {
-    const tip = `${r.year}: ${r.real ? `median rent $${fmt(r.real)} in today’s dollars ($${fmt(r.rent)} at the time, ±$${fmt(r.moe)})` : "no rent survey"}` +
-      (r.u1 != null ? `; ${fmt(r.u2plus)} homes permitted in buildings of 2+, ${fmt(r.u1)} single-unit` : "");
-    parts.push(`<rect x="${(X(r.year) - slot / 2).toFixed(1)}" y="${top}" width="${slot.toFixed(1)}" height="${ph}" fill="transparent"><title>${esc(tip)}</title></rect>`);
-  });
+  if (standalone) parts.push(lineStops(rows.map((r) => {
+    const prev = pts.filter((p) => p.year < r.year).pop();
+    const ch = r.real && prev ? Math.round(100 * (r.real / prev.real - 1)) : null;
+    const out = [r.real
+      ? { color: INK, text: `Median rent $${fmt(r.real)} in today’s dollars`, y: R(r.real) }
+      : { text: "No standard rent survey this year" }];
+    if (r.real && r.rent) out.push({ text: `$${fmt(r.rent)} at the time${r.moe ? ` (±$${fmt(r.moe)})` : ""}` });
+    if (ch !== null) out.push({ text: ch ? `${ch > 0 ? "Up" : "Down"} ${Math.abs(ch)}% from ${prev.year}, after inflation` : `No change from ${prev.year}, after inflation` });
+    if (r.u2plus != null) out.push({ color: CHART, text: `${plural(r.u2plus, "home", "homes")} permitted in buildings of 2+` });
+    if (r.u1 != null) out.push({ color: OTHER, text: `${plural(r.u1, "single-unit home", "single-unit homes")} permitted` });
+    return { x: X(r.year), head: String(r.year), rows: out };
+  }), top, ph));
   const body = parts.join("");
   return standalone ? `<svg viewBox="0 0 ${w} ${h}" width="100%" preserveAspectRatio="xMidYMid meet" aria-hidden="true">${body}</svg>` : body;
 }
@@ -2408,6 +2417,27 @@ const one = (v) => (Math.round(v * 10) / 10).toFixed(1);
 const money = (v) => `$${fmt(Math.round(v))}`;
 const bigMoney = (v) => (v >= 1e6 ? `$${(v / 1e6).toFixed(v >= 1e7 ? 0 : 1)} million` : money(v >= 1e4 ? Math.round(v / 1000) * 1000 : v));
 const monthName = (m) => `${AP_MONTHS[Number(m.slice(5, 7)) - 1]} ${m.slice(0, 4)}`;
+
+// Readouts for line charts on the page: one invisible strip per point in time.
+// Hovering, tapping or arrowing onto a strip draws a hairline and rings there
+// and opens the chart card with every line's number (Card.tipHtml).
+// stops: [{ x (px), head, rows: [{ color, text, y (px, for a ring) }] }].
+function lineStops(stops, top, ph) {
+  const xs = stops.map((s) => s.x);
+  const parts = [`<g class="lc"><line class="lc__cross" x1="0" x2="0" y1="${top}" y2="${(top + ph).toFixed(1)}"/><g class="lc__rings"></g>`];
+  stops.forEach((s, i) => {
+    const a = i ? (xs[i - 1] + s.x) / 2 : s.x - 6, b = i < xs.length - 1 ? (s.x + xs[i + 1]) / 2 : s.x + 6;
+    const tip = { h: s.head, r: s.rows.map((r) => [r.color || "", r.text]) };
+    const rings = s.rows.filter((r) => Number.isFinite(r.y)).map((r) => `${r.y.toFixed(1)} ${r.color}`).join(",");
+    parts.push(`<rect class="lc__hit" data-k="${i}" data-cx="${s.x.toFixed(1)}" data-rings="${esc(rings)}" data-tip="${esc(JSON.stringify(tip))}" x="${a.toFixed(1)}" y="${top}" width="${Math.max(1, b - a).toFixed(1)}" height="${ph.toFixed(1)}" fill="transparent"/>`);
+  });
+  return parts.join("") + "</g>";
+}
+// "2019: $1,234 …" → head "2019", text "$1,234 …".
+const splitTip = (tip) => { const i = tip.indexOf(": "); return i < 0 ? ["", tip] : [tip.slice(0, i), tip.slice(i + 2)]; };
+// The wrapper of a line chart on the page: one tab stop, read as a group.
+const lineBox = (id, label, svg) =>
+  `<div class="linechart" data-chart="${esc(id)}" tabindex="0" role="group" aria-label="${esc(label)}" aria-describedby="bars-help">${svg}</div>`;
 
 // A line chart from a few series: the page (viewBox scales it) and the downloads.
 // spec.lines: [{ label, color: () => color, pts: [{ x, y, tip }] }]; a gap in x
@@ -2451,11 +2481,17 @@ function linesSvgInner(spec, w, h, size, standalone) {
   });
   if (standalone) {
     const xs = [...new Set(all.map((p) => p.x))].sort((a, b) => a - b);
-    xs.forEach((x, i) => {
-      const a = i ? (X(xs[i - 1]) + X(x)) / 2 : X(x) - 4, b = i < xs.length - 1 ? (X(x) + X(xs[i + 1])) / 2 : X(x) + 4;
-      const tip = spec.lines.map((l) => (l.pts.find((p) => p.x === x) || {}).tip).filter(Boolean).join("; ");
-      if (tip) parts.push(`<rect x="${a.toFixed(1)}" y="${top}" width="${Math.max(1, b - a).toFixed(1)}" height="${ph}" fill="transparent"><title>${esc(tip)}</title></rect>`);
-    });
+    parts.push(lineStops(xs.map((x) => {
+      let head = "";
+      const rows = spec.lines.map((l) => {
+        const p = l.pts.find((q) => q.x === x);
+        if (!p || !p.tip) return null;
+        const [h, text] = splitTip(p.tip);
+        head = head || h;
+        return { color: l.color(), text, y: Y(p.y) };
+      }).filter(Boolean);
+      return { x: X(x), head, rows };
+    }).filter((s) => s.rows.length), top, ph));
   }
   const body = parts.join("");
   return standalone ? `<svg viewBox="0 0 ${w} ${h}" width="100%" preserveAspectRatio="xMidYMid meet" aria-hidden="true">${body}</svg>` : body;
@@ -2474,7 +2510,7 @@ function linesFigure(id, spec, srHead, srRows) {
   fig.innerHTML = `<figcaption class="chart__title">${esc(spec.title)}</figcaption>
     ${chartDek(spec.dek)}
     ${spec.lines.length > 1 ? `<ul class="legend legend--small">${spec.lines.map((l) => `<li><i class="legend__line" style="border-top:2.5px solid ${l.color()}"></i>${esc(l.label)}</li>`).join("")}</ul>` : ""}
-    <div class="linechart" aria-hidden="true">${linesSvgInner(spec, narrow ? 420 : 640, narrow ? 280 : 260, 12, true)}</div>
+    ${lineBox(id, spec.title, linesSvgInner(spec, narrow ? 420 : 640, narrow ? 280 : 260, 12, true))}
     ${srTable(spec.title, srHead, srRows)}
     <p class="source">${noteSpan(spec.note)} ${esc(spec.source)}</p>`;
   fig.hidden = false;
@@ -2860,7 +2896,7 @@ function downloadCsv() {
 
 const reducedMotion = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 // What can be pointed at, and what a tap pins (density dots are links already).
-const PIN = ".bars__seg, .flow__seg, .scatter__dot, .waffle__cell";
+const PIN = ".bars__seg, .flow__seg, .scatter__dot, .waffle__cell, .lc__hit";
 const HOT = `${PIN}, .strip__dot`;
 const NAV = "[data-chart][tabindex]";
 // A waffle square stands for its whole block: same group, same stage.
@@ -3011,11 +3047,12 @@ const Card = {
   },
 
   show(target, { x = null, pin = false, kb = false } = {}) {
-    const html = target.matches(".strip__dot, .scatter__dot") ? this.dotHtml(target) : this.segHtml(target);
+    const html = target.matches(".lc__hit") ? this.tipHtml(target) : target.matches(".strip__dot, .scatter__dot") ? this.dotHtml(target) : this.segHtml(target);
     if (!html) return;
     this.clearOn();
     (target.classList.contains("waffle__cell") ? blockOf(target) : [target]).forEach((el) => el.classList.add("is-on"));
     target.closest("[data-chart]")?.classList.add("has-on");
+    if (target.matches(".lc__hit")) this.cross(target);
     this.anchor = target;
     this.pinned = pin;
     const r = this.rect(target);
@@ -3039,6 +3076,29 @@ const Card = {
   clearOn() {
     document.querySelectorAll(".chart .is-on").forEach((s) => s.classList.remove("is-on"));
     document.querySelectorAll(".chart .has-on").forEach((s) => s.classList.remove("has-on"));
+    document.querySelectorAll(".lc__rings").forEach((g) => { g.innerHTML = ""; });
+  },
+
+  // A line chart's hairline and rings at the point in time the card describes.
+  cross(hit) {
+    const g = hit.parentNode, x = hit.dataset.cx;
+    const line = g.querySelector(".lc__cross");
+    line.setAttribute("x1", x);
+    line.setAttribute("x2", x);
+    g.classList.add("is-on");
+    g.querySelector(".lc__rings").innerHTML = (hit.dataset.rings || "").split(",").filter(Boolean).map((r) => {
+      const [y, ...c] = r.split(" ");
+      return `<circle cx="${x}" cy="${y}" r="4.5" fill="${esc(c.join(" "))}" stroke="${PAPER}" stroke-width="2"/>`;
+    }).join("");
+  },
+
+  // A line chart's card: the date, then each line's number by its color.
+  tipHtml(hit) {
+    let tip;
+    try { tip = JSON.parse(hit.dataset.tip); } catch (error) { return ""; }
+    this.href = "";
+    return `${tip.h ? `<p class="chartcard__head">${esc(tip.h)}</p>` : ""}${tip.r.map(([c, text]) =>
+      c ? `<p class="chartcard__stage chartcard__row"><i style="background:${esc(c)}"></i>${esc(text)}</p>` : `<p class="chartcard__sub">${esc(text)}</p>`).join("")}`;
   },
 
   // Above what it describes (below if there's no room), never on top of it;
@@ -3051,6 +3111,14 @@ const Card = {
     if (sheet) { el.style.left = ""; el.style.top = ""; return; }
     const r = this.rect(a);
     const w = el.offsetWidth, h = el.offsetHeight;
+    // A line chart's card sits beside the hairline, level with the top of the plot.
+    if (a.matches(".lc__hit")) {
+      const x = r.left + r.width / 2;
+      const left = x + 14 + w <= innerWidth - 8 ? x + 14 : Math.max(8, x - 14 - w);
+      el.style.left = `${Math.round(left)}px`;
+      el.style.top = `${Math.round(Math.max(8, Math.min(r.top, innerHeight - h - 8)))}px`;
+      return;
+    }
     const cx = this.offsetX === null ? r.left + r.width / 2 : r.left + Math.min(Math.max(this.offsetX, 0), r.width);
     const left = Math.max(8, Math.min(cx - w / 2, innerWidth - w - 8));
     let top = r.top - h - 10;
