@@ -34,8 +34,9 @@ recs = {r["id"]: r for r in cap.compute(parcels, zones, blds, [], zr.load())}
 site, _ = make_site(with_facts=False)
 shutil.copy(os.path.join(REPO, "proforma", "assumptions.json"), os.path.join(site, "proforma", "assumptions.json"))   # the worksheet's Model settings (issue 363)
 shutil.copy(os.path.join(REPO, "proforma", "cost-evidence.json"), os.path.join(site, "proforma", "cost-evidence.json"))   # public cost figures (issue 324, step 5)
-for f in ("atlas.html", "atlas.js", "atlas-roofs.js", "atlas.css", "proforma.js", "proforma.css"):
+for f in ("atlas.html", "atlas.js", "atlas-roofs.js", "atlas-combine.js", "atlas.css", "proforma.js", "proforma.css"):
     shutil.copy(os.path.join(REPO, f), site)
+shutil.copy(os.path.join(REPO, "data", "zoning-rules.json"), os.path.join(site, "data"))   # joining lots loads the rules (issue 331)
 shutil.copy(os.path.join(REPO, "proforma", "explore.js"), os.path.join(site, "proforma", "explore.js"))   # Explore more designs' worker (issue 329, step 4)
 shutil.copy(os.path.join(HERE, "fixtures", "benefits-rent.json"), os.path.join(site, "data", "benefits.json"))   # Zillow rents, for rent growth
 # market.py's weekly rates and monthly Zillow file, and layers.py's impact fee areas and ZIP codes (made up, around the test lots).
