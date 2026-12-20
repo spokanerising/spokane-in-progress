@@ -519,6 +519,38 @@
   "streets": [],
   "tries": 1
  },
+ "https://khq.com/online_features/press_releases/chart-topping-christian-hip-hop-artist-dpb-launches-six-game-christmas-bundle-to-fund-major/article_d0a8913b-4bba-5223-8ff5-feea0dcbcd89.html": {
+  "addresses": [],
+  "addressesNoDir": [],
+  "capIds": [],
+  "crime": false,
+  "date": "2026-12-19",
+  "devs": [],
+  "firstSeen": "2026-12-20",
+  "headline": "Chart-Topping Christian Hip-Hop Artist DPB Launches Six-Game Christmas Bundle to Fund Major Video Game Development",
+  "housing": true,
+  "housingNear": [],
+  "image": "https://bloximages.newyork1.vip.townnews.com/khq.com/content/tncms/custom/image/25213ec8-88d5-11ee-bbe6-a7582bd2bf06.jpg?resize=600%2C264",
+  "lead": {
+   "addresses": [],
+   "addressesNoDir": [],
+   "names": []
+  },
+  "link": "https://www.khq.com/online_features/press_releases/chart-topping-christian-hip-hop-artist-dpb-launches-six-game-christmas-bundle-to-fund-major/article_d0a8913b-4bba-5223-8ff5-feea0dcbcd89.html",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "KHQ",
+  "permits": [],
+  "read": "ok",
+  "scope": "article",
+  "spokane": false,
+  "streets": [
+   "bridge",
+   "christmas",
+   "mission"
+  ],
+  "tries": 1
+ },
  "https://khq.com/online_features/press_releases/elite-movers-of-ventura-offers-storage-in-its-own-oxnard-warehouses/article_66636bca-6830-5c4d-b950-5b93ebd3486f.html": {
   "addresses": [],
   "addressesNoDir": [],
@@ -22881,6 +22913,39 @@
   "streets": [
    "government",
    "old"
+  ],
+  "tries": 1
+ },
+ "https://spokanepublicradio.org/2026-12-19/ai-toys-and-why-child-development-experts-are-concerned-about-them": {
+  "addresses": [],
+  "addressesNoDir": [],
+  "capIds": [],
+  "crime": false,
+  "date": "2026-12-19",
+  "devs": [],
+  "firstSeen": "2026-12-20",
+  "headline": "AI toys and why child development experts are concerned about them",
+  "housing": true,
+  "housingNear": [],
+  "image": "",
+  "lead": {
+   "addresses": [],
+   "addressesNoDir": [],
+   "names": []
+  },
+  "link": "https://www.spokanepublicradio.org/2026-12-19/ai-toys-and-why-child-development-experts-are-concerned-about-them",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "Spokane Public Radio",
+  "permits": [],
+  "read": "ok",
+  "scope": "article",
+  "spokane": false,
+  "streets": [
+   "christmas",
+   "haven",
+   "north",
+   "york"
   ],
   "tries": 1
  },
