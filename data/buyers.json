@@ -1,8 +1,8 @@
 {
- "fetched": "2026-12-15",
+ "fetched": "2026-12-20",
  "mortgage": {
-  "rate": 0.0723,
-  "week": "2026-12-10",
+  "rate": 0.0715,
+  "week": "2026-12-17",
   "source": "Freddie Mac Primary Mortgage Market Survey, 30-year fixed",
   "url": "https://www.freddiemac.com/pmms/docs/PMMS_history.csv"
  },

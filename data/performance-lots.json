@@ -1,0 +1,2332 @@
+{
+ "asOf": "2026-12-20",
+ "rows": [
+  {
+   "key": "city-b2505565bldc",
+   "live": {
+    "margin": -0.297,
+    "own": -0.481,
+    "pass": false,
+    "pick": "four",
+    "pickUnits": 4,
+    "tenure": "rent"
+   },
+   "measured": {
+    "margin": -0.33,
+    "own": -0.506,
+    "pass": false,
+    "pick": "four",
+    "pickUnits": 4,
+    "tenure": "rent"
+   },
+   "profiles": {
+    "margin": 0.221,
+    "pass": true,
+    "pick": "four",
+    "pickUnits": 4,
+    "tenure": "rent"
+   },
+   "type": "four",
+   "units": 4
+  },
+  {
+   "key": "city-b2503883elec",
+   "live": {
+    "margin": -0.027,
+    "own": -0.389,
+    "pass": false,
+    "pick": "walk",
+    "pickUnits": 100,
+    "tenure": "rent"
+   },
+   "measured": {
+    "margin": -0.085,
+    "own": -0.413,
+    "pass": false,
+    "pick": "walk",
+    "pickUnits": 100,
+    "tenure": "rent"
+   },
+   "profiles": {
+    "margin": 0.37,
+    "pass": true,
+    "pick": "walk",
+    "pickUnits": 79,
+    "tenure": "rent"
+   },
+   "type": "walk",
+   "units": 36
+  },
+  {
+   "key": "city-b25m0112pdev",
+   "live": {
+    "margin": 0.046,
+    "own": 0.196,
+    "pass": false,
+    "pick": "town",
+    "pickUnits": 6,
+    "tenure": "sell"
+   },
+   "measured": {
+    "margin": 0.046,
+    "own": 0.196,
+    "pass": false,
+    "pick": "town",
+    "pickUnits": 6,
+    "tenure": "sell"
+   },
+   "profiles": {
+    "margin": 0.399,
+    "pass": true,
+    "pick": "town",
+    "pickUnits": 6,
+    "tenure": "sell"
+   },
+   "type": "town",
+   "units": 7
+  },
+  {
+   "key": "city-b2400924bldc",
+   "live": {
+    "margin": -0.2,
+    "own": -0.371,
+    "pass": false,
+    "pick": "town",
+    "pickUnits": 40,
+    "tenure": "sell"
+   },
+   "measured": {
+    "margin": -0.2,
+    "own": -0.396,
+    "pass": false,
+    "pick": "town",
+    "pickUnits": 40,
+    "tenure": "sell"
+   },
+   "profiles": {
+    "margin": 0.173,
+    "pass": true,
+    "pick": "walk",
+    "pickUnits": 88,
+    "tenure": "rent"
+   },
+   "type": "walk",
+   "units": 236
+  },
+  {
+   "key": "p2p-308-w-5th-ave",
+   "live": {
+    "margin": -0.038,
+    "own": -0.575,
+    "pass": false,
+    "pick": "town",
+    "pickUnits": 37,
+    "tenure": "sell"
+   },
+   "measured": {
+    "margin": -0.038,
+    "own": -0.592,
+    "pass": false,
+    "pick": "town",
+    "pickUnits": 37,
+    "tenure": "sell"
+   },
+   "profiles": {
+    "margin": 0.125,
+    "pass": true,
+    "pick": "walk",
+    "pickUnits": 57,
+    "tenure": "rent"
+   },
+   "type": "pod",
+   "units": 210
+  },
+  {
+   "key": "city-b2322189bldc",
+   "live": {
+    "margin": -0.169,
+    "own": -0.463,
+    "pass": false,
+    "pick": "town",
+    "pickUnits": 17,
+    "tenure": "sell"
+   },
+   "measured": {
+    "margin": -0.169,
+    "own": -0.483,
+    "pass": false,
+    "pick": "town",
+    "pickUnits": 17,
+    "tenure": "sell"
+   },
+   "profiles": {
+    "margin": 0.186,
+    "pass": true,
+    "pick": "walk",
+    "pickUnits": 27,
+    "tenure": "rent"
+   },
+   "type": "walk",
+   "units": 24
+  },
+  {
+   "key": "city-b2604501bldc",
+   "live": {
+    "margin": 0.129,
+    "own": -0.435,
+    "pass": false,
+    "pick": "town",
+    "pickUnits": 40,
+    "tenure": "sell"
+   },
+   "measured": {
+    "margin": 0.129,
+    "own": -0.459,
+    "pass": false,
+    "pick": "town",
+    "pickUnits": 40,
+    "tenure": "sell"
+   },
+   "profiles": {
+    "margin": 0.36,
+    "pass": true,
+    "pick": "walk",
+    "pickUnits": 79,
+    "tenure": "rent"
+   },
+   "type": "walk",
+   "units": 22
+  },
+  {
+   "key": "city-b25m0094pdev",
+   "live": {
+    "margin": -0.065,
+    "own": -0.484,
+    "pass": false,
+    "pick": "town",
+    "pickUnits": 7,
+    "tenure": "sell"
+   },
+   "measured": {
+    "margin": -0.065,
+    "own": -0.502,
+    "pass": false,
+    "pick": "town",
+    "pickUnits": 7,
+    "tenure": "sell"
+   },
+   "profiles": {
+    "margin": 0.126,
+    "pass": true,
+    "pick": "town",
+    "pickUnits": 6,
+    "tenure": "sell"
+   },
+   "type": "walk",
+   "units": 20
+  },
+  {
+   "key": "city-b2515401bldc",
+   "live": {
+    "margin": -0.195,
+    "own": -0.514,
+    "pass": false,
+    "pick": "walk",
+    "pickUnits": 40,
+    "tenure": "rent"
+   },
+   "measured": {
+    "margin": -0.232,
+    "own": -0.537,
+    "pass": false,
+    "pick": "walk",
+    "pickUnits": 40,
+    "tenure": "rent"
+   },
+   "profiles": {
+    "margin": 0.245,
+    "pass": true,
+    "pick": "walk",
+    "pickUnits": 40,
+    "tenure": "rent"
+   },
+   "type": "four",
+   "units": 8
+  },
+  {
+   "key": "city-b2415962bldc",
+   "live": {
+    "margin": -0.124,
+    "own": -0.455,
+    "pass": false,
+    "pick": "town",
+    "pickUnits": 40,
+    "tenure": "sell"
+   },
+   "measured": {
+    "margin": -0.124,
+    "own": -0.477,
+    "pass": false,
+    "pick": "town",
+    "pickUnits": 40,
+    "tenure": "sell"
+   },
+   "profiles": {
+    "margin": 0.221,
+    "pass": true,
+    "pick": "walk",
+    "pickUnits": 69,
+    "tenure": "rent"
+   },
+   "type": "walk",
+   "units": 30
+  },
+  {
+   "key": "city-b2608030elec",
+   "live": {
+    "margin": 0.23,
+    "own": -0.472,
+    "pass": true,
+    "pick": "town",
+    "pickUnits": 5,
+    "tenure": "sell"
+   },
+   "measured": {
+    "margin": 0.23,
+    "own": -0.497,
+    "pass": true,
+    "pick": "town",
+    "pickUnits": 5,
+    "tenure": "sell"
+   },
+   "profiles": {
+    "margin": 0.475,
+    "pass": true,
+    "pick": "town",
+    "pickUnits": 5,
+    "tenure": "sell"
+   },
+   "type": "four",
+   "units": 4
+  },
+  {
+   "key": "city-b2607616bldc",
+   "live": {
+    "margin": -0.232,
+    "own": -0.594,
+    "pass": false,
+    "pick": "town",
+    "pickUnits": 16,
+    "tenure": "sell"
+   },
+   "measured": {
+    "margin": -0.232,
+    "own": -0.61,
+    "pass": false,
+    "pick": "town",
+    "pickUnits": 16,
+    "tenure": "sell"
+   },
+   "profiles": {
+    "margin": 0.187,
+    "pass": true,
+    "pick": "walk",
+    "pickUnits": 29,
+    "tenure": "rent"
+   },
+   "type": "walk",
+   "units": 9
+  },
+  {
+   "key": "city-b25m0096pdev",
+   "live": {
+    "margin": -0.239,
+    "own": -0.585,
+    "pass": false,
+    "pick": "town",
+    "pickUnits": 10,
+    "tenure": "sell"
+   },
+   "measured": {
+    "margin": -0.239,
+    "own": -0.6,
+    "pass": false,
+    "pick": "town",
+    "pickUnits": 10,
+    "tenure": "sell"
+   },
+   "profiles": {
+    "margin": 0.096,
+    "pass": true,
+    "pick": "walk",
+    "pickUnits": 22,
+    "tenure": "rent"
+   },
+   "type": "walk",
+   "units": 12
+  },
+  {
+   "key": "city-b2607209bldr",
+   "live": {
+    "margin": -0.254,
+    "own": -0.495,
+    "pass": false,
+    "pick": "town",
+    "pickUnits": 5,
+    "tenure": "sell"
+   },
+   "measured": {
+    "margin": -0.254,
+    "own": -0.519,
+    "pass": false,
+    "pick": "town",
+    "pickUnits": 5,
+    "tenure": "sell"
+   },
+   "profiles": {
+    "margin": 0.174,
+    "pass": true,
+    "pick": "walk",
+    "pickUnits": 12,
+    "tenure": "rent"
+   },
+   "type": "four",
+   "units": 8
+  },
+  {
+   "key": "city-b2605532elec",
+   "live": {
+    "margin": -0.044,
+    "pass": false,
+    "pick": "walk",
+    "pickUnits": 250,
+    "tenure": "rent"
+   },
+   "measured": {
+    "margin": -0.096,
+    "pass": false,
+    "pick": "walk",
+    "pickUnits": 250,
+    "tenure": "rent"
+   },
+   "profiles": {
+    "margin": 0.323,
+    "pass": true,
+    "pick": "walk",
+    "pickUnits": 250,
+    "tenure": "rent"
+   },
+   "type": "pod",
+   "units": 88
+  },
+  {
+   "key": "city-b2404395bldc",
+   "live": {},
+   "measured": {},
+   "profiles": {},
+   "type": "walk",
+   "units": 30
+  },
+  {
+   "key": "city-b2510514bldr",
+   "live": {
+    "margin": -0.578,
+    "own": -0.558,
+    "pass": false,
+    "pick": "town",
+    "pickUnits": 2,
+    "tenure": "sell"
+   },
+   "measured": {
+    "margin": -0.578,
+    "own": -0.558,
+    "pass": false,
+    "pick": "town",
+    "pickUnits": 2,
+    "tenure": "sell"
+   },
+   "profiles": {
+    "margin": -0.042,
+    "pass": false,
+    "pick": "town",
+    "pickUnits": 2,
+    "tenure": "rent"
+   },
+   "type": "town",
+   "units": 3
+  },
+  {
+   "key": "city-b2511463bldr",
+   "live": {
+    "margin": -0.024,
+    "own": -0.502,
+    "pass": false,
+    "pick": "town",
+    "pickUnits": 5,
+    "tenure": "sell"
+   },
+   "measured": {
+    "margin": -0.024,
+    "own": -0.526,
+    "pass": false,
+    "pick": "town",
+    "pickUnits": 5,
+    "tenure": "sell"
+   },
+   "profiles": {
+    "margin": 0.405,
+    "pass": true,
+    "pick": "town",
+    "pickUnits": 5,
+    "tenure": "sell"
+   },
+   "type": "four",
+   "units": 4
+  },
+  {
+   "key": "city-b24m0064pdev",
+   "live": {
+    "margin": -0.119,
+    "own": -0.495,
+    "pass": false,
+    "pick": "walk",
+    "pickUnits": 76,
+    "tenure": "rent"
+   },
+   "measured": {
+    "margin": -0.163,
+    "own": -0.519,
+    "pass": false,
+    "pick": "walk",
+    "pickUnits": 76,
+    "tenure": "rent"
+   },
+   "profiles": {
+    "margin": 0.307,
+    "pass": true,
+    "pick": "walk",
+    "pickUnits": 42,
+    "tenure": "rent"
+   },
+   "type": "four",
+   "units": 12
+  },
+  {
+   "key": "city-b24m0016pdev",
+   "live": {
+    "margin": -0.303,
+    "own": -0.5,
+    "pass": false,
+    "pick": "walk",
+    "pickUnits": 16,
+    "tenure": "rent"
+   },
+   "measured": {
+    "margin": -0.315,
+    "own": -0.524,
+    "pass": false,
+    "pick": "town",
+    "pickUnits": 5,
+    "tenure": "sell"
+   },
+   "profiles": {
+    "margin": 0.182,
+    "pass": true,
+    "pick": "walk",
+    "pickUnits": 13,
+    "tenure": "rent"
+   },
+   "type": "four",
+   "units": 4
+  },
+  {
+   "key": "city-b2500228bldc",
+   "live": {
+    "margin": -0.014,
+    "own": -0.074,
+    "pass": false,
+    "pick": "walk",
+    "pickUnits": 34,
+    "tenure": "rent"
+   },
+   "measured": {
+    "margin": -0.054,
+    "own": -0.074,
+    "pass": false,
+    "pick": "town",
+    "pickUnits": 18,
+    "tenure": "sell"
+   },
+   "profiles": {
+    "margin": 0.417,
+    "pass": true,
+    "pick": "walk",
+    "pickUnits": 34,
+    "tenure": "rent"
+   },
+   "type": "town",
+   "units": 9
+  },
+  {
+   "key": "city-b2510826bldr",
+   "live": {
+    "margin": -0.339,
+    "own": -0.474,
+    "pass": false,
+    "pick": "walk",
+    "pickUnits": 5,
+    "tenure": "rent"
+   },
+   "measured": {
+    "margin": -0.368,
+    "own": -0.497,
+    "pass": false,
+    "pick": "walk",
+    "pickUnits": 5,
+    "tenure": "rent"
+   },
+   "profiles": {
+    "margin": 0.184,
+    "pass": true,
+    "pick": "tri",
+    "pickUnits": 3,
+    "tenure": "rent"
+   },
+   "type": "four",
+   "units": 4
+  },
+  {
+   "key": "city-b2404320bldc",
+   "live": {
+    "margin": 0.211,
+    "own": -0.458,
+    "pass": true,
+    "pick": "town",
+    "pickUnits": 40,
+    "tenure": "sell"
+   },
+   "measured": {
+    "margin": 0.211,
+    "own": -0.488,
+    "pass": true,
+    "pick": "town",
+    "pickUnits": 40,
+    "tenure": "sell"
+   },
+   "profiles": {
+    "margin": 0.468,
+    "pass": true,
+    "pick": "walk",
+    "pickUnits": 106,
+    "tenure": "rent"
+   },
+   "type": "four",
+   "units": 24
+  },
+  {
+   "key": "city-b2405741bldc",
+   "live": {},
+   "measured": {},
+   "profiles": {},
+   "type": "walk",
+   "units": 195
+  },
+  {
+   "key": "city-b2406223bldc",
+   "live": {
+    "margin": -0.1,
+    "own": -0.328,
+    "pass": false,
+    "pick": "town",
+    "pickUnits": 5,
+    "tenure": "sell"
+   },
+   "measured": {
+    "margin": -0.1,
+    "own": -0.351,
+    "pass": false,
+    "pick": "town",
+    "pickUnits": 5,
+    "tenure": "sell"
+   },
+   "profiles": {
+    "margin": 0.283,
+    "pass": true,
+    "pick": "walk",
+    "pickUnits": 12,
+    "tenure": "rent"
+   },
+   "type": "walk",
+   "units": 78
+  },
+  {
+   "key": "permit:3018 E EVERETT AVE",
+   "live": {
+    "margin": -0.179,
+    "own": -0.525,
+    "pass": false,
+    "pick": "town",
+    "pickUnits": 5,
+    "tenure": "sell"
+   },
+   "measured": {
+    "margin": -0.179,
+    "own": -0.542,
+    "pass": false,
+    "pick": "town",
+    "pickUnits": 5,
+    "tenure": "sell"
+   },
+   "profiles": {
+    "margin": 0.307,
+    "pass": true,
+    "pick": "walk",
+    "pickUnits": 16,
+    "tenure": "rent"
+   },
+   "type": "walk",
+   "units": 6
+  },
+  {
+   "key": "permit:608 E 7TH AVE",
+   "live": {
+    "margin": -0.235,
+    "own": -0.529,
+    "pass": false,
+    "pick": "town",
+    "pickUnits": 5,
+    "tenure": "sell"
+   },
+   "measured": {
+    "margin": -0.235,
+    "own": -0.553,
+    "pass": false,
+    "pick": "town",
+    "pickUnits": 5,
+    "tenure": "sell"
+   },
+   "profiles": {
+    "margin": 0.144,
+    "pass": true,
+    "pick": "walk",
+    "pickUnits": 14,
+    "tenure": "rent"
+   },
+   "type": "four",
+   "units": 4
+  },
+  {
+   "key": "permit:2513 N REGAL ST",
+   "live": {
+    "margin": -0.11,
+    "own": -0.38,
+    "pass": false,
+    "pick": "walk",
+    "pickUnits": 88,
+    "tenure": "rent"
+   },
+   "measured": {
+    "margin": -0.158,
+    "own": -0.404,
+    "pass": false,
+    "pick": "walk",
+    "pickUnits": 88,
+    "tenure": "rent"
+   },
+   "profiles": {
+    "margin": 0.301,
+    "pass": true,
+    "pick": "walk",
+    "pickUnits": 67,
+    "tenure": "rent"
+   },
+   "type": "walk",
+   "units": 30
+  },
+  {
+   "key": "permit:3003 N NAPA ST",
+   "live": {
+    "margin": -0.211,
+    "own": -0.601,
+    "pass": false,
+    "pick": "walk",
+    "pickUnits": 16,
+    "tenure": "rent"
+   },
+   "measured": {
+    "margin": -0.246,
+    "own": -0.616,
+    "pass": false,
+    "pick": "walk",
+    "pickUnits": 16,
+    "tenure": "rent"
+   },
+   "profiles": {
+    "margin": 0.267,
+    "pass": true,
+    "pick": "walk",
+    "pickUnits": 12,
+    "tenure": "rent"
+   },
+   "type": "walk",
+   "units": 6
+  },
+  {
+   "key": "permit:1916 N WALL ST",
+   "live": {
+    "margin": -0.271,
+    "own": -0.44,
+    "pass": false,
+    "pick": "town",
+    "pickUnits": 4,
+    "tenure": "sell"
+   },
+   "measured": {
+    "margin": -0.271,
+    "own": -0.467,
+    "pass": false,
+    "pick": "town",
+    "pickUnits": 4,
+    "tenure": "sell"
+   },
+   "profiles": {
+    "margin": 0.245,
+    "pass": true,
+    "pick": "walk",
+    "pickUnits": 14,
+    "tenure": "rent"
+   },
+   "type": "four",
+   "units": 4
+  },
+  {
+   "key": "permit:1622 E SHARP AVE",
+   "live": {
+    "margin": -0.208,
+    "own": -0.542,
+    "pass": false,
+    "pick": "town",
+    "pickUnits": 11,
+    "tenure": "sell"
+   },
+   "measured": {
+    "margin": -0.208,
+    "own": -0.566,
+    "pass": false,
+    "pick": "town",
+    "pickUnits": 11,
+    "tenure": "sell"
+   },
+   "profiles": {
+    "margin": 0.231,
+    "pass": true,
+    "pick": "walk",
+    "pickUnits": 26,
+    "tenure": "rent"
+   },
+   "type": "four",
+   "units": 4
+  },
+  {
+   "key": "permit:514 W 1ST AVE",
+   "live": {
+    "margin": -0.118,
+    "own": -0.618,
+    "pass": false,
+    "pick": "town",
+    "pickUnits": 12,
+    "tenure": "sell"
+   },
+   "measured": {
+    "margin": -0.118,
+    "own": -0.633,
+    "pass": false,
+    "pick": "town",
+    "pickUnits": 12,
+    "tenure": "sell"
+   },
+   "profiles": {
+    "margin": 0.208,
+    "pass": true,
+    "pick": "walk",
+    "pickUnits": 32,
+    "tenure": "rent"
+   },
+   "type": "walk",
+   "units": 7
+  },
+  {
+   "key": "permit:1606 N FISKE ST",
+   "live": {
+    "margin": -0.133,
+    "own": -0.421,
+    "pass": false,
+    "pick": "walk",
+    "pickUnits": 50,
+    "tenure": "rent"
+   },
+   "measured": {
+    "margin": -0.176,
+    "own": -0.442,
+    "pass": false,
+    "pick": "walk",
+    "pickUnits": 50,
+    "tenure": "rent"
+   },
+   "profiles": {
+    "margin": 0.294,
+    "pass": true,
+    "pick": "walk",
+    "pickUnits": 50,
+    "tenure": "rent"
+   },
+   "type": "walk",
+   "units": 18
+  },
+  {
+   "key": "permit:4001 W CROWN AVE",
+   "live": {
+    "margin": -0.069,
+    "own": -0.525,
+    "pass": false,
+    "pick": "walk",
+    "pickUnits": 27,
+    "tenure": "rent"
+   },
+   "measured": {
+    "margin": -0.113,
+    "own": -0.541,
+    "pass": false,
+    "pick": "walk",
+    "pickUnits": 27,
+    "tenure": "rent"
+   },
+   "profiles": {
+    "margin": 0.377,
+    "pass": true,
+    "pick": "walk",
+    "pickUnits": 27,
+    "tenure": "rent"
+   },
+   "type": "walk",
+   "units": 8
+  },
+  {
+   "key": "permit:3002 N CRESTLINE ST",
+   "live": {
+    "margin": -0.23,
+    "own": -0.49,
+    "pass": false,
+    "pick": "walk",
+    "pickUnits": 25,
+    "tenure": "rent"
+   },
+   "measured": {
+    "margin": -0.263,
+    "own": -0.515,
+    "pass": false,
+    "pick": "walk",
+    "pickUnits": 18,
+    "tenure": "rent"
+   },
+   "profiles": {
+    "margin": 0.239,
+    "pass": true,
+    "pick": "walk",
+    "pickUnits": 18,
+    "tenure": "rent"
+   },
+   "type": "four",
+   "units": 4
+  },
+  {
+   "key": "permit:628 S PERRY ST",
+   "live": {
+    "margin": -0.13,
+    "own": -0.425,
+    "pass": false,
+    "pick": "walk",
+    "pickUnits": 82,
+    "tenure": "rent"
+   },
+   "measured": {
+    "margin": -0.176,
+    "own": -0.45,
+    "pass": false,
+    "pick": "walk",
+    "pickUnits": 82,
+    "tenure": "rent"
+   },
+   "profiles": {
+    "margin": 0.278,
+    "pass": true,
+    "pick": "walk",
+    "pickUnits": 82,
+    "tenure": "rent"
+   },
+   "type": "walk",
+   "units": 30
+  },
+  {
+   "key": "permit:1307 S ADAMS ST",
+   "live": {
+    "margin": -0.14,
+    "own": -0.545,
+    "pass": false,
+    "pick": "town",
+    "pickUnits": 3,
+    "tenure": "sell"
+   },
+   "measured": {
+    "margin": -0.14,
+    "own": -0.568,
+    "pass": false,
+    "pick": "town",
+    "pickUnits": 3,
+    "tenure": "sell"
+   },
+   "profiles": {
+    "margin": 0.233,
+    "pass": true,
+    "pick": "town",
+    "pickUnits": 2,
+    "tenure": "sell"
+   },
+   "type": "tri",
+   "units": 3
+  },
+  {
+   "key": "permit:605 S ADAMS ST",
+   "live": {
+    "margin": -0.201,
+    "own": -0.624,
+    "pass": false,
+    "pick": "town",
+    "pickUnits": 2,
+    "tenure": "sell"
+   },
+   "measured": {
+    "margin": -0.201,
+    "own": -0.637,
+    "pass": false,
+    "pick": "town",
+    "pickUnits": 2,
+    "tenure": "sell"
+   },
+   "profiles": {
+    "margin": 0.263,
+    "pass": true,
+    "pick": "town",
+    "pickUnits": 2,
+    "tenure": "sell"
+   },
+   "type": "walk",
+   "units": 7
+  },
+  {
+   "key": "permit:617 S ADAMS ST",
+   "live": {
+    "margin": -0.116,
+    "own": -0.625,
+    "pass": false,
+    "pick": "town",
+    "pickUnits": 3,
+    "tenure": "sell"
+   },
+   "measured": {
+    "margin": -0.116,
+    "own": -0.639,
+    "pass": false,
+    "pick": "town",
+    "pickUnits": 3,
+    "tenure": "sell"
+   },
+   "profiles": {
+    "margin": 0.251,
+    "pass": true,
+    "pick": "town",
+    "pickUnits": 3,
+    "tenure": "sell"
+   },
+   "type": "walk",
+   "units": 7
+  },
+  {
+   "key": "permit:1818 E PACIFIC AVE",
+   "live": {
+    "margin": -0.303,
+    "own": -0.485,
+    "pass": false,
+    "pick": "walk",
+    "pickUnits": 14,
+    "tenure": "rent"
+   },
+   "measured": {
+    "margin": -0.316,
+    "own": -0.511,
+    "pass": false,
+    "pick": "town",
+    "pickUnits": 5,
+    "tenure": "sell"
+   },
+   "profiles": {
+    "margin": 0.18,
+    "pass": true,
+    "pick": "walk",
+    "pickUnits": 14,
+    "tenure": "rent"
+   },
+   "type": "tri",
+   "units": 3
+  },
+  {
+   "key": "permit:714 S HATCH ST",
+   "live": {
+    "margin": -0.18,
+    "own": -0.484,
+    "pass": false,
+    "pick": "walk",
+    "pickUnits": 50,
+    "tenure": "rent"
+   },
+   "measured": {
+    "margin": -0.191,
+    "own": -0.502,
+    "pass": false,
+    "pick": "town",
+    "pickUnits": 18,
+    "tenure": "sell"
+   },
+   "profiles": {
+    "margin": 0.258,
+    "pass": true,
+    "pick": "walk",
+    "pickUnits": 38,
+    "tenure": "rent"
+   },
+   "type": "walk",
+   "units": 16
+  },
+  {
+   "key": "permit:1451 N MADELIA ST",
+   "live": {
+    "margin": -0.179,
+    "own": -0.597,
+    "pass": false,
+    "pick": "walk",
+    "pickUnits": 92,
+    "tenure": "rent"
+   },
+   "measured": {
+    "margin": -0.22,
+    "own": -0.613,
+    "pass": false,
+    "pick": "walk",
+    "pickUnits": 50,
+    "tenure": "rent"
+   },
+   "profiles": {
+    "margin": 0.25,
+    "pass": true,
+    "pick": "walk",
+    "pickUnits": 50,
+    "tenure": "rent"
+   },
+   "type": "walk",
+   "units": 9
+  },
+  {
+   "key": "permit:1449 N MADELIA ST",
+   "live": {
+    "margin": -0.149,
+    "own": -0.639,
+    "pass": false,
+    "pick": "walk",
+    "pickUnits": 73,
+    "tenure": "rent"
+   },
+   "measured": {
+    "margin": -0.197,
+    "own": -0.653,
+    "pass": false,
+    "pick": "walk",
+    "pickUnits": 73,
+    "tenure": "rent"
+   },
+   "profiles": {
+    "margin": 0.269,
+    "pass": true,
+    "pick": "walk",
+    "pickUnits": 56,
+    "tenure": "rent"
+   },
+   "type": "walk",
+   "units": 8
+  },
+  {
+   "key": "permit:1411 E IRON BRIDGE WAY",
+   "live": {
+    "margin": -0.207,
+    "own": -0.526,
+    "pass": false,
+    "pick": "walk",
+    "pickUnits": 38,
+    "tenure": "rent"
+   },
+   "measured": {
+    "margin": -0.241,
+    "own": -0.549,
+    "pass": false,
+    "pick": "town",
+    "pickUnits": 9,
+    "tenure": "sell"
+   },
+   "profiles": {
+    "margin": 0.235,
+    "pass": true,
+    "pick": "walk",
+    "pickUnits": 38,
+    "tenure": "rent"
+   },
+   "type": "pod",
+   "units": 162
+  },
+  {
+   "key": "permit:1801 W MALLON AVE",
+   "live": {
+    "margin": -0.184,
+    "own": -0.563,
+    "pass": false,
+    "pick": "town",
+    "pickUnits": 4,
+    "tenure": "sell"
+   },
+   "measured": {
+    "margin": -0.184,
+    "own": -0.579,
+    "pass": false,
+    "pick": "town",
+    "pickUnits": 4,
+    "tenure": "sell"
+   },
+   "profiles": {
+    "margin": 0.179,
+    "pass": true,
+    "pick": "four",
+    "pickUnits": 4,
+    "tenure": "rent"
+   },
+   "type": "walk",
+   "units": 9
+  },
+  {
+   "key": "permit:6020 N ASTOR ST",
+   "live": {
+    "margin": -0.179,
+    "own": -0.363,
+    "pass": false,
+    "pick": "walk",
+    "pickUnits": 20,
+    "tenure": "rent"
+   },
+   "measured": {
+    "margin": -0.214,
+    "own": -0.384,
+    "pass": false,
+    "pick": "walk",
+    "pickUnits": 20,
+    "tenure": "rent"
+   },
+   "profiles": {
+    "margin": 0.315,
+    "pass": true,
+    "pick": "walk",
+    "pickUnits": 31,
+    "tenure": "rent"
+   },
+   "type": "walk",
+   "units": 18
+  },
+  {
+   "key": "permit:2901 E BALDWIN AVE",
+   "live": {
+    "margin": -0.28,
+    "own": -0.48,
+    "pass": false,
+    "pick": "four",
+    "pickUnits": 4,
+    "tenure": "rent"
+   },
+   "measured": {
+    "margin": -0.313,
+    "own": -0.505,
+    "pass": false,
+    "pick": "four",
+    "pickUnits": 4,
+    "tenure": "rent"
+   },
+   "profiles": {
+    "margin": 0.238,
+    "pass": true,
+    "pick": "four",
+    "pickUnits": 4,
+    "tenure": "rent"
+   },
+   "type": "four",
+   "units": 4
+  },
+  {
+   "key": "permit:2907 E BALDWIN AVE",
+   "live": {
+    "margin": -0.372,
+    "own": -0.474,
+    "pass": false,
+    "pick": "town",
+    "pickUnits": 3,
+    "tenure": "sell"
+   },
+   "measured": {
+    "margin": -0.372,
+    "own": -0.5,
+    "pass": false,
+    "pick": "town",
+    "pickUnits": 3,
+    "tenure": "sell"
+   },
+   "profiles": {
+    "margin": 0.158,
+    "pass": true,
+    "pick": "tri",
+    "pickUnits": 3,
+    "tenure": "rent"
+   },
+   "type": "four",
+   "units": 4
+  },
+  {
+   "key": "permit:206 W 8TH AVE",
+   "live": {
+    "margin": -0.014,
+    "own": -0.484,
+    "pass": false,
+    "pick": "town",
+    "pickUnits": 21,
+    "tenure": "sell"
+   },
+   "measured": {
+    "margin": -0.014,
+    "own": -0.507,
+    "pass": false,
+    "pick": "town",
+    "pickUnits": 21,
+    "tenure": "sell"
+   },
+   "profiles": {
+    "margin": 0.138,
+    "pass": true,
+    "pick": "walk",
+    "pickUnits": 32,
+    "tenure": "rent"
+   },
+   "type": "walk",
+   "units": 31
+  },
+  {
+   "key": "permit:1517 S GRAND BLVD",
+   "live": {
+    "margin": 0.22,
+    "own": -0.58,
+    "pass": true,
+    "pick": "town",
+    "pickUnits": 6,
+    "tenure": "sell"
+   },
+   "measured": {
+    "margin": 0.22,
+    "own": -0.595,
+    "pass": true,
+    "pick": "town",
+    "pickUnits": 6,
+    "tenure": "sell"
+   },
+   "profiles": {
+    "margin": 0.421,
+    "pass": true,
+    "pick": "town",
+    "pickUnits": 6,
+    "tenure": "sell"
+   },
+   "type": "walk",
+   "units": 6
+  },
+  {
+   "key": "permit:3134 N STUART ST",
+   "live": {
+    "margin": -0.163,
+    "own": -0.526,
+    "pass": false,
+    "pick": "walk",
+    "pickUnits": 22,
+    "tenure": "rent"
+   },
+   "measured": {
+    "margin": -0.203,
+    "own": -0.543,
+    "pass": false,
+    "pick": "walk",
+    "pickUnits": 22,
+    "tenure": "rent"
+   },
+   "profiles": {
+    "margin": 0.3,
+    "pass": true,
+    "pick": "walk",
+    "pickUnits": 26,
+    "tenure": "rent"
+   },
+   "type": "walk",
+   "units": 9
+  },
+  {
+   "key": "permit:3165 N STUART ST",
+   "live": {
+    "margin": -0.264,
+    "own": -0.598,
+    "pass": false,
+    "pick": "walk",
+    "pickUnits": 11,
+    "tenure": "rent"
+   },
+   "measured": {
+    "margin": -0.296,
+    "own": -0.612,
+    "pass": false,
+    "pick": "walk",
+    "pickUnits": 11,
+    "tenure": "rent"
+   },
+   "profiles": {
+    "margin": 0.23,
+    "pass": true,
+    "pick": "walk",
+    "pickUnits": 13,
+    "tenure": "rent"
+   },
+   "type": "walk",
+   "units": 6
+  },
+  {
+   "key": "permit:1323 W 8TH AVE",
+   "live": {
+    "margin": -0.004,
+    "own": -0.705,
+    "pass": false,
+    "pick": "town",
+    "pickUnits": 10,
+    "tenure": "sell"
+   },
+   "measured": {
+    "margin": -0.004,
+    "own": -0.717,
+    "pass": false,
+    "pick": "town",
+    "pickUnits": 10,
+    "tenure": "sell"
+   },
+   "profiles": {
+    "margin": 0.147,
+    "pass": true,
+    "pick": "walk",
+    "pickUnits": 33,
+    "tenure": "rent"
+   },
+   "type": "walk",
+   "units": 5
+  },
+  {
+   "key": "permit:951 W WALTON AVE",
+   "live": {
+    "margin": -0.156,
+    "own": -0.265,
+    "pass": false,
+    "pick": "walk",
+    "pickUnits": 22,
+    "tenure": "rent"
+   },
+   "measured": {
+    "margin": -0.196,
+    "own": -0.299,
+    "pass": false,
+    "pick": "walk",
+    "pickUnits": 22,
+    "tenure": "rent"
+   },
+   "profiles": {
+    "margin": 0.323,
+    "pass": true,
+    "pick": "walk",
+    "pickUnits": 34,
+    "tenure": "rent"
+   },
+   "type": "walk",
+   "units": 44
+  },
+  {
+   "key": "permit:1010 E 11TH AVE",
+   "live": {
+    "margin": -0.205,
+    "own": -0.538,
+    "pass": false,
+    "pick": "town",
+    "pickUnits": 10,
+    "tenure": "sell"
+   },
+   "measured": {
+    "margin": -0.205,
+    "own": -0.561,
+    "pass": false,
+    "pick": "town",
+    "pickUnits": 10,
+    "tenure": "sell"
+   },
+   "profiles": {
+    "margin": 0.231,
+    "pass": true,
+    "pick": "walk",
+    "pickUnits": 27,
+    "tenure": "rent"
+   },
+   "type": "tri",
+   "units": 3
+  },
+  {
+   "key": "permit:2404 W COLLEGE AVE",
+   "live": {
+    "margin": -0.204,
+    "own": -0.554,
+    "pass": false,
+    "pick": "town",
+    "pickUnits": 4,
+    "tenure": "sell"
+   },
+   "measured": {
+    "margin": -0.204,
+    "own": -0.577,
+    "pass": false,
+    "pick": "town",
+    "pickUnits": 4,
+    "tenure": "sell"
+   },
+   "profiles": {
+    "margin": 0.111,
+    "pass": true,
+    "pick": "town",
+    "pickUnits": 2,
+    "tenure": "sell"
+   },
+   "type": "four",
+   "units": 4
+  },
+  {
+   "key": "permit:4107 E 28TH AVE",
+   "live": {
+    "margin": 0.126,
+    "own": -0.607,
+    "pass": false,
+    "pick": "town",
+    "pickUnits": 26,
+    "tenure": "sell"
+   },
+   "measured": {
+    "margin": 0.126,
+    "own": -0.621,
+    "pass": false,
+    "pick": "town",
+    "pickUnits": 26,
+    "tenure": "sell"
+   },
+   "profiles": {
+    "margin": 0.353,
+    "pass": true,
+    "pick": "walk",
+    "pickUnits": 51,
+    "tenure": "rent"
+   },
+   "type": "walk",
+   "units": 8
+  },
+  {
+   "key": "permit:2501 E UPRIVER DR",
+   "live": {
+    "margin": -0.175,
+    "own": -0.533,
+    "pass": false,
+    "pick": "walk",
+    "pickUnits": 33,
+    "tenure": "rent"
+   },
+   "measured": {
+    "margin": -0.213,
+    "own": -0.557,
+    "pass": false,
+    "pick": "walk",
+    "pickUnits": 33,
+    "tenure": "rent"
+   },
+   "profiles": {
+    "margin": 0.277,
+    "pass": true,
+    "pick": "walk",
+    "pickUnits": 26,
+    "tenure": "rent"
+   },
+   "type": "four",
+   "units": 4
+  },
+  {
+   "key": "permit:2328 E 28TH AVE",
+   "live": {
+    "margin": 0.196,
+    "own": -0.502,
+    "pass": true,
+    "pick": "town",
+    "pickUnits": 8,
+    "tenure": "sell"
+   },
+   "measured": {
+    "margin": 0.196,
+    "own": -0.527,
+    "pass": true,
+    "pick": "town",
+    "pickUnits": 8,
+    "tenure": "sell"
+   },
+   "profiles": {
+    "margin": 0.328,
+    "pass": true,
+    "pick": "town",
+    "pickUnits": 8,
+    "tenure": "sell"
+   },
+   "type": "four",
+   "units": 4
+  },
+  {
+   "key": "permit:1027 W AUGUSTA AVE",
+   "live": {
+    "margin": -0.219,
+    "own": -0.439,
+    "pass": false,
+    "pick": "four",
+    "pickUnits": 4,
+    "tenure": "rent"
+   },
+   "measured": {
+    "margin": -0.254,
+    "own": -0.466,
+    "pass": false,
+    "pick": "four",
+    "pickUnits": 4,
+    "tenure": "rent"
+   },
+   "profiles": {
+    "margin": 0.296,
+    "pass": true,
+    "pick": "four",
+    "pickUnits": 4,
+    "tenure": "rent"
+   },
+   "type": "four",
+   "units": 4
+  },
+  {
+   "key": "permit:city-b2422146bldc",
+   "live": {
+    "margin": -0.273,
+    "own": -0.48,
+    "pass": false,
+    "pick": "four",
+    "pickUnits": 4,
+    "tenure": "rent"
+   },
+   "measured": {
+    "margin": -0.306,
+    "own": -0.506,
+    "pass": false,
+    "pick": "four",
+    "pickUnits": 4,
+    "tenure": "rent"
+   },
+   "profiles": {
+    "margin": 0.244,
+    "pass": true,
+    "pick": "four",
+    "pickUnits": 4,
+    "tenure": "rent"
+   },
+   "type": "four",
+   "units": 4
+  },
+  {
+   "key": "permit:city-b2500821bldc",
+   "live": {
+    "margin": -0.281,
+    "own": -0.756,
+    "pass": false,
+    "pick": "walk",
+    "pickUnits": 159,
+    "tenure": "rent"
+   },
+   "measured": {
+    "margin": -0.318,
+    "own": -0.767,
+    "pass": false,
+    "pick": "walk",
+    "pickUnits": 241,
+    "tenure": "rent"
+   },
+   "profiles": {
+    "margin": 0.114,
+    "pass": true,
+    "pick": "walk",
+    "pickUnits": 126,
+    "tenure": "rent"
+   },
+   "type": "mid",
+   "units": 36
+  },
+  {
+   "key": "permit:city-b2506988bldc",
+   "live": {
+    "margin": -0.201,
+    "own": -0.552,
+    "pass": false,
+    "pick": "walk",
+    "pickUnits": 36,
+    "tenure": "rent"
+   },
+   "measured": {
+    "margin": -0.22,
+    "own": -0.576,
+    "pass": false,
+    "pick": "town",
+    "pickUnits": 14,
+    "tenure": "sell"
+   },
+   "profiles": {
+    "margin": 0.24,
+    "pass": true,
+    "pick": "walk",
+    "pickUnits": 28,
+    "tenure": "rent"
+   },
+   "type": "four",
+   "units": 4
+  },
+  {
+   "key": "permit:city-b2510826bldr",
+   "live": {
+    "margin": -0.492,
+    "pass": false,
+    "pick": "town",
+    "pickUnits": 2,
+    "tenure": "sell"
+   },
+   "measured": {
+    "margin": -0.492,
+    "pass": false,
+    "pick": "town",
+    "pickUnits": 2,
+    "tenure": "sell"
+   },
+   "profiles": {
+    "margin": 0.025,
+    "pass": true,
+    "pick": "town",
+    "pickUnits": 2,
+    "tenure": "rent"
+   },
+   "type": "four",
+   "units": 4
+  },
+  {
+   "key": "permit:city-b2511997bldc",
+   "live": {
+    "margin": -0.198,
+    "own": -0.187,
+    "pass": false,
+    "pick": "town",
+    "pickUnits": 16,
+    "tenure": "sell"
+   },
+   "measured": {
+    "margin": -0.198,
+    "own": -0.187,
+    "pass": false,
+    "pick": "town",
+    "pickUnits": 16,
+    "tenure": "sell"
+   },
+   "profiles": {
+    "margin": 0.224,
+    "pass": true,
+    "pick": "walk",
+    "pickUnits": 32,
+    "tenure": "rent"
+   },
+   "type": "town",
+   "units": 24
+  },
+  {
+   "key": "permit:city-b25m0032pdev",
+   "live": {
+    "margin": -0.043,
+    "own": -0.29,
+    "pass": false,
+    "pick": "walk",
+    "pickUnits": 148,
+    "tenure": "rent"
+   },
+   "measured": {
+    "margin": -0.104,
+    "own": -0.321,
+    "pass": false,
+    "pick": "walk",
+    "pickUnits": 148,
+    "tenure": "rent"
+   },
+   "profiles": {
+    "margin": 0.332,
+    "pass": true,
+    "pick": "walk",
+    "pickUnits": 148,
+    "tenure": "rent"
+   },
+   "type": "walk",
+   "units": 48
+  },
+  {
+   "key": "permit:city-b24m0048pdev",
+   "live": {
+    "margin": 0.214,
+    "own": -0.372,
+    "pass": true,
+    "pick": "town",
+    "pickUnits": 40,
+    "tenure": "sell"
+   },
+   "measured": {
+    "margin": 0.214,
+    "own": -0.4,
+    "pass": true,
+    "pick": "town",
+    "pickUnits": 40,
+    "tenure": "sell"
+   },
+   "profiles": {
+    "margin": 0.336,
+    "pass": true,
+    "pick": "walk",
+    "pickUnits": 201,
+    "tenure": "rent"
+   },
+   "type": "walk",
+   "units": 32
+  },
+  {
+   "key": "permit:city-b2516195bldc",
+   "live": {},
+   "measured": {},
+   "profiles": {},
+   "type": "town",
+   "units": 24
+  },
+  {
+   "key": "permit:city-b2322426bldr",
+   "live": {
+    "margin": -0.429,
+    "pass": false,
+    "pick": "tri",
+    "pickUnits": 3,
+    "tenure": "rent"
+   },
+   "measured": {
+    "margin": -0.454,
+    "pass": false,
+    "pick": "tri",
+    "pickUnits": 3,
+    "tenure": "rent"
+   },
+   "profiles": {
+    "margin": 0.105,
+    "pass": true,
+    "pick": "tri",
+    "pickUnits": 3,
+    "tenure": "rent"
+   },
+   "type": "town",
+   "units": 10
+  },
+  {
+   "key": "permit:city-b25m0044pdev",
+   "live": {
+    "margin": -0.142,
+    "own": -0.472,
+    "pass": false,
+    "pick": "walk",
+    "pickUnits": 250,
+    "tenure": "rent"
+   },
+   "measured": {
+    "margin": -0.194,
+    "own": -0.5,
+    "pass": false,
+    "pick": "walk",
+    "pickUnits": 250,
+    "tenure": "rent"
+   },
+   "profiles": {
+    "margin": 0.224,
+    "pass": true,
+    "pick": "walk",
+    "pickUnits": 250,
+    "tenure": "rent"
+   },
+   "type": "walk",
+   "units": 82
+  },
+  {
+   "key": "permit:monthly-b2600350",
+   "live": {
+    "margin": -0.084,
+    "own": -0.344,
+    "pass": false,
+    "pick": "walk",
+    "pickUnits": 103,
+    "tenure": "rent"
+   },
+   "measured": {
+    "margin": -0.131,
+    "own": -0.372,
+    "pass": false,
+    "pick": "walk",
+    "pickUnits": 79,
+    "tenure": "rent"
+   },
+   "profiles": {
+    "margin": 0.324,
+    "pass": true,
+    "pick": "walk",
+    "pickUnits": 79,
+    "tenure": "rent"
+   },
+   "type": "walk",
+   "units": 31
+  },
+  {
+   "key": "permit:city-b2600511bldc",
+   "live": {
+    "margin": -0.1,
+    "own": -0.279,
+    "pass": false,
+    "pick": "walk",
+    "pickUnits": 28,
+    "tenure": "rent"
+   },
+   "measured": {
+    "margin": -0.142,
+    "own": -0.309,
+    "pass": false,
+    "pick": "walk",
+    "pickUnits": 28,
+    "tenure": "rent"
+   },
+   "profiles": {
+    "margin": 0.365,
+    "pass": true,
+    "pick": "walk",
+    "pickUnits": 45,
+    "tenure": "rent"
+   },
+   "type": "walk",
+   "units": 29
+  },
+  {
+   "key": "permit:city-b25m0035pdev",
+   "live": {
+    "margin": -0.154,
+    "own": -0.376,
+    "pass": false,
+    "pick": "walk",
+    "pickUnits": 41,
+    "tenure": "rent"
+   },
+   "measured": {
+    "margin": -0.199,
+    "own": -0.376,
+    "pass": false,
+    "pick": "walk",
+    "pickUnits": 41,
+    "tenure": "rent"
+   },
+   "profiles": {
+    "margin": 0.277,
+    "pass": true,
+    "pick": "walk",
+    "pickUnits": 41,
+    "tenure": "rent"
+   },
+   "type": "town",
+   "units": 4
+  },
+  {
+   "key": "town:6110 N BUFFALO ST",
+   "live": {
+    "margin": -0.191,
+    "own": -0.33,
+    "pass": false,
+    "pick": "walk",
+    "pickUnits": 17,
+    "tenure": "rent"
+   },
+   "measured": {
+    "margin": -0.224,
+    "own": -0.33,
+    "pass": false,
+    "pick": "walk",
+    "pickUnits": 17,
+    "tenure": "rent"
+   },
+   "profiles": {
+    "margin": 0.28,
+    "pass": true,
+    "pick": "walk",
+    "pickUnits": 17,
+    "tenure": "rent"
+   },
+   "type": "town",
+   "units": 4
+  },
+  {
+   "key": "town:2017 W NORA AVE",
+   "live": {},
+   "measured": {},
+   "profiles": {},
+   "type": "town",
+   "units": 3
+  },
+  {
+   "key": "town:715 E LACROSSE AVE",
+   "live": {},
+   "measured": {},
+   "profiles": {},
+   "type": "town",
+   "units": 3
+  },
+  {
+   "key": "town:2228 E 4TH AVE",
+   "live": {},
+   "measured": {},
+   "profiles": {},
+   "type": "town",
+   "units": 5
+  },
+  {
+   "key": "town:2007 W 9TH AVE",
+   "live": {
+    "margin": -0.133,
+    "own": -0.18,
+    "pass": false,
+    "pick": "town",
+    "pickUnits": 9,
+    "tenure": "sell"
+   },
+   "measured": {
+    "margin": -0.133,
+    "own": -0.18,
+    "pass": false,
+    "pick": "town",
+    "pickUnits": 9,
+    "tenure": "sell"
+   },
+   "profiles": {
+    "margin": 0.085,
+    "pass": true,
+    "pick": "town",
+    "pickUnits": 4,
+    "tenure": "sell"
+   },
+   "type": "town",
+   "units": 5
+  },
+  {
+   "key": "town:1918 E 37TH AVE",
+   "live": {},
+   "measured": {},
+   "profiles": {},
+   "type": "town",
+   "units": 4
+  },
+  {
+   "key": "town:2502 W SUMMIT PKWY",
+   "live": {
+    "margin": -0.219,
+    "own": -0.358,
+    "pass": false,
+    "pick": "town",
+    "pickUnits": 12,
+    "tenure": "sell"
+   },
+   "measured": {
+    "margin": -0.219,
+    "own": -0.358,
+    "pass": false,
+    "pick": "town",
+    "pickUnits": 12,
+    "tenure": "sell"
+   },
+   "profiles": {
+    "margin": 0.102,
+    "pass": true,
+    "pick": "walk",
+    "pickUnits": 23,
+    "tenure": "rent"
+   },
+   "type": "town",
+   "units": 6
+  },
+  {
+   "key": "town:3201 E 30TH AVE",
+   "live": {},
+   "measured": {},
+   "profiles": {},
+   "type": "town",
+   "units": 4
+  },
+  {
+   "key": "town:2778 E DALKE LN",
+   "live": {
+    "margin": -0.302,
+    "own": 0.022,
+    "pass": false,
+    "pick": "walk",
+    "pickUnits": 12,
+    "tenure": "rent"
+   },
+   "measured": {
+    "margin": -0.33,
+    "own": 0.022,
+    "pass": false,
+    "pick": "walk",
+    "pickUnits": 12,
+    "tenure": "rent"
+   },
+   "profiles": {
+    "margin": 0.209,
+    "pass": true,
+    "pick": "town",
+    "pickUnits": 5,
+    "tenure": "sell"
+   },
+   "type": "town",
+   "units": 8
+  },
+  {
+   "key": "town:324 E 10TH AVE",
+   "live": {
+    "margin": -0.219,
+    "own": -0.36,
+    "pass": false,
+    "pick": "town",
+    "pickUnits": 9,
+    "tenure": "sell"
+   },
+   "measured": {
+    "margin": -0.219,
+    "own": -0.36,
+    "pass": false,
+    "pick": "town",
+    "pickUnits": 9,
+    "tenure": "sell"
+   },
+   "profiles": {
+    "margin": 0.223,
+    "pass": true,
+    "pick": "walk",
+    "pickUnits": 20,
+    "tenure": "rent"
+   },
+   "type": "town",
+   "units": 3
+  },
+  {
+   "key": "town:27 E EVERETT AVE",
+   "live": {
+    "margin": -0.296,
+    "own": -0.373,
+    "pass": false,
+    "pick": "pod",
+    "pickUnits": 30,
+    "tenure": "rent"
+   },
+   "measured": {
+    "margin": -0.309,
+    "own": -0.373,
+    "pass": false,
+    "pick": "town",
+    "pickUnits": 6,
+    "tenure": "sell"
+   },
+   "profiles": {
+    "margin": 0.187,
+    "pass": true,
+    "pick": "four",
+    "pickUnits": 4,
+    "tenure": "rent"
+   },
+   "type": "town",
+   "units": 4
+  },
+  {
+   "key": "town:2681 E 8TH AVE",
+   "live": {},
+   "measured": {},
+   "profiles": {},
+   "type": "town",
+   "units": 3
+  }
+ ],
+ "scores": {
+  "bar": 0.15,
+  "bars": {
+   "rent": {
+    "a": -0.595,
+    "b": 0.032,
+    "n": 62
+   },
+   "sell": {
+    "a": -0.631,
+    "b": 0.24,
+    "n": 11
+   }
+  },
+  "variants": {
+   "live": {
+    "built": 76,
+    "builtTypes": {
+     "four": 22,
+     "mid": 1,
+     "pod": 3,
+     "town": 12,
+     "tri": 3,
+     "walk": 35
+    },
+    "howMuch": 0.051,
+    "level": -0.484,
+    "medianMargin": {
+     "built": -0.179,
+     "random": -0.259
+    },
+    "picks": {
+     "built": {
+      "four": 4,
+      "pod": 1,
+      "town": 38,
+      "tri": 1,
+      "walk": 32
+     },
+     "random": {
+      "four": 29,
+      "high": 1,
+      "town": 385,
+      "tri": 4,
+      "walk": 175
+     }
+    },
+    "random": 594,
+    "randomEmpty": 93,
+    "skipped": 9,
+    "what": 0.355,
+    "where": 0.617,
+    "whereEmpty": 0.337
+   },
+   "measured": {
+    "built": 76,
+    "builtTypes": {
+     "four": 22,
+     "mid": 1,
+     "pod": 3,
+     "town": 12,
+     "tri": 3,
+     "walk": 35
+    },
+    "howMuch": 0.051,
+    "level": -0.506,
+    "medianMargin": {
+     "built": -0.199,
+     "random": -0.277
+    },
+    "picks": {
+     "built": {
+      "four": 4,
+      "town": 45,
+      "tri": 1,
+      "walk": 26
+     },
+     "random": {
+      "four": 23,
+      "high": 1,
+      "town": 434,
+      "tri": 4,
+      "walk": 132
+     }
+    },
+    "random": 594,
+    "randomEmpty": 93,
+    "skipped": 9,
+    "what": 0.368,
+    "where": 0.604,
+    "whereEmpty": 0.329
+   },
+   "profiles": {
+    "built": 76,
+    "builtTypes": {
+     "four": 22,
+     "mid": 1,
+     "pod": 3,
+     "town": 12,
+     "tri": 3,
+     "walk": 35
+    },
+    "howMuch": 0.955,
+    "level": null,
+    "medianMargin": {
+     "built": 0.242,
+     "random": 0.179
+    },
+    "picks": {
+     "built": {
+      "four": 6,
+      "town": 14,
+      "tri": 3,
+      "walk": 53
+     },
+     "random": {
+      "four": 91,
+      "pod": 2,
+      "town": 135,
+      "tri": 4,
+      "walk": 362
+     }
+    },
+    "random": 594,
+    "randomEmpty": 93,
+    "skipped": 9,
+    "what": 0.5,
+    "where": 0.67,
+    "whereEmpty": 0.298
+   }
+  }
+ },
+ "version": 1
+}

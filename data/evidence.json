@@ -53,30 +53,30 @@
   },
   "buyer.rate": {
    "geo": "United States",
-   "observed": "2026-12-10",
+   "observed": "2026-12-17",
    "source": "Freddie Mac Primary Mortgage Market Survey, 30-year fixed",
    "status": "observed",
    "unit": "share a year",
    "url": "https://www.freddiemac.com/pmms/docs/PMMS_history.csv",
-   "value": 0.0723,
+   "value": 0.0715,
    "what": "30-year fixed mortgage rate"
   },
   "check.newHomes": {
    "better": null,
    "holdout": [
-    "2025-12-11",
-    "2026-12-11"
+    "2025-12-16",
+    "2026-12-16"
    ],
    "model": null,
-   "observed": "2026-12-11",
+   "observed": "2026-12-16",
    "plain": {
-    "absError": null,
-    "bias": null,
+    "absError": 0.135,
+    "bias": -0.135,
     "inBand": null,
-    "n": 0
+    "n": 5
    },
    "ratio": null,
-   "ratioFrom": 0,
+   "ratioFrom": 4,
    "source": "Spokane County Assessor, OpenData/Property sales layers",
    "status": "unsupported",
    "what": "Holdout test for houses with same-parcel permits, without proof of completion"
@@ -123,22 +123,22 @@
    "what": "Pro forma backtest: projects that went ahead vs. ones that stalled"
   },
   "check.sales": {
-   "absError": 0.157,
-   "bias": -0.013,
+   "absError": 0.159,
+   "bias": -0.015,
    "fits": "the nearby-median benchmark the card shows for houses",
    "holdout": [
-    "2025-12-11",
-    "2026-12-11"
+    "2025-12-16",
+    "2026-12-16"
    ],
-   "inBand": 0.489,
-   "n": 3825,
+   "inBand": 0.49,
+   "n": 3823,
    "notFor": "any one home: the error is typical across the city, and county records carry no size",
-   "observed": "2026-12-11",
+   "observed": "2026-12-16",
    "source": "Spokane County Assessor, OpenData/Property sales layers",
    "status": "observed",
    "train": [
-    "2024-12-11",
-    "2025-12-11"
+    "2024-12-16",
+    "2025-12-16"
    ],
    "what": "Holdout test: last 12 months of house sales, predicted from the 12 months before"
   },
@@ -647,13 +647,13 @@
    "what": "How much more homes built since 2020 rent for than all homes (median gross rent)"
   },
   "rent.zip": {
-   "city": 1562,
-   "county": 1487,
+   "city": 1539,
+   "county": 1485,
    "fits": "all rentals Zillow tracks (houses and apartments, all ages), on a county-wide survey figure",
    "geo": "ZIP codes vs. Spokane County",
-   "n": 21,
+   "n": 19,
    "notFor": "new buildings specifically: the index mixes ages and kinds of home",
-   "observed": "2026-10",
+   "observed": "2026-11",
    "source": "Zillow Research: ZORI and ZHVI by ZIP code; county index",
    "status": "proxy",
    "unit": "ratio",
@@ -663,11 +663,11 @@
    "geo": "City of Spokane and its edge",
    "n": 3,
    "notFor": "price per sq. ft. (county records carry no size or year built)",
-   "observed": "2026-12-11",
+   "observed": "2026-12-16",
    "source": "Spokane County Assessor, OpenData/Property sales layers",
    "span": [
-    "2025-12-15",
-    "2026-12-11"
+    "2025-12-20",
+    "2026-12-16"
    ],
    "status": "unsupported",
    "unit": "dollars",
@@ -676,53 +676,74 @@
   },
   "sale.house": {
    "geo": "City of Spokane and its edge",
-   "hi": 498000,
+   "hi": 497000,
    "lo": 290000,
-   "n": 3900,
+   "n": 3878,
    "notFor": "price per sq. ft. (county records carry no size or year built)",
-   "observed": "2026-12-11",
+   "observed": "2026-12-16",
    "source": "Spokane County Assessor, OpenData/Property sales layers",
    "span": [
-    "2025-12-15",
-    "2026-12-11"
+    "2025-12-20",
+    "2026-12-16"
    ],
    "status": "observed",
    "unit": "dollars",
-   "value": 377000,
+   "value": 376000,
    "what": "Houses sold"
   },
   "sale.new": {
-   "audit": null,
-   "n": null,
+   "audit": {
+    "excluded": {
+     "belowFloor": 88,
+     "bulk": 651,
+     "conflict": 0,
+     "date": 0,
+     "duplicate": 0,
+     "geometry": 0,
+     "invalidPrice": 0,
+     "missingDeed": 0,
+     "missingParcel": 0,
+     "unknownKind": 411
+    },
+    "inputRows": 5196,
+    "permits": {
+     "parcel": 7,
+     "proximityOnly": 45,
+     "unmatched": 3994
+    }
+   },
+   "n": 7,
    "notFor": "a new-home premium or per-home price across different property types",
-   "observed": "2026-12-11",
+   "observed": "2026-12-16",
    "source": "Spokane County Assessor, OpenData/Property sales layers",
    "status": "unsupported",
    "what": "Sales with a prior permit on the same parcel",
-   "why": "permit matches may include adjacent lots"
+   "why": "a permit does not establish completion"
   },
   "sale.newVsNearby": {
-   "observed": "2026-12-11",
+   "n": 5,
+   "observed": "2026-12-16",
+   "projects": 5,
    "source": "Spokane County Assessor, OpenData/Property sales layers",
    "status": "unsupported",
-   "what": "House sales with parcel permits",
-   "why": "permit matches may include adjacent lots"
+   "what": "Houses with a parcel permit vs. unmatched houses within half a mile",
+   "why": "fewer than 10 projects"
   },
   "sale.small": {
    "geo": "City of Spokane and its edge",
-   "hi": 494000,
+   "hi": 493000,
    "lo": 319000,
-   "n": 168,
+   "n": 165,
    "notFor": "price per sq. ft. (county records carry no size or year built)",
-   "observed": "2026-12-11",
+   "observed": "2026-12-16",
    "source": "Spokane County Assessor, OpenData/Property sales layers",
    "span": [
-    "2025-12-15",
-    "2026-12-11"
+    "2025-12-20",
+    "2026-12-16"
    ],
    "status": "observed",
    "unit": "dollars",
-   "value": 392000,
+   "value": 385000,
    "what": "Two to four homes, whole property sold"
   },
   "time.build.large": {
