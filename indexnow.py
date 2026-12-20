@@ -42,7 +42,8 @@ AGENT = "SpokaneInProgress-IndexNow/1.0 (+https://projects.spokanerising.com/abo
 # or architect, and the full list. full.html is the panel's fragment, not a page.
 FOLDER_PAGE = re.compile(r"^(p|n|d|by)/[^/]+/index\.html$|^projects/index\.html$")
 TOP_PAGES = {"index.html": "/", "stats.html": "/stats", "charts/index.html": "/charts/", "about.html": "/about",
-             "glossary.html": "/glossary", "privacy.html": "/privacy"}
+             "glossary.html": "/glossary", "privacy.html": "/privacy",
+             "use-the-data.html": "/use-the-data"}
 
 
 def url_for(path):

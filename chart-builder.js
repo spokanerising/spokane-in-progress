@@ -10,6 +10,11 @@
 // numbers, the source) come from the engine and can't be edited or removed;
 // the reader owns the headline, the subtitle and the note. Every setting,
 // edited text included, lives in the address, so a link brings back the chart.
+//
+// The same file draws the embeds (issue 335) other sites show in an iframe:
+// /embed/chart/?<the same settings> is any chart from here, without the
+// controls; /embed/map/ is homes in the pipeline per 1,000 households by
+// neighborhood council (or ?by=district), with the list beside it.
 (function () {
   "use strict";
 
@@ -22,6 +27,10 @@
   const AP_MONTHS = ["Jan.", "Feb.", "March", "April", "May", "June", "July", "Aug.", "Sept.", "Oct.", "Nov.", "Dec."];
   const apDate = (d) => `${AP_MONTHS[d.getMonth()]} ${d.getDate()}, ${d.getFullYear()}`;
   const isoDate = (s) => (/^\d{4}-\d{2}-\d{2}$/.test(s || "") ? s : "");
+  // "chart" or "map" inside an embed (embed/chart/, embed/map/), "" on the builder.
+  const EMBED = ["chart", "map"].includes(document.body.dataset.embed) ? document.body.dataset.embed : "";
+  const PIPELINE = ["Applied", "Approved", "Under Construction"];   // the counter's pipeline (embed/embed.js)
+  const STALE_DAYS = 3;
 
   let PROJECTS = [], HOMES = [], BUILT = null;
   // The map (phase 3): neighborhood and district outlines, and households per
@@ -87,6 +96,11 @@
     s.h = (q.get("h") || "").slice(0, 200);
     s.d = (q.get("d") || "").slice(0, 300);
     s.note = (q.get("note") || "").slice(0, 400);
+    if (EMBED === "map") {
+      // One fixed question: homes in the pipeline per 1,000 households, by area.
+      const by = q.get("by") === "district" ? "district" : "hood";
+      return { ...JSON.parse(JSON.stringify(DEFAULTS)), by, split: null, type: "map", n: "all", filters: { stage: [...PIPELINE] } };
+    }
     return s;
   }
 
@@ -114,6 +128,16 @@
   function saveState() {
     history.replaceState(null, "", `${location.pathname}${query()}`);
     $("#link").value = location.href;
+    $("#embed-code").value = embedCode();
+  }
+
+  // The iframe snippet for this chart (issue 335): the same settings, at the
+  // height it draws now plus room for its footer.
+  function embedCode() {
+    const fig = $("#figure");
+    const h = Math.max(320, Math.ceil(((fig ? fig.offsetHeight : 480) + 60) / 10) * 10);
+    const title = $("#hed").textContent.trim() || "Chart";
+    return `<iframe src="${location.origin}/embed/chart/${query()}" title="${esc(title)}" width="100%" height="${h}" style="border:0" loading="lazy"></iframe>`;
   }
 
   // ---- counting -------------------------------------------------------------------
@@ -292,7 +316,9 @@
 
   // ---- drawing (SVG) ------------------------------------------------------------------
 
-  const TYPE = window.Share ? Share.brandFonts() : { sans: "sans-serif", display: "serif" };
+  // The embeds don't load share.js (it adds markup their policy refuses), so they read the fonts from brand.css.
+  const cssVar = (n, d) => getComputedStyle(document.documentElement).getPropertyValue(`--${n}`).trim() || d;
+  const TYPE = window.Share ? Share.brandFonts() : { sans: cssVar("sans", "sans-serif"), display: cssVar("display", "serif"), displayWeight: cssVar("display-weight", "600") };
   const measurer = document.createElement("canvas").getContext("2d");
   function tw(text, size, weight = 400) {
     measurer.font = `${weight} ${size}px ${TYPE.sans}`;
@@ -682,8 +708,15 @@
     });
     // Label every district, or the top three neighborhoods by rate.
     const show = res.by === "district" ? labels : labels.filter((l) => l.rate > 0 && !l.small).sort((a, b) => b.rate - a.rate).slice(0, 3);
+    // A label that would sit on one already drawn is left off (phones, the
+    // small neighborhoods at the center); the title on each shape still says it.
+    const placed = [];
     show.forEach((l) => {
       const val = l.rate == null ? "" : additive(res) ? rateText(l.rate) : fmt(l.rate, dp);
+      const w = tw(l.label, fs * 0.9, 600) + 4, top = l.at[1] - 2 - fs, bottom = l.at[1] + fs * 1.2;
+      const box = [l.at[0] - w / 2, top, l.at[0] + w / 2, bottom];
+      if (placed.some((p) => box[0] < p[2] && box[2] > p[0] && box[1] < p[3] && box[3] > p[1])) return;
+      placed.push(box);
       const halo = `stroke="${c.surface}" stroke-width="3.5" stroke-linejoin="round" paint-order="stroke"`;
       svg += `<text x="${l.at[0].toFixed(1)}" y="${(l.at[1] - 2).toFixed(1)}" font-family="${esc(TYPE.sans)}" font-size="${fs * 0.9}" font-weight="600" fill="${c.ink}" text-anchor="middle" ${halo}>${esc(l.label)}</text>`;
       if (val) svg += `<text x="${l.at[0].toFixed(1)}" y="${(l.at[1] + fs * 0.95).toFixed(1)}" font-family="${esc(TYPE.sans)}" font-size="${fs * 0.9}" font-weight="700" fill="${c.ink}" text-anchor="middle" ${halo}>${esc(val)}</text>`;
@@ -727,6 +760,7 @@
     try { res = compute(); } catch (e) { console.warn(e); return; }
     RES = res;
     TYPE_NOW = chartType(res);
+    if (EMBED) { drawPage(res); return; }
     syncControls(res);
     drawPage(res);
     saveState();
@@ -760,7 +794,7 @@
     setEditable($("#hed"), S.h, suggestedHed(res));
     setEditable($("#sub"), S.d, suggestedSub(res));
     setEditable($("#note"), S.note, "");
-    $("#text-reset").hidden = !(S.h || S.d);
+    if (!EMBED) $("#text-reset").hidden = !(S.h || S.d);
     const plot = $("#plot");
     const blocked = res.blocked;
     plot.classList.toggle("is-blocked", blocked);
@@ -775,29 +809,76 @@
     } else if (TYPE_NOW === "table" || TYPE_NOW === "heatmap") {
       plot.innerHTML = tableHtml(res, TYPE_NOW === "heatmap");
       $("#legend").innerHTML = TYPE_NOW === "heatmap" ? heatLegend(res, c) : "";
+      paintSwatches();
     } else {
       const W = Math.max(260, Math.floor(plot.clientWidth || 600));
       const fs = W < 480 ? 12.5 : 13.5;
       const drawn = DRAW[TYPE_NOW](res, { W, fs, c });
       extra.folded = drawn.folded || 0;
       if (TYPE_NOW === "map") { extra.map = true; extra.small = drawn.small; }
-      const aria = `${TYPE_LABELS[TYPE_NOW]} chart: ${$("#hed").textContent}. The table below gives every number.`;
+      const listed = EMBED === "map" && additive(res) && HH;
+      const aria = `${TYPE_LABELS[TYPE_NOW]} chart: ${$("#hed").textContent}. The table ${listed ? "under the map" : "below"} gives every number.`;
       plot.innerHTML = `<svg class="builder__svg" role="img" aria-label="${esc(aria)}" width="${W}" height="${Math.ceil(drawn.h)}" viewBox="0 0 ${W} ${Math.ceil(drawn.h)}">${drawn.svg}</svg>` +
-        `<div class="visually-hidden">${tableHtml(res, false)}</div>`;
+        (listed ? "" : `<div class="visually-hidden">${tableHtml(res, false)}</div>`);
       const items = legendItems(res, TYPE_NOW, c, drawn);
-      $("#legend").innerHTML = items.map((x) => `<li><i style="background:${x.color}"></i>${esc(x.label)}</li>`).join("") +
+      $("#legend").innerHTML = items.map((x) => `<li><i data-swatch="${esc(x.color)}"></i>${esc(x.label)}</li>`).join("") +
         (TYPE_NOW === "waffle" ? `<li class="legend__unit">Each square: ${plural(drawn.unit, unitOf(res.measure)[0], unitOf(res.measure)[1])}</li>` : "");
+      paintSwatches();
     }
+    if (EMBED === "map") mapList(res);
     if (TYPE_NOW === "time") extra.noDate = (res.rows.find((r) => r.unknown) || {}).n || 0;
     if (!blocked && (TYPE_NOW === "stacked" || TYPE_NOW === "stacked100")) extra.folded = series(res, c, true).folded;
     const locked = lockedLines(res, extra);
     $("#locked").innerHTML = `<p>${locked.map(esc).join(" ")}</p><p>${esc(sourceLine())}</p>`;
     RES.locked = locked;
+    if (EMBED) embedFoot();
+  }
+
+  // Colors go in through the style object, not a style attribute, which the
+  // embeds' security policy refuses.
+  function paintSwatches() {
+    document.querySelectorAll("#legend [data-swatch]").forEach((i) => { i.style.background = i.dataset.swatch; });
+  }
+
+  // ---- the embeds (issue 335) ---------------------------------------------------------
+
+  // The map's list: every area, in the map's order (highest rate first), the
+  // first five showing and the rest one button away. A real table, so a
+  // screen reader gets every number the map shades.
+  function mapList(res) {
+    const box = $("#list");
+    if (!box) return;
+    if (!(additive(res) && HH) || TYPE_NOW !== "map") { box.innerHTML = ""; return; }
+    const district = res.by === "district";
+    const rows = mapFeatures(res).map((f) => {
+      const key = String(f.properties.name), row = res.rows.find((r) => r.key === key);
+      const hh = hhOf(res, key);
+      return { label: district ? `District ${key}` : key, value: row ? row.value || 0 : 0, rate: row ? rateOf(res, row) : (hh > 0 ? 0 : null), few: hh > 0 && hh < SMALL_HH };
+    }).sort((a, b) => (b.rate ?? -1) - (a.rate ?? -1) || b.value - a.value || a.label.localeCompare(b.label));
+    const SHOW = 5, open = box.dataset.open === "1";
+    const what = district ? "Council district" : "Neighborhood council";
+    box.innerHTML = `<table class="table elist"><caption class="visually-hidden">${esc($("#hed").textContent)}: ${esc(what.toLowerCase())}s, highest rate first</caption>
+      <thead><tr><th scope="col">${what}</th><th scope="col">Homes</th><th scope="col">Per 1,000 households</th></tr></thead>
+      <tbody>${rows.map((r, i) => `<tr${i >= SHOW && !open ? " hidden" : ""}><th scope="row">${esc(r.label)}${r.few ? ' <small class="few">few households</small>' : ""}</th><td>${fmt(r.value)}</td><td>${r.rate == null ? "–" : rateText(r.rate)}</td></tr>`).join("")}</tbody></table>` +
+      (rows.length > SHOW ? `<button type="button" class="linkbtn emore" aria-expanded="${open}">${open ? "Show the top five" : `Show all ${rows.length} ${district ? "districts" : "neighborhood councils"}`}</button>` : "");
+    const more = box.querySelector(".emore");
+    if (more) more.addEventListener("click", () => { box.dataset.open = open ? "" : "1"; mapList(res); box.querySelector(".emore").focus(); });
+  }
+
+  // The footer: the site's name, how fresh the numbers are when they're old,
+  // and a link to the full view (opens outside the frame).
+  function embedFoot() {
+    const foot = $("#foot");
+    if (!foot) return;
+    const old = BUILT && Date.now() - BUILT.getTime() > STALE_DAYS * 86400000;
+    const href = EMBED === "map" ? `${location.origin}/` : `${location.origin}/charts/${query()}`;
+    foot.innerHTML = `<span>Spokane in Progress${old ? ` · <b class="stale">Last updated ${esc(apDate(BUILT))}</b>` : ""}</span>` +
+      `<a href="${esc(href)}" target="_blank" rel="noopener">${EMBED === "map" ? "See every project on the map" : "Open in the chart builder"} ↗</a>`;
   }
 
   function heatLegend(res, c) {
     const bins = heatBins(tableModel(res).max, res.measure);
-    return c.seq.map((col, i) => `<li><i style="background:${col}"></i>${esc(bins[i])}</li>`).join("");
+    return c.seq.map((col, i) => `<li><i data-swatch="${esc(col)}"></i>${esc(bins[i])}</li>`).join("");
   }
 
   // ---- controls ----------------------------------------------------------------------
@@ -896,6 +977,12 @@
       try { await navigator.clipboard.writeText(url); Share.toast("Link copied"); } catch (e) { $("#link").select(); Share.toast("Press Ctrl+C (or ⌘C) to copy the link"); }
     });
     $("#link").addEventListener("focus", () => $("#link").select());
+    $("#embed-copy").addEventListener("click", async () => {
+      const code = embedCode();
+      $("#embed-code").value = code;
+      try { await navigator.clipboard.writeText(code); Share.toast("Embed code copied"); } catch (e) { $("#embed-code").select(); Share.toast("Press Ctrl+C (or ⌘C) to copy the code"); }
+    });
+    $("#embed-code").addEventListener("focus", () => $("#embed-code").select());
     $("#sheet-open").addEventListener("click", () => sheet(true));
     $("#sheet-done").addEventListener("click", () => sheet(false));
     $("#scrim").addEventListener("click", () => sheet(false));
@@ -1132,7 +1219,10 @@
 
   async function start() {
     S = readState();
-    buildControls();
+    if (EMBED) {
+      const theme = new URLSearchParams(location.search).get("theme");
+      if (theme === "light" || theme === "dark") document.documentElement.dataset.theme = theme;
+    } else buildControls();
     try {
       const [p, h] = await Promise.all([
         fetch("/projects.json", { cache: "no-store" }).then((r) => r.json()),
@@ -1145,24 +1235,25 @@
       $("#plot").innerHTML = `<p class="builder__blocked">Couldn’t load the data. Check your connection and reload the page.</p>`;
       return;
     }
-    render();
+    if (EMBED !== "map") render();   // the map embed waits for its outlines
+    const unmapped = () => { if (EMBED === "map") $("#plot").innerHTML = `<p class="builder__blocked">Couldn’t load the map. Reload the page to try again.</p>`; };
     Promise.all([
       fetch("/boundaries.geojson").then((r) => (r.ok ? r.json() : null)),
       fetch("/layers/meta.json").then((r) => (r.ok ? r.json() : null)),
     ]).then(([geo, meta]) => {
       const hh = meta && meta._households;
-      if (geo && hh && Object.keys(hh.hoods || {}).length) { GEO = geo; HH = hh; render(); }
-    }).catch(() => {});
+      if (geo && hh && Object.keys(hh.hoods || {}).length) { GEO = geo; HH = hh; render(); } else unmapped();
+    }).catch(unmapped);
     const logo = getComputedStyle(document.documentElement).getPropertyValue("--logo-src").trim().replace(/^["']|["']$/g, "");
-    if (logo) fetch(logo).then((r) => (r.ok ? r.text() : "")).then((svg) => { LOGO_INNER = svg.trim().replace(/^<svg[^>]*>/, "").replace(/<\/svg>$/, ""); }).catch(() => {});
+    if (logo && !EMBED) fetch(logo).then((r) => (r.ok ? r.text() : "")).then((svg) => { LOGO_INNER = svg.trim().replace(/^<svg[^>]*>/, "").replace(/<\/svg>$/, ""); }).catch(() => {});
     let width = $("#plot").clientWidth;
     if ("ResizeObserver" in window) {
       new ResizeObserver(() => {
         const w = $("#plot").clientWidth;
-        if (Math.abs(w - width) > 4) { width = w; drawPage(RES); }
+        if (Math.abs(w - width) > 4 && RES) { width = w; drawPage(RES); }
       }).observe($("#plot"));
     }
-    document.addEventListener("themechange", () => drawPage(RES));
+    document.addEventListener("themechange", () => { if (RES) drawPage(RES); });
   }
 
   window.ChartBuilder = { state: () => S, result: () => RES, type: () => TYPE_NOW, svg: () => chartSvg(), csv: () => csvText() };

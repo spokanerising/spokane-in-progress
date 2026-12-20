@@ -25,6 +25,10 @@ pid = P[0]["id"]
 # The data files Stats and /admin/ read, and /admin/'s shared merge panel.
 import re  # noqa: E402
 shutil.copy(os.path.join(REPO, "merge-panel.js"), site)
+# Use the data (issue 335): its previews are the embeds, its pickers the public data.
+shutil.copytree(os.path.join(REPO, "embed"), os.path.join(site, "embed"))
+import open_data  # noqa: E402
+open_data.write(site)
 os.makedirs(os.path.join(site, "data"), exist_ok=True)
 named = open(os.path.join(REPO, "stats.js")).read() + open(os.path.join(REPO, "admin", "index.html")).read()
 for f in set(re.findall(r"data/([a-z0-9-]+\.(?:json|csv))", named)):
@@ -39,6 +43,7 @@ PAGES = [("/", "typeof map !== 'undefined' && map && map.loaded() && state.list 
          ("/about.html", "document.querySelector('main h1, main h2')"),
          ("/glossary.html", "document.querySelectorAll('main dt, main h2, main h3').length > 5"),
          ("/privacy.html", "document.querySelector('main h1')"),
+         ("/use-the-data.html", "document.querySelectorAll('.ud-snip textarea')[0].value.includes('/embed/counter/')"),
          (f"/p/{pid}/", "document.querySelector('main h1')"),
          ("/no-such-page", "document.querySelector('main h1, h1')"),
          ("/admin/", "document.readyState === 'complete'")]

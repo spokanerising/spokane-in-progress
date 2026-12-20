@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Use the data — Spokane in Progress</title>
+<meta name="description" content="Put Spokane’s housing pipeline on your own site: live charts, a neighborhood map and the pipeline count to embed, spreadsheets, and a free JSON feed. CC BY 4.0.">
+<link rel="canonical" href="https://projects.spokanerising.com/use-the-data">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Spokane in Progress">
+<meta property="og:url" content="https://projects.spokanerising.com/use-the-data">
+<meta property="og:title" content="Use the data · Spokane in Progress">
+<meta property="og:description" content="Put Spokane’s housing pipeline on your own site: live charts, a neighborhood map and the pipeline count to embed, spreadsheets, and a free JSON feed. CC BY 4.0.">
+<meta property="og:image" content="https://projects.spokanerising.com/og-card.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Spokane in Progress: a map of Spokane with every tracked housing project as a dot, colored by stage.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://projects.spokanerising.com/og-card.png">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Spokane">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#126781">
+<script id="theme-boot">try{if(/^(light|dark)$/.test(localStorage.getItem("theme")))document.documentElement.dataset.theme=localStorage.getItem("theme")}catch(e){}document.documentElement.classList.add("vt-wait");setTimeout(function(){document.documentElement.classList.remove("vt-wait")},800);addEventListener("pagereveal",function(e){var v=e.viewTransition;if(v)[v.ready,v.finished,v.updateCallbackDone].forEach(function(p){p&&p.catch(function(){})})});addEventListener("unhandledrejection",function(e){var r=e.reason;if(r&&r.name==="InvalidStateError"&&/^Transition was/.test(r.message))e.preventDefault()})</script>
+<link rel="preload" href="/vendor/fonts-5.3.0-sip1/literata-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/vendor/fonts-5.3.0-sip1/libre-franklin-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link href="/vendor/fonts-5.3.0-sip1/fonts.css" rel="stylesheet">
+<link href="/brand.css" rel="stylesheet">
+<link href="/styles.css" rel="stylesheet">
+</head>
+<body class="page">
+
+<header class="masthead masthead--page">
+  <div class="masthead__page">
+    <div class="lockup lockup--page">
+      <a class="lockup__logo" href="https://spokanerising.com"><img class="lockup__img" src="/brand/logo-primary.svg" alt="Spokane Rising" width="42" height="42"></a>
+      <a class="masthead__home" href="/">
+        <span class="masthead__title">Spokane <em>in Progress</em></span>
+      </a>
+    </div>
+    <nav class="pagenav" aria-label="Site">
+      <a href="/">Map</a>
+      <a href="/latest">Latest</a>
+      <a href="/atlas">Atlas</a>
+      <a href="/stats">Stats</a>
+      <a href="/about">About</a>
+      <a href="/glossary">Glossary</a>
+    </nav>
+  </div>
+</header>
+
+<main class="article usedata">
+  <p class="kicker">Use the data</p>
+  <h1 class="article__hed">Put Spokane’s housing pipeline on your own site</h1>
+  <p class="article__dek">Every number on this site is free to reuse. Show a live chart, map or count with one line of code, download a spreadsheet, or read the same data from your own code.</p>
+  <p class="byline"><span class="byline__by">By Anthony Gill, writer of Spokane Rising.</span> <span id="asof"></span></p>
+
+  <section class="section" aria-labelledby="embed">
+    <h2 id="embed" class="section__hed">Show it on your site</h2>
+    <p>Copy a snippet into any web page, newsletter tool or blog post that takes HTML. It updates itself every morning, follows your reader’s light or dark setting and links back here. No sign-up, no script to add, no cookies or tracking.</p>
+    <div class="ud-grid">
+      <figure class="ud-card" data-embed-kind="counter">
+        <figcaption><b>The pipeline count</b> Homes applied for, approved or under construction, for the city, a neighborhood council or a council district.</figcaption>
+        <label class="select ud-pick"><span>Area</span><select id="pick-area"><option value="">All of Spokane</option></select></label>
+        <iframe class="ud-preview" title="Spokane housing pipeline" loading="lazy" height="240"></iframe>
+        <div class="ud-snip"><label class="visually-hidden" for="code-counter">Embed code: the pipeline count</label><textarea id="code-counter" readonly rows="3"></textarea><button type="button" class="button" data-copy="code-counter">Copy code</button></div>
+      </figure>
+      <figure class="ud-card" data-embed-kind="map">
+        <figcaption><b>The neighborhood map</b> Homes in the pipeline per 1,000 households, with every number in a list under the map.</figcaption>
+        <label class="select ud-pick"><span>Areas</span><select id="pick-map"><option value="">Neighborhood councils</option><option value="district">Council districts</option></select></label>
+        <iframe class="ud-preview" title="Homes in the pipeline, by neighborhood" loading="lazy" height="1060"></iframe>
+        <div class="ud-snip"><label class="visually-hidden" for="code-map">Embed code: the neighborhood map</label><textarea id="code-map" readonly rows="3"></textarea><button type="button" class="button" data-copy="code-map">Copy code</button></div>
+      </figure>
+      <figure class="ud-card" data-embed-kind="chart">
+        <figcaption><b>Any chart</b> Make one in the <a href="/charts/">chart builder</a>, by neighborhood, building type, zoning and more, then press <b>Copy embed code</b> under it. This one counts homes by building type.</figcaption>
+        <iframe class="ud-preview" title="Homes by building type and stage" loading="lazy" height="760"></iframe>
+        <div class="ud-snip"><label class="visually-hidden" for="code-chart">Embed code: homes by building type</label><textarea id="code-chart" readonly rows="3"></textarea><button type="button" class="button" data-copy="code-chart">Copy code</button></div>
+      </figure>
+      <figure class="ud-card" data-embed-kind="project">
+        <figcaption><b>One project</b> Its stage, size and description, kept current. Start typing a project’s name or address.</figcaption>
+        <label class="ud-pick ud-find"><span>Project</span><input id="pick-project" list="projects-list" autocomplete="off" placeholder="Name or address"></label>
+        <datalist id="projects-list"></datalist>
+        <iframe class="ud-preview" title="A Spokane housing project" loading="lazy" height="440"></iframe>
+        <div class="ud-snip"><label class="visually-hidden" for="code-project">Embed code: one project</label><textarea id="code-project" readonly rows="3"></textarea><button type="button" class="button" data-copy="code-project">Copy code</button></div>
+      </figure>
+    </div>
+    <p class="source">Heights fit a column about 600 pixels wide; change <code>height</code> if yours is much narrower or wider. Add <code>&amp;theme=light</code> or <code>&amp;theme=dark</code> to the address to fix the colors (use <code>?</code> instead of <code>&amp;</code> when the address has no <code>?</code> yet).</p>
+  </section>
+
+  <section class="section" aria-labelledby="download">
+    <h2 id="download" class="section__hed">Download it</h2>
+    <p>Every project, one row each, with stage, building type, homes, neighborhood council, council district, first filing date and permit numbers. Same address and same columns every day.</p>
+    <p class="downloads"><a class="button" href="/projects.csv" download="spokane-in-progress-projects.csv">Download projects (CSV)</a></p>
+    <p>The houses and ADUs built one at a time, the peer-city comparison and each chart’s own numbers are on <a href="/stats#data">Stats</a>.</p>
+  </section>
+
+  <section class="section" aria-labelledby="code">
+    <h2 id="code" class="section__hed">Read it from code</h2>
+    <p>A read-only feed of plain JSON files at <code>/open-data/v1/</code>. No key, no limits to sign up for, and any website may read it from the browser. Start with <a href="/open-data/v1/manifest.json">manifest.json</a>; every field is described in <a href="/open-data/v1/schema.json">schema.json</a>.</p>
+    <pre class="ud-pre"><code>curl https://projects.spokanerising.com/open-data/v1/summary.json</code></pre>
+    <pre class="ud-pre"><code>const res = await fetch("https://projects.spokanerising.com/open-data/v1/areas.json");
+const { snapshot, areas } = await res.json();
+// Homes in the pipeline in each neighborhood council
+for (const a of areas) console.log(a.name, a.groups.pipeline.homes);</code></pre>
+    <div class="ud-table" role="region" aria-label="The files" tabindex="0"><table class="table">
+      <thead><tr><th scope="col">File</th><th scope="col">What’s in it</th></tr></thead>
+      <tbody>
+        <tr><th scope="row"><a href="/open-data/v1/summary.json">summary.json</a></th><td>City totals by stage: projects and homes, with houses and ADUs counted separately</td></tr>
+        <tr><th scope="row"><a href="/open-data/v1/projects.json">projects.json</a></th><td>Every project of two or more homes, one row each</td></tr>
+        <tr><th scope="row">projects/<i>id</i>.json</th><td>One project in full: dates, permits, people and sources</td></tr>
+        <tr><th scope="row"><a href="/open-data/v1/areas.json">areas.json</a></th><td>The same totals for each neighborhood council and council district</td></tr>
+        <tr><th scope="row"><a href="/open-data/v1/homes.json">homes.json</a></th><td>Houses and ADUs built one at a time</td></tr>
+        <tr><th scope="row"><a href="/open-data/v1/ids.json">ids.json</a></th><td>Every current project id, and where merged ones went</td></tr>
+        <tr><th scope="row"><a href="/open-data/v1/changelog.json">changelog.json</a></th><td>What changed in the feed, version by version</td></tr>
+      </tbody></table></div>
+  </section>
+
+  <section class="section" aria-labelledby="credit">
+    <h2 id="credit" class="section__hed">Credit and license</h2>
+    <p>Free to share and adapt for any purpose under <a href="https://creativecommons.org/licenses/by/4.0/" rel="license noopener">Creative Commons Attribution 4.0</a> (CC BY 4.0), with credit: <strong>“Spokane in Progress, projects.spokanerising.com, by Anthony Gill.”</strong> The embeds carry that credit for you. When you cite one project, link to its own page.</p>
+    <p>Permit records and links come from the City of Spokane; council and district outlines from the City of Spokane; household counts from the U.S. Census Bureau. Photos, news articles and city documents are not part of the data. More under <a href="/about#h-reuse">Reusing the data</a>.</p>
+  </section>
+
+  <section class="section" aria-labelledby="changes">
+    <h2 id="changes" class="section__hed">How often it changes</h2>
+    <ul class="notes">
+      <li>Refreshed every day at about <strong>5 a.m.</strong> Pacific. Files keep their names. Each carries a <code>snapshot</code> id; if two files you read disagree, one of them is from an earlier refresh, so fetch again.</li>
+      <li>Caches may hold a file for a few minutes; ask with <code>If-None-Match</code> and the file’s <code>ETag</code> to check cheaply for a new one.</li>
+      <li>Within version 1, fields are only added, never renamed, removed or changed in meaning. A breaking change gets a new folder, <code>/open-data/v2/</code>, and v1 keeps updating for at least 90 days after v2 starts.</li>
+      <li>A field with nothing known is <code>null</code>, never zero. Projects that merge keep working: their old ids point to the new one in ids.json.</li>
+    </ul>
+  </section>
+</main>
+
+<!-- Phones (issue #45): the app's tab bar. Hidden on wider screens. -->
+<nav class="tabbar" aria-label="Sections">
+  <a class="tabbar__tab" href="/" data-tab="map"><svg class="tabbar__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.5 6.5 9 4l6 2.5L20.5 4v13.5L15 20l-6-2.5L3.5 20z"/><path d="M9 4v13.5M15 6.5V20"/></svg><span>Map</span></a>
+  <a class="tabbar__tab" href="/?view=list" data-tab="list"><svg class="tabbar__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8.5 6.5H20M8.5 12H20M8.5 17.5H20"/><circle cx="4.5" cy="6.5" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="17.5" r="1"/></svg><span>List</span></a>
+  <a class="tabbar__tab" href="/latest" data-tab="latest"><svg class="tabbar__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5h13v14H6a2 2 0 0 1-2-2z"/><path d="M17 9h3v8a2 2 0 0 1-2 2"/><path d="M7 9h7M7 12.5h7M7 16h4"/></svg><span>Latest</span></a>
+  <a class="tabbar__tab" href="/stats" data-tab="stats"><svg class="tabbar__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.5 20.5h17"/><path d="M6 20V12h3v8M10.5 20V5h3v15M15 20V9h3v11"/></svg><span>Stats</span></a>
+  <button class="tabbar__tab is-current" type="button" data-tab="more" popovertarget="tabmore"><svg class="tabbar__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="5.5" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="18.5" cy="12" r="1.2"/></svg><span>More</span></button>
+  <div class="tabmore" id="tabmore" popover>
+    <a class="tabmore__item" href="/atlas"><b>Atlas</b><span>What zoning allows on every lot</span></a>
+    <a class="tabmore__item" href="/about"><b>About</b><span>How this site works, and its sources</span></a>
+    <a class="tabmore__item" href="/glossary"><b>Glossary</b><span>The terms, in plain English</span></a>
+  </div>
+</nav>
+
+
+<footer class="colophon colophon--page">
+  <p><strong>Spokane in Progress</strong> is produced by Anthony Gill, writer of Spokane Rising. It is an independent project, not affiliated with, endorsed by, or speaking for the City of Spokane. Information is from public records and may be incomplete, out of date, or wrong. Check with the City of Spokane before relying on it. Text and data are free to reuse under <a href="/about#h-reuse">CC BY 4.0</a>. Corrections: <a href="mailto:spokanerising@gmail.com">spokanerising@gmail.com</a>.</p>
+  <p class="colophon__links"><a href="/projects/">Every project, in one list</a> · <a href="/use-the-data">Use the data</a> · <a href="/privacy">Privacy</a></p>
+</footer>
+
+<script src="/theme.js"></script>
+<script src="/stages.js"></script>
+<!-- Cloudflare Web Analytics (cookieless, issue 100). One beacon per page: keep the Pages project's automatic setup off. -->
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "0d8e55f3e15f4e3d9fef71d949e24dc5", "spa": true}'></script>
+<script src="/oops.js"></script>
+<script src="/share.js"></script>
+<script src="/use-the-data.js"></script>
+<script src="/install.js"></script>
+</body>
+</html>

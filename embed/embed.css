@@ -38,3 +38,46 @@ body { font-family: var(--sans); color: var(--ink); -webkit-text-size-adjust: 10
 .stale { color: var(--alert); }
 a:focus-visible, summary:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; border-radius: 2px; }
 @media (max-width: 340px) { .w { padding: 12px 12px 10px; } .steps { font-size: var(--fs-2xs); } }
+
+/* The chart and map embeds (embed/chart/, embed/map/), drawn by chart-builder.js:
+   the few rules they need from styles.css, which is too big to load in a frame. */
+.visually-hidden { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; white-space: nowrap; }
+.builder__chart { margin: 0; min-width: 0; }
+.builder__hed { margin: 0; font-family: var(--display); font-weight: var(--display-weight); font-size: var(--fs-h2); line-height: 1.2; }
+.builder__sub { margin: 4px 0 0; font-size: var(--fs-ui); color: var(--ink-2); }
+.builder__note { margin: 12px 0 0; font-size: var(--fs-sm); color: var(--ink-2); }
+.builder__note:empty { display: none; }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 12px 0 10px; padding: 0; list-style: none; font-size: var(--fs-sm); color: var(--ink-2); }
+.legend li { display: flex; align-items: center; gap: 6px; }
+.legend i { width: 10px; height: 10px; border-radius: 1px; flex: none; }
+.legend .legend__unit { color: var(--muted); }
+.builder__plot { min-height: 120px; }
+.builder__svg { display: block; max-width: 100%; height: auto; overflow: visible; }
+.builder__loading, .builder__blocked { margin: 24px 0; font-size: var(--fs-ui); color: var(--muted); }
+.builder__locked { margin-top: 12px; padding-top: 8px; border-top: 1px solid var(--rule); font-size: var(--fs-xs); line-height: 1.5; color: var(--muted); }
+.builder__locked p { margin: 0 0 4px; }
+.builder__locked p:first-child:empty { display: none; }
+.builder__chart .foot { margin-top: 8px; }
+.table { width: 100%; border-collapse: collapse; font-size: var(--fs-ui); font-variant-numeric: tabular-nums; }
+.table th, .table td { padding: 6px 0 6px 10px; text-align: right; border-bottom: 1px solid var(--rule); }
+.table th:first-child { padding-left: 0; text-align: left; font-weight: 500; }
+.table thead th { font-size: var(--fs-xs); font-weight: 600; color: var(--muted); vertical-align: bottom; border-bottom: 1px solid var(--ink); }
+.btable { overflow-x: auto; }
+.btable .table th[scope="row"], .btable .table td { white-space: nowrap; }
+.btable .table td.total { font-weight: 700; }
+.btable .table tr.is-unknown th { color: var(--muted); }
+.btable .hm-1 { background: var(--layer-seq-1); color: var(--ink); }
+.btable .hm-2 { background: var(--layer-seq-2); color: var(--ink); }
+.btable .hm-3 { background: var(--layer-seq-3); color: var(--ink); }
+.btable .hm-4 { background: var(--layer-seq-4); color: var(--ink); }
+.btable .hm-5 { background: var(--layer-seq-5); color: var(--paper); }
+@media screen and (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .btable .hm-4 { color: var(--paper); } }
+:root[data-theme="dark"] .btable .hm-4 { color: var(--paper); }
+.elist { margin-top: 12px; }
+.elist td { font-weight: 600; }
+.linkbtn { padding: 0; border: 0; background: none; font: inherit; cursor: pointer; }
+.emore { min-height: 32px; margin-top: 4px; color: var(--link); font-size: var(--fs-ui); font-weight: 600; }
+.emore:hover { text-decoration: underline; text-underline-offset: 2px; }
+button:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; border-radius: 2px; }
+.elist .few { display: block; font-size: var(--fs-xs); font-weight: 400; color: var(--muted); }
+body[data-embed="map"] .w { max-width: 640px; }

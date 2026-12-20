@@ -303,7 +303,7 @@ def page(*, origin, path, title, description, heading, kicker="", main="", aside
 
 <footer class="colophon colophon--page spage__colophon">
   <p><strong>Spokane in Progress</strong> is produced by Anthony Gill, writer of <a href="https://spokanerising.com">Spokane Rising</a>. It is an independent project, not affiliated with, endorsed by, or speaking for the City of Spokane. Information is from public records and may be incomplete, out of date, or wrong. Check with the City of Spokane before relying on it. Text and data are free to reuse under <a href="/about#h-reuse">CC BY 4.0</a>. Corrections: <a href="mailto:spokanerising@gmail.com">spokanerising@gmail.com</a>.</p>
-  <p class="spage__links"><a href="/projects/">All projects</a> · <a href="/">Map</a> · <a href="/stats">Stats</a> · <a href="/glossary">Glossary</a> · <a href="/about">About</a></p>
+  <p class="spage__links"><a href="/projects/">All projects</a> · <a href="/">Map</a> · <a href="/stats">Stats</a> · <a href="/glossary">Glossary</a> · <a href="/about">About</a> · <a href="/use-the-data">Use the data</a></p>
 </footer>
 
 {data_tag}<script src="/theme.js"></script>
@@ -1208,7 +1208,7 @@ def write_all(projects, root=".", origin=ORIGIN, totals=None, street_key=None, t
     # there), so the sitemap lists the address a page actually lives at.
     # <lastmod> is when a page's facts last changed. The home page, Stats and
     # the Glossary get theirs from prerender.py; About and Privacy go without.
-    paths = ["/", "/latest", "/atlas", "/atlas-methods", "/wrapped", "/projects/", "/stats", "/charts/", "/about", "/glossary", "/privacy"]
+    paths = ["/", "/latest", "/atlas", "/atlas-methods", "/wrapped", "/projects/", "/stats", "/charts/", "/about", "/use-the-data", "/glossary", "/privacy"]
     paths += [f"/{kind}/{name}/" for kind in ("p", "n", "d", "by") for name in sorted(current[kind])]
     dates = {k: v for k, v in dates.items() if k in paths}
     write_if_changed(os.path.join(root, DATES_FILE), json.dumps(dates, indent=0, sort_keys=True) + "\n")
