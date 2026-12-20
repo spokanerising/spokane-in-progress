@@ -175,6 +175,30 @@ body.page--atlas {
 .atlas__intro.is-mini > :not(.atlas__pill):not(.atlas__hed) { display: none; }
 .atlas__intro.is-mini .atlas__pill { margin: 0; box-shadow: 0 2px 10px color-mix(in srgb, var(--shadow) 18%, transparent); }
 
+/* Combine lots (issue 331): the lots picked, the lots next door, apart vs. together. */
+.atlas__cmbgo { margin: 0 0 12px; }
+.cmb__btn, .cmb__seg button { min-height: 32px; padding: 4px 12px; border: 1px solid var(--ink); border-radius: 4px; background: var(--surface); font: 500 var(--fs-sm)/1.2 var(--sans); color: var(--ink); cursor: pointer; }
+.cmb__btn:hover, .cmb__seg button:hover { background: var(--paper-2); }
+.cmb__seg { display: inline-flex; }
+.cmb__seg button { border-radius: 0; }
+.cmb__seg button:first-child { border-radius: 4px 0 0 4px; }
+.cmb__seg button:last-child { border-left: 0; border-radius: 0 4px 4px 0; }
+.cmb__seg button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--surface); font-weight: 600; }
+.cmb__btn:focus-visible, .cmb__seg button:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+.cmb__lots { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 8px; padding: 0; list-style: none; }
+.cmb__lots li { display: inline-flex; align-items: center; gap: 4px; padding: 2px 4px 2px 8px; border: 1px solid var(--rule); border-radius: 4px; font-size: var(--fs-sm); }
+.cmb__lots button { min-width: 24px; min-height: 24px; border: 0; background: none; font-size: 18px; line-height: 1; color: var(--muted); cursor: pointer; }
+.cmb__tools { display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: baseline; margin: 0 0 12px; font-size: var(--fs-sm); color: var(--muted); }
+.cmb__tools button { padding: 0; border: 0; background: none; font: inherit; color: var(--link); text-decoration: underline; cursor: pointer; }
+.cmb__next { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 16px; }
+.cmb__t { width: 100%; margin: 16px 0 8px; border-collapse: collapse; font-size: var(--fs-sm); }
+.cmb__t th, .cmb__t td { padding: 8px 4px; border-bottom: 1px solid var(--rule); text-align: right; font-variant-numeric: tabular-nums; }
+.cmb__t thead th { font-size: var(--fs-xs); font-weight: 600; color: var(--muted); }
+.cmb__t tbody th { text-align: left; font-weight: 500; }
+.cmb__d { color: var(--muted); }
+.cmb__why { margin: 12px 0; }
+.cmb__lots button:focus-visible, .cmb__tools button:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+
 /* Phones: a short intro on top, the card as a sheet at the bottom. */
 @media (max-width: 640px) {
   .atlas__intro { left: 8px; right: 8px; top: 8px; width: auto; padding: 10px 12px; max-height: 45%; }

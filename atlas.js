@@ -56,6 +56,7 @@
   let selected = null;
   let pendingPoint = null;       // [lng, lat] to select once its tile arrives
   let wantLot = null;            // a shared link's ?lot=, opened as soon as its tile arrives (before, only at the map's first idle, which can come first)
+  let wantLots = null;           // a shared link's ?lots= (issue 331): the lots to join, opened once their tiles arrive
 
   // ---- tiles --------------------------------------------------------------------
 
@@ -94,7 +95,7 @@
 
   async function loadTiles() {
     const keys = wanted();
-    if (!keys.length) { if (wantLot && byId.has(wantLot)) select(wantLot); return; }
+    if (!keys.length) { if (wantLot && byId.has(wantLot)) select(wantLot); openWanted(); return; }
     keys.forEach((k) => loaded.set(k, []));   // claimed, so a second pan doesn't fetch it again
     await Promise.all(keys.map(async (k) => {
       try {
@@ -104,6 +105,7 @@
         const c = corner(t.x, t.y);
         t.parcels.forEach((p) => {
           p.fam = family(p.label);
+          p.ovKnown = !!t.ov;   // the tile lists overlays (capacity.py, issue 331); older tiles don't
           p.ringLL = unpack(p.ring, c);
           p.blocksLL = (p.blocks || []).map(([base, top, ring]) => ({ base, top, ring: unpack(ring, c) }));
           byId.set(String(p.id), p);
@@ -120,6 +122,8 @@
     loadRoofs();
     if (wantLot && byId.has(wantLot)) { const id = wantLot; wantLot = null; pendingPoint = null; select(id); }
     else if (pendingPoint) pickAt(pendingPoint);
+    openWanted();
+    if (combo) { comboCompute(); redraw(); comboRender(); }   // more lots around: the step-downs and the lots next door may change
   }
 
   // Roofs for the loaded tiles on screen, once zoomed in. A tile's roofs are used only while its
@@ -155,13 +159,22 @@
 
   function redraw() {
     const lots = [], blocks = [];
+    const joined = combo && combo.res && combo.res.ok && combo.view === "together" ? new Set(combo.ids) : null;
     loaded.forEach((ps) => ps.forEach((p) => {
       const id = String(p.id);
       lots.push({ type: "Feature", properties: { id, fam: p.fam, skip: p.skip ? 1 : 0 },
                   geometry: { type: "Polygon", coordinates: [p.ringLL] } });
+      if (joined && joined.has(id)) return;   // joined lots: one site's blocks stand in for theirs
       p.blocksLL.forEach((b) => blocks.push({ type: "Feature", properties: { id, fam: p.fam, base: b.base, top: b.top },
                                               geometry: { type: "Polygon", coordinates: [b.ring] } }));
     }));
+    const site = combo && combo.res && (combo.res.ok ? combo.res.site : combo.res);
+    if (site && site.ringLL) {
+      const fam = family(site.label || (byId.get(combo.ids[0]) || {}).label);
+      lots.push({ type: "Feature", properties: { id: JOINED, fam, skip: 0 }, geometry: { type: "Polygon", coordinates: [site.ringLL] } });
+      if (joined) site.blocks.forEach((b) => blocks.push({ type: "Feature", properties: { id: JOINED, fam, base: b.base, top: b.top },
+                                                           geometry: { type: "Polygon", coordinates: [b.ring] } }));
+    }
     map.getSource("lots").setData({ type: "FeatureCollection", features: lots });
     map.getSource("blocks").setData({ type: "FeatureCollection", features: blocks });
     map.getSource("today").setData({ type: "FeatureCollection", features: [...todayByTile.values()].flat() });
@@ -298,7 +311,7 @@
     pendingPoint = null;
     for (const ps of loaded.values()) {
       const hit = ps.find((p) => inRing(pt, p.ringLL));
-      if (hit) { select(String(hit.id)); return; }
+      if (hit) { if (combo) comboToggle(String(hit.id)); else select(String(hit.id)); return; }
     }
   }
 
@@ -316,6 +329,13 @@
 
   function select(id) {
     wantLot = null;   // the reader chose; a shared link waits no longer
+    if (combo) {   // leaving Combine lots (issue 331)
+      combo = null;
+      redraw();
+      const q = new URLSearchParams(location.search);
+      q.delete("lots"); q.delete("view");
+      history.replaceState(null, "", `${location.pathname}${q.toString() ? `?${q}` : ""}`);
+    }
     const p = byId.get(id);
     selected = p ? id : null;
     const f = ["==", ["get", "id"], selected || ""];
@@ -372,12 +392,199 @@
     return `${head}
       <p class="atlas__big"><strong>${r100(p.floorAreaSqFt || 0)}</strong> sq ft</p>
       <p class="atlas__bigl">of floor area the zoning allows.${homes}</p>
+      <p class="atlas__cmbgo"><button type="button" class="cmb__btn" data-cmb="start">Combine with lots next door</button></p>
       <table class="atlas__rules"><tbody>${rows.map(([a, b]) => `<tr><th scope="row">${a}</th><td>${b}</td></tr>`).join("")}</tbody></table>
       ${p.coverMax ? `<p class="atlas__barl">Land covered by buildings</p>
       <div class="atlas__bar" role="img" aria-label="Buildings cover ${today}% of the lot today; zoning allows ${cap}%"><i style="width:${Math.min(100, today)}%"></i><u style="left:${Math.min(100, cap)}%"></u></div>
       <p class="atlas__barkey"><span>Today: ${today}%</span><span class="atlas__allowed">Allowed: ${cap}%</span></p>` : ""}
       ${flags.length ? `<ul class="atlas__flags">${flags.map((f) => `<li>${esc(f[0].toUpperCase() + f.slice(1))}.</li>`).join("")}</ul>` : ""}
       <p class="atlas__fine">An estimate from the zoning code and county parcel lines, not a legal finding. Overlays, easements, slopes, parking, building and fire codes, and cost all shrink what fits. Homes assume 650–1,000 sq ft each.</p>`;
+  }
+
+  // ---- combining lots (issue 331) -------------------------------------------------------
+  // "Combine with lots next door" on a lot's card: the reader picks 2 to 6 neighboring lots and
+  // sees what zoning allows on them apart and joined as one site. atlas-combine.js does the math
+  // (the same as capacity.py's) and loads, with the zoning rules, only the first time it's used.
+
+  const JOINED = "joined";       // the joined site's id on the map
+  let combo = null;              // { ids, undo: [[ids]], view: "together" | "apart", res, note }
+  let comboLib = null;           // Promise of { C: AtlasCombine, rules }
+
+  function comboLoad() {
+    if (!comboLib) {
+      comboLib = new Promise((ok, no) => {
+        if (window.AtlasCombine) { ok(); return; }
+        const s = document.createElement("script");
+        s.src = "/atlas-combine.js";
+        s.onload = ok; s.onerror = no;
+        document.head.appendChild(s);
+      }).then(() => fetchJson("/data/zoning-rules.json")).then((rules) => ({ C: window.AtlasCombine, rules }))
+        .catch((error) => { comboLib = null; throw error; });
+    }
+    return comboLib;
+  }
+
+  const bboxLL = (ring) => ring.reduce((b, [x, y]) => [Math.min(b[0], x), Math.min(b[1], y), Math.max(b[2], x), Math.max(b[3], y)], [Infinity, Infinity, -Infinity, -Infinity]);
+  const near = (b, c, pad) => c[0] <= b[2] + pad && c[2] >= b[0] - pad && c[1] <= b[3] + pad * 0.67 && c[3] >= b[1] - pad * 0.67;   // pad in degrees of longitude
+
+  // Loaded lots around the picked ones: everything capacity.py could have looked at (its grid reaches ~250 m).
+  function comboAround(lots) {
+    const b = lots.map((p) => bboxLL(p.ringLL)).reduce((a, c) => [Math.min(a[0], c[0]), Math.min(a[1], c[1]), Math.max(a[2], c[2]), Math.max(a[3], c[3])]);
+    const out = [];
+    loaded.forEach((ps) => ps.forEach((p) => { if (near(b, p.box || (p.box = bboxLL(p.ringLL)), 0.0034)) out.push(p); }));
+    return out;
+  }
+
+  function comboCompute() {
+    if (!combo || !combo.lib) return;
+    const lots = combo.ids.map((id) => byId.get(id)).filter(Boolean);
+    combo.res = lots.length >= 2 ? combo.lib.C.combine(lots, comboAround(lots), combo.lib.rules) : null;
+    // Lots next door that could join: modeled, in a loaded tile, sharing a lot line with a picked lot.
+    const { C } = combo.lib, picked = new Set(combo.ids), next = [];
+    if (lots.length && lots.length < C.MOST) {
+      const boxes = lots.map((p) => p.box || (p.box = bboxLL(p.ringLL)));
+      comboAround(lots).forEach((q) => {
+        const id = String(q.id);
+        if (picked.has(id) || q.skip || !q.label) return;
+        const qb = q.box || (q.box = bboxLL(q.ringLL));
+        const touch = lots.some((p, i) => near(boxes[i], qb, 0.00002)
+          && [...C.mergeLots([C.ccw(p.ringLL.map(C.toM)), C.ccw(q.ringLL.map(C.toM))]).shared.values()].some((m) => m >= 1));
+        if (touch) next.push(q);
+      });
+    }
+    combo.next = next.sort((a, b) => lotName(a).localeCompare(lotName(b), "en", { numeric: true })).slice(0, 8);
+  }
+
+  const lotName = (p) => titleCase(p.addr) || `Lot ${p.id}`;
+
+  async function comboStart(ids, view, note) {
+    let lib;
+    try { lib = await comboLoad(); } catch (error) { $("card").querySelector("[data-cmb=start]")?.replaceWith(Object.assign(document.createElement("span"), { textContent: "Couldn’t load the tool for joining lots. Try again in a moment." })); return; }
+    const p = byId.get(ids[0]);
+    wantLot = null;
+    selected = null;
+    combo = { ids: ids.filter((id) => byId.has(id)), undo: [], view: view || "together", lib, note };
+    introFit(true);
+    comboCompute();
+    redraw();
+    comboRender();
+    const pts = combo.ids.flatMap((id) => byId.get(id).ringLL);
+    if (p && pts.length) {   // the lots in view beside the card (or above the sheet), as select() does for one lot
+      const mid = pts.reduce((a, q) => [a[0] + q[0] / pts.length, a[1] + q[1] / pts.length], [0, 0]), card = $("card");
+      if (phone()) map.easeTo({ center: mid, offset: [0, ($("intro").offsetHeight + 8 - card.offsetHeight) / 2], duration: 400 });
+      else {
+        const left = card.getBoundingClientRect().left - map.getContainer().getBoundingClientRect().left;
+        map.easeTo({ center: mid, offset: [-(map.getContainer().clientWidth - left) / 2, 0], duration: 400 });
+      }
+    }
+  }
+
+  function openWanted() {
+    if (!wantLots) return;
+    const found = wantLots.ids.filter((id) => byId.has(id));
+    if (found.length < wantLots.ids.length && wanted().length) return;   // tiles still coming
+    const w = wantLots, gone = w.ids.length - found.length;
+    wantLots = null;
+    if (!found.length) return;
+    comboStart(found, w.view, gone ? `${gone === 1 ? "One lot" : `${gone} lots`} in this link ${gone === 1 ? "is" : "are"} no longer on the map, so ${gone === 1 ? "it was" : "they were"} left out.` : null);
+  }
+
+  function comboToggle(id) {
+    const p = byId.get(id);
+    if (!combo || !p) return;
+    if (!combo.ids.includes(id) && combo.ids.length >= combo.lib.C.MOST) { combo.note = `Join at most ${combo.lib.C.MOST} lots at a time.`; comboRender(); return; }
+    combo.undo.push(combo.ids.slice());
+    combo.ids = combo.ids.includes(id) ? combo.ids.filter((x) => x !== id) : combo.ids.concat(id);
+    combo.note = null;
+    comboCompute(); redraw(); comboRender();
+  }
+
+  function comboClick(e) {
+    const b = e.target.closest("[data-cmb]");
+    if (!b) return;
+    const act = b.dataset.cmb;
+    if (act === "start") { comboStart([$("card").dataset.lot]); return; }
+    if (!combo) return;
+    if (act === "add" || act === "remove") { comboToggle(b.dataset.id); return; }
+    if (act === "undo" && combo.undo.length) combo.ids = combo.undo.pop();
+    else if (act === "clear" && combo.ids.length) { combo.undo.push(combo.ids.slice()); combo.ids = []; }
+    else if (act === "view") combo.view = b.dataset.view;
+    else if (act === "close") { select(null); return; }
+    combo.note = null;
+    comboCompute(); redraw(); comboRender();
+    const again = $("card").querySelector(`[data-cmb="${act}"]${act === "view" ? `[data-view="${combo.view}"]` : ""}`);
+    if (again) again.focus();   // keyboard users stay where they were
+  }
+
+  function comboRender() {
+    const card = $("card");
+    if (!combo) return;
+    const lots = combo.ids.map((id) => byId.get(id)).filter(Boolean), r = combo.res, site = r && r.ok ? r.site : null;
+    card.classList.remove("pf-on", "pf-two", "pf-wide", "pf-rail", "pf-will");
+    card.dataset.lot = "";
+    card.hidden = false;
+    const ids = combo.ids;
+    const ok = !!site, view = combo.view;
+    const f = ok && view === "together" ? ["==", ["get", "id"], JOINED] : ["in", ["get", "id"], ["literal", ids]];
+    map.setFilter("atlas-sel", f);
+    map.setFilter("atlas-selline", ok && view === "together" ? ["in", ["get", "id"], ["literal", ids.concat(JOINED)]] : ["in", ["get", "id"], ["literal", ids.concat(r && r.ringLL ? [JOINED] : [])]]);
+    const sum = (k) => lots.reduce((a, p) => a + (p[k] || 0), 0);
+    const street = (() => {
+      const names = new Set(lots.map((p) => titleCase(String(p.addr || "").replace(/^\d+\s+/, ""))).filter(Boolean));
+      return names.size === 1 ? [...names][0] : "";
+    })();
+    const head = lots.length < 2 ? "Combine lots" : `${lots.length} lots${street ? ` on ${esc(street)}` : ""}`;
+    const sub = site ? [site.label, site.zoneName].filter(Boolean).map(esc).join(" · ") + ` · ${r100(site.lotSqFt)} sq ft together` : "";
+    const chips = lots.map((p) => `<li><span>${esc(lotName(p))}</span><button type="button" data-cmb="remove" data-id="${esc(p.id)}" aria-label="Remove ${esc(lotName(p))}">×</button></li>`).join("");
+    const next = (combo.next || []).map((p) => `<button type="button" class="cmb__btn" data-cmb="add" data-id="${esc(p.id)}" aria-label="Add ${esc(lotName(p))}">+ ${esc(lotName(p))}</button>`).join("");
+    const tools = [combo.undo.length ? `<button type="button" data-cmb="undo">Undo</button>` : "", ids.length ? `<button type="button" data-cmb="clear">Clear</button>` : ""].join("");
+    let body = "";
+    if (r && !r.ok) body = `<p class="cmb__why" role="status">${esc(r.why)}</p>`;
+    if (ok) {
+      const fa0 = sum("floorAreaSqFt"), fa1 = site.floorAreaSqFt, pct = fa0 ? Math.round((fa1 / fa0 - 1) * 100) : null;
+      const fp0 = sum("footprintSqFt"), fl0 = Math.max(...lots.map((p) => p.floors || 0));
+      const sign = (x) => (x > 0 ? `+${x}` : x < 0 ? `−${-x}` : "Same");
+      const hasHomes = site.homes && lots.every((p) => p.homes);
+      const h0 = hasHomes ? lots.reduce((a, p) => [a[0] + p.homes[0], a[1] + p.homes[1]], [0, 0]) : null;
+      const row = (k, a, b, c) => `<tr><th scope="row">${k}</th><td>${a}</td><td><strong>${b}</strong></td><td class="cmb__d">${c}</td></tr>`;
+      const lines = lots.length - 1;
+      const gain = fa1 > fa0;
+      const stepIn = lots.some((p) => p.stepIn);
+      const cover = (site.flags || []).some((x) => /^coverage limit/.test(x)) ? ` The ${Math.round(site.coverMax * 100)}% coverage limit still caps the ground floor.` : "";
+      const why = gain
+        ? `Joined, the ${lines === 1 ? "lot line" : `${lines} lot lines`} between them (${n0(site.sharedFt)} ft) stop counting as edges, so the setbacks along ${lines === 1 ? "it" : "them"}${stepIn ? ", and the walls that must step in above the side yards," : ""} go.${cover}`
+        : "Joining them adds no room here: the zoning allows as much on the lots one by one.";
+      const flags = (site.flags || []).filter((x) => !/^coverage limit/.test(x));
+      body = `<div class="cmb__seg" role="group" aria-label="Show on the map">
+          <button type="button" data-cmb="view" data-view="apart" aria-pressed="${view === "apart"}">Separately</button><button type="button" data-cmb="view" data-view="together" aria-pressed="${view === "together"}">Together</button></div>
+        <table class="cmb__t"><thead><tr><th></th><th scope="col">Separately</th><th scope="col">Together</th><th scope="col">Change</th></tr></thead><tbody>
+          ${row("Floor area, sq ft", r100(fa0), r100(fa1), pct == null ? "" : pct ? `${pct > 0 ? "+" : "−"}${Math.abs(pct)}%` : "Same")}
+          ${hasHomes ? row("Homes that fit", `${n0(h0[0])}–${n0(h0[1])}`, `${n0(site.homes[0])}–${n0(site.homes[1])}`, site.homes[1] === h0[1] && site.homes[0] === h0[0] ? "Same" : `${sign(site.homes[0] - h0[0])} to ${sign(site.homes[1] - h0[1]).replace(/^\+/, "")}`) : ""}
+          ${row("Ground floor, sq ft", r100(fp0), r100(site.footprintSqFt), fp0 ? (Math.round((site.footprintSqFt / fp0 - 1) * 100) ? `${site.footprintSqFt > fp0 ? "+" : "−"}${Math.abs(Math.round((site.footprintSqFt / fp0 - 1) * 100))}%` : "Same") : "")}
+          ${row("Floors", `About ${fl0}`, `About ${site.floors}`, sign(site.floors - fl0))}
+        </tbody></table>
+        <p class="cmb__why"><strong>Why it changes.</strong> ${why}</p>
+        ${flags.length ? `<ul class="atlas__flags">${flags.map((x) => `<li>${esc(x[0].toUpperCase() + x.slice(1))}.</li>`).join("")}</ul>` : ""}`;
+    }
+    card.innerHTML = `<button type="button" class="atlas__close" data-cmb="close" aria-label="Close">×</button>
+      <p class="kicker">Development Atlas · Combine lots <span class="atlas__est">Beta</span></p>
+      <h2 class="atlas__addr">${head}</h2>
+      ${sub ? `<p class="atlas__sub">${sub}</p>` : ""}
+      ${combo.note ? `<p class="cmb__why" role="status">${esc(combo.note)}</p>` : ""}
+      ${chips ? `<ul class="cmb__lots" aria-label="Lots picked">${chips}</ul>` : ""}
+      <p class="cmb__tools"><span>${lots.length < 2 ? "Tap a lot next door on the map, or pick one below, to join it." : `Tap a lot next door to add it (up to ${combo.lib.C.MOST}).`}</span>${tools}</p>
+      ${next ? `<div class="cmb__next" role="group" aria-label="Lots next door">${next}</div>` : ""}
+      ${body}
+      <p class="atlas__fine">A what-if, not a claim that these lots are for sale or can be joined. Building across lot lines needs a boundary line adjustment or a lot consolidation from the city; easements, access, and utilities aren’t checked.</p>`;
+    const q = new URLSearchParams(location.search);
+    q.delete("lot");
+    if (ids.length) {
+      const c = lots[0].ringLL[0];
+      q.set("lots", ids.join(","));
+      q.set("ll", `${c[0].toFixed(6)},${c[1].toFixed(6)}`);
+    } else q.delete("lots");
+    if (view === "apart") q.set("view", "apart"); else q.delete("view");
+    history.replaceState(null, "", `${location.pathname}?${q}`);
   }
 
   // ---- search ------------------------------------------------------------------------
@@ -474,9 +681,17 @@
     map.on("moveend", () => { hint(); loadTiles(); loadRoofs(); });
     const clickable = ["atlas-blocks", "atlas-lot"];
     map.on("click", (e) => {
-      const hit = map.queryRenderedFeatures(e.point, { layers: clickable.filter((l) => map.getLayer(l)) })[0];
+      const hits = map.queryRenderedFeatures(e.point, { layers: clickable.filter((l) => map.getLayer(l)) });
+      if (combo) {   // joining lots: a tap adds or removes a lot (the joined site's own outline is never one)
+        const hit = hits.find((f) => f.properties.id !== JOINED);
+        if (hit) comboToggle(hit.properties.id);
+        else pickAt([e.lngLat.lng, e.lngLat.lat]);
+        return;
+      }
+      const hit = hits[0];
       if (hit) select(hit.properties.id); else select(null);
     });
+    $("card").addEventListener("click", comboClick);
     clickable.forEach((l) => {
       map.on("mouseenter", l, () => { map.getCanvas().style.cursor = "pointer"; });
       map.on("mouseleave", l, () => { map.getCanvas().style.cursor = ""; });
@@ -499,6 +714,8 @@
       show(document.querySelector("input[name=show]:checked").value);
       if (at) pendingPoint = at;
       wantLot = q.get("lot");
+      const many = (q.get("lots") || "").split(",").filter(Boolean);
+      if (many.length) { wantLots = { ids: many.slice(0, 12), view: q.get("view") === "apart" ? "apart" : "together" }; wantLot = null; }
       if (map.getSource("lots")) loadTiles();
     });
   }
