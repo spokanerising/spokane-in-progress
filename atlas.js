@@ -495,6 +495,7 @@
     if (!combo.ids.includes(id) && combo.ids.length >= combo.lib.C.MOST) { combo.note = `Join at most ${combo.lib.C.MOST} lots at a time.`; comboRender(); return; }
     combo.undo.push(combo.ids.slice());
     combo.ids = combo.ids.includes(id) ? combo.ids.filter((x) => x !== id) : combo.ids.concat(id);
+    combo.price = 0;   // a price was for the lots it named
     combo.note = null;
     comboCompute(); redraw(); comboRender();
   }
@@ -506,8 +507,8 @@
     if (act === "start") { comboStart([$("card").dataset.lot]); return; }
     if (!combo) return;
     if (act === "add" || act === "remove") { comboToggle(b.dataset.id); return; }
-    if (act === "undo" && combo.undo.length) combo.ids = combo.undo.pop();
-    else if (act === "clear" && combo.ids.length) { combo.undo.push(combo.ids.slice()); combo.ids = []; }
+    if (act === "undo" && combo.undo.length) { combo.ids = combo.undo.pop(); combo.price = 0; }
+    else if (act === "clear" && combo.ids.length) { combo.undo.push(combo.ids.slice()); combo.ids = []; combo.price = 0; }
     else if (act === "view") combo.view = b.dataset.view;
     else if (act === "close") { select(null); return; }
     combo.note = null;
@@ -564,7 +565,8 @@
           ${row("Floors", `About ${fl0}`, `About ${site.floors}`, sign(site.floors - fl0))}
         </tbody></table>
         <p class="cmb__why"><strong>Why it changes.</strong> ${why}</p>
-        ${flags.length ? `<ul class="atlas__flags">${flags.map((x) => `<li>${esc(x[0].toUpperCase() + x.slice(1))}.</li>`).join("")}</ul>` : ""}`;
+        ${flags.length ? `<ul class="atlas__flags">${flags.map((x) => `<li>${esc(x[0].toUpperCase() + x.slice(1))}.</li>`).join("")}</ul>` : ""}
+        ${comboMoneyHtml()}`;
     }
     card.innerHTML = `<button type="button" class="atlas__close" data-cmb="close" aria-label="Close">×</button>
       <p class="kicker">Development Atlas · Combine lots <span class="atlas__est">Beta</span></p>
@@ -576,6 +578,7 @@
       ${next ? `<div class="cmb__next" role="group" aria-label="Lots next door">${next}</div>` : ""}
       ${body}
       <p class="atlas__fine">A what-if, not a claim that these lots are for sale or can be joined. Building across lot lines needs a boundary line adjustment or a lot consolidation from the city; easements, access, and utilities aren’t checked.</p>`;
+    if (ok) comboMoney();
     const q = new URLSearchParams(location.search);
     q.delete("lot");
     if (ids.length) {
@@ -585,6 +588,74 @@
     } else q.delete("lots");
     if (view === "apart") q.set("view", "apart"); else q.delete("view");
     history.replaceState(null, "", `${location.pathname}?${q}`);
+  }
+
+  // The money, both ways (step 4): proforma/answer.js runs each lot as its own card opens it, and the joined site, with
+  // every property priced once. Worked out after the zoning shows, and kept until the lots or the reader's figures change.
+  const usd = (v) => (v < 0 ? "−" : "") + (Math.abs(v) >= 1e6 ? `$${(Math.abs(v) / 1e6).toFixed(1)} million` : `$${n0(Math.abs(v))}`);
+  const k1 = (v) => Math.round(v / 1000) * 1000;
+  const signUsd = (v) => (Math.round(v / 1000) === 0 ? "Same" : `${v > 0 ? "+" : "−"}${usd(k1(Math.abs(v)))}`);
+  const needOf = (r) => (r.need == null ? "" : r.tenure === "rent" ? `$${n0(r.need)} a month` : `${usd(Math.ceil(r.need / 1000) * 1000)} each`);
+  const comboKey = () => [combo.ids.join(","), combo.price || 0, combo.join || 0].join("|");
+
+  function comboMoney() {
+    if (!window.ProForma || !window.ProForma.joined || !combo || !combo.res || !combo.res.ok) return;
+    const key = comboKey();
+    if (combo.money && combo.money.key === key) return;
+    combo.money = { key, busy: true };
+    const lots = combo.ids.map((id) => byId.get(id)), site = combo.res.site;
+    setTimeout(() => {   // let the zoning paint first
+      window.ProForma.joined(lots, site, { fam: family(site.label), price: combo.price, join: combo.join }).then((r) => {
+        if (!combo || !combo.money || combo.money.key !== key) return;
+        combo.money = { key, r };
+        comboRender();
+      }).catch(() => { if (combo && combo.money && combo.money.key === key) { combo.money = { key }; comboRender(); } });
+    }, 30);
+  }
+
+  function comboMoneyHtml() {
+    const m = combo.money;
+    if (!m) return "";
+    if (m.busy || m.key !== comboKey()) return `<p class="cmb__busy" role="status">Working out the money…</p>`;   // other lots or figures: comboMoney() starts again
+    const r = m.r, w = r && r.whole, a = r && r.apart;
+    if (!w || !w.design || !a) return "";
+    const pass = (x) => (x.status === "passes" ? "Yes" : x.status === "conditional" ? "If approved" : "No");
+    const row = (k, x, y, c) => `<tr><th scope="row">${k}</th><td>${x}</td><td><strong>${y}</strong></td><td class="cmb__d">${c}</td></tr>`;
+    const per0 = a.cost / a.homes, per1 = w.cost / w.homes, pc = Math.round((per1 / per0 - 1) * 100);
+    const parts = r.parts.filter((x) => x.design);
+    const ten = new Set(parts.map((x) => x.tenure)), needs = parts.map((x) => x.need).filter((x) => x != null);
+    const need0 = ten.size === 1 && needs.length === parts.length
+      ? (() => { const lo = Math.min(...needs), hi = Math.max(...needs), one = parts[0];
+          return lo === hi ? needOf(one) : `${needOf(Object.assign({}, one, { need: lo })).replace(/ (a month|each)$/, "")}–${needOf(Object.assign({}, one, { need: hi }))}`; })()
+      : parts.map(needOf).filter(Boolean).join("; ");
+    const needC = ten.size === 1 && needs.length === parts.length && Math.min(...needs) === Math.max(...needs) && w.tenure === parts[0].tenure && w.need != null
+      ? (Math.round(w.need - needs[0]) ? `${w.need > needs[0] ? "+" : "−"}$${n0(Math.abs(w.tenure === "rent" ? w.need - needs[0] : Math.ceil(w.need / 1000) * 1000 - Math.ceil(needs[0] / 1000) * 1000))}` : "Same") : "";
+    const same = ten.size === 1 && parts[0].tenure === w.tenure, bare = (x) => x.replace(/ (a month|each)$/, "").replace(/–\$/, "–");
+    const passes0 = a.passes === a.of ? (a.of === 2 ? "Both lots" : `All ${a.of} lots`) : a.passes ? `${a.passes} of ${a.of} lots` : "No";
+    const cap = (x) => x[0].toUpperCase() + x.slice(1);
+    const gain = w.profit - a.profit;
+    const verdict = w.status === "passes" && a.passes < a.of ? `Joined, the lots pencil${a.passes ? " as a whole" : ""}; ${a.passes ? "one by one, not all of them do" : "one by one, none does"}.`
+      : w.status !== "passes" && a.passes ? "One by one does better here: joined, the site misses the target."
+      : Math.round(gain / 1000) === 0 ? "Joining changes little here."
+      : w.profit < 0 && gain > 0 ? `Joined, the loss shrinks by about <strong>${usd(k1(gain))}</strong>, but neither way pencils.`
+      : w.status !== "passes" && a.passes === 0 ? `Joining ${gain > 0 ? "earns" : "loses"} about <strong>${usd(k1(Math.abs(gain)))}</strong> ${gain > 0 ? "more" : ""}, but neither way pencils.`.replace(" ,", ",")
+      : `Joining earns about <strong>${usd(k1(Math.abs(gain)))}</strong> ${gain > 0 ? "more" : "less"}.`;
+    const priceSet = combo.price > 0, joinSet = combo.join > 0;
+    return `<h3 class="cmb__h">Does it pencil?</h3>
+      <table class="cmb__mt"><thead><tr><th></th><th scope="col">Separately</th><th scope="col">Together</th><th scope="col">Change</th></tr></thead><tbody>
+        ${row("Homes", n0(a.homes), n0(w.homes), w.homes === a.homes ? "Same" : `${w.homes > a.homes ? "+" : "−"}${Math.abs(w.homes - a.homes)}`)}
+        ${row("Cost per home", usd(Math.round(per0 / 1000) * 1000), usd(Math.round(per1 / 1000) * 1000), pc ? `${pc > 0 ? "+" : "−"}${Math.abs(pc)}%` : "Same")}
+        ${need0 && needOf(w) ? (same ? row(w.tenure === "rent" ? "Rent needed, a month" : "Price needed, each", bare(need0), bare(needOf(w)), needC) : row("Rent or price needed", need0, needOf(w), needC)) : ""}
+        ${row("Profit", usd(Math.round(a.profit / 1000) * 1000), usd(Math.round(w.profit / 1000) * 1000), signUsd(gain))}
+        ${row("Pencils", passes0, pass(w), "")}
+      </tbody></table>
+      <p class="cmb__why">${verdict}</p>
+      <p class="cmb__how">Together: ${esc(cap(w.name))}. Separately: ${r.parts.map((x, i) => (x.design ? `${esc(lotName(byId.get(combo.ids[i])))}, ${esc(x.name)}` : "")).filter(Boolean).join("; ")}.</p>
+      <div class="cmb__in">
+        <label>Price for all ${combo.ids.length} lots <span>$<input type="text" inputmode="numeric" data-cmb-in="price" value="${priceSet ? n0(combo.price) : ""}" placeholder="${n0(r.land)}" aria-describedby="cmb-in-note"></span></label>
+        <label>Cost to join them <span>$<input type="text" inputmode="numeric" data-cmb-in="join" value="${joinSet ? n0(combo.join) : ""}" placeholder="0" aria-describedby="cmb-in-note"></span></label>
+      </div>
+      <p class="atlas__fine" id="cmb-in-note">Each lot is priced as its own card prices it, ${usd(r.land)} for all ${combo.ids.length}${priceSet ? `; together uses your ${usd(combo.price)}` : ""}${joinSet ? `, plus ${usd(combo.join)} to join them` : ""}. Owners often ask more for lots a builder needs to join: enter a price to test that. The cost to join is the survey and the city’s fees for a boundary line adjustment.</p>`;
   }
 
   // ---- search ------------------------------------------------------------------------
@@ -672,6 +743,7 @@
     });
     window.atlasMap = map;
     window.atlasRoofs = () => roofs;   // for tests
+    window.atlasCombo = () => combo;
     map.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), "top-right");
     let styled = false, plain = false;
     const fallBack = () => { if (styled || plain) return; plain = true; map.setStyle(plainStyle()); };
@@ -692,6 +764,13 @@
       if (hit) select(hit.properties.id); else select(null);
     });
     $("card").addEventListener("click", comboClick);
+    $("card").addEventListener("change", (e) => {   // the price for all the lots, and the cost to join them (issue 331, step 4)
+      const k = e.target.dataset && e.target.dataset.cmbIn;
+      if (!k || !combo) return;
+      combo[k] = Number(String(e.target.value).replace(/[^\d.]/g, "")) || 0;
+      comboRender();
+      $("card").querySelector(`[data-cmb-in="${k}"]`)?.focus();
+    });
     clickable.forEach((l) => {
       map.on("mouseenter", l, () => { map.getCanvas().style.cursor = "pointer"; });
       map.on("mouseleave", l, () => { map.getCanvas().style.cursor = ""; });
