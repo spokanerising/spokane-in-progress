@@ -65,6 +65,12 @@ STALLED_CODES = {k["from"]: k["key"] for k in branding.STALLED}   # stalled-expl
 ALL_CODES = list(STAGE_CODES.values()) + [STALLED_CODES[s] for s in ("Pre-Application", "Applied")]
 LABELS = {**{c: branding.STAGE_LABEL[n] for n, c in STAGE_CODES.items()},
           **{k["key"]: k["label"] for k in branding.STALLED}}
+# Every stage in order, with its short name and the step it reached (0-4, for a
+# progress track; a stalled project reached the step it stalled from).
+STAGE_LIST = [{"code": c, "label": LABELS[c], "short": branding.STAGE_SHORT[n], "step": i}
+              for i, (n, c) in enumerate(STAGE_CODES.items())]
+STAGE_LIST += [{"code": k["key"], "label": k["label"], "short": branding.STAGE_SHORT["Stalled"],
+                "step": list(STAGE_CODES).index(k["from"])} for k in branding.STALLED]
 # The groups the site reports: under exploration, in the pipeline (the
 # headline), built, and the two kinds of stalled.
 GROUPS = {
@@ -77,7 +83,8 @@ GROUPS = {
 
 CHANGELOG = [
     {"version": "1.0", "date": "2026-12-20",
-     "changes": ["First version: manifest, summary, projects, project details, areas, homes, ids, schema."]},
+     "changes": ["First version: manifest, summary, projects, project details, areas, homes, ids, schema.",
+                 "Project details: descriptionTidiedByAI and cityDescription. Summary: stages (code, label, short name, step)."]},
 ]
 POLICY = ("Within v1, fields are only added, never renamed, removed or changed in meaning. A breaking change "
           "gets a new folder (/open-data/v2/), and v1 keeps updating for at least 90 days after v2 starts.")
@@ -123,6 +130,9 @@ PROJECT = {
 DETAIL = {
     **PROJECT,
     "description": ([S, "null"], "A sentence or two about the project."),
+    "descriptionTidiedByAI": ([B], "true when an AI model rewrote the city's permit text into plain English "
+                                   "(checked to keep every number and add none). The city's words are in cityDescription."),
+    "cityDescription": ([S, "null"], "The city's own permit description, when description is an AI rewrite of it."),
     "zoning": ([S, "null"], "Zoning code."),
     "lotAcres": ([N, "null"], "Lot size in acres."),
     "homesPerAcre": ([N, "null"], "Homes per acre of lot."),
@@ -222,6 +232,9 @@ def detail(p):
         u = _url(u)
         if u and u not in sources:
             sources.append(u)
+    # The same test as the project page's "Tidied by AI" (project_facts.description_html).
+    tidied = bool(_null(p.get("description")) and _null(p.get("descriptionCity"))
+                  and _null(p.get("descriptionCity")) != _null(p.get("description")))
     rec = {
         "id": p["id"],
         "name": _null(p.get("name")) or p["id"],
@@ -243,6 +256,8 @@ def detail(p):
         "firstFiled": filed[0] if filed else None,
         "lastActivity": _date(p.get("lastActivity")),
         "description": _null(p.get("description")),
+        "descriptionTidiedByAI": tidied,
+        "cityDescription": _null(p.get("descriptionCity")) if tidied else None,
         "zoning": _null(p.get("zone")),
         "lotAcres": _num(p.get("acres")),
         "homesPerAcre": _num(p.get("homesPerAcre")),
@@ -347,6 +362,7 @@ def build(data, home_rows, moved=None, previous_ids=None, today=None):
     snapshot = hashlib.sha256(json.dumps([listing, homes, areas], sort_keys=True).encode()).hexdigest()[:16]
     meta = {"schemaVersion": SCHEMA_VERSION, "snapshot": snapshot}
     summary = {**meta, "byStage": counts["city"], "groups": groups(counts["city"]), "stageLabels": LABELS,
+               "stages": STAGE_LIST,
                "unknownUnits": sum(1 for d in details if d["units"] is None),
                "note": "groups.pipeline.homes is the site's headline: homes applied for, approved or under construction."}
     files = {

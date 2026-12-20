@@ -15,7 +15,7 @@ def check(cond, msg):
 text = open(os.path.join(REPO, "_headers"), encoding="utf-8").read()
 block = text.split("\n/*\n", 1)
 check(len(block) == 2, "a /* block")
-headers = dict(re.findall(r"^  ([A-Za-z-]+): (.+)$", block[1], re.M))
+headers = dict(re.findall(r"^  ([A-Za-z-]+): (.+)$", block[1].split("\n\n", 1)[0], re.M))   # the /* block alone
 for name, want in [("X-Content-Type-Options", "nosniff"), ("Referrer-Policy", "strict-origin-when-cross-origin"),
                    ("X-Frame-Options", "SAMEORIGIN"), ("Strict-Transport-Security", "max-age=")]:
     check(want in headers.get(name, ""), f"{name}: {headers.get(name)}")
