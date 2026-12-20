@@ -2,6 +2,21 @@
  "held": [],
  "log": [
   {
+   "date": "2026-12-19",
+   "detected": true,
+   "from": "Pre-Application",
+   "homes": 6,
+   "id": "stalled:city-b25m0066pdev:2026-12-19",
+   "kind": "stalled",
+   "name": "Hogan St Townhomes",
+   "neighborhood": "Lincoln Heights",
+   "project": "city-b25m0066pdev",
+   "source": "city",
+   "stage": "Stalled",
+   "stalledFrom": "Pre-Application",
+   "text": "Hogan St Townhomes, six homes in Lincoln Heights, has stalled: no city filings in 18 months."
+  },
+  {
    "date": "2026-12-17",
    "detected": true,
    "from": "Pre-Application",
@@ -1206,14 +1221,7 @@
    "text": "Construction finished on 6206 N Smith St, one home in Hillyard."
   }
  ],
- "pending": {
-  "city-b25m0066pdev": {
-   "status": {
-    "seen": "2026-12-19",
-    "value": "Stalled"
-   }
-  }
- },
+ "pending": {},
  "since": "2026-12-06",
  "snapshot": {
   "city-b21m0114pdev": {
@@ -2464,8 +2472,8 @@
   "city-b25m0066pdev": {
    "docs": [],
    "permits": {},
-   "stalledFrom": "",
-   "status": "Pre-Application",
+   "stalledFrom": "Pre-Application",
+   "status": "Stalled",
    "units": 6
   },
   "city-b25m0067pdev": {

@@ -25,6 +25,21 @@
  ],
  "posts": [
   {
+   "date": "2026-12-19",
+   "detected": true,
+   "from": "Pre-Application",
+   "homes": 6,
+   "id": "stalled:city-b25m0066pdev:2026-12-19",
+   "kind": "stalled",
+   "name": "Hogan St Townhomes",
+   "neighborhood": "Lincoln Heights",
+   "project": "city-b25m0066pdev",
+   "source": "city",
+   "stage": "Stalled",
+   "stalledFrom": "Pre-Application",
+   "text": "Hogan St Townhomes, six homes in Lincoln Heights, has stalled: no city filings in 18 months."
+  },
+  {
    "date": "2026-12-17",
    "detected": true,
    "from": "Pre-Application",
@@ -3772,6 +3787,13 @@
    "homes": 4,
    "name": "Courtland Cottages",
    "neighborhood": "North Hill",
+   "stage": "Stalled",
+   "stalledFrom": "Pre-Application"
+  },
+  "city-b25m0066pdev": {
+   "homes": 6,
+   "name": "Hogan St Townhomes",
+   "neighborhood": "Lincoln Heights",
    "stage": "Stalled",
    "stalledFrom": "Pre-Application"
   },

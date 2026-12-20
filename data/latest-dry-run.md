@@ -2,8 +2,9 @@
 
 What the Latest page (issue 242) would show for the last 30 days. Nothing on the site reads this yet.
 
-Watching since 2026-12-06. 72 posts.
+Watching since 2026-12-06. 73 posts.
 
+- 2026-12-19 (noticed) · stalled · Hogan St Townhomes, six homes in Lincoln Heights, has stalled: no city filings in 18 months.
 - 2026-12-17 (noticed) · stalled · Courtland Cottages, four homes in North Hill, has stalled: no city filings in 18 months.
 - 2026-12-17 (noticed) · stalled · Jones Short Plat, four homes in West Hills, has stalled: no city filings in 18 months.
 - 2026-12-16 · council · City Council approved a multifamily tax exemption (MFTE) contract for 4111 Longfellow Multifamily, four homes in Hillyard.
