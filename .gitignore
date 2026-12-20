@@ -6,3 +6,5 @@ cards-samples/
 refresh.log
 candidate-probe.json
 node_modules/
+open-data/*.new/
+open-data/*.old/

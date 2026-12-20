@@ -20,7 +20,7 @@ SMOKE = "test_smoke.py"
 # Changes that touch every test.
 EVERYTHING = re.compile(r"^(tests/(harness|run|pick)\.py|tests/fixtures/|requirements-|\.github/workflows/tests\.yml|vendor/|brand\.css|theme\.js)")
 # Never code: docs, generated data and pages (pull requests carry no data, tools/drop_generated.sh).
-IGNORE = re.compile(r"(\.md$|^data/|^p/|^n/|^d/|^by/|^cards/|^wrapped/|^projects\.(json|csv)$|^sitemap\.xml$|^permit-reports/|^accela-exports/|^sepa-checklists/|^tools/(?!lint\.sh|eslint))")
+IGNORE = re.compile(r"(\.md$|^data/|^p/|^n/|^d/|^by/|^cards/|^wrapped/|^open-data/|^projects\.(json|csv)$|^sitemap\.xml$|^permit-reports/|^accela-exports/|^sepa-checklists/|^tools/(?!lint\.sh|eslint))")
 
 # Page paths a test opens → the HTML file that is that page. Project, area and
 # developer pages are written by pages.py from page.js/page.css.
