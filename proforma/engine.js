@@ -919,7 +919,7 @@
     const lihtc = has(sc, "lihtc"), p2p = has(sc, "p2p") && D.p2p, m12 = has(sc, "mfte12"), m8 = has(sc, "mfte8");
     const land = a.land, P0 = Math.max(1, Math.round(a.predev) + (lots ? Math.round(a.platMonths || 0) : 0) + (lihtc ? Math.round(a.bondMonths || 0) : 0)), C = Math.max(1, Math.round(a.build) + underM), L = Math.max(1, Math.round(a.lease));
     const wa = rules(sc, ctx, P0 + C), condo = wa && wa.warranty != null;
-    const legal = (condo ? a.condoSetup || 0 : 0) + (wa && wa.enclosure ? a.enclosure || 0 : 0) + (a.quote || 0) + (lots ? a.platCost || 0 : 0);   // quote: a warranty or liability insurance quote, if the reader has one
+    const legal = (condo ? a.condoSetup || 0 : 0) + (wa && wa.enclosure ? a.enclosure || 0 : 0) + (a.quote || 0) + (lots ? a.platCost || 0 : 0) + (a.consolidate || 0);   // consolidate: joining lots into one site (issue 331), reader's figure   // quote: a warranty or liability insurance quote, if the reader has one
     const T = D.taxes, M = D.mfte, mfteFee = M && (m12 || m8) ? M.fees : 0;
     // Retail: a taller first floor at the building's cost per sq. ft., plus an allowance to fit out each tenant's space.
     const R = D.retail, rg = retailGross(sc, ctx), rl = rg * (R ? R.eff : 0);

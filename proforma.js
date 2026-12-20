@@ -2250,5 +2250,7 @@
     });
   }
 
-  window.ProForma = { attach, ready, _state: () => ({ st, lot, snap: SNAP, model: () => model(), best, found: () => found().r, answer: () => found().ans, policy: POLICY, pins: PINS, locks, bounds: () => bounds(), compare: () => E.compare(st, ctx()), draw }) };
+  // Combine lots (issue 331, step 4): the lots one by one against the joined site, on the card's own data and answer.
+  const joined = (lots, whole, opts) => ready().then(() => (SNAP && AN ? AN.joined(lots, whole, SNAP, LAYERS, Object.assign({ policy: POLICY }, opts)) : null));
+  window.ProForma = { attach, ready, joined, _state: () => ({ st, lot, snap: SNAP, model: () => model(), best, found: () => found().r, answer: () => found().ans, policy: POLICY, pins: PINS, locks, bounds: () => bounds(), compare: () => E.compare(st, ctx()), draw }) };
 })();

@@ -43,6 +43,8 @@ with sync_playwright() as pw:
     pg.wait_for_selector("#card:not([hidden]) [data-cmb=start]")
     check(not any("atlas-combine.js" in u or "zoning-rules.json" in u for u in asked), "nothing extra loads until Combine is asked for")
     single = pg.inner_text("#card")
+    pg.wait_for_selector("#card.pf-on", timeout=60000)
+    card_homes = pg.evaluate("ProForma._state().st.units")   # what 1608 E 9th's own card opens on
     pg.click("[data-cmb=start]")
     pg.wait_for_selector(".cmb__next")
     check(any("atlas-combine.js" in u for u in asked) and any("zoning-rules.json" in u for u in asked), "the tool and the rules load on the first Combine")
@@ -68,6 +70,22 @@ with sync_playwright() as pw:
     check(tog > round(sep, -2), f"Together allows more: {tog} vs {sep}")
     check(fa[3].startswith("+") and fa[3].endswith("%"), f"change in percent: {fa[3]}")
     check("Why it changes." in text and "lot lines between them" in text, "it says why")
+    # The money (step 4): Separately is the three lots' own cards added up; a higher price for all three lowers Together's profit.
+    pg.wait_for_selector(".cmb__mt", timeout=60000)
+    money = {r[0]: r[1:] for r in pg.eval_on_selector_all(".cmb__mt tbody tr", "rs => rs.map((r) => [...r.children].map((c) => c.innerText.trim()))")}
+    parts = pg.evaluate("atlasCombo().money.r.parts.map((x) => x.homes)")
+    check(set(money) >= {"Homes", "Cost per home", "Profit", "Pencils"}, f"the money rows: {list(money)}")
+    check(int(money["Homes"][0]) == sum(parts) and parts[0] == card_homes, f"Separately's homes are the lots' own cards added up: {money['Homes'][0]}, {parts}, card {card_homes}")
+    land = int(pg.get_attribute("[data-cmb-in=price]", "placeholder").replace(",", ""))
+    check(land > 0 and "priced as its own card prices it" in pg.inner_text("#card"), "the price for all the lots starts at the lots' own prices")
+    profit0 = money["Profit"][1]
+    pg.fill("[data-cmb-in=price]", str(land * 2))
+    pg.dispatch_event("[data-cmb-in=price]", "change")
+    pg.wait_for_function(f"(() => {{ const t = document.querySelector('.cmb__mt'); return t && !t.innerText.includes({profit0!r}); }})()", timeout=60000)
+    check("together uses your" in pg.inner_text("#card"), "a price for all the lots is used for Together")
+    pg.fill("[data-cmb-in=price]", "")
+    pg.dispatch_event("[data-cmb-in=price]", "change")
+    pg.wait_for_selector(".cmb__mt", timeout=60000)
     s = pg.evaluate(SOURCES)
     check(s["joined"] >= 1 and s["outline"] and not {"b2510", "b2511", "b2512"} & set(s["ids"]), "Together: the joined site's blocks replace the three lots'")
     check(pg.evaluate("JSON.stringify(atlasMap.getFilter('atlas-sel'))") == '["==",["get","id"],"joined"]', "the joined site is highlighted")
