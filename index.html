@@ -116,8 +116,9 @@
       </div>
       <div class="chips" id="status-chips" role="group" aria-label="Filter by stage"></div>
 
-      <!-- On phones these sit behind "More filters" so the list starts sooner. -->
-      <button type="button" class="morefilters__toggle" id="more-filters" aria-expanded="false" aria-controls="more-filters-panel">More filters</button>
+      <!-- On phones every filter sits behind the "Filters" button; on wide
+           screens building type and size stay out and the rest fold behind
+           "More filters" (the button comes after them). -->
       <div class="morefilters" id="more-filters-panel" aria-labelledby="h-filters">
       <!-- Phones: the filters open as a full-screen page with this bar on top. -->
       <div class="morefilters__bar">
@@ -147,6 +148,7 @@
           <p><b>Homes per acre</b> divides the project's homes by the size of the parcels named in its permits, from the Spokane County Assessor. Projects that share a big parcel, or whose permits don't list every lot, can look less or more dense than they are.</p>
         </details>
       </div>
+      <button type="button" class="morefilters__toggle" id="more-filters" aria-expanded="false" aria-controls="more-filters-panel">More filters</button>
     </div>
 
     <div class="tallyrow">

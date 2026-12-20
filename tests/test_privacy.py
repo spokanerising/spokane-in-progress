@@ -51,7 +51,7 @@ check(not used - named, f"the site uses services the privacy page doesn't name: 
 check(not named - used, f"the privacy page names services the site no longer uses: {sorted(named - used)}")
 
 # ---- what's saved in the browser ---------------------------------------------
-DESCRIBED = {"theme", "basemap", "keycard", "panel", "sip-last", "sip-view", "sip-visits", "sip-a2hs", "sip-visit",
+DESCRIBED = {"theme", "basemap", "keycard", "panel", "morefilters", "sip-last", "sip-view", "sip-visits", "sip-a2hs", "sip-visit",
              "sip-editor", "sip-editor-pending", "sip-add"}   # the last three: the editor, Anthony only
 keys = set()
 for f in ["app.js", "stats.js", "share.js", "glossary.js", "install.js", "about.js", "theme.js", "editor.js"]:
@@ -104,6 +104,7 @@ with sync_playwright() as pw:
     pg.goto(SITE + "/")
     pg.wait_for_selector("#cards > *")
     # Use my location: filters the list, never written into the address.
+    pg.locator("#more-filters").click()   # Near is folded behind "More filters"
     pg.locator('.picker[data-picker="near"] summary').click()
     pg.get_by_role("button", name="Use my location").click()
     pg.wait_for_function("state.near && state.near.label === 'your location'")

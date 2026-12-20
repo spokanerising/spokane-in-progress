@@ -1646,8 +1646,30 @@ body.page {
    Phones (item 21).
    ========================================================================== */
 
-/* "More filters" only exists on narrow screens. */
-.morefilters__toggle { display: none; }
+/* "More filters": on phones it opens every filter as a page of its own; on
+   wide screens building type and size stay out and the other filters, with
+   the two explainers, fold behind it. */
+.morefilters__toggle {
+  display: block;
+  width: 100%;
+  min-height: 40px;
+  margin-top: 10px;
+  background: transparent;
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+  font: 600 var(--fs-sm) var(--sans);
+  letter-spacing: var(--ls-caps);
+  text-transform: uppercase;
+  color: var(--ink);
+  cursor: pointer;
+}
+@media (min-width: 961px), (min-width: 861px) and (min-height: 521px) {
+  body:not([data-filters="open"]) .selects > :nth-child(n+3),
+  body:not([data-filters="open"]) .morefilters .explain { display: none; }
+  /* While the data loads, room for one row of two (two rows in one column). */
+  body:not([data-filters="open"]) .selects:empty { min-height: 58px; }
+  @container filters (max-width: 309px) { body:not([data-filters="open"]) .selects:empty { min-height: 126px; } }
+}
 
 /* The Close bar stays put while the project scrolls. */
 .detail__bar {
@@ -1661,21 +1683,6 @@ body.page {
 }
 
 @media (max-width: 860px), (max-width: 960px) and (max-height: 520px) {
-  .morefilters__toggle {
-    display: block;
-    width: 100%;
-    min-height: 40px;
-    margin-top: 10px;
-    background: transparent;
-    border: 1px solid var(--rule);
-    border-radius: 2px;
-    font: 600 var(--fs-sm) var(--sans);
-    letter-spacing: var(--ls-caps);
-    text-transform: uppercase;
-    color: var(--ink);
-    cursor: pointer;
-  }
-
   body:not([data-filters="open"]) .morefilters { display: none; }
 
   /* Comfortable tap targets. */

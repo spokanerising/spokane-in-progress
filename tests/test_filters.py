@@ -28,6 +28,8 @@ def fresh(ctx, query="", errors=None):
     return page
 
 def open_picker(page, pid):
+    if not page.locator(f'.picker[data-picker="{pid}"] summary').is_visible():   # folded behind "More filters"
+        page.locator("#more-filters").click()
     page.locator(f'.picker[data-picker="{pid}"] summary').click()
     page.wait_for_selector(f'.picker[data-picker="{pid}"][open] .picker__panel .picker__item, .picker[data-picker="{pid}"][open] .near')
 
@@ -41,6 +43,25 @@ with sync_playwright() as pw:
     check(ids == ["type", "size", "time", "place", "near", "transit", "zone", "density", "desig", "incentive"], ids)
     check(page.locator("#pills").is_hidden(), "no pills at start")
     page.screenshot(path=f"{OUT}/01-start.png")
+
+    # --- wide screens: type and size stay out; the rest fold behind "More filters" (Dec. 2026)
+    mctx = b.new_context(viewport={"width": 1280, "height": 800})
+    pg = fresh(mctx)
+    shown = lambda: pg.eval_on_selector_all(".picker summary", "els => els.map(e => !!e.offsetParent)")
+    check(shown() == [True, True] + [False] * (len(ids) - 2), f"only type and size out: {shown()}")
+    check(pg.locator(".morefilters .explain").first.is_hidden(), "the explainers fold too")
+    check(pg.locator("#more-filters").text_content() == "More filters", pg.locator("#more-filters").text_content())
+    pg.locator("#more-filters").click()
+    check(all(shown()) and pg.locator("#more-filters").text_content() == "Fewer filters", "More filters opens them all")
+    pg.reload(); pg.wait_for_function("state.list")
+    check(all(shown()), "left open, it stays open next visit")
+    pg.locator("#more-filters").click(); pg.reload(); pg.wait_for_function("state.list")
+    check(not all(shown()), "closed, it stays closed")
+    pg.goto(f"{SITE}/?zone=rmf"); pg.wait_for_function("state.list")
+    check(all(shown()), "a link with a folded filter on opens them")
+    pg.locator("#more-filters").click()
+    check(pg.locator("#more-filters").text_content() == "More filters · 1 on", pg.locator("#more-filters").text_content())
+    mctx.close()
 
     # --- size checklist: untick two buckets
     open_picker(page, "size")

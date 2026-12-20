@@ -308,7 +308,7 @@ with sync_playwright() as pw:
         pg.goto(SITE + "/?mfte=stia"); pg.wait_for_function(flt)
         check(pg.evaluate("state.list.length") == sum(1 for p in P if p.get("mfteArea") == "STIA"), "MFTE Targeted Investment Area")
         check("mfte=stia" in pg.url, pg.url)
-        pg.locator("#more-filters").click() if pg.locator("#more-filters").is_visible() else None
+        pg.locator("#more-filters").click() if not pg.locator('.picker[data-picker="desig"] summary').is_visible() else None
         pg.locator('.picker[data-picker="desig"] summary').click()
         pg.wait_for_selector('.picker[data-picker="desig"][open] .picker__item')
         heads = pg.locator('.picker[data-picker="desig"] .picker__item--head').all_inner_texts()
