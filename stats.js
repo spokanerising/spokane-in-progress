@@ -57,6 +57,10 @@ const esc = (v) =>
   String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const fmt = (n) => Number(n).toLocaleString("en-US");
 const plural = (n, one, many) => `${fmt(n)} ${n === 1 ? one : many}`;
+// The chart card's contents for anything pointed at (Card.tipHtml): a heading and
+// lines of text, each with an optional color dot. rows: [[color or "", text]].
+const tipAttr = (head, rows) => ` data-tip="${esc(JSON.stringify({ h: head, r: rows.filter(Boolean).map(([c, t]) => [c || "", t]) }))}"`;
+const pctOf = (n, total) => `${Math.round((100 * n) / Math.max(1, total))}%`;
 const units = (p) => (p.units > 0 ? p.units : 0);
 const sumUnits = (list) => list.reduce((s, p) => s + units(p), 0);
 // An unknown stage falls back to the last stage color (Stalled's gray), as on the map.
@@ -148,7 +152,7 @@ function stackedBars({ id, slug, title, dek = "", rows, note, short, counts = tr
         return n
           ? `<span class="bars__seg" data-row="${ri}" data-s="${si}" style="width:${(100 * n) / max}%;background:${s.color}"></span>`
           : "";
-      }).join("") + (extra(r) ? `<span class="bars__single" style="width:${(100 * extra(r)) / max}%" title="${esc(plural(extra(r), "house or ADU", "houses and ADUs"))} built one at a time"></span>` : "");
+      }).join("") + (extra(r) ? `<span class="bars__single" style="width:${(100 * extra(r)) / max}%"${tipAttr(r.label || "", [["", `${plural(extra(r), "house or ADU", "houses and ADUs")} built one at a time`]])}></span>` : "");
       const split = stageSegs().map((st) => [st.label, measure(r.items.filter(st.test))]).filter(([, n]) => n)
         .map(([label, n]) => `${fmt(n)} ${label.toLowerCase()}`).concat(extra(r) ? [`${fmt(extra(r))} in houses and ADUs`] : []).join(", ");
       const missing = unit === "homes" ? r.items.filter((p) => !(p.units > 0)).length : 0;
@@ -222,7 +226,7 @@ function quarterColumns() {
       const mid = list.filter((p) => p.middleHousing).length;
       const partial = k === last || k === partialFirst;
       const [yy, qq] = k.split("-");
-      return `<div class="cols__col${partial ? " cols__col--partial" : ""}" data-at="${k}" title="${qq} ${yy}: ${plural(list.length, "project", "projects")}, ${plural(sumUnits(list), "home", "homes")}${partial ? " (partial quarter)" : ""}">
+      return `<div class="cols__col${partial ? " cols__col--partial" : ""}" data-at="${k}"${tipAttr(`${QUARTER_NAMES[qq]} ${yy}${partial ? " (so far)" : ""}`, [["var(--chart)", plural(list.length, "project", "projects")], mid ? ["", `${fmt(mid)} of them middle housing`] : null, ["", plural(sumUnits(list), "home", "homes")]])}>
           <span class="cols__n">${list.length || ""}</span>
           <span class="cols__bar" style="height:${(100 * list.length) / max}%">
             <span class="cols__mid" style="height:${list.length ? (100 * mid) / list.length : 0}%"></span>
@@ -1639,7 +1643,7 @@ async function forecastSection() {
   const title = "Homes likely to open each quarter, for projects with a building permit filed";
   const cols = qs.map((q, i) => {
     const [y, n] = q.quarter.split("-");
-    return `<div class="cols__col" data-at="${q.quarter}" title="${QUARTER_NAMES[n]} ${y}: ${fmt(q.p50)} homes most likely; 8 in 10 chance of ${fmt(q.p10)} to ${fmt(q.p90)}">
+    return `<div class="cols__col" data-at="${q.quarter}"${tipAttr(`${QUARTER_NAMES[n]} ${y}`, [["var(--chart)", `${plural(q.p50, "home", "homes")} most likely`], ["", `8 in 10 chance of ${fmt(q.p10)} to ${fmt(q.p90)}`]])}>
         <span class="cols__rng" style="bottom:${(100 * q.p10) / max}%;height:${(100 * (q.p90 - q.p10)) / max}%"></span>
         <span class="cols__bar" style="height:${(100 * q.p50) / max}%"><span class="cols__mid" style="height:100%"></span><span class="cols__in">${fmt(q.p50)}</span></span>
         <span class="cols__q">${n}${n === "Q1" || i === 0 ? `<br>${y}` : ""}</span>
@@ -1761,7 +1765,7 @@ async function targetSection() {
     </ul>
     <div class="cols cols--target" aria-hidden="true">
       <span class="cols__ref" style="bottom:calc(28px + (100% - 28px) * ${(pace / max).toFixed(4)})"></span>
-      ${cols.map((c) => `<div class="cols__col${c.current ? " cols__col--current" : ""}" data-at="${c.year}" title="${c.year}, ${esc(span)}: ${plural(c.homes, "home", "homes")} permitted">
+      ${cols.map((c) => `<div class="cols__col${c.current ? " cols__col--current" : ""}" data-at="${c.year}"${tipAttr(String(c.year), [[c.current ? "var(--chart)" : "var(--other)", `${plural(c.homes, "home", "homes")} permitted`], ["", span], ["", `Target pace: ${fmt(pace)} a year`]])}>
           <span class="cols__n">${fmt(c.homes)}</span>
           <span class="cols__bar" style="height:${(100 * c.homes) / max}%"></span>
           <span class="cols__q">${c.year}</span>
@@ -1822,7 +1826,7 @@ async function cohortChart() {
     <div class="mix mix--cohort" aria-hidden="true">
       ${rows.map((r) => `<div class="mix__row">
           <span class="mix__year">${esc(r.year)}</span>
-          <span class="mix__bar">${r.parts.map((n, i) => (n ? `<span class="mix__seg" style="flex-grow:${n};background:${COHORT[i].css};color:${COHORT[i].ink}" title="${esc(COHORT[i].label)}: ${fmt(n)} of ${fmt(r.n)}">${(100 * n) / r.n >= 9 && COHORT[i].label_ ? `${Math.round((100 * n) / r.n)}%` : ""}</span>` : "")).join("")}</span>
+          <span class="mix__bar">${r.parts.map((n, i) => (n ? `<span class="mix__seg" style="flex-grow:${n};background:${COHORT[i].css};color:${COHORT[i].ink}" ${tipAttr(String(r.year), r.parts.map((m, j) => (m ? [COHORT[j].css, `${COHORT[j].label}: ${fmt(m)} of ${fmt(r.n)} (${pctOf(m, r.n)})`] : null)))}>${(100 * n) / r.n >= 9 && COHORT[i].label_ ? `${Math.round((100 * n) / r.n)}%` : ""}</span>` : "")).join("")}</span>
           <span class="mix__n">${Math.round((100 * r.reached) / r.n)}%<small>reached a permit</small></span>
         </div>`).join("")}
     </div>
@@ -1877,7 +1881,7 @@ function drawMix(report, year, span) {
     <div class="mix" aria-hidden="true">
       ${rows.map((r) => `<div class="mix__row${r.current ? " mix__row--current" : ""}">
           <span class="mix__year">${esc(r.year)}${r.current && partial ? "<small>so far</small>" : ""}</span>
-          <span class="mix__bar">${r.parts.map((n, i) => (n ? `<span class="mix__seg" style="flex-grow:${n};background:${MIX[i].css};color:${MIX[i].ink}" title="${esc(MIX[i].label)}: ${fmt(n)}">${(100 * n) / r.total >= 9 ? `${Math.round((100 * n) / r.total)}%` : ""}</span>` : "")).join("")}</span>
+          <span class="mix__bar">${r.parts.map((n, i) => (n ? `<span class="mix__seg" style="flex-grow:${n};background:${MIX[i].css};color:${MIX[i].ink}" ${tipAttr(`${r.year}${r.current && partial ? " (so far)" : ""}`, [...r.parts.map((m, j) => (m ? [MIX[j].css, `${MIX[j].label}: ${fmt(m)} (${pctOf(m, r.total)})`] : null)), ["", `${plural(r.total, "home", "homes")} in all`]])}>${(100 * n) / r.total >= 9 ? `${Math.round((100 * n) / r.total)}%` : ""}</span>` : "")).join("")}</span>
           <span class="mix__n">${fmt(r.total)}</span>
         </div>`).join("")}
     </div>
@@ -1944,7 +1948,7 @@ function reformSection() {
     <div class="mix" aria-hidden="true">
       ${rows.map((r) => `<div class="mix__row${r.current ? " mix__row--current" : ""}">
           <span class="mix__year">${esc(r.year)}${r.sub ? `<small>${esc(r.sub)}</small>` : ""}</span>
-          <span class="mix__bar">${r.parts.map((n, i) => (n ? `<span class="mix__seg" style="flex-grow:${n};background:${REFORM[i].css};color:${REFORM[i].ink}" title="${esc(REFORM[i].label)}: ${fmt(n)} of ${fmt(r.total)}">${i === 0 && (100 * n) / r.total >= 9 ? `${Math.round((100 * n) / r.total)}%` : ""}</span>` : "")).join("")}</span>
+          <span class="mix__bar">${r.parts.map((n, i) => (n ? `<span class="mix__seg" style="flex-grow:${n};background:${REFORM[i].css};color:${REFORM[i].ink}" ${tipAttr(`${r.year}${r.sub ? ` (${r.sub})` : ""}`, [...r.parts.map((m, j) => (m ? [REFORM[j].css, `${REFORM[j].label}: ${fmt(m)} (${pctOf(m, r.total)})`] : null)), ["", `${plural(r.total, "home", "homes")} in all`]])}>${i === 0 && (100 * n) / r.total >= 9 ? `${Math.round((100 * n) / r.total)}%` : ""}</span>` : "")).join("")}</span>
           <span class="mix__n">${fmt(r.total)}</span>
         </div>`).join("")}
     </div>
@@ -1969,7 +1973,7 @@ function reformSection() {
     <div class="mix mix--rules" aria-hidden="true">
       ${rules.map((r) => `<div class="mix__row">
           <span class="mix__year">${esc(r.long)}<small>${esc(r.detail)}</small></span>
-          <span class="mix__bar"><span class="mix__seg" style="flex-grow:${r.homes};background:var(--chart)" title="${esc(r.long)}: ${fmt(r.homes)} homes"></span><span class="mix__seg" style="flex-grow:${max - r.homes}"></span></span>
+          <span class="mix__bar"><span class="mix__seg" style="flex-grow:${r.homes};background:var(--chart)"${tipAttr(r.long, [["var(--chart)", plural(r.homes, "home", "homes")], ["", r.detail]])}></span><span class="mix__seg" style="flex-grow:${max - r.homes}"></span></span>
           <span class="mix__n">${fmt(r.homes)}</span>
         </div>`).join("")}
     </div>
@@ -2154,8 +2158,8 @@ function drawPeerDots(all, sp, rank, by, unit, units, span, y1) {
       ${rows.map((r) => `<div class="dots__row${r.spokane ? " dots__row--spokane" : ""}${r.outlier ? " dots__row--outlier" : ""}">
           <span class="dots__name">${esc(r.name)}</span>
           <span class="dots__track">
-            ${r.latest != null ? `<span class="dots__tick" style="left:${at(r.latest)}" title="${esc(r.name)}, ${y1}: ${one1(r.latest)}"></span>` : ""}
-            <span class="dots__dot" style="left:${at(r.value)}" title="${esc(r.name)}: ${one1(r.value)} homes per 1,000 ${units} a year, ${span} (${fmt(r.units)} homes permitted). ${y1}: ${one1(r.latest)}."></span>
+            ${r.latest != null ? `<span class="dots__tick" style="left:${at(r.latest)}"></span>` : ""}
+            <span class="dots__dot" style="left:${at(r.value)}"${tipAttr(r.name, [[r.spokane ? "var(--chart)" : r.outlier ? "var(--other)" : "var(--ink-2)", `${one1(r.value)} homes a year per 1,000 ${units}, ${span} average`], ["", `${plural(r.units, "home", "homes")} permitted`], r.latest != null ? ["var(--ink)", `${y1} alone: ${one1(r.latest)}`] : null])}></span>
           </span>
           <span class="dots__n">${one1(r.value)}</span>
         </div>`).join("")}
@@ -2189,10 +2193,17 @@ function drawPeerTrend(all, sp, by, units) {
   const X = (y) => L + ((W - L - R) * (y - first)) / Math.max(1, last - first);
   const Y = (v) => T + (H - T - B) * (1 - v / max);
   const path = (tr) => tr.map((t, i) => `${i ? "L" : "M"}${X(t.year).toFixed(1)},${Y(t.v).toFixed(1)}`).join("");
-  const panel = (c) => {
+  // Every panel shares one scale, so a point in time sits at the same x in each:
+  // hovering one year draws the hairline in every panel (Card.cross).
+  const yearsAll = [...new Set(all.flatMap((c) => c.trend.map((t) => t.year)))].sort((a, b) => a - b);
+  const at = (c, y) => (c.trend.find((t) => t.year === y) || {})[by];
+  const panel = (c, ci) => {
     const tr = c.trend.map((t) => ({ year: t.year, v: t[by] }));
+    const stops = lineStops(yearsAll.map((y) => ({ x: X(y), head: `${y}, homes a year per 1,000 ${units}`,
+      rows: all.filter((o) => at(o, y) != null).sort((p, q) => at(q, y) - at(p, y)).map((o) => ({ color: o.spokane ? CHART : INK2, text: `${peerName(o)}: ${one1(at(o, y))}`,
+        y: o === c ? Y(at(o, y)) : undefined })) })), T, H - T - B, ci === 0);
     const grid = []; for (let v = step; v <= max; v += step) grid.push(v);
-    return `<div class="trend__panel${c.spokane ? " trend__panel--spokane" : ""}">
+    return `<div class="trend__panel${c.spokane ? " trend__panel--spokane" : ""}" aria-hidden="true">
       <p class="trend__name">${esc(peerName(c))} <b>${one1(value(c, last))}</b></p>
       <svg viewBox="0 0 ${W} ${H}" role="presentation" focusable="false">
         ${grid.map((v) => `<line x1="${L}" x2="${W - R}" y1="${Y(v).toFixed(1)}" y2="${Y(v).toFixed(1)}" class="trend__grid"/><text x="${L - 4}" y="${(Y(v) + 3.5).toFixed(1)}" class="trend__y">${v}</text>`).join("")}
@@ -2200,12 +2211,13 @@ function drawPeerTrend(all, sp, by, units) {
         <text x="${X(first)}" y="${H - 5}" class="trend__x" text-anchor="start">${first}</text>
         <text x="${X(last)}" y="${H - 5}" class="trend__x" text-anchor="end">${last}</text>
         ${c.spokane ? "" : `<path d="${path(CHARTS.peertrend.spTrend)}" class="trend__ref"/>`}
-        <path d="${path(tr)}" class="trend__line"><title>${esc(c.name)}: ${tr.map((t) => `${t.year} ${one1(t.v)}`).join(", ")}</title></path>
+        <path d="${path(tr)}" class="trend__line"/>
+        ${stops}
       </svg></div>`;
   };
   document.getElementById("chart-peertrend").innerHTML = `<figcaption class="chart__title">${esc(title)}</figcaption>
     <p class="chart__dek">${esc(dek)}</p>
-    <div class="trend" aria-hidden="true">${all.map(panel).join("")}</div>
+    <div class="trend" data-chart="peertrend" tabindex="0" role="group" aria-label="${esc(title)}" aria-describedby="bars-help">${all.map(panel).join("")}</div>
     ${srTable(title, ["City", ...years.map(String)], all.map((c) => [peerName(c), ...years.map((y) => one1(value(c, y)))]))}
     <p class="source">${noteSpan(CHARTS.peertrend.note)} ${esc(CHARTS.peertrend.source)}</p>`;
 }
@@ -2229,7 +2241,7 @@ function drawPeerMix(sp, span) {
     <div class="mix mix--peers" aria-hidden="true">
       ${rows.map((r) => `<div class="mix__row${r.spokane ? " mix__row--current" : ""}">
           <span class="mix__year">${esc(r.name)}</span>
-          <span class="mix__bar">${r.parts.map((s, i) => (s ? `<span class="mix__seg" style="flex-grow:${s};background:${PEER_MIX[i].css};color:${PEER_MIX[i].ink}" title="${esc(r.name)}, ${esc(PEER_MIX[i].label.toLowerCase())}: ${Math.round(100 * s)}%">${s >= 0.09 ? `${Math.round(100 * s)}%` : ""}</span>` : "")).join("")}</span>
+          <span class="mix__bar">${r.parts.map((s, i) => (s ? `<span class="mix__seg" style="flex-grow:${s};background:${PEER_MIX[i].css};color:${PEER_MIX[i].ink}" ${tipAttr(r.name, r.parts.map((m, j) => (m ? [PEER_MIX[j].css, `${PEER_MIX[j].label}: ${Math.round(100 * m)}%`] : null)))}>${s >= 0.09 ? `${Math.round(100 * s)}%` : ""}</span>` : "")).join("")}</span>
         </div>`).join("")}
     </div>
     ${srTable(title, ["City", ...PEER_MIX.map((m) => m.label)], rows.map((r) => [r.name, ...r.parts.map((s) => `${Math.round(100 * s)}%`)]))}
@@ -2422,14 +2434,14 @@ const monthName = (m) => `${AP_MONTHS[Number(m.slice(5, 7)) - 1]} ${m.slice(0, 4
 // Hovering, tapping or arrowing onto a strip draws a hairline and rings there
 // and opens the chart card with every line's number (Card.tipHtml).
 // stops: [{ x (px), head, rows: [{ color, text, y (px, for a ring) }] }].
-function lineStops(stops, top, ph) {
+function lineStops(stops, top, ph, keys = true) {
   const xs = stops.map((s) => s.x);
   const parts = [`<g class="lc"><line class="lc__cross" x1="0" x2="0" y1="${top}" y2="${(top + ph).toFixed(1)}"/><g class="lc__rings"></g>`];
   stops.forEach((s, i) => {
     const a = i ? (xs[i - 1] + s.x) / 2 : s.x - 6, b = i < xs.length - 1 ? (s.x + xs[i + 1]) / 2 : s.x + 6;
     const tip = { h: s.head, r: s.rows.map((r) => [r.color || "", r.text]) };
     const rings = s.rows.filter((r) => Number.isFinite(r.y)).map((r) => `${r.y.toFixed(1)} ${r.color}`).join(",");
-    parts.push(`<rect class="lc__hit" data-k="${i}" data-cx="${s.x.toFixed(1)}" data-rings="${esc(rings)}" data-tip="${esc(JSON.stringify(tip))}" x="${a.toFixed(1)}" y="${top}" width="${Math.max(1, b - a).toFixed(1)}" height="${ph.toFixed(1)}" fill="transparent"/>`);
+    parts.push(`<rect class="lc__hit"${keys ? ` data-k="${i}"` : ""} data-cx="${s.x.toFixed(1)}" data-rings="${esc(rings)}" data-tip="${esc(JSON.stringify(tip))}" x="${a.toFixed(1)}" y="${top}" width="${Math.max(1, b - a).toFixed(1)}" height="${ph.toFixed(1)}" fill="transparent"/>`);
   });
   return parts.join("") + "</g>";
 }
@@ -2896,7 +2908,7 @@ function downloadCsv() {
 
 const reducedMotion = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 // What can be pointed at, and what a tap pins (density dots are links already).
-const PIN = ".bars__seg, .flow__seg, .scatter__dot, .waffle__cell, .lc__hit";
+const PIN = ".bars__seg, .flow__seg, .scatter__dot, .waffle__cell, [data-tip]";
 const HOT = `${PIN}, .strip__dot`;
 const NAV = "[data-chart][tabindex]";
 // A waffle square stands for its whole block: same group, same stage.
@@ -2925,6 +2937,24 @@ const Card = {
     help.className = "visually-hidden";
     help.textContent = "Use the arrow keys to step through the chart. Enter opens the selected projects; Escape closes the details.";
     document.body.appendChild(help);
+    // Charts drawn as plain HTML (columns, split bars, peer dots) become one tab
+    // stop each, whenever they're drawn or redrawn: the arrow keys step through
+    // what has a card, in reading order.
+    const arm = () => document.querySelectorAll("figure.chart").forEach((fig) => {
+      if (fig.querySelector(NAV)) return;
+      const tips = [...fig.querySelectorAll("[data-tip]")];
+      if (!tips.length) return fig.matches(NAV) && fig.removeAttribute("tabindex");
+      tips.forEach((t, i) => { t.dataset.k = i; });
+      Object.assign(fig.dataset, { chart: fig.id.replace(/^chart-/, "") });
+      fig.tabIndex = 0;
+      fig.setAttribute("role", "group");
+      fig.setAttribute("aria-label", fig.querySelector(".chart__title")?.textContent || "Chart");
+      fig.setAttribute("aria-describedby", "bars-help");
+    });
+    let queued = false;
+    new MutationObserver(() => { if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; arm(); }); } })
+      .observe(document.querySelector("main") || document.body, { childList: true, subtree: true });
+    arm();
 
     document.addEventListener("pointerover", (e) => {
       const t = e.target.closest(HOT);
@@ -3032,7 +3062,7 @@ const Card = {
     }
     e.preventDefault();
     const i = cur ? stops.indexOf(cur) : -1;
-    const next = !cur || e.key === "Home" ? stops[0] : e.key === "End" ? stops[stops.length - 1]
+    const next = e.key === "Home" ? stops[0] : e.key === "End" ? stops[stops.length - 1] : !cur ? stops[0]
       : stops[Math.max(0, Math.min(stops.length - 1, i + (e.key === "ArrowRight" || e.key === "ArrowDown" ? 1 : -1)))];
     this.show(next, { kb: true });
   },
@@ -3047,7 +3077,7 @@ const Card = {
   },
 
   show(target, { x = null, pin = false, kb = false } = {}) {
-    const html = target.matches(".lc__hit") ? this.tipHtml(target) : target.matches(".strip__dot, .scatter__dot") ? this.dotHtml(target) : this.segHtml(target);
+    const html = target.matches("[data-tip]") ? this.tipHtml(target) : target.matches(".strip__dot, .scatter__dot") ? this.dotHtml(target) : this.segHtml(target);
     if (!html) return;
     this.clearOn();
     (target.classList.contains("waffle__cell") ? blockOf(target) : [target]).forEach((el) => el.classList.add("is-on"));
@@ -3081,6 +3111,14 @@ const Card = {
 
   // A line chart's hairline and rings at the point in time the card describes.
   cross(hit) {
+    // Peer cities over time: the same year in every panel.
+    const trend = hit.closest(".trend");
+    if (trend) {
+      trend.querySelectorAll(`.lc__hit[data-cx="${hit.dataset.cx}"]`).forEach((h) => this.ring(h));
+      trend.classList.add("has-on");
+    } else this.ring(hit);
+  },
+  ring(hit) {
     const g = hit.parentNode, x = hit.dataset.cx;
     const line = g.querySelector(".lc__cross");
     line.setAttribute("x1", x);
@@ -3097,8 +3135,10 @@ const Card = {
     let tip;
     try { tip = JSON.parse(hit.dataset.tip); } catch (error) { return ""; }
     this.href = "";
+    const dots = tip.r.some(([c]) => c);   // with no color dots, plain lines need no indent
     return `${tip.h ? `<p class="chartcard__head">${esc(tip.h)}</p>` : ""}${tip.r.map(([c, text]) =>
-      c ? `<p class="chartcard__stage chartcard__row"><i style="background:${esc(c)}"></i>${esc(text)}</p>` : `<p class="chartcard__sub">${esc(text)}</p>`).join("")}`;
+      c ? `<p class="chartcard__stage chartcard__row"><i style="background:${esc(c)}"></i>${esc(text)}</p>`
+        : `<p class="chartcard__sub${dots ? "" : " chartcard__sub--flush"}">${esc(text)}</p>`).join("")}`;
   },
 
   // Above what it describes (below if there's no room), never on top of it;

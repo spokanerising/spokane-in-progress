@@ -3676,6 +3676,11 @@ html:has(.chartkey) { scroll-padding-top: 84px; }
 .lc__rings { pointer-events: none; }
 .lc.is-on .lc__cross { opacity: 0.6; }
 .linechart:focus-visible { outline: 2px solid var(--link); outline-offset: 6px; }
+.chartcard__sub--flush { padding-left: 0; }
+/* Anything else with a card: columns, split bars, peer dots. */
+.chart [data-tip]:not(.lc__hit) { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.mix__seg.is-on, .cols__col.is-on .cols__bar, .bars__single.is-on { box-shadow: 0 0 0 1.5px var(--paper), 0 0 0 3px var(--ink); position: relative; z-index: 1; }
+.dots__dot.is-on { box-shadow: 0 0 0 2px var(--paper), 0 0 0 3.5px var(--ink); z-index: 2; }
 .chartcard__more { display: inline-block; margin-top: 7px; font-weight: 600; }
 .chartcard__close {
   position: absolute; top: 3px; right: 3px;
