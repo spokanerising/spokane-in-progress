@@ -151,11 +151,12 @@ with sync_playwright() as pw:
     check(pg.locator(".pview [data-view=street]").count() == 0, "no key, no tab")
     br.close()
 
-# The security policy lets in Google's frames (Street View) and Turnstile's
-# (the spam check on Suggest an edit, issue 269), and nothing else.
+# The security policy lets in Google's frames (Street View), Turnstile's
+# (the spam check on Suggest an edit, issue 269) and the site's own embeds
+# (the previews on /use-the-data, issue 335), and nothing else.
 csp = next(l for l in open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "_headers"))
            if "Content-Security-Policy" in l and not l.lstrip().startswith("#"))
 frames = re.search(r"frame-src ([^;]+);", csp)
-check(frames and set(frames.group(1).split()) == {"https://www.google.com", "https://challenges.cloudflare.com"}, csp)
+check(frames and set(frames.group(1).split()) == {"'self'", "https://www.google.com", "https://challenges.cloudflare.com"}, csp)
 
 print(f"test_streetview: {ok} checks passed")

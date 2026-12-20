@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="light dark">
+<title>Homes in the pipeline, by neighborhood · Spokane in Progress</title>
+<!-- An embed (issue 335): shown inside other sites' pages. Homes in the pipeline per 1,000 households by neighborhood council (?by=district for council districts), with the list under the map.
+     Drawn by chart-builder.js, the chart builder's own code. -->
+<link rel="stylesheet" href="/vendor/fonts-5.3.0-sip1/fonts.css">
+<link rel="stylesheet" href="/brand.css">
+<link rel="stylesheet" href="/embed/embed.css">
+</head>
+<body data-embed="map">
+<figure class="w builder__chart" id="figure" aria-labelledby="hed">
+  <h1 class="builder__hed" id="hed"></h1>
+  <p class="builder__sub" id="sub"></p>
+  <ul class="legend legend--small" id="legend" aria-label="Key"></ul>
+  <div class="builder__plot" id="plot"><p class="builder__loading">Loading the latest numbers…</p></div>
+  <div id="list"></div>
+  <p class="builder__note" id="note"></p>
+  <div class="builder__locked" id="locked"></div>
+  <div class="foot" id="foot"></div>
+</figure>
+<script src="/stages.js"></script>
+<script src="/chartdata.js"></script>
+<script src="/chart-builder.js"></script>
+</body>
+</html>
