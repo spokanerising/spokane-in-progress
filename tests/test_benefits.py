@@ -125,6 +125,27 @@ with sync_playwright() as pw:
     check(all(x in listed for x in ("Everyday needs", "Room for neighbors", "Monthly rents", "The research")), listed)
     check(pg.locator('.toc li[data-sec="where"] a[href="#chart-scatter"]').count() == 0, "and not the moved one under Location")
     check(pg.locator(".research li").count() == 4 and pg.locator('.research a[href*="restat"]').count() == 1, "the research, cited")
+    # Readouts (Dec 2026): hover a year on a line chart for every number at that point.
+    hit = pg.locator("#chart-rent .lc__hit").nth(1)
+    hit.scroll_into_view_if_needed(); hit.hover()
+    card = pg.locator(".chartcard").inner_text()
+    check(card.startswith("2022") and "Median rent $1,100 in today’s dollars" in card and "$1,000 at the time (±$30)" in card
+          and "Up 10% from 2021, after inflation" in card and "500 homes permitted in buildings of 2+" in card, card)
+    check(pg.locator("#chart-rent .lc.is-on .lc__rings circle").count() == 1, "a ring on the rent line at that year")
+    cb, hb = pg.locator(".chartcard").bounding_box(), hit.bounding_box()
+    check(cb["x"] >= hb["x"] + hb["width"] / 2 or cb["x"] + cb["width"] <= hb["x"] + hb["width"] / 2, "the card sits beside the hairline, not on it")
+    pg.mouse.move(0, 0); pg.wait_for_timeout(400)
+    check(pg.locator(".chartcard").is_hidden() and pg.locator(".lc.is-on").count() == 0, "and goes when the pointer leaves")
+    pg.focus("#chart-vacancy .linechart"); pg.keyboard.press("End")
+    check(pg.locator(".chartcard").inner_text().startswith("2025") and "5.8%" in pg.locator(".chartcard").inner_text(), "the arrow keys step the years")
+    pg.keyboard.press("Escape")
+    if pg.locator("#chart-peertrend .lc__hit").count():
+        pg.locator("#chart-peertrend .lc__hit").nth(3).hover()
+        panels = pg.locator("#chart-peertrend .trend__panel").count()
+        check(pg.locator("#chart-peertrend .lc.is-on").count() == panels, "peer cities: the hairline runs through every panel")
+        check(pg.locator(".chartcard .chartcard__row").count() == panels, "and the card lists every city")
+        pg.mouse.move(0, 0); pg.wait_for_timeout(400)
+    check(pg.locator("figure.chart [title]").count() == 0, "no slow browser tooltips left on the charts")
     # No benefits file yet: the Census and city-wide parts stay hidden, the page still works.
     pg.route(f"{SITE}/data/benefits.json*", lambda r: r.fulfill(status=404, body=""))
     pg.reload(); pg.wait_for_selector("#chart-rent .chart__title"); pg.wait_for_timeout(400)
