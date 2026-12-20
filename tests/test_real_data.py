@@ -66,6 +66,7 @@ with sync_playwright() as pw:
     print("filters on the live data:", pickers)
     parts = {"type": ["type"], "size": ["size"], "time": ["filed", "since"], "place": ["district", "hood"],
              "transit": ["transit"], "zone": ["zone"], "density": ["density"]}
+    pg.locator("#more-filters").click()   # the filters past type and size are folded
     for pid in pickers:
         if pid not in parts:
             continue

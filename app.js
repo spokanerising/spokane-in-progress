@@ -734,7 +734,7 @@ function drawSpine() {
     const segs = g.stages.map((name) => seg(value(byName[name] || {}), (byName[name] || {}).css, stageName(name).toLowerCase())).join("")
       + seg(stalled, g.stalledCss || stalledColor, Stages.stalledOf({ stalledFrom: g.stalled }).label.toLowerCase());
     return `<div class="spine__grp" style="flex-grow:${total}">
-      <span class="spine__lbl">${escapeHtml(g.label)}</span>
+      <span class="spine__lbl">${escapeHtml(g.label)}${total > stalled ? ` <b>${numberWithCommas(total - stalled)}</b>` : ""}</span>
       <div class="spine__bar">${segs}</div>
       <span class="spine__stall">${stalled ? `${numberWithCommas(stalled)} stalled` : ""}</span>
     </div>`;
@@ -745,10 +745,10 @@ function drawSpine() {
   next.innerHTML = spineHtml;
   const shape = (root) => [...root.querySelectorAll(".spine__grp")].map((g) => g.querySelectorAll(".spine__seg").length).join();
   if (el.spine.children.length && shape(next) === shape(el.spine)) {
-    const olds = el.spine.querySelectorAll(".spine__grp, .spine__seg, .spine__stall");
-    next.querySelectorAll(".spine__grp, .spine__seg, .spine__stall").forEach((n, i) => {
+    const olds = el.spine.querySelectorAll(".spine__grp, .spine__seg, .spine__stall, .spine__lbl b");
+    next.querySelectorAll(".spine__grp, .spine__seg, .spine__stall, .spine__lbl b").forEach((n, i) => {
       const o = olds[i];
-      if (n.classList.contains("spine__stall")) { countText(o, n.textContent); return; }
+      if (n.matches(".spine__stall, b")) { countText(o, n.textContent); return; }
       o.style.flexGrow = n.style.flexGrow;
       if (n.title) o.title = n.title;
     });
@@ -793,10 +793,12 @@ function drawNote() {
   const missing = unknownUnits(state.projects);
   const houses = STAGES.reduce((n, st) => n + ((cityTotals()[st.name] || {}).houses || 0), 0);
   const adus = STAGES.reduce((n, st) => n + ((cityTotals()[st.name] || {}).adus || 0), 0);
+  const totalHomes = STAGES.reduce((n, st) => n + ((cityTotals()[st.name] || {}).homes || 0), 0);
   const single = [houses ? plural(houses, "house", "houses") : "", adus ? plural(adus, "ADU", "ADUs") : ""].filter(Boolean).join(" and ");
   note.textContent =
     "Note: " +
-    (single ? `Homes include ${single} built one at a time, shown under Layers → New homes. ` : "") +
+    (single ? `Homes include ${single} built one at a time, shown under Layers → New homes; ` +
+      `the project list counts only the ${plural(totalHomes - houses - adus, "home", "homes")} in projects of two or more. ` : "") +
     (missing ? `Home totals leave out ${plural(missing, "project", "projects")} with no reported home count. ` : "") +
     `Construction status is estimated from permit activity. ${sourceLine()}`;
 }
@@ -1356,13 +1358,24 @@ function setInViewOnly(on) {
   if (box) box.checked = on;
 }
 
-// Phones: label the "More filters" button with how many hidden filters are on.
+// Label the "More filters" button with how many of the filters it hides are
+// on: every filter on phones; on wide screens all but the first two (building
+// type and size), which stay out. Wide screens remember whether it was left
+// open, and open it when a shared link turns on a filter it hides.
+const ALWAYS_OUT = 2;
+let moreFiltersSeen = false;
 function drawMoreFilters() {
   const button = document.getElementById("more-filters");
   if (!button) return;
-  const on = PICKERS.filter((pk) => pickerAvailable(pk) && pickerOn(pk)).length;
-  const open = document.body.dataset.filters === "open";
   const phone = Sheets.phone();
+  const on = PICKERS.filter(pickerAvailable).slice(phone ? 0 : ALWAYS_OUT).filter(pickerOn).length;
+  if (!phone && !moreFiltersSeen && state.projects.length) {
+    moreFiltersSeen = true;
+    let kept = null;
+    try { kept = localStorage.getItem("morefilters"); } catch (e) { /* private mode */ }
+    if (on || kept === "open") document.body.dataset.filters = "open";
+  }
+  const open = document.body.dataset.filters === "open";
   button.textContent = phone ? `Filters${on ? ` · ${on} on` : ""}` : `${open ? "Fewer" : "More"} filters${on ? ` · ${on} on` : ""}`;
   button.setAttribute("aria-expanded", String(open));
   syncFiltersPage();
@@ -5275,6 +5288,7 @@ async function start() {
     const open = document.body.dataset.filters !== "open";
     if (Sheets.phone()) return setFiltersOpen(open);
     document.body.dataset.filters = open ? "open" : "closed";
+    try { localStorage.setItem("morefilters", open ? "open" : "closed"); } catch (e) { /* private mode */ }
     drawMoreFilters();
   });
   document.getElementById("more-filters-done").addEventListener("click", () => setFiltersOpen(false));

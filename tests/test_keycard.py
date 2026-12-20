@@ -2,7 +2,7 @@
 The headline sentence, stage bar, stage key, size key and note sit in one card
 at the map's top left; it folds to the stage bar, open on first visit at every width,
 remembers a choice, and keeps the map's projects clear of it. Phones unchanged."""
-import os, shutil, sys
+import os, re, shutil, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from harness import make_site, wire, SITE, REPO
 from playwright.sync_api import sync_playwright
@@ -58,7 +58,21 @@ with sync_playwright() as pw:
             check("Source: City of Spokane" in pg.evaluate("document.getElementById('spine-source').textContent"), "note and source at the foot of the card")
             # Issue 194: three groups, under exploration apart from the pipeline.
             labels = pg.eval_on_selector_all("#keycard .spine__lbl", "els => els.map(e => e.textContent)")
-            check(labels[:2] == ["Under exploration", "In the pipeline"], f"the bar's groups: {labels}")
+            check([re.sub(r" [\d,]+$", "", t) for t in labels[:2]] == ["Under exploration", "In the pipeline"], f"the bar's groups: {labels}")
+            # The opening screen's totals agree (Dec. 2026): the headline's pipeline number is the
+            # bar's "In the pipeline" number, and the list's homes plus houses and ADUs make the card's total.
+            num = lambda t: int(re.sub(r"\D", "", t) or 0)
+            lede = pg.eval_on_selector_all("#lede b", "els => els.map(e => e.textContent)")
+            check(num(labels[1]) == num(lede[0]), f"headline {lede[0]} = the bar's pipeline number {labels[1]}")
+            total = num(pg.evaluate("el.countStamp.textContent"))
+            note = pg.evaluate("document.getElementById('spine-source').textContent")
+            m = re.search(r"include (?:([\d,]+) houses?)?(?: and )?(?:([\d,]+) ADUs?)?.*?counts only the ([\d,]+) homes", note)
+            check(m, f"the note explains the list's count: {note}")
+            if m:
+                single = num(m.group(1) or "0") + num(m.group(2) or "0")
+                tally = pg.evaluate("el.tally.textContent")
+                check(num(m.group(3)) + single == total, f"list homes {m.group(3)} + {single} houses and ADUs = card {total}")
+                check(m.group(3) in tally, f"the list's count matches the note: {tally}")
             check("Under exploration" in pg.locator("#spine-key").inner_text() and "Pre-application" not in pg.locator("#keycard").inner_text(),
                   "the stage is called under exploration")
             check("Developers are exploring" in pg.locator("#lede").inner_text() or "exploring" not in pg.locator("#lede").inner_text(), "the headline's wording")
