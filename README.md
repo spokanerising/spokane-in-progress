@@ -79,6 +79,7 @@ data/edits/     (your edits, applied last) ----+
 | `housing_types.py`, `milestones.py`, `display_tidy.py`, `pipeline_history.py` | Building type, timeline dates, tidier city text, and the daily pipeline count (`data/pipeline-history.csv`). |
 | `pages.py`, `cards.py`, `pdf_thumbs.py` | Share pages (`p/`, `n/`, `d/`) and `sitemap.xml`, the share-card pictures, and thumbnails of linked PDFs. |
 | `index.html`, `app.js`, `styles.css` | The map and list. |
+| `open_data.py` → `open-data/v1/` | The public data API (issue 335): read-only JSON other sites and reporters can use without a copy. `manifest.json` (start here: snapshot id, sources' dates, license, file list), `summary.json` (city totals by stage; `groups.pipeline.homes` is the headline), `projects.json` and `projects/<id>.json`, `areas.json` (councils and districts), `homes.json` (houses and ADUs, never counted as projects), `ids.json` (merged and retired ids), `schema.json`, `changelog.json`. Written on every refresh from the finished `projects.json` and `houses.json`, fields from an allowlist only; checked against the site's own totals first, and if anything fails, yesterday's copy stays. Only `/open-data/*` may be read by other sites (`_headers`). Run by hand: `python3 open_data.py`. |
 | `latest.html` + `latest.js` | The Latest page (`/latest`, issue 242): a feed of news stories and city actions, drawn from `data/latest.json`, which `latest.py` writes on every refresh, with an RSS copy at `/data/latest.xml` and a share card (`cards/latest-<hash>.jpg`). Desktop shows a sidebar with the week's wrap-up and the most-covered projects. Signed in, each post has Hide (saved as `latestHidden` on its project). |
 | `stats.html` + `stats.js`, `about.html` + `about.js`, `glossary.html` + `glossary.js` | The Stats, About and Glossary pages (served at `/stats`, `/about`, `/glossary`). Glossary text lives in `glossary.json`. |
 | `suggest.js`, `functions/suggest.js`, `functions/api/inbox.js`, `admin/readers.js` | Suggest an edit (issue 269): readers send changes and up to 3 photos from a project page; nothing is public until Anthony publishes it from /admin/'s From readers tab. |
@@ -87,7 +88,7 @@ data/edits/     (your edits, applied last) ----+
 | `functions/` | Cloudflare functions for the editor: sign-in check, saving edits and new projects to GitHub, uploads, and serving uploaded files at `/media/`. |
 | `brand/`, `branding.py`, `brand.css`, `stages.js` | Colors, stage colors, stage names (and the two kinds of Stalled), fonts, names and logos, in one place. Every page reads stage words and colors from here. See `brand/README.md`. |
 | `vendor/` | MapLibre, the map library, hosted with the site. See `vendor/README.md`. |
-| `_headers` | How long browsers may keep each kind of file. |
+| `_headers` | How long browsers may keep each kind of file, the security headers, and which files other sites may read (`/open-data/` only). |
 | `data/` | Everything the build reads and writes besides `projects.json`: anchors, edits, caches, history, build notes. |
 | `tests/` | Headless-browser and build tests. See `tests/README.md`. |
 | `CLAUDE.md` | How Claude works on the site: rules, commands, where things live. |

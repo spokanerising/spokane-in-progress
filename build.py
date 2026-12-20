@@ -47,6 +47,7 @@ import walk
 import names
 import pages
 import projects_csv
+import open_data
 import prerender
 import milestones
 import pdf_thumbs
@@ -1673,6 +1674,8 @@ def main():
     # A page per project, neighborhood and district, for link previews.
     soft("Project, neighborhood and developer pages", pages.write_all, projects, ".", pages.ORIGIN, totals)
     soft("projects.csv", projects_csv.write, projects)
+    # The public data API (open_data.py, issue 335), from the files just written.
+    soft("Open data", open_data.write, ".")
     soft("Build notes", write_build_notes, projects, warnings)
     if warnings:
         print(f"\n{len(warnings)} thing(s) to look at:")
