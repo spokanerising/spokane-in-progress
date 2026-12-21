@@ -61,6 +61,7 @@ DRY_RUN = os.path.join("data", "latest-dry-run.md")
 NEWS = os.path.join("data", "news-matches.json")
 FEED_DAYS = 365
 LOG_MAX = 3000
+OLD_FINISH = 60           # days: a finish date older than this is never announced
 HOLD_OVER = 25
 DOC_DAYS = 45
 DOC_WHO = {"he": "Hearing Examiner decision", "landuse": "Land-use decision", "drb": "Design Review Board recommendations"}
@@ -274,6 +275,10 @@ def noticed(before, p, pending, day):
         out.append(post("demolition", day, p, True))
 
     # Stage: finished or stalled, once it has held for two builds.
+    # One finished more than OLD_FINISH days ago (finals.py) is a correction, not news.
+    if now["status"] == "Complete" and p.get("stageSinceExact") and (p.get("statusUpdated") or day) < (
+            date.fromisoformat(day) - timedelta(days=OLD_FINISH)).isoformat():
+        before["status"], before["units"] = "Complete", now["units"] or before["units"]
     wait = pending.get("status")
     if now["status"] != before["status"] and now["status"] in ("Complete", "Stalled"):
         if wait and wait["value"] == now["status"]:
