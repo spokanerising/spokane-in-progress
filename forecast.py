@@ -8,9 +8,12 @@ Two clocks, each fitted to the city's housing building permits filed since 2024
 
   Permit review   filing -> issue. Permits issued (dated), still in review
                   (not yet, at their age) and dropped in review (never).
-  Construction    issue -> final inspection. The public records carry no final
-                  date, only today's status, so each permit tells us one thing:
-                  at its age, was it finished? (A "current status" fit.)
+  Construction    issue -> final inspection. SRTC's permit database (finals.py)
+                  dates the finished buildings, about a year at a time and with
+                  gaps. A dated permit gives its exact time. One the city calls
+                  finished but SRTC doesn't date most likely finished after
+                  SRTC's newest record, and is counted that way, allowing for
+                  the share SRTC misses. The rest say only: at this age, not yet.
 
 Each clock is a log-normal curve fitted by grid search over every plausible
 curve, weighted by how well it explains the permits (a Bayesian posterior).
@@ -36,6 +39,7 @@ from datetime import date, timedelta
 
 import accela
 import city_records as cr
+import finals
 import milestones
 import stage_odds
 
@@ -122,19 +126,49 @@ def _normalise(grid):
     return [(x / total, params) for x, params in w if x / total > 1e-6]
 
 
-def fit_build(points, prior_median):
-    """points: (age in months, finished?, weight). Returns the posterior over
-    (mu, sigma) as [(probability, (mu, sigma))]."""
+def dated_share(sample, finals):
+    """The share of finished permits SRTC dates, from permits filed long enough
+    before its newest record that nearly all had finished by then."""
+    if not finals:
+        return 0.0
+    newest = date.fromisoformat(max(v[0] for v in finals.values()))
+    old = [p for p in sample if p["outcome"] in DONE and months(p["filed"], newest) >= 36]
+    return (sum(p["id"] in finals for p in old) + 4) / (len(old) + 5)      # 80% until there are permits to go by
+
+
+def build_point(p, today, finals):
+    """One issued permit for fit_build: (age, finished?, weight, months it took
+    or None, its age at SRTC's newest record)."""
+    took = seen = None
+    if finals:
+        seen = months(p["issued"], date.fromisoformat(max(v[0] for v in finals.values())))
+        if p["outcome"] in DONE and p["id"] in finals:
+            took = months(p["issued"], date.fromisoformat(finals[p["id"]][0]))
+            if took <= 0:
+                took = seen = None          # dates that disagree: only the status counts
+    return months(p["issued"], today), p["outcome"] in DONE, p["w"], took, seen
+
+
+def fit_build(points, prior_median, share=0.0):
+    """points: build_point() rows. share: how many finished permits SRTC dates.
+    Returns the posterior over (mu, sigma) as [(probability, (mu, sigma))]."""
     m0 = math.log(prior_median)
     grid = []
     for mu in MUS:
         prior = -0.5 * ((mu - m0) / PRIOR_SD) ** 2
         for s in SIGMAS:
             ll = prior - 0.5 * ((s - 0.5) / 0.2) ** 2
-            for age, done, w in points:
-                f = phi((math.log(max(age, 0.05)) - mu) / s)
-                f = min(max(f, 1e-9), 1 - 1e-9)
-                ll += w * math.log(f if done else 1 - f)
+            for age, done, w, took, seen in points:
+                if took:
+                    z = (math.log(took) - mu) / s
+                    like = math.exp(-0.5 * z * z) / (s * took * math.sqrt(2 * math.pi))
+                else:
+                    like = phi((math.log(max(age, 0.05)) - mu) / s)
+                    if not done:
+                        like = 1 - like
+                    elif seen and seen > 0:     # finished, but not in SRTC's records
+                        like -= share * phi((math.log(seen) - mu) / s)
+                ll += w * math.log(max(like, 1e-9))
             grid.append((ll, (mu, s)))
     return _normalise(grid)
 
@@ -182,13 +216,13 @@ def summary(post, keys):
     return out
 
 
-def models(sample, today):
+def models(sample, today, finals=None, share=0.0):
     result = {}
     for g in GROUPS:
         mine = [p for p in sample if p["group"] == g]
         built = [p for p in mine if p["issued"] and p["outcome"] not in NEVER]
-        pts = [(months(p["issued"], today), p["outcome"] in DONE, p["w"]) for p in built]
-        build = fit_build(pts, CENSUS[g])
+        pts = [build_point(p, today, finals) for p in built]
+        build = fit_build(pts, CENSUS[g], share)
         issued_any = [p for p in mine if p["issued"]]
         quit_after = sum(p["w"] for p in issued_any if p["outcome"] in NEVER)
         abandon = quit_after / max(sum(p["w"] for p in issued_any), 1)
@@ -207,6 +241,7 @@ def models(sample, today):
                 "permits": len(mine), "projects": round(sum(p["w"] for p in mine)),
                 "buildPermits": len(built), "buildProjects": round(sum(p["w"] for p in built)),
                 "finished": round(sum(p["w"] for p in built if p["outcome"] in DONE)),
+                "dated": round(sum(pt[2] for pt in pts if pt[3])),
                 "censusMonths": CENSUS[g],
                 "build": summary(build, ("mu", "sigma")),
                 "review": summary(review, ("mu", "sigma", "p")),
@@ -304,7 +339,8 @@ def simulate(projects, fitted, today, sims=SIMS, seed=SEED):
         c = clock(p, today, fitted[group_of(units)]["facts"]["review"]["medianMonths"])
         if units < 2 or not c:
             continue
-        timed.append((p, c, group_of(units)))
+        # Homes already finished in a partly finished project (finals.py) are open, not still to come.
+        timed.append((dict(p, units=units - (p.get("homesDone") or 0)), c, group_of(units)))
     qs = quarters_from(today)
     per_q = {q: [] for q in qs}
     finish = {p["id"]: [] for p, _, _ in timed}
@@ -424,14 +460,25 @@ def track_record(projects, today, path=LOG):
     return out
 
 
-def run(today=None, weekly=None, projects=None):
+def housing_permits(weekly=None, today=None):
+    """Every housing building permit filed since 2020: the ones the forecast
+    needs finish dates for (finals.save keeps them)."""
+    records, _ = stage_odds.load()
+    city = cr.load_json(cr.CACHE_PATH, {}).get("records", {})
+    exports = cr.load_json(accela.ARCHIVE, {}).get("records", {})
+    return permits(records, city, weekly or {}, exports, today or date.today(), date(finals.SINCE_YEAR, 1, 1))
+
+
+def run(today=None, weekly=None, projects=None, final_days=None):
     today = today or date.today()
     records, saved = stage_odds.load()
     projects = saved if projects is None else projects
     city = cr.load_json(cr.CACHE_PATH, {}).get("records", {})
     exports = cr.load_json(accela.ARCHIVE, {}).get("records", {})
     sample = permits(records, city, weekly or {}, exports, today)
-    fitted = models(sample, today)
+    final_days = finals.load() if final_days is None else final_days
+    share = dated_share(housing_permits(weekly, today), final_days)
+    fitted = models(sample, today, final_days, share)
     result = simulate(projects, fitted, today)
     pipeline = {s: {"projects": 0, "homes": 0} for s in ("Pre-Application", "Applied", "Approved", "Under Construction")}
     for p in projects:
@@ -443,12 +490,12 @@ def run(today=None, weekly=None, projects=None):
     return result
 
 
-def main(argv, weekly=None, projects=None, today=None):
+def main(argv, weekly=None, projects=None, today=None, final_days=None):
     today = today or date.today()
     if weekly is None:
         import build          # run on its own: the weekly reports' issue dates
         weekly = build.load_city_permits()
-    result = run(today, weekly, projects)
+    result = run(today, weekly, projects, final_days)
     save_snapshot(result, today)
     result["trackRecord"] = track_record(projects or stage_odds.load()[1], today)
     cr.save_json(OUT, result)
@@ -456,7 +503,7 @@ def main(argv, weekly=None, projects=None, today=None):
     print(f"forecast: {t['p50']} homes likely finish in the next two years ({t['p10']}-{t['p90']})")
     for g, f in result["fit"].items():
         print(f"  {g}: build median {f['build']['medianMonths']} mo ({f['build']['medianLow']}-{f['build']['medianHigh']}),"
-              f" {f['finished']} of {f['buildProjects']} projects finished; review median {f['review']['medianMonths']} mo,"
+              f" {f['finished']} of {f['buildProjects']} projects finished, {f['dated']} dated; review median {f['review']['medianMonths']} mo,"
               f" {round(100 * f['review']['p'])}% issued")
 
 

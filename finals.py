@@ -8,8 +8,8 @@ county once a year, with the day it passed its final inspection. This module
 joins the two, by permit number only:
 
   fetch()    {permit: [final day, homes]} from SRTC's Building Permit Database.
-             Only the permits our projects list are kept, in
-             data/final-dates.json, so a day SRTC is down changes nothing. The
+             Only the permits our projects list, and the ones the delivery
+             forecast times (forecast.py), are kept, in data/final-dates.json, so a day SRTC is down changes nothing. The
              data arrives a year at a time: a permit that isn't there proves
              nothing.
   stages()   After your edits. A project you added permits to ("Add to ..." on
@@ -111,10 +111,11 @@ def fetch(get=_get, path=CACHE):
     return out, []
 
 
-def save(projects, finals, path=CACHE):
-    """Keeps only the permits projects on the map list."""
+def save(projects, finals, path=CACHE, also=()):
+    """Keeps only the permits projects on the map list, and `also` (the forecast's)."""
     ours = {n.upper() for p in projects for n in p.get("permitNumbers") or []}
     ours |= {x["id"].upper() for p in projects for x in p.get("permits") or [] if x.get("id")}
+    ours |= {i.upper() for i in also}
     with open(path, "w", encoding="utf-8") as handle:
         json.dump({k: v for k, v in sorted(finals.items()) if k in ours}, handle, indent=0)
         handle.write("\n")
