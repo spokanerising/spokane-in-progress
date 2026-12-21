@@ -435,6 +435,40 @@
   ],
   "tries": 1
  },
+ "https://khq.com/news/syndicated/make-bikes-cheap-and-people-will-ride-this-citys-bike-share-program-finds/article_1b7afb7f-3896-5c53-88fc-c98098cc75dc.html": {
+  "addresses": [],
+  "addressesNoDir": [],
+  "capIds": [],
+  "crime": false,
+  "date": "2026-12-21",
+  "devs": [],
+  "firstSeen": "2026-12-21",
+  "headline": "Make bikes cheap and people will ride, this city's bike share program finds",
+  "housing": true,
+  "housingNear": [],
+  "image": "https://bloximages.newyork1.vip.townnews.com/khq.com/content/tncms/assets/v3/editorial/9/f3/9f30c3c0-5709-597f-b078-e04ff339ea49/6b29579c81cca.image.jpg?crop=1080%2C567%2C0%2C76",
+  "lead": {
+   "addresses": [],
+   "addressesNoDir": [],
+   "names": []
+  },
+  "link": "https://www.khq.com/news/syndicated/make-bikes-cheap-and-people-will-ride-this-citys-bike-share-program-finds/article_1b7afb7f-3896-5c53-88fc-c98098cc75dc.html",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "KHQ",
+  "permits": [],
+  "read": "ok",
+  "scope": "article",
+  "spokane": false,
+  "streets": [
+   "bridge",
+   "college",
+   "denver",
+   "main",
+   "river"
+  ],
+  "tries": 1
+ },
  "https://khq.com/news/syndicated/study-suggests-kids-who-learn-words-fasters-get-head-start-in-life/article_94b02037-020f-59b6-92be-951a54f5a1c2.html": {
   "addresses": [],
   "addressesNoDir": [],
@@ -27102,6 +27136,49 @@
   "scope": "article",
   "spokane": true,
   "streets": [],
+  "tries": 1
+ },
+ "https://spokesman.com/stories/2026/dec/20/the-dirt-spokane-officials-move-forward-with-high-": {
+  "addresses": [
+   "2917 s regal",
+   "6516 n nevada",
+   "9470 w 21st",
+   "9610 w 21st"
+  ],
+  "addressesNoDir": [],
+  "capIds": [],
+  "crime": false,
+  "date": "2026-12-20",
+  "devs": [],
+  "firstSeen": "2026-12-21",
+  "headline": "The Dirt: Spokane officials move forward with high school field upgrades",
+  "housing": true,
+  "housingNear": [],
+  "image": "https://thumb.spokesman.com/LvNiO-WSwjUWG9lVKFHg272SCE4=/2400x1260/smart/media.spokesman.com/photos/2026/12/17/64b0b57f55cb2.hires.jpg",
+  "lead": {
+   "addresses": [],
+   "addressesNoDir": [],
+   "names": []
+  },
+  "link": "https://www.spokesman.com/stories/2026/dec/20/the-dirt-spokane-officials-move-forward-with-high-/",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "The Spokesman-Review",
+  "permits": [],
+  "read": "ok",
+  "scope": "article",
+  "spokane": true,
+  "streets": [
+   "21st",
+   "bridge",
+   "lacrosse",
+   "lincoln",
+   "nevada",
+   "north",
+   "northwest",
+   "regal",
+   "south"
+  ],
   "tries": 1
  },
  "https://spokesman.com/stories/2026/feb/01/the-dirt-infamous-apartment-building-gets-new-life": {
