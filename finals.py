@@ -23,8 +23,9 @@ joins the two, by permit number only:
              /admin/ ("Part of a project on the map?") for your OK: an address
              can match the building next door, so nothing changes until then.
 
-Each project with some homes finished and some not gets p["homesDone"], only
-when its buildings' homes add up to the project's. Standard library only.
+Each project with some homes finished and some not gets p["homesDone"], and
+p["buildingsDone"] ([finished, all]), only when its buildings' homes add up to
+the project's. The project still counts as Under Construction in every total. Standard library only.
 """
 
 import json
@@ -235,7 +236,8 @@ def stages(projects, records, exports, by_parcel, weekly, finals):
 def dates(projects, records, exports, weekly, finals):
     """Finish days on permits, timelines and Complete projects, and homesDone."""
     for p in projects:
-        p.pop("homesDone", None)
+        for key in ("homesDone", "buildingsDone"):
+            p.pop(key, None)
         found = buildings(p, records, exports, weekly, finals)
         done = [b for b in found if b["done"]]
         if not done:
@@ -262,6 +264,8 @@ def dates(projects, records, exports, weekly, finals):
             # A plat's later homes have no permits yet, so there the count can fall short.
             if finished < units and (listed == units or p.get("shortPlat") and listed < units):
                 p["homesDone"] = finished
+                if listed == units and len(found) > 1:
+                    p["buildingsDone"] = [len(done), len(found)]
 
 
 # ---------- address matches, for /admin/ ----------

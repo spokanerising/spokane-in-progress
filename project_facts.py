@@ -1006,16 +1006,31 @@ def stage_since(p):
     return f"{' ' if event else ' since '}{e(ap_date(p['statusUpdated']))}"
 
 
+def homes_done(p):
+    """("146 of 226", " homes finished, in 11 of 26 buildings") for a partly
+    finished project (finals.py), or None. app.js says the same (homesDone())."""
+    n, units = p.get("homesDone"), p.get("units")
+    if p.get("status") != "Under Construction" or not n or not units or n >= units:
+        return None
+    done = p.get("buildingsDone")
+    return f"{n:,} of {units:,}", " homes finished" + (f", in {done[0]:,} of {done[1]:,} buildings" if done else "")
+
+
 def stage_track(p):
     # A stalled project shows how far it got, in its gray (issue 194).
     i = stage_index(p.get("stalledFrom") if p.get("status") == "Stalled" and p.get("stalledFrom") else p.get("status"))
-    spans = "".join(f'<span class="{"on" if j <= i and i < 5 else ""}"></span>' for j in range(5))
+    part = homes_done(p)
+    spans = "".join(f'<span class="{"on" if j <= i and i < 5 else ""}"></span>' for j in range(4 if part else 5))
+    if part:                       # the last bar fills by the share of homes finished
+        spans += f'<span class="part" style="--done:{round(100 * p["homesDone"] / p["units"])}%"></span>'
+    aria = branding.project_stage_label(p) + (", " + "".join(part) if part else "")
     mark = ""
     if stage_inferred(p) or (p.get("statusUpdated") and not p.get("stageSinceExact")):
         mark = " " + est(EST_TITLE if stage_inferred(p) else "This date comes from permit records, not from a build that saw the change happen.")
     since = stage_since(p)
-    return (f'<div class="track" style="--stage:{project_css(p)}" role="img" aria-label="Stage: {e(branding.project_stage_label(p))}">{spans}</div>'
-            f'<p class="track__label"><b>{gloss(GLOSS_STAGE.get(p.get("status")), e(branding.project_stage_label(p)))}</b>{since}{mark}</p>')
+    return (f'<div class="track" style="--stage:{project_css(p)}" role="img" aria-label="Stage: {e(aria)}">{spans}</div>'
+            f'<p class="track__label"><b>{gloss(GLOSS_STAGE.get(p.get("status")), e(branding.project_stage_label(p)))}</b>{since}{mark}</p>'
+            + (f'<p class="track__done"><b>{part[0]}</b>{part[1]}</p>' if part else ""))
 
 
 # ---------------------------------------------------------------------------

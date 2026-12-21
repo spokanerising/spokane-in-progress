@@ -1881,7 +1881,17 @@ function wirePictureBox(p) {
   if (el.detailBody.querySelector(".pview")?.dataset.view === "satellite") startSiteView(p);
 }
 
+// "146 of 226 homes finished, in 11 of 26 buildings" for a partly finished project (finals.py), or null.
+// project_facts.py says the same on the project's page (homes_done()).
+function homesDone(p) {
+  if (p.status !== "Under Construction" || !p.homesDone || !p.units || p.homesDone >= p.units) return null;
+  const n = (x) => x.toLocaleString("en-US");
+  return [`${n(p.homesDone)} of ${n(p.units)}`,
+    ` homes finished${p.buildingsDone ? `, in ${n(p.buildingsDone[0])} of ${n(p.buildingsDone[1])} buildings` : ""}`];
+}
+
 function projectPage(project, stage, color) {
+  const part = homesDone(project);
   // The lean panel (issue 164): a one-screen look. Everything else is in
   // Full details, loaded from the project's own page (pages.py writes
   // /p/<id>/full.html), so the panel and the page never say different things.
@@ -1892,14 +1902,15 @@ function projectPage(project, stage, color) {
     <h2>${escapeHtml(project.name)}</h2>
     <p class="detail__where">${escapeHtml(where(project))}</p>
 
-    <div class="track" style="--stage:${color}" role="img" aria-label="Stage: ${escapeHtml(Stages.of(project))}">
-      ${STAGES.slice(0, 5).map((_, i) => `<span class="${i <= stage && stage < 5 ? "on" : ""}"></span>`).join("")}
+    <div class="track" style="--stage:${color}" role="img" aria-label="Stage: ${escapeHtml(Stages.of(project) + (part ? `, ${part.join("")}` : ""))}">
+      ${STAGES.slice(0, part ? 4 : 5).map((_, i) => `<span class="${i <= stage && stage < 5 ? "on" : ""}"></span>`).join("")}${
+        part ? `<span class="part" style="--done:${Math.round(100 * project.homesDone / project.units)}%"></span>` : ""}
     </div>
     <p class="track__label"><b>${glossed("stage", project.status, Stages.of(project))}</b>${project.statusUpdated ? `${["Approved", "Complete"].includes(project.status) ? "" : " since"} ${escapeHtml(apDate(project.statusUpdated))}` : ""}${
       stageInferred(project) || (project.statusUpdated && !project.stageSinceExact)
         ? ` ${est(stageInferred(project) ? EST_TITLE : "This date comes from permit records, not from a build that saw the change happen.")}`
         : ""
-    }</p>
+    }</p>${part ? `<p class="track__done"><b>${part[0]}</b>${part[1]}</p>` : ""}
 
     ${pictureBox(project)}
     ${window.SIPSuggest ? `<div class="pacts">
