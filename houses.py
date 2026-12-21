@@ -237,6 +237,42 @@ def collect(records, sites, claimed_ids=(), claimed_parcels=()):
     return out
 
 
+OF_TOTAL = re.compile(r"\b\d+ of (\d{1,2})\b", re.I)          # "New Townhouse - 2 of 4"
+
+
+def finished_attached(records, sites, claimed_ids, homes_in):
+    """Finished duplexes and townhomes inside short plats. The usual steps
+    leave finished buildings off the map when they weren't on it before, so
+    without these a plat whose homes are all built still reads "no building
+    permit yet". homes_in(record): homes on a permit, or None (skipped).
+    An item's "outOf" is the project's size when the permit says it."""
+    claimed_ids = set(claimed_ids)
+    usable = [s for s in sites if plat_kind(s) == "short"]
+    out = []
+    for r in records.values():
+        if (r.get("type") != "Residential Building Permit" and r.get("type") != "Commercial Building New"
+                or r.get("kind") != "building" or not r.get("housing") or kind_of(r) or r["id"] in claimed_ids
+                or stage_of(r.get("status")) != "Complete"):
+            continue
+        site = plats.site_at(r.get("lat"), r.get("lng"), usable, test=lambda s: True)
+        homes = homes_in(r) if site else None
+        if not homes:
+            continue
+        said = OF_TOTAL.search(r.get("fullNotes") or r.get("notes") or "")
+        out.append({
+            "id": r["id"], "kind": "attached", "homes": homes, "outOf": int(said.group(1)) if said else None,
+            "stage": "Complete", "status": r.get("status", ""), "opened": r.get("opened") or "",
+            "parcel": r.get("parcel") or "", "address": r.get("address") or "", "lat": r.get("lat"),
+            "lng": r.get("lng"), "url": r.get("aca") or "", "fire": False,
+            "site": site, "platKind": "short", "record": r,
+        })
+    return out
+
+
+def item_homes(item):
+    return item.get("homes") or homes_of(item["kind"])
+
+
 def pair_up(items):
     """House + ADU projects: one permit for both, or a house and an ADU on
     the same parcel filed within a year of each other. Returns (pairs, rest),
@@ -335,8 +371,11 @@ def short_plat_homes(site, items, county_use):
         county_use and re.search(r"single unit|two-to-four", county_use, re.I)) and not any(
         i["parcel"] and i["parcel"] == site.get("parcel") for i in items)
     homes = max(base - (1 if keeps_house else 0), 1)
-    permitted = sum(homes_of(i["kind"]) for i in items)
-    if permitted >= homes:
+    permitted = sum(item_homes(i) for i in items)
+    # "New Townhouse - 1 of 5" on each of five permits: the permits, which
+    # outrank a plat (trust.py), say that's all of them.
+    whole = bool(items) and all(i.get("outOf") == permitted for i in items)
+    if permitted >= homes or whole:
         return permitted, "city permit map (new homes permitted on the plat's lots)", False
     if keeps_house:
         return homes, "city plat map (homes on the plat, less the house already there), estimated", True
@@ -400,7 +439,7 @@ def short_plat_projects(sites, items, projects, since_for, history, county=None,
             continue
         stages = [i["stage"] for i in mine]
         homes, source, estimated = short_plat_homes(s, mine, county.get(s.get("parcel")))
-        built = sum(homes_of(i["kind"]) for i in mine if i["stage"] == "Complete")
+        built = sum(item_homes(i) for i in mine if i["stage"] == "Complete")
         if mine and built >= homes and all(i["stage"] == "Complete" for i in mine):
             stage = "Complete"
             if not any(shown_recently(i, previously_shown) for i in mine) and pid not in previous_by_id:

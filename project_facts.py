@@ -295,9 +295,10 @@ def timeline(p):
                      f'<span>{e(STALL_LABEL[branding.stalled_kind(p)["from"]] if p.get("status") == "Stalled" else stage_label(p.get("status")))}{mark} <em>(current stage)</em></span></li>')
     if not items:
         return ""
+    srtc = ", and finish dates from the Spokane Regional Transportation Council" if any(x.get("finaled") for x in p.get("permits") or []) else ""
     return ('<section class="timeline" aria-label="Timeline"><h3 class="timeline__hed">Timeline</h3>'
             f'<ol>{"".join(items)}</ol>'
-            '<p class="timeline__note">Dates come from the city’s permit records. <span class="est">est.</span> marks an estimate. '
+            f'<p class="timeline__note">Dates come from the city’s permit records{srtc}. <span class="est">est.</span> marks an estimate. '
             '<a href="/about#h-limits">What the records can’t tell us</a></p></section>')
 
 

@@ -131,7 +131,10 @@ def done_line(x, status, day):
     else:
         done = "finaled" if final else "issued"
     issued = (x.get("issued") or "")[:10]
-    if done == "issued" and issued and (day is None or issued <= day):
+    finaled = (x.get("finaled") or "")[:10]          # finals.py: the day it passed its final inspection
+    if done == "finaled" and finaled:
+        day = finaled
+    elif done == "issued" and issued and (day is None or issued <= day):
         day = issued
     elif day is None:
         return None

@@ -99,7 +99,8 @@ def classify(project):
     if units >= 2:
         if units == 2:
             return DUPLEX
-        per = units / _buildings(project)
+        # Its largest building (finals.py), else an average, which garages and carports pull down.
+        per = project.get("_largest") or units / _buildings(project)
         if per <= 4:
             return TRI_FOUR
         if per <= 6:
@@ -124,6 +125,7 @@ def adu_kind(project, kind):
 def classify_all(projects):
     for p in projects:
         kind = adu_kind(p, classify(p))
+        p.pop("_largest", None)
         p["buildingType"] = kind
         p["buildingTypeInferred"] = _sheet_type(p) != kind
         p["middleHousing"] = kind in MIDDLE_HOUSING

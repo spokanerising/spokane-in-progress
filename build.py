@@ -64,6 +64,7 @@ import houses
 import incentives
 import sepa
 import citydocs
+import finals
 import movein
 import accela
 import owners as owner_names
@@ -1275,6 +1276,9 @@ def main():
 
     # Today's city permit records, and what the last build published.
     monthly = load_monthly()
+    # The day each finished building passed its final inspection (finals.py).
+    final_days, final_warnings = finals.fetch()
+    warnings.extend(final_warnings)
     records, record_warnings = cr.fetch(anchor_permits, anchor_parcels, set(city), set(monthly))
     warnings.extend(record_warnings)
     # Accela exports (accela.py, issue 158): every record seen in a CSV
@@ -1306,6 +1310,9 @@ def main():
     previous = cr.load_json("projects.json", {}).get("projects", [])
     previously_shown = {p for project in previous for p in project.get("permitNumbers", [])}
     previous_by_id = {p["id"]: p for p in previous if p.get("id")}
+    # A finished townhome or duplex on a short plat's page belongs to that page
+    # (houses.finished_attached), so it never comes back as a project of its own.
+    on_plats = {x["id"] for p in previous if p.get("shortPlat") for x in p.get("permits") or []}
     if city:
         write_not_on_site(city, anchor_permits)
     # Anchors (anchors.py, issue 186): the permits an anchor lists are one
@@ -1313,7 +1320,7 @@ def main():
     anchors.tag(records, anchor_list)
     auto, auto_warnings, auto_cache = city_projects(
         records, by_parcel, city, set(), set(), history,
-        previously_shown, geocache, monthly, monthly_used, previous_by_id,
+        previously_shown - on_plats, geocache, monthly, monthly_used, previous_by_id,
     )
     warnings.extend(auto_warnings)
     if auto_cache:
@@ -1374,6 +1381,9 @@ def main():
             records[n]["parcel"] for n in claimed if n in records and records[n]["kind"] in ("building", "predev")}
         house_items = houses.collect(records, plat_sites, claimed, claimed_parcels)
         candidates = houses.short_sites(plat_sites, house_items, previous_by_id)
+        in_plats = house_items + houses.finished_attached(
+            records, candidates, claimed,
+            lambda r: finals.homes_in(finals.facts(r["id"], records, exports), city, final_days))
         warnings.extend(plats.locate_all(candidates))
         try:
             uses = houses.county_uses(candidates, parcel_facts.ask_county)
@@ -1382,7 +1392,7 @@ def main():
             warnings.append(f"Short plats: the county didn't say what's on the land today ({error}); "
                             "home counts are the plats' own.")
         short, taken, short_warnings = houses.short_plat_projects(
-            candidates, house_items, projects, since_for, history, uses, shown_homes, previous_by_id)
+            candidates, in_plats, projects, since_for, history, uses, shown_homes, previous_by_id)
         warnings.extend(short_warnings)
         house_taken |= taken
         pairs, _ = houses.pair_up([i for i in house_items if i["id"] not in house_taken])
@@ -1468,6 +1478,11 @@ def main():
                                           hidden_out=hidden, history_out=edit_history, skipped_out=skipped,
                                           units_history=units_history, updates_out=unit_updates)
     relocate(projects, place_address, edit_warnings)
+    # Stages for projects you added permits to, from all of their buildings (finals.py).
+    try:
+        edit_warnings.extend(finals.stages(projects, records, exports, by_parcel, city, final_days))
+    except Exception as error:
+        edit_warnings.append(f"Finished buildings: skipped today ({type(error).__name__}: {error}).")
     # Projects that have gone quiet (stalls.py, issue 194): 18 months with no
     # city filing while being explored, or every building permit dead.
     edit_warnings.extend(stalls.apply(projects, records, exports, history=edit_history))
@@ -1503,7 +1518,7 @@ def main():
 
     # Housing permits in the city's reports that aren't on the map at all, for
     # the editor's "Start from a permit" list.
-    write_candidates(projects, city, monthly, anchor_permits, hidden, skipped, records, exports)
+    write_candidates(projects, city, monthly, anchor_permits, hidden, skipped, records, exports, final_days)
 
     # Last pass: tidy raw city text (abbreviations, shouting, stray notes in
     # addresses). Sheet-typed names and descriptions are left alone.
@@ -1557,6 +1572,9 @@ def main():
     soft("Zoning reform", reform.assign, projects)
     # Dated milestones for each project's timeline (see milestones.py).
     soft("Timelines", milestones.add_milestones, projects, records, by_parcel, city, stage_history, exports)
+    # The day each building was finished, on permits, timelines and Complete projects (finals.py).
+    soft("Finish dates", finals.dates, projects, records, exports, city, final_days)
+    soft("Saved finish dates", finals.save, projects, final_days)
     # Links to the city's SEPA checklists, and /admin/'s list of uploaded
     # checklists with any numbers that disagree with the map (sepa.py, issue 156).
     def sepa_links():
@@ -1830,7 +1848,7 @@ CANDIDATES_PATH = os.path.join("data", "candidates.json")
 
 
 # ---- files for /admin/: candidates and build notes ---------------------------
-def write_candidates(projects, weekly, monthly, curated_permits, hidden, skipped, records=None, exports=None):
+def write_candidates(projects, weekly, monthly, curated_permits, hidden, skipped, records=None, exports=None, final_days=None):
     """Housing permits the city's weekly and monthly reports list that aren't on
     the map at all: not in any project, hidden or anchored, and not
     skipped in the editor. candidates.py fills them in from the city's
@@ -1904,6 +1922,14 @@ def write_candidates(projects, weekly, monthly, curated_permits, hidden, skipped
         if done:
             print(f"Published {len(done)} item(s) from the permit list: " + "; ".join(i.get("name") or i["key"] for i in done))
         report["published"] = len(done)
+    # Finished homes at a project's address that it doesn't list (finals.py): yours to confirm.
+    try:
+        listed = {n for item in out for n in item.get("permits") or []}
+        same = [m for m in finals.suggest(projects, records or {}, exports or {}, weekly, final_days or {}, skipped, hidden)
+                if not listed & set(m["permits"])]
+        out, report["partOf"], report["items"] = same + out, report["partOf"] + len(same), report["items"] + len(same)
+    except Exception as error:
+        print(f"Finished buildings at project addresses: skipped today ({type(error).__name__}: {error}).")
     out = out + candidates.published_rows(out, date.today())
     with open(CANDIDATES_PATH, "w", encoding="utf-8") as handle:
         json.dump(out, handle, indent=1, ensure_ascii=False)
