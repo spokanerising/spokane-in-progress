@@ -2985,6 +2985,30 @@
    "field": "dmCover"
   },
   {
+   "path": "demand.parkPlan",
+   "what": "Demand check: spaces a home below which a market-rate rental outside downtown is set aside",
+   "units": "spaces a home",
+   "kind": "market",
+   "tier": "Spokane",
+   "status": "proxy",
+   "source": "Developers’ SEPA environmental checklists, City of Spokane, 2021-2026: market-rate apartments outside downtown planned 0.8 to 2 spaces a home (proforma/sepa-plans.json); the limit is set below all of them",
+   "sourceKey": "parkPlan",
+   "refresh": "by hand",
+   "field": "dmPlan"
+  },
+  {
+   "path": "demand.parkPlanHomes",
+   "what": "Demand check: homes at or above which a rental is held to the parking builders plan",
+   "units": "homes",
+   "kind": "market",
+   "tier": "Spokane",
+   "status": "proxy",
+   "source": "Developers’ SEPA environmental checklists, City of Spokane, 2021-2026: market-rate apartments outside downtown planned 0.8 to 2 spaces a home (proforma/sepa-plans.json); the limit is set below all of them",
+   "sourceKey": "parkPlan",
+   "refresh": "by hand",
+   "field": "dmPlanHomes"
+  },
+  {
    "path": "demand.fit.beds",
    "what": "Demand fit: weight of the bedroom part",
    "units": "weight",

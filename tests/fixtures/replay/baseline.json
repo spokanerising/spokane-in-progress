@@ -553,10 +553,10 @@
   {
    "alternative": {
     "beds": [
-     4,
-     38,
-     32,
-     14
+     2,
+     19,
+     16,
+     7
     ],
     "checks": {
      "financing": "fail",
@@ -566,7 +566,7 @@
      "return": "fail"
     },
     "cond": null,
-    "cost": 21441563,
+    "cost": 11676097,
     "evidence": {
      "benchmark": "proxy",
      "cost": {
@@ -617,30 +617,30 @@
       }
      ]
     },
-    "floors": 4,
+    "floors": 3,
     "land": 1092000,
-    "margin": -0.1356,
+    "margin": -0.1876,
     "maxLand": 0,
     "mix": [
-     4,
-     38,
-     32,
-     14
+     2,
+     19,
+     16,
+     7
     ],
-    "parking": "surface",
-    "profit": -2906471,
+    "parking": "tuck",
+    "profit": -2190180,
     "prog": "mfte12",
-    "rentMonth": 146750,
+    "rentMonth": 73375,
     "salePerHome": null,
     "size": 830,
-    "stalls": 0,
-    "stallsWanted": 0,
+    "stalls": 22,
+    "stallsWanted": 22,
     "target": 0.15,
     "tenure": "rent",
     "type": "walk",
-    "units": 88,
-    "vacancy": 0.0591,
-    "value": 18535092
+    "units": 44,
+    "vacancy": 0.0563,
+    "value": 9485917
    },
    "alternativeKind": "another type or tenure",
    "excluded": [
@@ -795,10 +795,10 @@
    "key": "901 S GRAND BLVD",
    "leading": {
     "beds": [
-     37,
-     40,
-     45,
-     8
+     24,
+     26,
+     29,
+     5
     ],
     "checks": {
      "financing": "fail",
@@ -808,7 +808,7 @@
      "return": "fail"
     },
     "cond": null,
-    "cost": 30779904,
+    "cost": 21798011,
     "evidence": {
      "benchmark": "proxy",
      "cost": {
@@ -861,28 +861,28 @@
     },
     "floors": 4,
     "land": 2781000,
-    "margin": -0.288,
+    "margin": -0.3266,
     "maxLand": 0,
     "mix": [
-     37,
-     40,
-     45,
-     8
+     24,
+     26,
+     29,
+     5
     ],
-    "parking": "surface",
-    "profit": -8864938,
+    "parking": "tuck",
+    "profit": -7118507,
     "prog": "mfte12",
-    "rentMonth": 183465,
+    "rentMonth": 118385,
     "salePerHome": null,
     "size": 730,
-    "stalls": 0,
-    "stallsWanted": 0,
+    "stalls": 42,
+    "stallsWanted": 42,
     "target": 0.15,
     "tenure": "rent",
     "type": "walk",
-    "units": 130,
-    "vacancy": 0.0615,
-    "value": 21914967
+    "units": 84,
+    "vacancy": 0.0579,
+    "value": 14679504
    },
    "left": {
     "cond": 131,
@@ -891,7 +891,13 @@
    },
    "observed": true,
    "role": "larger podium (CB-70)",
-   "setAside": null,
+   "setAside": {
+    "margin": -0.288,
+    "tenure": "rent",
+    "type": "walk",
+    "units": 130,
+    "why": "misses local demand (E.demand)"
+   },
    "site": {
     "fam": "com",
     "lotSqFt": 30892,
@@ -1521,10 +1527,10 @@
    "key": "817 S PERRY ST",
    "leading": {
     "beds": [
-     11,
-     37,
-     74,
-     63
+     8,
+     27,
+     53,
+     45
     ],
     "checks": {
      "financing": "fail",
@@ -1534,7 +1540,7 @@
      "return": "fail"
     },
     "cond": null,
-    "cost": 54415481,
+    "cost": 42540994,
     "evidence": {
      "benchmark": "proxy",
      "cost": {
@@ -1587,28 +1593,28 @@
     },
     "floors": 3,
     "land": 8074000,
-    "margin": -0.2932,
+    "margin": -0.3367,
     "maxLand": 0,
     "mix": [
-     11,
-     37,
-     74,
-     63
+     8,
+     27,
+     53,
+     45
     ],
-    "parking": "surface",
-    "profit": -15953059,
+    "parking": "tuck",
+    "profit": -14322117,
     "prog": "mfte12",
-    "rentMonth": 308150,
+    "rentMonth": 221245,
     "salePerHome": null,
     "size": 920,
-    "stalls": 0,
-    "stallsWanted": 0,
+    "stalls": 67,
+    "stallsWanted": 67,
     "target": 0.15,
     "tenure": "rent",
     "type": "walk",
-    "units": 185,
-    "vacancy": 0.0572,
-    "value": 38462421
+    "units": 133,
+    "vacancy": 0.0545,
+    "value": 28218877
    },
    "left": {
     "cond": 82,
@@ -1617,7 +1623,13 @@
    },
    "observed": true,
    "role": "817 S Perry: the 72,000 sq. ft. South Perry lot",
-   "setAside": null,
+   "setAside": {
+    "margin": -0.2932,
+    "tenure": "rent",
+    "type": "walk",
+    "units": 185,
+    "why": "misses local demand (E.demand)"
+   },
    "site": {
     "fam": "cc",
     "lotSqFt": 71998,
@@ -1646,8 +1658,8 @@
     "beds": [
      0,
      0,
-     15,
-     8
+     13,
+     7
     ],
     "checks": {
      "financing": "fail",
@@ -1657,7 +1669,7 @@
      "return": "fail"
     },
     "cond": null,
-    "cost": 6537193,
+    "cost": 5966176,
     "evidence": {
      "benchmark": "proxy",
      "cost": {
@@ -1692,23 +1704,23 @@
     },
     "floors": 3,
     "land": 144000,
-    "margin": -0.3013,
+    "margin": -0.3096,
     "maxLand": 0,
     "mix": null,
-    "parking": "surface",
-    "profit": -1969919,
+    "parking": "tuck",
+    "profit": -1847384,
     "prog": "mfte12",
-    "rentMonth": 37670,
+    "rentMonth": 32780,
     "salePerHome": null,
     "size": 1000,
-    "stalls": 0,
-    "stallsWanted": 0,
+    "stalls": 10,
+    "stallsWanted": 10,
     "target": 0.15,
     "tenure": "rent",
     "type": "walk",
-    "units": 23,
-    "vacancy": 0.0587,
-    "value": 4567273
+    "units": 20,
+    "vacancy": 0.0553,
+    "value": 4118791
    },
    "alternativeKind": "another type or tenure",
    "excluded": [
@@ -2048,7 +2060,7 @@
     "stale": false
    }
   },
-  "engineSha": "09c9fdcce6349d9c",
+  "engineSha": "43829d0a9dab46af",
   "frozenAt": {
    "commit": "ba7a09a",
    "frozen": "2026-12-17",
