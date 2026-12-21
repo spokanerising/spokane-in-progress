@@ -212,7 +212,7 @@
   const TUNE = [
     ["buyDown", "buyers.down"], ["buyIns", "buyers.insurance"], ["buyPmi", "buyers.pmi"], ["buyClose", "buyers.closing"], ["buyDues", "buyers.condoDues"],
     ["buyShare", "buyers.share"], ["buyRate", "buyers.rate"], ["buyMiles", "buyers.radiusMi"],
-    ["dmCars", "demand.parkMissCars"], ["dmCover", "demand.parkMissCover"], ["fitBeds", "demand.fit.beds"], ["fitPark", "demand.fit.park"], ["fitLocal", "demand.fit.local"],
+    ["dmCars", "demand.parkMissCars"], ["dmCover", "demand.parkMissCover"], ["dmPlan", "demand.parkPlan"], ["dmPlanHomes", "demand.parkPlanHomes"], ["fitBeds", "demand.fit.beds"], ["fitPark", "demand.fit.park"], ["fitLocal", "demand.fit.local"],
     ["fitLease", "demand.fit.lease"], ["fitVac", "demand.fit.vac"], ["fitPrice", "demand.fit.price"],
     ["newBeds0", "demand.newRenters.beds.0"], ["newBeds1", "demand.newRenters.beds.1"], ["newBeds2", "demand.newRenters.beds.2"], ["newBeds3", "demand.newRenters.beds.3"], ["newCars", "demand.newRenters.carsRatio"],
     ["stCost", "stress.cost"], ["stPrice", "stress.price"], ["stMonths", "stress.months"], ["stNear", "stress.near"],
@@ -1621,7 +1621,7 @@
   // households own, B25044; watch only, since Spokane sets no minimum); room in the market (homes coming in the ZIP
   // code, this one included, against its renter or all households, performance.py). A design with a miss is set aside
   // by the pick (rankFit). Thresholds: data/proforma.json "demand", the reader's to change.
-  const DEM0 = { bedsWatch: 0.25, bedsMiss: 0.15, pipelineWatch: 0.1, pipelineMiss: 0.25, parkMissCars: 1.5, parkMissCover: 0.25 };
+  const DEM0 = { bedsWatch: 0.25, bedsMiss: 0.15, pipelineWatch: 0.1, pipelineMiss: 0.25, parkMissCars: 1.5, parkMissCover: 0.25, parkPlan: 0.5, parkPlanHomes: 20 };
   const demandDefaults = (D) => { const K = Object.assign({}, DEM0, D.demand || {}); return { dmBedsWatch: K.bedsWatch, dmBedsMiss: K.bedsMiss, dmPipeWatch: K.pipelineWatch, dmPipeMiss: K.pipelineMiss }; };
   // Demand fit (issue 381, PR B): one score from 0 to 1 for how well a design suits the people who live nearby.
   // Bedrooms (rentals): one less half the gap between the building's mix and the tract's renter homes (B25042), so
@@ -1687,8 +1687,11 @@
     const c = cars(sc, ctx);
     if (c && !ctx.parkUnknown) {   // a miss (issue 381): next to no parking where households nearby keep many cars
       const have = parking(sc, ctx).have, K = Object.assign({}, DEM0, ctx.snap.D.demand || {});
-      const miss = c.perHome >= K.parkMissCars && have < K.parkMissCover * c.cars;
-      out.park = { s: miss ? "miss" : have < c.lo ? "watch" : "ok", have, cars: c.cars, lo: c.lo, perHome: c.perHome, tract: c.tract };
+      // Fewer spaces than Spokane's builders plan (their SEPA checklists, proforma/sepa-plans.json): a market-rate rental
+      // of parkPlanHomes homes or more, outside downtown.
+      const thin = rent && !has(sc, "lihtc") && ctx.site.P.fam !== "dt" && u >= K.parkPlanHomes && have < K.parkPlan * u;
+      const miss = thin || (c.perHome >= K.parkMissCars && have < K.parkMissCover * c.cars);
+      out.park = { plan: thin ? K.parkPlan : null, s: miss ? "miss" : have < c.lo ? "watch" : "ok", have, cars: c.cars, lo: c.lo, perHome: c.perHome, tract: c.tract };
     }
     const S = ctx.snap.perf && ctx.site.zip && ctx.snap.perf[ctx.site.zip], base = S && (rent ? S.renters : S.households);
     if (base > 0) { const coming = (S.pipelineHomes || 0) + u, share = coming / base;
