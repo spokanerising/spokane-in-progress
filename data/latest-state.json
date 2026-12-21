@@ -2,6 +2,76 @@
  "held": [],
  "log": [
   {
+   "count": 2,
+   "date": "2026-12-21",
+   "detected": true,
+   "homes": 2,
+   "id": "issued:plat-minnehaha-park-homes:2026-12-21",
+   "kind": "issued",
+   "name": "Minnehaha Park Homes",
+   "neighborhood": "Minnehaha",
+   "project": "plat-minnehaha-park-homes",
+   "source": "city",
+   "stage": "Under Construction",
+   "text": "Two building permits issued for Minnehaha Park Homes, two homes in Minnehaha."
+  },
+  {
+   "count": 9,
+   "date": "2026-12-21",
+   "detected": true,
+   "homes": 11,
+   "id": "issued:monthly-b2503736:2026-12-21",
+   "kind": "issued",
+   "name": "Kodiak Lacey Townhomes",
+   "neighborhood": "Hillyard",
+   "project": "monthly-b2503736",
+   "source": "city",
+   "stage": "Approved",
+   "text": "Nine building permits issued for Kodiak Lacey Townhomes, 11 homes in Hillyard."
+  },
+  {
+   "count": 4,
+   "date": "2026-12-21",
+   "detected": true,
+   "homes": 6,
+   "id": "issued:city-b25m0035pdev:2026-12-21",
+   "kind": "issued",
+   "name": "Habitat for Humanity Riverton",
+   "neighborhood": "Chief Garry Park",
+   "project": "city-b25m0035pdev",
+   "source": "city",
+   "stage": "Approved",
+   "text": "Four building permits issued for Habitat for Humanity Riverton, six homes in Chief Garry Park."
+  },
+  {
+   "count": 10,
+   "date": "2026-12-21",
+   "detected": true,
+   "homes": 78,
+   "id": "issued:city-b2406223bldc:2026-12-21",
+   "kind": "issued",
+   "name": "Lyons Multi-Family",
+   "neighborhood": "Shiloh Hills",
+   "project": "city-b2406223bldc",
+   "source": "city",
+   "stage": "Complete",
+   "text": "10 building permits issued for Lyons Multi-Family, 78 homes in Shiloh Hills."
+  },
+  {
+   "count": 4,
+   "date": "2026-12-21",
+   "detected": true,
+   "homes": 226,
+   "id": "issued:city-b2405741bldc:2026-12-21",
+   "kind": "issued",
+   "name": "Vistas Apartments at Beacon Hill",
+   "neighborhood": "Hillyard",
+   "project": "city-b2405741bldc",
+   "source": "city",
+   "stage": "Under Construction",
+   "text": "Four building permits issued for Vistas Apartments at Beacon Hill, 226 homes in Hillyard."
+  },
+  {
    "date": "2026-12-19",
    "detected": true,
    "from": "Pre-Application",
@@ -1221,7 +1291,32 @@
    "text": "Construction finished on 6206 N Smith St, one home in Hillyard."
   }
  ],
- "pending": {},
+ "pending": {
+  "city-b2405741bldc": {
+   "units": {
+    "seen": "2026-12-21",
+    "value": 226
+   }
+  },
+  "city-b2516743bldr": {
+   "units": {
+    "seen": "2026-12-21",
+    "value": 3
+   }
+  },
+  "city-b25m0035pdev": {
+   "units": {
+    "seen": "2026-12-21",
+    "value": 6
+   }
+  },
+  "plat-minnehaha-park-homes": {
+   "units": {
+    "seen": "2026-12-21",
+    "value": 2
+   }
+  }
+ },
  "since": "2026-12-06",
  "snapshot": {
   "city-b21m0114pdev": {
@@ -1533,6 +1628,14 @@
     "B2406558BLDC": "Issued",
     "B2406561BLDC": "Issued",
     "B2406565BLDC": "Issued",
+    "B2406567BLDC": "Issued",
+    "B2406569BLDC": "Issued",
+    "B2406570BLDC": "Issued",
+    "B2406571BLDC": "Issued",
+    "B2406572BLDC": "Plan Review Approved Extended",
+    "B2406574BLDC": "Plan Review Approved Extended",
+    "B2406576BLDC": "Plan Review Approved Extended",
+    "B2406577BLDC": "Plan Review Approved Extended",
     "B2406578BLDC": "CO Final",
     "B2406579BLDC": "Final Inspection Done",
     "B2406580BLDC": "CO Final",
@@ -1563,7 +1666,19 @@
   "city-b2406223bldc": {
    "docs": [],
    "permits": {
-    "B2406223BLDC": "Final Inspection Done"
+    "B2406223BLDC": "Final Inspection Done",
+    "B2406224BLDC": "Final Inspection Done",
+    "B2406226BLDC": "Final Inspection Done",
+    "B2406227BLDC": "Issued",
+    "B2406228BLDC": "Issued",
+    "B2406229BLDC": "Issued",
+    "B2406230BLDC": "Issued",
+    "B2406231BLDC": "Issued",
+    "B2406232BLDC": "Issued",
+    "B2406233BLDC": "Issued",
+    "B2406234BLDC": "Issued",
+    "B2406237BLDC": "Issued",
+    "B2406238BLDC": "Issued"
    },
    "stalledFrom": "",
    "status": "Complete",
@@ -2114,7 +2229,8 @@
    "docs": [],
    "permits": {
     "B2510553DEMO": "Final",
-    "B2510792BLDR": "CO Final"
+    "B2510792BLDR": "CO Final",
+    "B2510793BLDR": "Expired"
    },
    "stalledFrom": "",
    "status": "Complete",
@@ -2257,7 +2373,9 @@
    "permits": {
     "B2410843DEMO": "Final",
     "B2410844DEMO": "Final",
+    "B2507193BLDR": "Expired",
     "B2516743BLDR": "Plan Review Approved",
+    "B2516767BLDR": "Plan Review Approved",
     "B2516865BLDR": "Plan Review Approved"
    },
    "stalledFrom": "",
@@ -2276,7 +2394,18 @@
   "city-b2518530bldr": {
    "docs": [],
    "permits": {
-    "B2518530BLDR": "Final"
+    "B2518530BLDR": "Final",
+    "B2518531BLDR": "Final",
+    "B2518532BLDR": "Final",
+    "B2518533BLDR": "Final",
+    "B2518534BLDR": "Final",
+    "B2518535BLDR": "Final",
+    "B2518536BLDR": "Final",
+    "B2518537BLDR": "Final",
+    "B2518538BLDR": "Final",
+    "B2518539BLDR": "Final",
+    "B2518540BLDR": "Final",
+    "B2518541BLDR": "Final"
    },
    "stalledFrom": "",
    "status": "Complete",
@@ -2399,9 +2528,14 @@
    "docs": [
     "https://static.spokanecity.org/documents/projects/habitat-for-humanity-preliminary-short-plat-and-shoreline-conditional-use-permit/habitat-for-humanity-decision.pdf"
    ],
-   "permits": {},
+   "permits": {
+    "B2610817BLDR": "Issued",
+    "B2612450BLDR": "Issued",
+    "B2612451BLDR": "Issued",
+    "B2612452BLDR": "Issued"
+   },
    "stalledFrom": "",
-   "status": "Pre-Application",
+   "status": "Approved",
    "units": 4
   },
   "city-b25m0039pdev": {
@@ -2688,7 +2822,10 @@
   "city-b2603667bldr": {
    "docs": [],
    "permits": {
-    "B2603667BLDR": "Expired"
+    "B2603667BLDR": "Expired",
+    "B2603668BLDR": "Expired",
+    "B2603669BLDR": "Expired",
+    "B2603670BLDR": "Expired"
    },
    "stalledFrom": "Applied",
    "status": "Stalled",
@@ -2819,6 +2956,7 @@
   "city-b2607616bldc": {
    "docs": [],
    "permits": {
+    "B2404031BLDC": "Expired",
     "B2607616BLDC": "Issued"
    },
    "stalledFrom": "",
@@ -2855,6 +2993,7 @@
   "city-b2610050bldr": {
    "docs": [],
    "permits": {
+    "B2606311BLDC": "Withdrawn",
     "B2610050BLDR": "Issued",
     "B2610052BLDR": "Issued",
     "B2610060BLDR": "Issued"
@@ -2949,7 +3088,10 @@
   "city-b2618265bldc": {
    "docs": [],
    "permits": {
-    "B2618265BLDC": "Plan Review"
+    "B2618265BLDC": "Plan Review",
+    "B2618268BLDC": "Plan Review",
+    "B2618269BLDC": "Plan Review",
+    "B2618272BLDC": "Plan Review"
    },
    "stalledFrom": "",
    "status": "Applied",
@@ -3290,7 +3432,17 @@
   },
   "monthly-b2503736": {
    "docs": [],
-   "permits": {},
+   "permits": {
+    "B2503736BLDC": "Issued",
+    "B2503879BLDR": "Issued",
+    "B2504017BLDR": "Issued",
+    "B2504021BLDR": "Issued",
+    "B2504025BLDR": "Issued",
+    "B2504028BLDR": "Issued",
+    "B2504033BLDR": "Issued",
+    "B2504046BLDR": "Issued",
+    "B2504047BLDR": "Issued"
+   },
    "stalledFrom": "",
    "status": "Approved",
    "units": 11
@@ -3343,31 +3495,51 @@
   },
   "plat-37th-avenue-townhomes": {
    "docs": [],
-   "permits": {},
+   "permits": {
+    "B2400316BLDR": "CO Final",
+    "B2400317BLDR": "CO Final",
+    "B2400318BLDR": "CO Final",
+    "B2400319BLDR": "CO Final"
+   },
    "stalledFrom": "",
-   "status": "Approved",
+   "status": "Complete",
    "units": 4
   },
   "plat-4th-avenue-townhomes": {
    "docs": [],
-   "permits": {},
+   "permits": {
+    "B2322427BLDR": "CO Final",
+    "B2322493BLDR": "CO Final",
+    "B2322494BLDR": "CO Final",
+    "B2322496BLDR": "CO Final",
+    "B2322497BLDR": "CO Final"
+   },
    "stalledFrom": "",
-   "status": "Approved",
-   "units": 10
+   "status": "Complete",
+   "units": 5
   },
   "plat-8th-ave-duplexes": {
    "docs": [],
-   "permits": {},
+   "permits": {
+    "B2503591BLDR": "Final Inspection Done",
+    "B2503592BLDR": "CO Final"
+   },
    "stalledFrom": "",
-   "status": "Applied",
-   "units": 2
+   "status": "Complete",
+   "units": 4
   },
   "plat-9th-avenue-townhomes": {
    "docs": [],
-   "permits": {},
+   "permits": {
+    "B2322539BLDR": "CO Final",
+    "B2322540BLDR": "CO Final",
+    "B2322541BLDR": "CO Final",
+    "B2322542BLDR": "CO Final",
+    "B2322543BLDR": "CO Final"
+   },
    "stalledFrom": "",
-   "status": "Approved",
-   "units": 1
+   "status": "Complete",
+   "units": 5
   },
   "plat-adams-townhomes": {
    "docs": [],
@@ -3424,9 +3596,11 @@
   },
   "plat-chernioglo-2nd-addition": {
    "docs": [],
-   "permits": {},
+   "permits": {
+    "B2417264BLDR": "CO Final"
+   },
    "stalledFrom": "",
-   "status": "Applied",
+   "status": "Complete",
    "units": 2
   },
   "plat-cliff-drive": {
@@ -3526,7 +3700,12 @@
   },
   "plat-hartson-unit-lot-subdivision": {
    "docs": [],
-   "permits": {},
+   "permits": {
+    "B2603626BLDR": "Expired",
+    "B2603627BLDR": "Expired",
+    "B2603628BLDR": "Expired",
+    "B2603629BLDR": "Expired"
+   },
    "stalledFrom": "",
    "status": "Applied",
    "units": 7
@@ -3542,17 +3721,26 @@
   },
   "plat-lacrosse-townhomes": {
    "docs": [],
-   "permits": {},
+   "permits": {
+    "B2322425BLDR": "CO Final",
+    "B2322499BLDR": "CO Final",
+    "B2322500BLDR": "CO Final"
+   },
    "stalledFrom": "",
-   "status": "Approved",
+   "status": "Complete",
    "units": 3
   },
   "plat-liberty-ave-duplexes": {
-   "docs": [],
-   "permits": {},
+   "docs": [
+    "https://static.spokanecity.org/documents/projects/liberty-avenue-preliminary-short-plat/liberty-avenue-preliminary-short-plat-decision.pdf"
+   ],
+   "permits": {
+    "B2503853BLDR": "CO Final",
+    "B2503854BLDR": "CO Final"
+   },
    "stalledFrom": "",
-   "status": "Approved",
-   "units": 2
+   "status": "Complete",
+   "units": 4
   },
   "plat-lincoln-sinto": {
    "docs": [],
@@ -3598,9 +3786,12 @@
   },
   "plat-minnehaha-park-homes": {
    "docs": [],
-   "permits": {},
+   "permits": {
+    "B2604678BLDR": "Issued",
+    "B2604679BLDR": "Issued"
+   },
    "stalledFrom": "",
-   "status": "Applied",
+   "status": "Under Construction",
    "units": 1
   },
   "plat-oakbridge-subdivision": {

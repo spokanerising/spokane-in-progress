@@ -1391,18 +1391,30 @@
 {
 "first": "",
 "units": 10
+},
+{
+"first": "2026-12-21",
+"units": 5
 }
 ],
 "plat-8th-ave-duplexes": [
 {
 "first": "",
 "units": 2
+},
+{
+"first": "2026-12-21",
+"units": 4
 }
 ],
 "plat-9th-avenue-townhomes": [
 {
 "first": "",
 "units": 1
+},
+{
+"first": "2026-12-21",
+"units": 5
 }
 ],
 "plat-adams-townhomes": [
@@ -1631,6 +1643,10 @@
 {
 "first": "",
 "units": 2
+},
+{
+"first": "2026-12-21",
+"units": 4
 }
 ],
 "plat-lincoln-sinto": [

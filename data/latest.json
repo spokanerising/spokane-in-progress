@@ -25,6 +25,81 @@
  ],
  "posts": [
   {
+   "context": "Issued 8 months after its first permit was filed.",
+   "count": 2,
+   "date": "2026-12-21",
+   "detected": true,
+   "homes": 2,
+   "id": "issued:plat-minnehaha-park-homes:2026-12-21",
+   "kind": "issued",
+   "name": "Minnehaha Park Homes",
+   "neighborhood": "Minnehaha",
+   "project": "plat-minnehaha-park-homes",
+   "source": "city",
+   "stage": "Under Construction",
+   "text": "Two building permits issued for Minnehaha Park Homes, two homes in Minnehaha."
+  },
+  {
+   "context": "Issued a year and 9 months after its first permit was filed.",
+   "count": 9,
+   "date": "2026-12-21",
+   "detected": true,
+   "homes": 11,
+   "id": "issued:monthly-b2503736:2026-12-21",
+   "kind": "issued",
+   "name": "Kodiak Lacey Townhomes",
+   "neighborhood": "Hillyard",
+   "project": "monthly-b2503736",
+   "source": "city",
+   "stage": "Approved",
+   "text": "Nine building permits issued for Kodiak Lacey Townhomes, 11 homes in Hillyard."
+  },
+  {
+   "context": "Issued a year and 8 months after its first permit was filed.",
+   "count": 4,
+   "date": "2026-12-21",
+   "detected": true,
+   "homes": 6,
+   "id": "issued:city-b25m0035pdev:2026-12-21",
+   "kind": "issued",
+   "name": "Habitat for Humanity Riverton",
+   "neighborhood": "Chief Garry Park",
+   "project": "city-b25m0035pdev",
+   "source": "city",
+   "stage": "Approved",
+   "text": "Four building permits issued for Habitat for Humanity Riverton, six homes in Chief Garry Park."
+  },
+  {
+   "context": "Issued 2 years and 8 months after its first permit was filed.",
+   "count": 10,
+   "date": "2026-12-21",
+   "detected": true,
+   "homes": 78,
+   "id": "issued:city-b2406223bldc:2026-12-21",
+   "kind": "issued",
+   "name": "Lyons Multi-Family",
+   "neighborhood": "Shiloh Hills",
+   "project": "city-b2406223bldc",
+   "source": "city",
+   "stage": "Complete",
+   "text": "10 building permits issued for Lyons Multi-Family, 78 homes in Shiloh Hills."
+  },
+  {
+   "context": "Issued 2 years and 8 months after its first permit was filed, slower than the median of 11 months for similar projects (apartment buildings and other larger projects).",
+   "count": 4,
+   "date": "2026-12-21",
+   "detected": true,
+   "homes": 226,
+   "id": "issued:city-b2405741bldc:2026-12-21",
+   "kind": "issued",
+   "name": "Vistas Apartments at Beacon Hill",
+   "neighborhood": "Hillyard",
+   "project": "city-b2405741bldc",
+   "source": "city",
+   "stage": "Under Construction",
+   "text": "Four building permits issued for Vistas Apartments at Beacon Hill, 226 homes in Hillyard."
+  },
+  {
    "date": "2026-12-19",
    "detected": true,
    "from": "Pre-Application",
@@ -1181,7 +1256,7 @@
    "text": "Pre-development conference filed for UDV 1st Ave, 24 homes in East Central."
   },
   {
-   "context": "Issued 5 months after its first permit was filed, faster than the median of 11 months for similar projects (apartment buildings and other larger projects).",
+   "context": "Issued 2 years and 8 months after its first permit was filed, slower than the median of 11 months for similar projects (apartment buildings and other larger projects).",
    "date": "2026-11-18",
    "homes": 9,
    "id": "issued:city-b2607616bldc:2026-11-18",
@@ -1264,10 +1339,11 @@
    "kind": "filed",
    "name": "Garnet 4-Plex",
    "neighborhood": "Minnehaha",
+   "of": 4,
    "project": "city-b2618265bldc",
    "source": "city",
    "stage": "Applied",
-   "text": "Building permit filed for Garnet 4-Plex, 16 homes in Minnehaha."
+   "text": "First of four building permits filed for Garnet 4-Plex, 16 homes in Minnehaha."
   },
   {
    "date": "2026-11-11",
@@ -1979,6 +2055,19 @@
    "text": "Building permit filed for Kendall Yards Podium, 200 homes in West Central."
   },
   {
+   "date": "2026-07-15",
+   "homes": 6,
+   "id": "filed:city-b25m0035pdev:2026-07-15",
+   "kind": "filed",
+   "name": "Habitat for Humanity Riverton",
+   "neighborhood": "Chief Garry Park",
+   "of": 4,
+   "project": "city-b25m0035pdev",
+   "source": "city",
+   "stage": "Approved",
+   "text": "First of four building permits filed for Habitat for Humanity Riverton, six homes in Chief Garry Park."
+  },
+  {
    "date": "2026-07-09",
    "homes": 4,
    "id": "predev:city-b26m0075pdev:2026-07-09",
@@ -2009,19 +2098,6 @@
     "predev:city-b26m0063pdev:2026-05-29"
    ],
    "url": "https://spokesman.com/stories/2026/jul/05/the-dirt-nurse-dormitory-planned-for-downtown-spok"
-  },
-  {
-   "date": "2026-07-02",
-   "homes": 3,
-   "id": "filed:city-b2610050bldr:2026-07-02",
-   "kind": "filed",
-   "name": "37 E Everett Triplex",
-   "neighborhood": "Nevada Heights",
-   "of": 3,
-   "project": "city-b2610050bldr",
-   "source": "city",
-   "stage": "Under Construction",
-   "text": "First of three building permits filed for 37 E Everett Triplex, three homes in Nevada Heights."
   },
   {
    "date": "2026-06-24",
@@ -2287,18 +2363,6 @@
    "url": "https://spokesman.com/stories/2026/may/24/the-dirt-apartment-building-planned-for-south-hill"
   },
   {
-   "date": "2026-05-22",
-   "homes": 9,
-   "id": "filed:city-b2607616bldc:2026-05-22",
-   "kind": "filed",
-   "name": "MHIG Sinto Multi-Family",
-   "neighborhood": "Emerson/Garfield",
-   "project": "city-b2607616bldc",
-   "source": "city",
-   "stage": "Under Construction",
-   "text": "Building permit filed for MHIG Sinto Multi-Family, nine homes in Emerson/Garfield."
-  },
-  {
    "date": "2026-05-21",
    "headline": "$4M Kendall Yards apartment project commences",
    "id": "news:https://spokanejournal.com/articles/18306-hillside-apartments-coming-to-kendall-yards",
@@ -2559,6 +2623,19 @@
    "url": "https://spokesman.com/stories/2026/may/01/the-dirt-maddies-place-plans-overhaul-of-campus-de"
   },
   {
+   "date": "2026-04-30",
+   "homes": 3,
+   "id": "filed:city-b2610050bldr:2026-04-30",
+   "kind": "filed",
+   "name": "37 E Everett Triplex",
+   "neighborhood": "Nevada Heights",
+   "of": 4,
+   "project": "city-b2610050bldr",
+   "source": "city",
+   "stage": "Under Construction",
+   "text": "First of four building permits filed for 37 E Everett Triplex, three homes in Nevada Heights."
+  },
+  {
    "date": "2026-04-27",
    "homes": 2,
    "id": "filed:city-b2606128bldr:2026-04-27",
@@ -2754,15 +2831,16 @@
   },
   {
    "date": "2026-04-02",
-   "homes": 1,
+   "homes": 2,
    "id": "filed:plat-minnehaha-park-homes:2026-04-02",
    "kind": "filed",
    "name": "Minnehaha Park Homes",
    "neighborhood": "Minnehaha",
+   "of": 2,
    "project": "plat-minnehaha-park-homes",
    "source": "city",
-   "stage": "Applied",
-   "text": "Building permit filed for Minnehaha Park Homes, one home in Minnehaha."
+   "stage": "Under Construction",
+   "text": "First of two building permits filed for Minnehaha Park Homes, two homes in Minnehaha."
   },
   {
    "date": "2026-04-02",
@@ -2987,11 +3065,12 @@
    "kind": "filed",
    "name": "636–642 S Pittsburg St",
    "neighborhood": "East Central",
+   "of": 4,
    "project": "city-b2603667bldr",
    "source": "city",
    "stage": "Stalled",
    "stalledFrom": "Applied",
-   "text": "Building permit filed for 636–642 S Pittsburg St, four homes in East Central."
+   "text": "First of four building permits filed for 636–642 S Pittsburg St, four homes in East Central."
   },
   {
    "date": "2026-03-16",
@@ -3033,6 +3112,19 @@
    "stage": "Stalled",
    "stalledFrom": "Pre-Application",
    "text": "City Council approved a Parking 2 People contract for NEPDA Mixed-Use (Apartments over Daycare), 35 homes in Hillyard."
+  },
+  {
+   "date": "2026-03-13",
+   "homes": 7,
+   "id": "filed:plat-hartson-unit-lot-subdivision:2026-03-13",
+   "kind": "filed",
+   "name": "Hartson Unit Lot Subdivision",
+   "neighborhood": "East Central",
+   "of": 4,
+   "project": "plat-hartson-unit-lot-subdivision",
+   "source": "city",
+   "stage": "Applied",
+   "text": "First of four building permits filed for Hartson Unit Lot Subdivision, seven homes in East Central."
   },
   {
    "date": "2026-03-12",
@@ -3618,6 +3710,18 @@
    "neighborhood": "West Hills",
    "stage": "Approved"
   },
+  "city-b2405741bldc": {
+   "homes": 226,
+   "name": "Vistas Apartments at Beacon Hill",
+   "neighborhood": "Hillyard",
+   "stage": "Under Construction"
+  },
+  "city-b2406223bldc": {
+   "homes": 78,
+   "name": "Lyons Multi-Family",
+   "neighborhood": "Shiloh Hills",
+   "stage": "Complete"
+  },
   "city-b2419730bldc": {
    "homes": 5,
    "name": "717 W Spofford",
@@ -3764,6 +3868,12 @@
    "name": "St. Agnes Family Haven",
    "neighborhood": "West Hills",
    "stage": "Complete"
+  },
+  "city-b25m0035pdev": {
+   "homes": 6,
+   "name": "Habitat for Humanity Riverton",
+   "neighborhood": "Chief Garry Park",
+   "stage": "Approved"
   },
   "city-b25m0042pdev": {
    "homes": 40,
@@ -4350,6 +4460,12 @@
    "neighborhood": "Lincoln Heights",
    "stage": "Complete"
   },
+  "plat-hartson-unit-lot-subdivision": {
+   "homes": 7,
+   "name": "Hartson Unit Lot Subdivision",
+   "neighborhood": "East Central",
+   "stage": "Applied"
+  },
   "plat-kahrimanovic": {
    "homes": 1,
    "name": "4216 E 23rd Ave",
@@ -4375,10 +4491,10 @@
    "stage": "Applied"
   },
   "plat-minnehaha-park-homes": {
-   "homes": 1,
+   "homes": 2,
    "name": "Minnehaha Park Homes",
    "neighborhood": "Minnehaha",
-   "stage": "Applied"
+   "stage": "Under Construction"
   },
   "plat-palazzo-addition": {
    "homes": 1,
@@ -4436,7 +4552,7 @@
   "filed": 0,
   "finished": 62,
   "from": "2026-11-24",
-  "permitted": 16,
+  "permitted": 339,
   "proposals": 2,
   "stories": 2
  },
@@ -4451,15 +4567,15 @@
     "month": "2026-02"
    },
    {
-    "homes": 72,
+    "homes": 79,
     "month": "2026-03"
    },
    {
-    "homes": 105,
+    "homes": 109,
     "month": "2026-04"
    },
    {
-    "homes": 93,
+    "homes": 84,
     "month": "2026-05"
    },
    {
@@ -4467,7 +4583,7 @@
     "month": "2026-06"
    },
    {
-    "homes": 206,
+    "homes": 209,
     "month": "2026-07"
    },
    {
@@ -4493,7 +4609,7 @@
   ],
   "finished": 2,
   "from": "2026-12-15",
-  "permitted": 2,
+  "permitted": 325,
   "proposals": 0,
   "sentence": "November’s 52 homes filed is below the monthly average of 94 since January.",
   "to": "2026-12-21"

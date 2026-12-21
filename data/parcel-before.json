@@ -91,6 +91,7 @@
   "35042.4527": {"seen": "2026-12-02", "stage": "Applied", "use": "Single Unit", "vacant": true},
   "35044.1301": {"seen": "2026-12-02", "stage": "Approved", "use": "Two-to-Four Unit", "vacant": false},
   "35051.0403": {"seen": "2026-12-05", "stage": "Pre-Application", "use": "Two-to-Four Unit", "vacant": false},
+  "35051.2831": {"seen": "2026-12-21", "stage": "Complete", "use": "Single Unit", "vacant": false},
   "35051.2833": {"seen": "2026-12-02", "stage": "Approved", "use": "Single Unit", "vacant": false},
   "35052.2721": {"seen": "2026-11-29", "stage": "Approved", "use": "Two-to-Four Unit", "vacant": true},
   "35053.0722": {"seen": "2026-11-29", "stage": "Under Construction", "use": "Two-to-Four Unit", "vacant": false},

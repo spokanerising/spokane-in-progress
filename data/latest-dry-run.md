@@ -2,8 +2,13 @@
 
 What the Latest page (issue 242) would show for the last 30 days. Nothing on the site reads this yet.
 
-Watching since 2026-12-06. 72 posts.
+Watching since 2026-12-06. 77 posts.
 
+- 2026-12-21 (noticed) · issued · Two building permits issued for Minnehaha Park Homes, two homes in Minnehaha.
+- 2026-12-21 (noticed) · issued · Nine building permits issued for Kodiak Lacey Townhomes, 11 homes in Hillyard.
+- 2026-12-21 (noticed) · issued · Four building permits issued for Habitat for Humanity Riverton, six homes in Chief Garry Park.
+- 2026-12-21 (noticed) · issued · 10 building permits issued for Lyons Multi-Family, 78 homes in Shiloh Hills.
+- 2026-12-21 (noticed) · issued · Four building permits issued for Vistas Apartments at Beacon Hill, 226 homes in Hillyard.
 - 2026-12-19 (noticed) · stalled · Hogan St Townhomes, six homes in Lincoln Heights, has stalled: no city filings in 18 months.
 - 2026-12-17 (noticed) · stalled · Courtland Cottages, four homes in North Hill, has stalled: no city filings in 18 months.
 - 2026-12-17 (noticed) · stalled · Jones Short Plat, four homes in West Hills, has stalled: no city filings in 18 months.

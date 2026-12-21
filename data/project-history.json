@@ -1251,24 +1251,24 @@
   "stage": "Under Construction"
  },
  "plat-37th-avenue-townhomes": {
-  "exact": false,
-  "since": "2024-01-29",
-  "stage": "Approved"
+  "exact": true,
+  "since": "2026-12-21",
+  "stage": "Complete"
  },
  "plat-4th-avenue-townhomes": {
-  "exact": false,
-  "since": "2023-12-21",
-  "stage": "Approved"
+  "exact": true,
+  "since": "2026-12-21",
+  "stage": "Complete"
  },
  "plat-8th-ave-duplexes": {
-  "exact": false,
-  "since": "2025-03-10",
-  "stage": "Applied"
+  "exact": true,
+  "since": "2026-12-21",
+  "stage": "Complete"
  },
  "plat-9th-avenue-townhomes": {
-  "exact": false,
-  "since": "2024-01-29",
-  "stage": "Approved"
+  "exact": true,
+  "since": "2026-12-21",
+  "stage": "Complete"
  },
  "plat-adams-townhomes": {
   "exact": true,
@@ -1316,9 +1316,9 @@
   "stage": "Complete"
  },
  "plat-chernioglo-2nd-addition": {
-  "exact": false,
-  "since": "2024-09-30",
-  "stage": "Applied"
+  "exact": true,
+  "since": "2026-12-21",
+  "stage": "Complete"
  },
  "plat-clark-53rd": {
   "exact": false,
@@ -1411,14 +1411,14 @@
   "stage": "Pre-Application"
  },
  "plat-lacrosse-townhomes": {
-  "exact": false,
-  "since": "2023-12-21",
-  "stage": "Approved"
+  "exact": true,
+  "since": "2026-12-21",
+  "stage": "Complete"
  },
  "plat-liberty-ave-duplexes": {
-  "exact": false,
-  "since": "2025-04-08",
-  "stage": "Approved"
+  "exact": true,
+  "since": "2026-12-21",
+  "stage": "Complete"
  },
  "plat-lincoln-sinto": {
   "exact": false,

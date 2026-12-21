@@ -3,20 +3,20 @@
  "backtest": {
   "checks": {
    "financing": {
-    "outscores": 0.392,
+    "outscores": 0.38,
     "stalled": {
      "condition": 9,
      "fail": 7,
      "pass": 30
     },
     "went": {
-     "condition": 9,
+     "condition": 11,
      "fail": 4,
      "pass": 9
     }
    },
    "fit": {
-    "outscores": 0.53,
+    "outscores": 0.535,
     "stalled": {
      "condition": 9,
      "fail": 0,
@@ -25,11 +25,11 @@
     "went": {
      "condition": 3,
      "fail": 0,
-     "pass": 19
+     "pass": 21
     }
    },
    "market": {
-    "outscores": 0.529,
+    "outscores": 0.5,
     "stalled": {
      "condition": 12,
      "fail": 17,
@@ -37,12 +37,12 @@
     },
     "went": {
      "condition": 12,
-     "fail": 4,
+     "fail": 6,
      "pass": 6
     }
    },
    "resilience": {
-    "outscores": 0.439,
+    "outscores": 0.435,
     "stalled": {
      "condition": 2,
      "fail": 36,
@@ -50,12 +50,12 @@
     },
     "went": {
      "condition": 0,
-     "fail": 20,
+     "fail": 22,
      "pass": 2
     }
    },
    "return": {
-    "outscores": 0.428,
+    "outscores": 0.424,
     "stalled": {
      "condition": 2,
      "fail": 35,
@@ -63,22 +63,22 @@
     },
     "went": {
      "condition": 0,
-     "fail": 20,
+     "fail": 22,
      "pass": 2
     }
    }
   },
   "conditions": {
    "rates": {
-    "filing": 66,
+    "filing": 68,
     "today": 2
    },
    "rents": {
-    "filing": 66,
+    "filing": 68,
     "today": 2
    },
    "sales": {
-    "filing": 66,
+    "filing": 68,
     "today": 2
    }
   },
@@ -215,11 +215,11 @@
     }
    }
   },
-  "outscores": 0.379,
+  "outscores": 0.38,
   "permits": {
    "checks": {
     "financing": {
-     "outscores": 0.588,
+     "outscores": 0.593,
      "stalled": {
       "condition": 6,
       "fail": 6,
@@ -228,11 +228,11 @@
      "went": {
       "condition": 15,
       "fail": 17,
-      "pass": 25
+      "pass": 26
      }
     },
     "fit": {
-     "outscores": 0.456,
+     "outscores": 0.457,
      "stalled": {
       "condition": 0,
       "fail": 0,
@@ -241,24 +241,24 @@
      "went": {
       "condition": 5,
       "fail": 0,
-      "pass": 52
+      "pass": 53
      }
     },
     "market": {
-     "outscores": 0.535,
+     "outscores": 0.537,
      "stalled": {
       "condition": 8,
       "fail": 6,
       "pass": 2
      },
      "went": {
-      "condition": 23,
+      "condition": 24,
       "fail": 21,
       "pass": 13
      }
     },
     "resilience": {
-     "outscores": 0.514,
+     "outscores": 0.513,
      "stalled": {
       "condition": 0,
       "fail": 14,
@@ -266,12 +266,12 @@
      },
      "went": {
       "condition": 2,
-      "fail": 48,
+      "fail": 49,
       "pass": 7
      }
     },
     "return": {
-     "outscores": 0.515,
+     "outscores": 0.514,
      "stalled": {
       "condition": 0,
       "fail": 14,
@@ -279,23 +279,23 @@
      },
      "went": {
       "condition": 1,
-      "fail": 48,
+      "fail": 49,
       "pass": 8
      }
     }
    },
    "conditions": {
     "rates": {
-     "filing": 73
+     "filing": 74
     },
     "rents": {
-     "filing": 73
+     "filing": 74
     },
     "sales": {
-     "filing": 73
+     "filing": 74
     }
    },
-   "outscores": 0.555,
+   "outscores": 0.558,
    "pick": {
     "asOf": "2026-12-20",
     "draws": 200,
@@ -1707,10 +1707,10 @@
     "stalled": 16,
     "went": 57
    },
-   "projects": 78,
+   "projects": 80,
    "resized": 5,
-   "scored": 73,
-   "skipped": 5,
+   "scored": 74,
+   "skipped": 6,
    "stalled": {
     "medianMargin": -0.564,
     "n": 16,
@@ -1725,15 +1725,15 @@
      "n": 16
     },
     "went": {
-     "medianMargin": -0.091,
-     "n": 57
+     "medianMargin": -0.085,
+     "n": 58
     }
    },
    "went": {
-    "medianMargin": -0.55,
-    "n": 57,
+    "medianMargin": -0.547,
+    "n": 58,
     "verdicts": {
-     "below": 56,
+     "below": 57,
      "meets": 1
     }
    }
@@ -3054,7 +3054,7 @@
    "stalled": 46,
    "went": 22
   },
-  "projects": 74,
+  "projects": 80,
   "resized": 12,
   "rows": [
    {
@@ -3486,15 +3486,15 @@
     "checks": {
      "financing": "fail",
      "fit": "pass",
-     "market": "condition",
+     "market": "fail",
      "resilience": "fail",
      "return": "fail"
     },
-    "filed": "2026-05-22",
+    "filed": "2024-03-12",
     "group": "went",
     "id": "city-b2607616bldc",
-    "margin": -0.575,
-    "tuned": -0.175,
+    "margin": -0.607,
+    "tuned": -0.227,
     "type": "walk",
     "units": 9,
     "verdict": "below"
@@ -3722,6 +3722,23 @@
    },
    {
     "checks": {
+     "financing": "condition",
+     "fit": "pass",
+     "market": "condition",
+     "resilience": "fail",
+     "return": "fail"
+    },
+    "filed": "2025-03-05",
+    "group": "went",
+    "id": "plat-8th-ave-duplexes",
+    "margin": -0.521,
+    "tuned": -0.011,
+    "type": "four",
+    "units": 4,
+    "verdict": "below"
+   },
+   {
+    "checks": {
      "financing": "pass",
      "fit": "pass",
      "market": "fail",
@@ -3919,7 +3936,7 @@
     "group": "stalled",
     "id": "monthly-b23m0147pdev",
     "margin": -0.465,
-    "tuned": -0.003,
+    "tuned": -0.004,
     "type": "walk",
     "units": 36,
     "verdict": "below"
@@ -4058,6 +4075,23 @@
     "tuned": -0.114,
     "type": "four",
     "units": 6,
+    "verdict": "below"
+   },
+   {
+    "checks": {
+     "financing": "condition",
+     "fit": "pass",
+     "market": "fail",
+     "resilience": "fail",
+     "return": "fail"
+    },
+    "filed": "2023-12-21",
+    "group": "went",
+    "id": "plat-lacrosse-townhomes",
+    "margin": -0.424,
+    "tuned": -0.424,
+    "type": "town",
+    "units": 3,
     "verdict": "below"
    },
    {
@@ -4214,8 +4248,8 @@
     "verdict": "below"
    }
   ],
-  "scored": 68,
-  "skipped": 6,
+  "scored": 70,
+  "skipped": 10,
   "stalled": {
    "medianMargin": -0.457,
    "n": 46,
@@ -4242,32 +4276,32 @@
     "after": null,
     "before": null,
     "k": null,
-    "n": 3,
+    "n": 4,
     "why": "fewer than 5 projects went ahead"
    },
    "small": {
     "after": -0.043,
-    "before": -0.506,
+    "before": -0.513,
     "k": 0.6,
     "limit": true,
-    "n": 9
+    "n": 10
    }
   },
   "tuned": {
    "stalled": {
-    "medianMargin": -0.004,
+    "medianMargin": -0.005,
     "n": 46
    },
    "went": {
     "medianMargin": -0.043,
-    "n": 22
+    "n": 24
    }
   },
   "went": {
    "medianMargin": -0.501,
-   "n": 22,
+   "n": 24,
    "verdicts": {
-    "below": 21,
+    "below": 23,
     "meets": 1
    }
   }
@@ -4382,7 +4416,7 @@
     "built": 6,
     "dead": 2,
     "group": "5+",
-    "homes": 456,
+    "homes": 487,
     "issued": 1,
     "projects": 11,
     "year": 2024
@@ -4390,12 +4424,12 @@
    {
     "applied": 0,
     "approved": 0,
-    "built": 13,
+    "built": 11,
     "dead": 5,
     "group": "2-4",
     "homes": 61,
     "issued": 5,
-    "projects": 23,
+    "projects": 21,
     "year": 2025
    },
    {
@@ -4415,9 +4449,9 @@
     "built": 1,
     "dead": 4,
     "group": "2-4",
-    "homes": 50,
-    "issued": 10,
-    "projects": 20,
+    "homes": 46,
+    "issued": 9,
+    "projects": 19,
     "year": 2026
    },
    {
@@ -4426,14 +4460,14 @@
     "built": 0,
     "dead": 0,
     "group": "5+",
-    "homes": 316,
-    "issued": 6,
-    "projects": 13,
+    "homes": 322,
+    "issued": 7,
+    "projects": 14,
     "year": 2026
    }
   ],
   "permits": 304,
-  "projects": 181,
+  "projects": 179,
   "rates": {
    "2-4": {
     "homes": 99,
@@ -4468,19 +4502,19 @@
     ]
    }
   },
-  "tracked": 59
+  "tracked": 61
  },
  "source": "City of Spokane building permits (Accela exports and the city's permit map), filed since 2020-01-01; projects tracked on Spokane in Progress",
  "spreads": {
   "build": {
    "2-4": {
-    "finished": 32,
-    "hi": 8.5,
+    "finished": 30,
+    "hi": 8.9,
     "lo": -4.8,
     "median": 10.9,
     "n": 51,
     "p10": 6.1,
-    "p90": 19.4
+    "p90": 19.8
    },
    "5+": {
     "finished": 7,
@@ -4519,7 +4553,7 @@
    "from": "2019-01",
    "hi": 0.0221,
    "lo": -0.0049,
-   "median": 0.006,
+   "median": 0.0059,
    "n": 78,
    "series": "10-year Treasury, monthly mean",
    "thin": true,
@@ -4527,13 +4561,13 @@
   },
   "review": {
    "2-4": {
-    "hi": 7.4,
-    "issued": 0.739,
+    "hi": 7.5,
+    "issued": 0.731,
     "lo": -1.8,
     "median": 2.4,
     "n": 72,
     "p10": 0.6,
-    "p90": 9.8
+    "p90": 9.9
    },
    "5+": {
     "hi": 16.7,
@@ -4603,8 +4637,8 @@
    "households": 8898,
    "newSales": 0,
    "opening": {
-    "12": 259,
-    "24": 452
+    "12": 267,
+    "24": 462
    },
    "pipelineHomes": 823,
    "pipelinePerHousehold": 0.0925,
@@ -4622,12 +4656,12 @@
    "households": 8925,
    "newSales": 3,
    "opening": {
-    "12": 72,
+    "12": 70,
     "24": 126
    },
-   "pipelineHomes": 301,
-   "pipelinePerHousehold": 0.0337,
-   "pipelineProjects": 21,
+   "pipelineHomes": 290,
+   "pipelinePerHousehold": 0.0325,
+   "pipelineProjects": 19,
    "renters": 4170,
    "smallSales": 11,
    "thin": false,
@@ -4641,12 +4675,12 @@
    "households": 8842,
    "newSales": 0,
    "opening": {
-    "12": 7,
-    "24": 9
+    "12": 4,
+    "24": 6
    },
-   "pipelineHomes": 11,
-   "pipelinePerHousehold": 0.0012,
-   "pipelineProjects": 3,
+   "pipelineHomes": 7,
+   "pipelinePerHousehold": 0.0008,
+   "pipelineProjects": 2,
    "renters": 2160,
    "smallSales": 7,
    "thin": false,
@@ -4679,8 +4713,8 @@
    "households": 15496,
    "newSales": 2,
    "opening": {
-    "12": 55,
-    "24": 84
+    "12": 56,
+    "24": 86
    },
    "pipelineHomes": 179,
    "pipelinePerHousehold": 0.0116,
@@ -4698,11 +4732,11 @@
    "households": 10049,
    "newSales": 0,
    "opening": {
-    "12": 65,
-    "24": 99
+    "12": 68,
+    "24": 103
    },
-   "pipelineHomes": 150,
-   "pipelinePerHousehold": 0.0149,
+   "pipelineHomes": 153,
+   "pipelinePerHousehold": 0.0152,
    "pipelineProjects": 15,
    "renters": 4230,
    "smallSales": 24,
@@ -4752,11 +4786,11 @@
    "households": 10071,
    "newSales": 0,
    "opening": {
-    "12": 90,
-    "24": 171
+    "12": 102,
+    "24": 193
    },
-   "pipelineHomes": 259,
-   "pipelinePerHousehold": 0.0257,
+   "pipelineHomes": 290,
+   "pipelinePerHousehold": 0.0288,
    "pipelineProjects": 8,
    "renters": 4345,
    "smallSales": 24,
@@ -4787,12 +4821,12 @@
    "households": 13869,
    "newSales": 1,
    "opening": {
-    "12": 99,
-    "24": 166
+    "12": 104,
+    "24": 167
    },
-   "pipelineHomes": 255,
-   "pipelinePerHousehold": 0.0184,
-   "pipelineProjects": 12,
+   "pipelineHomes": 253,
+   "pipelinePerHousehold": 0.0182,
+   "pipelineProjects": 11,
    "renters": 4817,
    "smallSales": 10,
    "thin": false,
@@ -4807,7 +4841,7 @@
    "newSales": 0,
    "opening": {
     "12": 51,
-    "24": 73
+    "24": 74
    },
    "pipelineHomes": 103,
    "pipelinePerHousehold": 0.0086,
@@ -4820,31 +4854,31 @@
  },
  "tracked": [
   {
-   "homes": 3461,
-   "projects": 70,
+   "homes": 3687,
+   "projects": 71,
    "stages": {
     "Applied": 7,
     "Approved": 9,
     "Complete": 6,
     "Pre-Application": 12,
     "Stalled": 27,
-    "Under Construction": 9
+    "Under Construction": 10
    },
-   "stalledShare": 0.386,
+   "stalledShare": 0.38,
    "type": "Apartments"
   },
   {
-   "homes": 559,
-   "projects": 54,
+   "homes": 562,
+   "projects": 55,
    "stages": {
     "Applied": 7,
-    "Approved": 9,
-    "Complete": 4,
-    "Pre-Application": 10,
+    "Approved": 7,
+    "Complete": 8,
+    "Pre-Application": 9,
     "Stalled": 18,
     "Under Construction": 6
    },
-   "stalledShare": 0.333,
+   "stalledShare": 0.327,
    "type": "Townhomes"
   },
   {
@@ -4862,16 +4896,16 @@
    "type": "Conversion or addition"
   },
   {
-   "homes": 424,
-   "projects": 17,
+   "homes": 229,
+   "projects": 16,
    "stages": {
     "Applied": 1,
     "Complete": 1,
     "Pre-Application": 7,
     "Stalled": 5,
-    "Under Construction": 3
+    "Under Construction": 2
    },
-   "stalledShare": 0.294,
+   "stalledShare": 0.312,
    "type": "Fiveplex or sixplex"
   },
   {
@@ -4900,12 +4934,12 @@
    "type": "Senior & group living"
   },
   {
-   "homes": 136,
+   "homes": 140,
    "projects": 48,
    "stages": {
-    "Applied": 2,
-    "Approved": 4,
-    "Complete": 16,
+    "Applied": 1,
+    "Approved": 3,
+    "Complete": 18,
     "Pre-Application": 5,
     "Stalled": 4,
     "Under Construction": 17
@@ -4914,13 +4948,13 @@
    "type": "Duplex"
   },
   {
-   "homes": 109,
-   "projects": 26,
+   "homes": 111,
+   "projects": 27,
    "stages": {
-    "Applied": 12,
+    "Applied": 11,
     "Approved": 2,
-    "Complete": 1,
-    "Under Construction": 11
+    "Complete": 2,
+    "Under Construction": 12
    },
    "stalledShare": 0.0,
    "type": "Short plat"
@@ -4959,7 +4993,7 @@
     "n": 13
    },
    "notSettled": 7,
-   "notWhole": 12,
+   "notWhole": 8,
    "sale": {
     "hi": 309500,
     "lo": 237500,
@@ -4980,8 +5014,8 @@
    "sale": null,
    "thin": true
   },
-  "asked": 44,
-  "projects": 48
+  "asked": 40,
+  "projects": 46
  },
  "version": 1
 }

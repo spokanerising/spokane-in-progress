@@ -83,15 +83,15 @@
   },
   "check.proforma": {
    "checks": {
-    "financing": 0.392,
-    "fit": 0.53,
-    "market": 0.529,
-    "resilience": 0.439,
-    "return": 0.428
+    "financing": 0.38,
+    "fit": 0.535,
+    "market": 0.5,
+    "resilience": 0.435,
+    "return": 0.424
    },
    "fits": "whether the pro forma tells projects that happen from ones that stall, as proposed",
    "geo": "City of Spokane",
-   "n": 68,
+   "n": 70,
    "notFor": "any one project; today's prices and zoning stand in for those when each was proposed",
    "observed": "2026-12-21",
    "resized": 12,
@@ -111,12 +111,12 @@
    },
    "status": "observed",
    "unit": "chance a project that went ahead outscores one that stalled",
-   "value": 0.379,
+   "value": 0.38,
    "went": {
     "medianMargin": -0.501,
-    "n": 22,
+    "n": 24,
     "verdicts": {
-     "below": 21,
+     "below": 23,
      "meets": 1
     }
    },
@@ -466,7 +466,7 @@
   "range.build.small": {
    "fits": "the spread from one project to the next: 10th to 90th percentile",
    "geo": "City of Spokane",
-   "hi": 8.5,
+   "hi": 8.9,
    "lo": -4.8,
    "median": 10.9,
    "n": 51,
@@ -532,7 +532,7 @@
    ],
    "status": "proxy",
    "unit": "change in points",
-   "value": 0.006,
+   "value": 0.0059,
    "what": "Change in long-term interest rates between filing and opening"
   },
   "range.review.large": {
@@ -553,7 +553,7 @@
   "range.review.small": {
    "fits": "the spread from one project to the next: 10th to 90th percentile",
    "geo": "City of Spokane",
-   "hi": 7.4,
+   "hi": 7.5,
    "lo": -1.8,
    "median": 2.4,
    "n": 72,
@@ -765,15 +765,15 @@
   },
   "time.build.small": {
    "census": 14.9,
-   "finished": 32,
+   "finished": 30,
    "fits": "buildings of 2-4 homes; few large buildings have finished, so the Census national figure still weighs on it",
    "geo": "City of Spokane",
-   "hi": 12.4,
+   "hi": 12.7,
    "lo": 9.7,
    "n": 51,
    "notFor": "a guarantee for any one project; the range is the uncertainty in the median, not in a project",
    "observed": "2026-12-21",
-   "projects": 50,
+   "projects": 48,
    "source": "Spokane in Progress delivery forecast (forecast.py): the city's building permits since 2024",
    "status": "observed",
    "unit": "months",
@@ -797,13 +797,13 @@
   },
   "time.review.small": {
    "geo": "City of Spokane",
-   "hi": 2.8,
-   "issued": 0.739,
+   "hi": 2.9,
+   "issued": 0.731,
    "lo": 2.1,
    "n": 72,
    "notFor": "design and land-use time before filing, which no public record dates",
    "observed": "2026-12-21",
-   "projects": 71,
+   "projects": 69,
    "source": "Spokane in Progress delivery forecast (forecast.py): the city's building permits since 2024",
    "status": "observed",
    "unit": "months",
