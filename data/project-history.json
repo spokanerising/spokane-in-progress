@@ -542,8 +542,9 @@
   "stage": "Under Construction"
  },
  "city-b2515144bldr": {
-  "since": "2025-11-05",
-  "stage": "Approved"
+  "exact": true,
+  "since": "2026-12-21",
+  "stage": "Under Construction"
  },
  "city-b2515401bldc": {
   "since": "2025-09-12",

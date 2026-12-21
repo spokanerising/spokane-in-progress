@@ -1706,6 +1706,10 @@
   ],
   "city-b2515144bldr": [
    [
+    "2026-12-21",
+    "Moved to under construction"
+   ],
+   [
     "2025-05-02",
     "Pre-development conference filed (B25M0047PDEV)"
    ]
@@ -5489,7 +5493,7 @@
     "B25M0047PDEV": "Final",
     "B25M0114PDEV": "Final"
    },
-   "status": "Approved",
+   "status": "Under Construction",
    "units": 2
   },
   "city-b2515401bldc": {
@@ -6190,7 +6194,7 @@
   },
   "city-b2615612bldr": {
    "permits": {
-    "B2615612BLDR": "Plan Review"
+    "B2615612BLDR": "Revisions Required"
    },
    "status": "Applied",
    "units": 2

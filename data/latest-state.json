@@ -2192,7 +2192,7 @@
     "B2515144BLDR": "Issued"
    },
    "stalledFrom": "",
-   "status": "Approved",
+   "status": "Under Construction",
    "units": 2
   },
   "city-b2515401bldc": {
@@ -2921,7 +2921,7 @@
   "city-b2615612bldr": {
    "docs": [],
    "permits": {
-    "B2615612BLDR": "Plan Review"
+    "B2615612BLDR": "Revisions Required"
    },
    "stalledFrom": "",
    "status": "Applied",

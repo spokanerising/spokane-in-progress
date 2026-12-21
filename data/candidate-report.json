@@ -5,10 +5,10 @@
   "report total lines": 1,
   "permits from old report tables, nothing new since 2026": 13,
   "permits withdrawn, expired or cancelled": 76,
-  "permits finished before 2026 (filed before Oct. 2025, now final)": 124,
+  "permits finished before 2026 (filed before Oct. 2025, now final)": 125,
   "lone ADUs (the ADUs layer)": 20,
   "projects you skipped": 7,
-  "detached single-family houses (issue 123)": 50
+  "detached single-family houses (issue 123)": 49
  },
  "droppedPermits": {
   "report total lines": [
@@ -117,6 +117,7 @@
    "B2409194BLDR",
    "B2500951BLDR",
    "B2511367BLDR",
+   "B2512166BLDR",
    "B2514305BLDR",
    "B2515599BLDR",
    "B2515867BLDR",
@@ -291,7 +292,6 @@
    "B2500395BLDR",
    "B2507844BLDR",
    "B2511951BLDR",
-   "B2512166BLDR",
    "B2516278BLDR",
    "B2516279BLDR",
    "B2516280BLDR",

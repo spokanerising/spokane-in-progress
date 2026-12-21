@@ -1,5 +1,5 @@
 {
- "built": "2026-12-20",
+ "built": "2026-12-21",
  "held": [],
  "mostCovered": [
   {
@@ -3346,7 +3346,7 @@
    "neighborhood": "Hillyard",
    "project": "city-b2515144bldr",
    "source": "city",
-   "stage": "Approved",
+   "stage": "Under Construction",
    "text": "Building permit issued for E Princeton Duplexes, two homes in Hillyard."
   },
   {
@@ -3714,7 +3714,7 @@
    "homes": 2,
    "name": "E Princeton Duplexes",
    "neighborhood": "Hillyard",
-   "stage": "Approved"
+   "stage": "Under Construction"
   },
   "city-b2515401bldc": {
    "homes": 8,
@@ -4435,7 +4435,7 @@
   "days": 28,
   "filed": 0,
   "finished": 62,
-  "from": "2026-11-23",
+  "from": "2026-11-24",
   "permitted": 16,
   "proposals": 2,
   "stories": 2
@@ -4491,11 +4491,11 @@
     "month": "2026-12"
    }
   ],
-  "finished": 4,
-  "from": "2026-12-14",
+  "finished": 2,
+  "from": "2026-12-15",
   "permitted": 2,
   "proposals": 0,
   "sentence": "November’s 52 homes filed is below the monthly average of 94 since January.",
-  "to": "2026-12-20"
+  "to": "2026-12-21"
  }
 }
