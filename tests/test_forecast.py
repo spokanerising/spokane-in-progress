@@ -32,10 +32,32 @@ pts = []
 for _ in range(200):
     age = rng.uniform(1, 36)
     t = math.exp(math.log(14) + 0.4 * rng.gauss(0, 1))
-    pts.append((age, t <= age, 1.0))
+    pts.append((age, t <= age, 1.0, None, None))
 post = fc.fit_build(pts, 25)        # a wrong prior on purpose: the data should win
 med = fc.summary(post, ("mu", "sigma"))["medianMonths"]
 check(11 <= med <= 18, f"fitted median near 14 months despite a 25-month prior: {med}")
+
+# Finish dates (finals.py): SRTC dates 8 in 10 of what finished more than 10 months
+# ago, and nothing since. Counting the undated as finished late keeps the fit
+# honest; reading only the dated ones would make building look faster than it is.
+rng = random.Random(2)
+pts = []
+for _ in range(300):
+    age = rng.uniform(1, 30)
+    t = math.exp(math.log(14) + 0.4 * rng.gauss(0, 1))
+    seen = age - 10
+    pts.append((age, t <= age, 1.0, t if t <= seen and rng.random() < 0.8 else None, seen))
+both = fc.summary(fc.fit_build(pts, 14, 0.8), ("mu", "sigma"))
+naive = fc.summary(fc.fit_build(pts, 14, 0.0), ("mu", "sigma"))
+check(12.8 <= both["medianMonths"] <= 15.2, f"dated and undated permits together find the 14-month median: {both}")
+check(naive["medianMonths"] < both["medianMonths"], "ignoring what SRTC misses would read too fast")
+old = {"id": "B1", "issued": date(2024, 6, 1), "filed": date(2021, 1, 1), "outcome": "built", "w": 1.0}
+days = {"B1": ["2025-06-01", 4], "B9": ["2026-02-12", 1]}
+pt = fc.build_point(old, date(2026, 12, 21), days)
+check(pt[1] and round(pt[3]) == 12 and round(pt[4]) == 20, f"a dated permit gives its exact time: {pt}")
+check(fc.build_point(dict(old, issued=date(2025, 7, 1)), date(2026, 12, 21), days)[3:] == (None, None), "a finish before the issue date is ignored")
+check(fc.build_point(dict(old, id="B2"), date(2026, 12, 21), days)[3] is None, "no date: only the status counts")
+check(fc.dated_share([old] * 5 + [dict(old, id="B2")] * 5, days) == 0.6 and fc.dated_share([old], {}) == 0.0, "the share SRTC dates")
 
 # Playing projects forward: deterministic, a dated project shows, an undated one doesn't.
 fitted = {g: {"build": [(1.0, (math.log(12), 0.4))], "review": [(1.0, (math.log(4), 0.6, 0.8))], "abandon": 0.0,
@@ -57,6 +79,8 @@ check(rows["a"]["show"] and rows["a"]["p10"] <= rows["a"]["p50"] <= rows["a"]["p
       "a dated project under construction gets a range, after today")
 check(not rows["b"]["show"] and not rows["b"]["dated"], "no issue date: counted on Stats, not shown on its page")
 check(rows["c"]["clock"] == "review" and 0.5 < rows["c"]["chance"] < 1, "an applied project may never get its permit")
+part = {r["id"]: r for r in fc.simulate([dict(projects[0], homesDone=30)], fitted, today, sims=400)["projects"]}["a"]
+check(part["units"] == 10 and part["group"] == "5+", "homes already finished aren't still to come")
 check(sum(q["mean"] for q in r1["quarters"]) <= 40 + 4 + 12, "never more homes than the timed projects hold")
 
 # The saved track record: one snapshot a quarter, checked once the quarter ends.
@@ -95,8 +119,8 @@ real = {"asOf": "2026-12-14", "sims": 2000,
         "nextYear": {"p10": 563, "p50": 917, "p90": 1276}, "twoYears": {"p10": 1000, "p50": 1500, "p90": 1800},
         "pipeline": {"Pre-Application": {"projects": 51, "homes": 788}},
         "fit": {g: {"review": {"medianMonths": m1, "p": 0.72}, "build": {"medianMonths": m2, "medianLow": m2 - 2, "medianHigh": m2 + 3},
-                    "censusMonths": c, "buildProjects": n, "finished": k}
-                for g, m1, m2, c, n, k in (("2-4", 2.8, 10.7, 14.9, 54, 32), ("5+", 5.7, 16.7, 21.2, 24, 7))},
+                    "censusMonths": c, "buildProjects": n, "finished": k, "dated": d}
+                for g, m1, m2, c, n, k, d in (("2-4", 2.8, 10.7, 14.9, 54, 32, 14), ("5+", 5.7, 16.7, 21.2, 24, 7, 0))},
         "trackRecord": [], "projects": []}
 
 def stats(site):
@@ -138,7 +162,7 @@ check(s["bold"] == ["920"], f"only the headline number is bold: {s['bold']}")
 check("likely to open in 2027" in s["intro"] and "between 560 and 1,280" in s["intro"], "the year and its range, in tens")
 check(s["cols"] == [str(150 + i) for i in range(8)], f"one column a quarter, labeled with the likeliest count: {s['cols']}")
 check("3 months" in s["table"] and "11 months (9 to 14)" in s["table"] and "17 months (15 to 20)" in s["table"], f"the step times: {s['table']}")
-check("72%" in s["table"] and "54 (32 finished)" in s["table"] and "15 months" in s["table"], "share issued, sample and the national figure")
+check("72%" in s["table"] and "54 (32 finished, 14 with exact dates)" in s["table"] and "24 (7 finished)" in s["table"] and "15 months" in s["table"], "share issued, sample and the national figure")
 check(s["tableBold"] == 0, "the table's numbers stay plain")
 check(s["tools"] and ">150<" in s["svg"] and "8 in 10 chance" in s["svg"], "the chart downloads as an image with the same numbers")
 check(s["csv"].splitlines()[1] == "2027-Q1,150,50,400", f"and as data: {s['csv'][:80]}")

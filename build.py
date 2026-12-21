@@ -1574,7 +1574,8 @@ def main():
     soft("Timelines", milestones.add_milestones, projects, records, by_parcel, city, stage_history, exports)
     # The day each building was finished, on permits, timelines and Complete projects (finals.py).
     soft("Finish dates", finals.dates, projects, records, exports, city, final_days)
-    soft("Saved finish dates", finals.save, projects, final_days)
+    soft("Saved finish dates", lambda: finals.save(
+        projects, final_days, also=[p["id"] for p in forecast.housing_permits(city)]))
     # Links to the city's SEPA checklists, and /admin/'s list of uploaded
     # checklists with any numbers that disagree with the map (sepa.py, issue 156).
     def sepa_links():
@@ -1672,7 +1673,7 @@ def main():
     # When the homes will likely open (forecast.py, issue 293): data/forecast.json
     # for Stats and the project pages below, and once a quarter a saved copy in
     # data/forecast-log.csv for the track record.
-    soft("Delivery forecast", forecast.main, [], city, projects)
+    soft("Delivery forecast", lambda: forecast.main([], city, projects, final_days=final_days))
     # The development performance model (performance.py, issue 336): what
     # happens to Spokane's housing projects, for evidence.py and the pro forma.
     soft("Performance model", performance.main, [], projects)

@@ -1651,7 +1651,7 @@ async function forecastSection() {
   }).join("");
   const note = `Each project is played forward ${fmt(f.sims)} times using how long Spokane permits have taken, given how long it has already waited. A few big buildings can land in one quarter or the next, so the ranges are wide.`;
   CHARTS.forecast = { kind: "forecast", slug: "homes-likely-to-open", title, note, qs,
-    source: `Source: City of Spokane permit records and the Census Bureau's Survey of Construction, forecast by Spokane in Progress. Data as of ${apDate(builtAt)}.`,
+    source: `Source: City of Spokane permit records, the Spokane Regional Transportation Council and the Census Bureau's Survey of Construction, forecast by Spokane in Progress. Data as of ${apDate(builtAt)}.`,
     csv: { rows: qs, columns: [{ label: "quarter", value: (q) => q.quarter }, { label: "homes_most_likely", value: (q) => q.p50 },
       { label: "homes_low_8_in_10", value: (q) => q.p10 }, { label: "homes_high_8_in_10", value: (q) => q.p90 }] } };
   document.getElementById("chart-forecast").innerHTML = `<figcaption class="chart__title">${esc(title)}</figcaption>
@@ -1673,7 +1673,7 @@ async function forecastSection() {
     ["Construction, issued to final inspection (median)", `${mo(a.build.medianMonths)} (${Math.round(a.build.medianLow)} to ${Math.round(a.build.medianHigh)})`,
       `${mo(b.build.medianMonths)} (${Math.round(b.build.medianLow)} to ${Math.round(b.build.medianHigh)})`],
     ["The same, nationally (Census, 2025)", mo(a.censusMonths), mo(b.censusMonths)],
-    ["Spokane projects timed, permits issued since 2024", `${fmt(a.buildProjects)} (${fmt(a.finished)} finished)`, `${fmt(b.buildProjects)} (${fmt(b.finished)} finished)`],
+    ["Spokane projects timed, permits issued since 2024", ...[a, b].map((x) => `${fmt(x.buildProjects)} (${fmt(x.finished)} finished${x.dated ? `, ${fmt(x.dated)} with exact dates` : ""})`)],
   ];
   document.getElementById("forecast-steps").innerHTML = `<h4 class="chart__title">How long each step takes in Spokane</h4>
     <div class="peers__table" role="region" aria-label="How long each step takes in Spokane" tabindex="0"><table class="table no-num">
