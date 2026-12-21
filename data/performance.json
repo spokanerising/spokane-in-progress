@@ -4509,21 +4509,21 @@
   "build": {
    "2-4": {
     "finished": 30,
-    "hi": 8.9,
-    "lo": -4.8,
-    "median": 10.9,
+    "hi": 8.7,
+    "lo": -4.7,
+    "median": 10.4,
     "n": 51,
-    "p10": 6.1,
-    "p90": 19.8
+    "p10": 5.7,
+    "p90": 19.1
    },
    "5+": {
     "finished": 7,
-    "hi": 17.6,
-    "lo": -8.3,
-    "median": 16.7,
+    "hi": 15.9,
+    "lo": -8.0,
+    "median": 16.3,
     "n": 88,
-    "p10": 8.4,
-    "p90": 34.3
+    "p10": 8.3,
+    "p90": 32.2
    }
   },
   "horizon": 18,
@@ -4637,8 +4637,8 @@
    "households": 8898,
    "newSales": 0,
    "opening": {
-    "12": 267,
-    "24": 462
+    "12": 276,
+    "24": 485
    },
    "pipelineHomes": 823,
    "pipelinePerHousehold": 0.0925,
@@ -4656,8 +4656,8 @@
    "households": 8925,
    "newSales": 3,
    "opening": {
-    "12": 70,
-    "24": 126
+    "12": 68,
+    "24": 122
    },
    "pipelineHomes": 290,
    "pipelinePerHousehold": 0.0325,
@@ -4694,8 +4694,8 @@
    "households": 5500,
    "newSales": 1,
    "opening": {
-    "12": 17,
-    "24": 29
+    "12": 18,
+    "24": 30
    },
    "pipelineHomes": 47,
    "pipelinePerHousehold": 0.0085,
@@ -4714,7 +4714,7 @@
    "newSales": 2,
    "opening": {
     "12": 56,
-    "24": 86
+    "24": 88
    },
    "pipelineHomes": 179,
    "pipelinePerHousehold": 0.0116,
@@ -4732,8 +4732,8 @@
    "households": 10049,
    "newSales": 0,
    "opening": {
-    "12": 68,
-    "24": 103
+    "12": 70,
+    "24": 107
    },
    "pipelineHomes": 153,
    "pipelinePerHousehold": 0.0152,
@@ -4751,8 +4751,8 @@
    "households": 18193,
    "newSales": 0,
    "opening": {
-    "12": 38,
-    "24": 59
+    "12": 39,
+    "24": 62
    },
    "pipelineHomes": 102,
    "pipelinePerHousehold": 0.0056,
@@ -4786,8 +4786,8 @@
    "households": 10071,
    "newSales": 0,
    "opening": {
-    "12": 102,
-    "24": 193
+    "12": 54,
+    "24": 97
    },
    "pipelineHomes": 290,
    "pipelinePerHousehold": 0.0288,
@@ -4821,8 +4821,8 @@
    "households": 13869,
    "newSales": 1,
    "opening": {
-    "12": 104,
-    "24": 167
+    "12": 106,
+    "24": 172
    },
    "pipelineHomes": 253,
    "pipelinePerHousehold": 0.0182,
@@ -4840,8 +4840,8 @@
    "households": 12017,
    "newSales": 0,
    "opening": {
-    "12": 51,
-    "24": 74
+    "12": 53,
+    "24": 79
    },
    "pipelineHomes": 103,
    "pipelinePerHousehold": 0.0086,
