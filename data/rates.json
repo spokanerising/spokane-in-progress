@@ -1,11 +1,11 @@
 {
- "fetched": "2026-12-15",
- "sofr": 0.0414,
- "sofrOn": "2026-12-14",
+ "fetched": "2026-12-21",
+ "sofr": 0.0418,
+ "sofrOn": "2026-12-18",
  "sources": {
   "sofr": "Federal Reserve Bank of New York",
   "t10": "U.S. Treasury, daily yield curve"
  },
- "t10": 0.0486,
- "t10On": "2026-12-14"
+ "t10": 0.0502,
+ "t10On": "2026-12-21"
 }

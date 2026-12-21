@@ -1,6 +1,6 @@
 {
  "errors": [],
- "fetched": "2026-12-15",
+ "fetched": "2026-12-21",
  "months": {
   "2019-01": {
    "mortgage": 0.04464,
@@ -478,9 +478,9 @@
    "t10": 0.04967
   },
   "2026-12": {
-   "mortgage": 0.0722,
-   "sofr": 0.04,
-   "t10": 0.04983
+   "mortgage": 0.07197,
+   "sofr": 0.04052,
+   "t10": 0.04971
   }
  },
  "note": "monthly averages of daily (SOFR, 10-year) and weekly (mortgage) rates, as shares",
