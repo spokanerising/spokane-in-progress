@@ -100,6 +100,70 @@
    "text": "Four building permits issued for Vistas Apartments at Beacon Hill, 226 homes in Hillyard."
   },
   {
+   "context": "The map and its totals now use the new number.",
+   "date": "2026-12-21",
+   "detected": true,
+   "from": 1,
+   "homes": 2,
+   "id": "homes:plat-minnehaha-park-homes:2026-12-21",
+   "kind": "homes",
+   "name": "Minnehaha Park Homes",
+   "neighborhood": "Minnehaha",
+   "project": "plat-minnehaha-park-homes",
+   "source": "city",
+   "stage": "Under Construction",
+   "text": "The city’s records now show two homes for Minnehaha Park Homes in Minnehaha, up from one.",
+   "to": 2
+  },
+  {
+   "context": "The map and its totals now use the new number.",
+   "date": "2026-12-21",
+   "detected": true,
+   "from": 4,
+   "homes": 6,
+   "id": "homes:city-b25m0035pdev:2026-12-21",
+   "kind": "homes",
+   "name": "Habitat for Humanity Riverton",
+   "neighborhood": "Chief Garry Park",
+   "project": "city-b25m0035pdev",
+   "source": "city",
+   "stage": "Approved",
+   "text": "The city’s records now show six homes for Habitat for Humanity Riverton in Chief Garry Park, up from four.",
+   "to": 6
+  },
+  {
+   "context": "The map and its totals now use the new number.",
+   "date": "2026-12-21",
+   "detected": true,
+   "from": 2,
+   "homes": 3,
+   "id": "homes:city-b2516743bldr:2026-12-21",
+   "kind": "homes",
+   "name": "324 E 10th Ave Townhomes",
+   "neighborhood": "East Central",
+   "project": "city-b2516743bldr",
+   "source": "city",
+   "stage": "Approved",
+   "text": "The city’s records now show three homes for 324 E 10th Ave Townhomes in East Central, up from two.",
+   "to": 3
+  },
+  {
+   "context": "The map and its totals now use the new number.",
+   "date": "2026-12-21",
+   "detected": true,
+   "from": 195,
+   "homes": 226,
+   "id": "homes:city-b2405741bldc:2026-12-21",
+   "kind": "homes",
+   "name": "Vistas Apartments at Beacon Hill",
+   "neighborhood": "Hillyard",
+   "project": "city-b2405741bldc",
+   "source": "city",
+   "stage": "Under Construction",
+   "text": "The city’s records now show 226 homes for Vistas Apartments at Beacon Hill in Hillyard, up from 195.",
+   "to": 226
+  },
+  {
    "date": "2026-12-19",
    "detected": true,
    "from": "Pre-Application",
@@ -3830,6 +3894,12 @@
    "homes": 24,
    "name": "Avey Townhomes",
    "neighborhood": "Five Mile Prairie",
+   "stage": "Approved"
+  },
+  "city-b2516743bldr": {
+   "homes": 3,
+   "name": "324 E 10th Ave Townhomes",
+   "neighborhood": "East Central",
    "stage": "Approved"
   },
   "city-b2517162bldr": {
