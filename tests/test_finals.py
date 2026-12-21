@@ -10,6 +10,7 @@ import finals
 import houses
 import housing_types
 import latest
+import project_facts
 
 ok = 0
 def check(cond, msg):
@@ -67,6 +68,10 @@ check(built("H1", "H4", "U1") == [("H1", 47, True), ("U1", 1, True)], "homes in 
 # ---- a project you added permits to ----------------------------------------
 p, notes = run(R, ids=["A1", "A2"], units=45, edited=["addPermits"], stageSource="city permit records: 1 of 1 buildings finaled")
 check(p["units"] == 49 and p["homesDone"] == 45, "the added building's homes count, and 45 of 49 are finished")
+check(p["buildingsDone"] == [1, 2] and project_facts.homes_done(p) == ("45 of 49", " homes finished, in 1 of 2 buildings"), "the page says so")
+track = project_facts.stage_track(p).split("</div>")[0]
+check(track.count("<span class=") == 5 and "--done:92%" in track and "45 of 49" in track.split(">")[0], "five bars, the last 92% full, and read aloud")
+check(project_facts.homes_done(dict(p, status="Complete")) is None, "not once it's Complete")
 check(p["stageSource"].endswith("1 of 2 buildings finaled") and any("45 to 49" in n for n in notes), "and the notes say so")
 check(housing_types.classify(p) == "Apartments", "a 45-home building is apartments, whatever the permits average")
 housing_types.classify_all([p])

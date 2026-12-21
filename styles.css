@@ -959,6 +959,8 @@ body[data-panel="closed"] .paneltoggle svg { transform: scaleX(-1); }
 .track { display: flex; gap: 2px; margin: 0 0 7px; }
 .track span { height: 6px; flex: 1; background: var(--rule); }
 .track span.on { background: var(--stage); }
+/* A partly finished project: the last bar fills in Complete's color by the share of homes finished. */
+.track span.part { background: linear-gradient(90deg, var(--stage-4) var(--done), var(--rule) var(--done)); }
 
 .track__label {
   margin: 0 0 20px;
@@ -966,7 +968,9 @@ body[data-panel="closed"] .paneltoggle svg { transform: scaleX(-1); }
   color: var(--ink-2);
 }
 
-.track__label b { color: var(--ink); font-weight: 700; }
+.track__label b, .track__done b { color: var(--ink); font-weight: 700; }
+.track__label:has(+ .track__done) { margin-bottom: 3px; }
+.track__done { margin: 0 0 20px; font-size: var(--fs-ui); color: var(--ink-2); }
 
 .specs {
   margin: 0 0 18px;
@@ -3478,7 +3482,7 @@ body { grid-template-rows: auto minmax(0, 1fr); }
    balance their lines; running text avoids a lone last word. */
 h1, h2, h3, h4, .lede, .kicker, .article__hed, .article__dek, .section__hed, .section__sub,
 .section__lede, .chart__title, .chart__dek, .chartcard__head, .figure__title, .figure__head, .psec__hed,
-.psec__sub, .sbox__hed, .sbox__sub, .odds__hed, .card__name, .spage__dek, .track__label, .tip,
+.psec__sub, .sbox__hed, .sbox__sub, .odds__hed, .card__name, .spage__dek, .track__label, .track__done, .tip,
 .pstats span, .legend li, caption { text-wrap: balance; }
 p, li, dd, figcaption, .prov, .note { text-wrap: pretty; }
 
