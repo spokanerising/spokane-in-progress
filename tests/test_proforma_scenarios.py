@@ -95,6 +95,15 @@ const mixed = Object.assign({}, studios, { size: 720, mix: E.localMix(dc, studio
 check(dm.beds.s === "ok" && !dm.miss && E.localMix(dc, 10).reduce((x, y) => x + y, 0) === 10, `mixed like the tract's renter homes: fits (${E.localMix(dc, 10)})`);
 check(dm.market.s === "ok" && E.demand(studios, dctx({ "99203": { pipelineHomes: 600, renters: 2160 } })).market.s === "miss", "room in the market: a ZIP code already full of new homes sets it aside");
 check(dm.park && dm.park.s === "watch", "no parking where renters own cars: worth a look, never set aside");
+// Parking builders plan (issue 381; proforma/sepa-plans.json): market-rate rentals of 20+ homes outside downtown.
+const PL = JSON.parse(require("fs").readFileSync(require("path").join(require("path").dirname(process.argv[2]), "sepa-plans.json"), "utf8")).plans;
+const LIVE = JSON.parse(require("fs").readFileSync("data/proforma.json", "utf8")), floor = LIVE.demand.parkPlan, from = LIVE.demand.parkPlanHomes;
+const held = PL.filter((p) => p.kind === "market" && !p.downtown);
+check(held.length >= 10 && held.every((p) => p.parking / p.homes >= floor && p.homes >= from), "every market-rate checklist outside downtown clears the parking limit, and none is smaller than the buildings held to it");
+const parkOf = (units, per, more, fam) => { const c = Object.assign({}, dc, { snap: Object.assign({}, dc.snap, { D: Object.assign({}, G.D, { parking: LIVE.parking, demand: LIVE.demand }) }), site: Object.assign({}, dc.site, { P: Object.assign({}, dc.site.P, { lotSqFt: 1e6 }, fam ? { fam } : {}) }) });
+  return E.demand(Object.assign({}, mixed, { units, mix: null, park: { per, count: null, where: "surface" } }, more), c).park; };
+check(parkOf(24, 0).s === "miss" && parkOf(24, 0).plan === floor && parkOf(24, floor).s !== "miss", "24 rentals with no parking are set aside; with half a space each they aren't");
+check(!parkOf(19, 0).plan && !parkOf(24, 0, { prog: "lihtc" }).plan && !parkOf(24, 0, null, "dt").plan, "small, tax-credit and downtown buildings aren't held to it");
 const bare = E.demand(studios, { snap: { D: G.D, market: L2.market, rents: L2.rents }, site: Object.assign({ P: L2.P }, L2.lot) });
 check(!bare.beds && !bare.market && !bare.park && !bare.miss, "without the tract or pipeline data, those checks don't show and nothing is set aside");
 const found2 = E.search(start(L2), dc), loc = found2.filter((o) => o.mix);

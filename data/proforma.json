@@ -293,6 +293,7 @@
  "sources": {
   "demand": ["est", "Demand check limit: a chosen placeholder, until Spokane’s record of what filled and how fast measures it (issue 336)"],
   "demandFit": ["est", "Demand fit weights: chosen within a range, then calibrated on the pick backtest (projects that went ahead against ones that stalled), Dec 15, 2026 (issue 381)"],
+  "parkPlan": ["Spokane", "Developers’ SEPA environmental checklists, City of Spokane, 2021-2026: market-rate apartments outside downtown planned 0.8 to 2 spaces a home (proforma/sepa-plans.json); the limit is set below all of them"],
   "newRenters": ["Spokane", "Census American Community Survey microdata (PUMS, 2019-2023), Spokane County: renters in buildings of five or more homes built since 2010"],
   "range": ["est", "Illustrative range: chosen limits. Where Spokane’s record measures a driver (construction time, rents and prices, loan rates: evidence range.*, performance.py), the measured range is used instead and this is the fallback (issue 336)"],
   "capRent": ["Spokane", "City of Spokane maximum rents by bedroom count (60% of median income for tax credits, 80% for MFTE, 115% for Parking 2 People), less what the tenant pays for utilities; the bedrooms are guessed from the home’s size"],
@@ -607,6 +608,9 @@
   "_aboutFit": "Issue 381, PR B. parkMissCars and parkMissCover: a design is set aside when households nearby average at least parkMissCars cars and it has spaces for fewer than parkMissCover of the cars its homes would bring. fit: the demand fit, 0 to 1, the weighted mean of a bedroom part (beds: one less half the gap between the building's mix and the target mix) and a parking part (park: spaces over the cars its homes would bring, at most 1). local: the weight of the tract's renter homes (Census B25042) against renters in newer buildings (newRenters) in the target mix. A shortfall (1 - fit) lengthens lease-up or sales by lease times it, adds vac times it to vacancy and takes price times it off the rent (price + vac off a sale price). Calibrated Dec 15, 2026 on the pick backtest (71 permit and 64 site projects): the settings that kept how often the pick is the type that was built and lifted how often a project that went ahead outscores one that stalled. newRenters: the bedroom mix (studio, 1, 2, 3+) of Spokane's newer rental buildings, and the cars their renters own against all renters' average (carsRatio), which scales the tract's.",
   "parkMissCars": 1.5,
   "parkMissCover": 0.25,
+  "_aboutPlan": "Issue 381: a market-rate rental of parkPlanHomes homes or more outside downtown is set aside with fewer than parkPlan spaces a home. From the SEPA checklists developers filed with the city, read Dec 21, 2026 (proforma/sepa-plans.json): the market-rate ones outside downtown planned 0.8 to 2 spaces a home, middle 1.1 to 1.2, and the smallest had 21 homes. Affordable and downtown buildings planned far fewer, so neither is held to it.",
+  "parkPlan": 0.5,
+  "parkPlanHomes": 20,
   "fit": {"beds": 0.7, "park": 0.3, "local": 0.25, "lease": 1, "vac": 0.02, "price": 0.05},
   "newRenters": {"beds": [0.086, 0.314, 0.428, 0.172], "carsRatio": 0.863, "from": "Census ACS PUMS 2019-2023, Spokane County's four PUMAs: renter homes in buildings of 5+ homes built 2010 or later (351 records, about 9,000 homes): 1.23 cars a home against 1.43 for all renters. HUD's tax-credit buildings since 2010 (35, 3,628 homes) agree: 15% studios, 40% one-bed, 32% two-bed, 13% three-bed"}
  },

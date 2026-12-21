@@ -1,0 +1,256 @@
+{
+ "_about": "What Spokane developers planned for parking (issue 381), read from the SEPA environmental checklists listed in data/sepa-index.json on Dec 21, 2026: the 25 housing checklists whose text gives both homes and parking spaces. parking: spaces on the site (the middle of a range when one was given). kind: market (or 'middle income', the form's words), affordable, townhomes, conversion. beds: studio, 1, 2, 3+ bedrooms; the form doesn't ask, so only two say. Two rows need care: Avey Townhomes counts garage spaces only, and Hifumi En's 44 is from its site plan. Read one by one from the PDF text, not by the build; behind demand.parkPlan in data/proforma.json.",
+ "plans": [
+  {
+   "record": "B2006395SEPA",
+   "name": "Gonzaga Haven",
+   "homes": 74,
+   "parking": 97,
+   "kind": "affordable",
+   "stories": 3,
+   "prepared": "2020-05-15",
+   "checklist": "https://static.spokanecity.org/documents/business/commercial/sepa/b2006395-gonzaga-haven/b2006395sepa-gonzaga-haven-checklist.pdf"
+  },
+  {
+   "record": "B2017540SEPA",
+   "name": "206 Riverside",
+   "homes": 138,
+   "parking": 22,
+   "kind": "market",
+   "downtown": true,
+   "stories": 6,
+   "prepared": "2020-11-13",
+   "checklist": "https://static.spokanecity.org/documents/business/commercial/sepa/b2017540-206-riverside-building/b2017540sepa-enviromental-checklist.pdf"
+  },
+  {
+   "record": "B2102670SEPA",
+   "name": "Liberty Apartments",
+   "homes": 24,
+   "parking": 25,
+   "kind": "market",
+   "stories": 3,
+   "prepared": "2021-02-12",
+   "checklist": "https://static.spokanecity.org/documents/business/commercial/sepa/b2102670-liberty-apartment/b2102670sepa-liberty-apartment-sepa-checklist.pdf"
+  },
+  {
+   "record": "B2120313SEPA",
+   "name": "Liberty Apartments phase 2",
+   "homes": 24,
+   "parking": 26,
+   "kind": "market",
+   "stories": 3,
+   "prepared": "2021-11-11",
+   "checklist": "https://static.spokanecity.org/documents/business/commercial/sepa/b2120313-liberty-apartments-phase-2/b2120313sepa-liberty-apartments-phase-2-checklist.pdf"
+  },
+  {
+   "record": "B2121189SEPA",
+   "name": "North Foothills multi-family",
+   "homes": 72,
+   "parking": 107,
+   "kind": "market",
+   "prepared": "2021-12-03",
+   "checklist": "https://static.spokanecity.org/documents/business/commercial/sepa/b2121189-north-foothills-multi-family/b2121189sepa-north-foothills-multi-family-checklist.pdf"
+  },
+  {
+   "record": "B2204095SEPA",
+   "name": "Magnesium Village",
+   "homes": 504,
+   "parking": 900,
+   "kind": "market",
+   "stories": 3,
+   "prepared": "2022-03-04",
+   "checklist": "https://static.spokanecity.org/documents/business/commercial/sepa/b2204095sepa-magnesium-village/b2204095sepa-checklist.pdf"
+  },
+  {
+   "record": "B2206165SEPA",
+   "name": "Rustle multi-family",
+   "homes": 32,
+   "parking": 48,
+   "kind": "market",
+   "stories": 3,
+   "prepared": "2022-04-04",
+   "checklist": "https://static.spokanecity.org/documents/business/commercial/sepa/b2206165sepa-rustle-multi-family/b2206165sepa-checklist.pdf"
+  },
+  {
+   "record": "B2212112SEPA",
+   "name": "Koz on Fourth",
+   "homes": 260,
+   "parking": 195,
+   "kind": "market",
+   "downtown": true,
+   "prepared": "2022-06-30",
+   "checklist": "https://static.spokanecity.org/documents/business/commercial/sepa/b2212112sepa-koz-on-fourth/b2212112sepa-checklist.pdf"
+  },
+  {
+   "record": "B2212882SEPA",
+   "name": "Garden Springs Apartments",
+   "homes": 72,
+   "parking": 76,
+   "kind": "market",
+   "checklist": "https://static.spokanecity.org/documents/business/commercial/sepa/b2212882sepa-garden-springs-apartments/b2212882sepa-checklist.pdf"
+  },
+  {
+   "record": "B2215787SEPA",
+   "name": "Prose Spokane",
+   "homes": 450,
+   "parking": 432.5,
+   "kind": "market",
+   "prepared": "2022-08-19",
+   "checklist": "https://static.spokanecity.org/documents/business/commercial/sepa/b2215787sepa-prose-spokane/b2215787sepa-checklist.pdf"
+  },
+  {
+   "record": "B2308473SEPA",
+   "name": "Avenue 29",
+   "homes": 21,
+   "parking": 20,
+   "kind": "market",
+   "stories": 3,
+   "prepared": "2023-05-15",
+   "checklist": "https://static.spokanecity.org/documents/business/commercial/sepa/b2308473sepa-avenue-29/b2308473sepa-sepa-checklist.pdf"
+  },
+  {
+   "record": "B2314968SEPA",
+   "name": "31st Ave multi-family",
+   "homes": 96,
+   "parking": 134,
+   "kind": "market",
+   "stories": 4,
+   "checklist": "https://static.spokanecity.org/documents/business/commercial/sepa/b2314968sepa-31st-ave-multi-family/b2314968sepa-checklist.pdf"
+  },
+  {
+   "record": "B2316998SEPA",
+   "name": "Peyton Building conversion",
+   "homes": 96,
+   "parking": 0,
+   "kind": "conversion",
+   "downtown": true,
+   "stories": 7,
+   "prepared": "2023-09-21",
+   "checklist": "https://static.spokanecity.org/documents/business/commercial/sepa/b2316998sepa-peyton-building-adaptive-re-use/b2316998sepa-environmental-checklist.pdf"
+  },
+  {
+   "record": "B2321579SEPA",
+   "name": "Hifumi En",
+   "homes": 88,
+   "parking": 44,
+   "kind": "affordable",
+   "stories": 3,
+   "prepared": "2023-11-14",
+   "checklist": "https://static.spokanecity.org/documents/business/commercial/sepa/b2321579sepa-hifumi-en-affordable-housing-development/b2321579sepa-checklist-with-site-plan.pdf"
+  },
+  {
+   "record": "B2321663SEPA",
+   "name": "Nevada Apartments",
+   "homes": 204,
+   "parking": 400,
+   "kind": "market",
+   "prepared": "2023-11-29",
+   "checklist": "https://static.spokanecity.org/documents/business/commercial/sepa/b2321663sepa-nevada-apartments/b2321663sepa-nevada-apartments-sepa-checklist.pdf"
+  },
+  {
+   "record": "B2400805SEPA",
+   "name": "Garland Apartments",
+   "homes": 44,
+   "parking": 36,
+   "kind": "market",
+   "beds": [
+    4,
+    32,
+    8,
+    0
+   ],
+   "stories": 4,
+   "prepared": "2024-01-08",
+   "checklist": "https://static.spokanecity.org/documents/business/commercial/sepa/b2400805sepa-garland-apartments/b2400805sepa-garland-apartments-sepa-checklist.pdf"
+  },
+  {
+   "record": "B2402242SEPA",
+   "name": "Five Mile Apartments",
+   "homes": 48,
+   "parking": 53,
+   "kind": "market",
+   "prepared": "2024-02-08",
+   "checklist": "https://static.spokanecity.org/documents/business/commercial/sepa/b2402242sepa-five-mile-apartments/b2402242sepa-five-mile-apartments-sepa-checklist.pdf"
+  },
+  {
+   "record": "B2504980SEPA",
+   "name": "NEPDA Wellesley",
+   "homes": 35,
+   "parking": 9,
+   "kind": "affordable",
+   "beds": [
+    0,
+    28,
+    7,
+    0
+   ],
+   "stories": 3,
+   "checklist": "https://static.spokanecity.org/documents/business/commercial/sepa/b2504980sepa-mixed-use-wellesley/b2504980sepa-mixed-use-wellesley-environmental-checklist.pdf"
+  },
+  {
+   "record": "B2508588SEPA",
+   "name": "St Agnes Haven",
+   "homes": 48,
+   "parking": 70,
+   "kind": "affordable",
+   "stories": 3,
+   "prepared": "2025-05-27",
+   "checklist": "https://static.spokanecity.org/documents/business/commercial/sepa/b2508588sepa-st-agnes-haven/b2508588sepa-st-agnes-haven-sepa-checklist.pdf"
+  },
+  {
+   "record": "B250976SEPA",
+   "name": "Bethany Village",
+   "homes": 22,
+   "parking": 41,
+   "kind": "affordable",
+   "stories": 3,
+   "prepared": "2025-12-19",
+   "checklist": "https://static.spokanecity.org/documents/business/commercial/sepa/b250976sepa-bethany-village/b250976sepa-bethany-village-checklist.pdf"
+  },
+  {
+   "record": "B2509824SEPA",
+   "name": "Perry District Apartments",
+   "homes": 40,
+   "parking": 43,
+   "kind": "market",
+   "stories": 4,
+   "prepared": "2025-06-07",
+   "checklist": "https://static.spokanecity.org/documents/business/commercial/sepa/b2509824sepa-perry-district-apartments/b2509824sepa-perry-district-apartments-checklist.pdf"
+  },
+  {
+   "record": "B2514782SEPA",
+   "name": "Avey Townhomes",
+   "homes": 24,
+   "parking": 12,
+   "kind": "townhomes",
+   "prepared": "2025-09-02",
+   "checklist": "https://static.spokanecity.org/documents/business/commercial/sepa/b2514782sepa-avey-townhomes/b2514782sepa-avey-townhomes-checklist.pdf"
+  },
+  {
+   "record": "B2601651SEPA",
+   "name": "Moody Apartments",
+   "homes": 24,
+   "parking": 36,
+   "kind": "market",
+   "stories": 3,
+   "checklist": "https://static.spokanecity.org/documents/business/commercial/sepa/b2601651sepa-moody-apartments/b2601651sepa-moody-apartments-environmental-checklist.pdf"
+  },
+  {
+   "record": "B2606838SEPA",
+   "name": "Freya Apartments phase 2",
+   "homes": 29,
+   "parking": 40,
+   "kind": "market",
+   "stories": 3,
+   "checklist": "https://static.spokanecity.org/documents/business/commercial/sepa/b2606838sepa-timberline-apartments/b2606838sepa-timberline-apartments-environmental-checklist.pdf"
+  },
+  {
+   "record": "B2612652SEPA",
+   "name": "Threshold and Ben Burr",
+   "homes": 54,
+   "parking": 13,
+   "kind": "affordable",
+   "checklist": "https://static.spokanecity.org/documents/business/commercial/sepa/b2612652-threshold-apartments-and-ben-burr-townhomes/b2612652sepa-threshold-apartments-and-ben-burr-townhomes-environmental-checklist.pdf"
+  }
+ ]
+}

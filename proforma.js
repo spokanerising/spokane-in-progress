@@ -512,6 +512,7 @@
   function asideHtml(x, L) {   // the best design set aside, if it looks better on paper, and why
     if (!x || (L && x.margin <= L.o.margin)) return "";
     const d = x.demand, why = d.beds && d.beds.s === "miss" ? `only about ${shr(d.beds.renters[d.beds.top])} of renter homes nearby are ${BEDN[d.beds.top].replace("one-beds", "one-bedrooms").replace("two-beds", "two-bedrooms").replace("three-beds", "three or more bedrooms")}, so they would likely fill slowly`
+      : d.park && d.park.plan ? `it has ${d.park.have ? `only ${n0(d.park.have)} ${d.park.have === 1 ? "space" : "spaces"}` : "no parking"}, and the market-rate apartment plans we’ve read outside downtown all had more than ${Math.round(d.park.plan * 100) / 100} a home`
       : d.park && d.park.s === "miss" ? `${x.tenure === "rent" ? "renters" : "owners"} nearby keep about ${d.park.perHome.toFixed(1)} cars a home and it has ${d.park.have ? `only ${n0(d.park.have)} ${d.park.have === 1 ? "space" : "spaces"}` : "no parking"}`
       : d.market && d.market.s === "miss" ? `the homes already coming in ZIP code ${d.market.zip} would be ${shr(d.market.share)} of its ${d.market.who === "renter" ? "renter households" : "households"} with these`
       : d.price ? `${x.units === 1 ? "it asks" : "they ask"} ${shr(Math.abs(d.price.gap))} more than similar homes nearby` : "it misses local demand";
@@ -1679,6 +1680,7 @@
       ["dmBedsWatch", "Watch if this few", "% of renter homes", 1, "demand", "rent"],
       ["dmPipeWatch", "Watch if homes coming in the ZIP code reach", "% of households", 1, "demand"], ["dmPipeMiss", "Set aside if they reach", "% of households", 1, "demand"],
       ["dmCars", "Set aside where households average this many cars", "cars", 0.05, "demand"], ["dmCover", "and it has spaces for fewer than", "% of their cars", 1, "demand"],
+      ["dmPlan", "Outside downtown, set aside rentals with fewer spaces than", "a home", 0.05, "parkPlan", "rent"], ["dmPlanHomes", "in buildings of at least", "homes", 1, "parkPlan", "rent"],
       // Issue 381: the demand fit. These steer which design the card picks, not just this one's profit.
       ["fitBeds", "Fit: weight on bedrooms", "weight", 0.05, "demandFit"], ["fitPark", "Fit: weight on parking", "weight", 0.05, "demandFit"], ["fitLocal", "Fit: weight on the tract’s renters over new buildings’", "%", 1, "demandFit", "rent"],
       ["fitLease", "A poor fit slows leasing or sales by", "times", 0.05, "demandFit"], ["fitVac", "A poor fit adds vacancy of", "%", 0.5, "demandFit", "rent"], ["fitPrice", "A poor fit cuts the rent or price by", "%", 0.5, "demandFit"],
@@ -1747,7 +1749,7 @@
     ["c", "Costs", ["Land", "The building there now", "Building costs", "Construction by part", "Site prep", "Townhome lots", "Washington condo law"]],
     ["n", "Income", ["Income", "Operating costs", "Who could buy"]], ["m", "Money and time", ["Financing", "Timeline and return"]], ["s", "Stress test", ["Badly or well", "Ranges for the futures test", "Demand checks"]]];
   const SSEC = new Set();   // spreadsheet sections the reader has closed; all start open
-  const TWO = new Set(["permDscr", "rgCapFollow", "opLand", "siteGrade", "siteStorm", "dmCars", "fitBeds", "fitPark", "fitLease", "newCars", "floorH", "bath0", "bath1", "bath2", "bath3", "buyMiles"]);   // shown to two decimals
+  const TWO = new Set(["permDscr", "rgCapFollow", "opLand", "siteGrade", "siteStorm", "dmCars", "dmPlan", "fitBeds", "fitPark", "fitLease", "newCars", "floorH", "bath0", "bath1", "bath2", "bath3", "buyMiles"]);   // shown to two decimals
   const plain = (h) => h.replace(/<[^>]+>/g, "").replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/\s+/g, " ").trim();
   function sheetItems(m) {   // every input, in order: { sec, group, k, label, value, show, unit, step, pc, sel, text, site, lo, hi, mine, note, src }
     const a = m.a, d = defaults(), b = bounds(), rent = m.rent, out = [];
