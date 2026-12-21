@@ -195,6 +195,8 @@ def stages(projects, records, exports, by_parcel, weekly, finals):
                     f = facts((x.get("id") or "").upper(), records, exports)
                     x.update({k: f[k] for k in ("type", "status", "opened", "url") if f[k]})
         found = buildings(p, records, exports, weekly, finals)
+        if found and all(b["homes"] for b in found):
+            p["_largest"] = max(b["homes"] for b in found)       # housing_types.py: the kind of building
         done = [b for b in found if b["done"]]
         was, units, label = p.get("status"), p.get("units") or 0, p.get("name") or p["id"]
         if added and found:

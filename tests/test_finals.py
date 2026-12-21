@@ -8,6 +8,7 @@ sys.path.insert(0, REPO); sys.path.insert(0, HERE)
 import changes
 import finals
 import houses
+import housing_types
 import latest
 
 ok = 0
@@ -67,6 +68,9 @@ check(built("H1", "H4", "U1") == [("H1", 47, True), ("U1", 1, True)], "homes in 
 p, notes = run(R, ids=["A1", "A2"], units=45, edited=["addPermits"], stageSource="city permit records: 1 of 1 buildings finaled")
 check(p["units"] == 49 and p["homesDone"] == 45, "the added building's homes count, and 45 of 49 are finished")
 check(p["stageSource"].endswith("1 of 2 buildings finaled") and any("45 to 49" in n for n in notes), "and the notes say so")
+check(housing_types.classify(p) == "Apartments", "a 45-home building is apartments, whatever the permits average")
+housing_types.classify_all([p])
+check("_largest" not in p, "and the working field is never published")
 p, _ = run(R, ids=["A1", "A2"], units=60, edited=["addPermits", "units"])
 check(p["units"] == 60 and "homesDone" not in p, "a typed count stays; no share is shown when the buildings don't add up to it")
 p, _ = run(R, ids=["A1", "A2"], units=45)
