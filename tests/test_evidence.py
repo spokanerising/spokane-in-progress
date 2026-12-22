@@ -13,7 +13,7 @@ def check(cond, msg):
     assert cond, msg
     ok += 1
 
-F = dict(uw=os.path.join(HERE, "uw-rents.json"), sales=os.path.join(HERE, "sales.json"), buyers=os.path.join(HERE, "buyers.json"), forecast=os.path.join(HERE, "forecast.json"), history="/nonexistent", performance="/nonexistent")
+F = dict(uw=os.path.join(HERE, "uw-rents.json"), sales=os.path.join(HERE, "sales.json"), buyers=os.path.join(HERE, "buyers.json"), forecast=os.path.join(HERE, "forecast.json"), history="/nonexistent", performance="/nonexistent", sizes=os.path.join(HERE, "home-sizes.json"))
 E = ev.build(date(2026, 12, 14), F)
 I = E["items"]
 reg = json.load(open(os.path.join(REPO, "proforma", "register.json")))

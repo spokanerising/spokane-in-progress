@@ -257,6 +257,8 @@ with sync_playwright() as pw:
         pg.wait_for_selector(".pf__drv")
         drv = pg.locator(".pf__drvl li").count()
         check(1 <= drv <= 4, f"{width}px: the spreadsheet names the {drv} numbers that move profit most")
+        said = "31 new townhomes in 12 Spokane developments sold for a middle price of $293 a sq. ft."
+        check(said not in pg.text_content(".pf"), f"{width}px: a rental's numbers don't cite townhome sales")
         secs = pg.evaluate("[...document.querySelectorAll('details[data-ssec]')].map(d => [d.querySelector('.pf__sxt').textContent, d.open, d.querySelector('.pf__ssc').textContent])")
         check(len(secs) == 7 and all(f[1] and f[2] for f in secs), f"{width}px: seven sections, open, each with its count: {secs[:4]}")
         pg.wait_for_selector("details[data-fold=w-model-settings]")
@@ -277,6 +279,12 @@ with sync_playwright() as pw:
               f"{width}px: cost evidence shows this design's ${ce['allin']:,} beside the public range {ce['lo']}–{ce['hi']} ({ce['says']})")
         over = pg.evaluate("document.documentElement.scrollWidth - document.documentElement.clientWidth")
         check(over <= 1, f"{width}px: cost evidence scrolls sideways by {over}px")
+        # Issue 324: what new townhomes really sold for, beside a townhome's sale price.
+        pg.click("[data-sheet=p]")
+        pg.click(".pf__chip[data-type=town]")
+        pg.click("[data-sheet=a]")
+        pg.wait_for_selector(".pf__drv")
+        check(said in pg.text_content(".pf") and "off those sales" in pg.text_content(".pf"), f"{width}px: the townhome price cites the county's sales, and how far off it runs")
         check(not errs, f"{width}px worksheet: {errs}")
         pg.close()
     # Issue 324, step 7: a stale feed is said once, under the verdict, with its date; fresh, nothing.
