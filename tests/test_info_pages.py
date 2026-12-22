@@ -160,7 +160,7 @@ with sync_playwright() as pw:
     # ---- the map links to all three ---------------------------------------------
     pg.goto(f"{SITE}/index.html")
     hrefs = pg.evaluate("[...document.querySelectorAll('.masthead__nav a')].map(a => a.getAttribute('href'))")
-    check(hrefs == ["/latest", "/atlas", "/stats", "/about", "/glossary"], f"map nav {hrefs}")
+    check(hrefs == ["/", "/latest", "/atlas", "/stats", "/about", "/glossary"], f"map nav {hrefs}")
 
     # ---- phones and tablets: nothing runs off the side ------------------------
     for w in (320, 390, 700, 1024):
