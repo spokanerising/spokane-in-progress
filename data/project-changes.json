@@ -3410,6 +3410,10 @@
   ],
   "city-b26m0117pdev": [
    [
+    "2026-12-22",
+    "Pre-development conference held (B26M0117PDEV)"
+   ],
+   [
     "2026-12-05",
     "Added to the map"
    ],
@@ -7397,7 +7401,7 @@
     "B2615022DEMO": "Issued",
     "B2616437BLDC": "Issued",
     "B2616440BLDC": "Issued",
-    "B26M0117PDEV": "Agenda Sent"
+    "B26M0117PDEV": "Final"
    },
    "status": "Pre-Application",
    "units": 6

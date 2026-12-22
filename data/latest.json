@@ -1,5 +1,5 @@
 {
- "built": "2026-12-21",
+ "built": "2026-12-22",
  "held": [],
  "mostCovered": [
   {
@@ -1933,7 +1933,7 @@
     "The Crest at Riverview Apartments"
    ],
    "outlet": "Spokane Journal of Business",
-   "photo": "https://www.spokanejournal.com/ext/resources/2026/08/25/Apartment-%28159%29_web.jpg?height=635&t=1787814073&width=1200",
+   "photo": "https://www.spokanejournal.com/ext/resources/2026/08/25/Apartment-%28159%29_web.jpg?height=635&t=1797301633&width=1200",
    "projects": [
     "city-b2400924bldc",
     "city-b2404005bldc",
@@ -4735,9 +4735,9 @@
   "days": 28,
   "filed": 0,
   "finished": 63,
-  "from": "2026-11-24",
+  "from": "2026-11-25",
   "permitted": 339,
-  "proposals": 2,
+  "proposals": 1,
   "stories": 2
  },
  "week": {
@@ -4791,11 +4791,11 @@
     "month": "2026-12"
    }
   ],
-  "finished": 3,
-  "from": "2026-12-15",
-  "permitted": 325,
+  "finished": 1,
+  "from": "2026-12-16",
+  "permitted": 323,
   "proposals": 0,
   "sentence": "November’s 52 homes filed is below the monthly average of 94 since January.",
-  "to": "2026-12-21"
+  "to": "2026-12-22"
  }
 }
