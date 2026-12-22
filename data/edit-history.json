@@ -170,6 +170,20 @@
    "was": {},
    "unset": [],
    "note": "Moved from the hand-curated project file(s)."
+  },
+  {
+   "at": "2026-12-22T06:58:06Z",
+   "file": "2026/12/20261222T065806Z-city-b2610856bldc-fin000.json",
+   "set": {
+    "description": "A new six-story apartment building with 200 homes over two levels of underground parking, with ground-floor shops and offices and a rooftop lounge.",
+    "stories": 6
+   },
+   "was": {
+    "description": "New six-story multifamily building with 200 housing units, ground-floor commercial space, undeground parking, and a rooftop amenity area.",
+    "stories": 8
+   },
+   "unset": [],
+   "note": "The permit (B2610856BLDC) says six stories over two underground parking levels; 8 counted the parking."
   }
  ],
  "city-b2618273bldc": [
@@ -639,6 +653,18 @@
    },
    "unset": [],
    "note": ""
+  },
+  {
+   "at": "2026-12-22T06:58:09Z",
+   "file": "2026/12/20261222T065809Z-city-b25m0032pdev-fin003.json",
+   "set": {
+    "description": "Two new three-story apartment buildings with 24 homes each, plus site improvements."
+   },
+   "was": {
+    "description": "A new three-story multifamily building with 24 homes and associated site improvements."
+   },
+   "unset": [],
+   "note": "Permits B2513640BLDC and B2513641BLDC, 24 units each."
   }
  ],
  "city-b2615342bldc": [
@@ -2799,6 +2825,18 @@
    },
    "unset": [],
    "note": ""
+  },
+  {
+   "at": "2026-12-22T06:58:07Z",
+   "file": "2026/12/20261222T065807Z-city-b24m0003pdev-fin001.json",
+   "set": {
+    "description": "A new five-story apartment building over a one-story parking garage, with residential common areas."
+   },
+   "was": {
+    "description": "A new five-story apartment building over a one-story parking garage, with 85 homes and residential common areas."
+   },
+   "unset": [],
+   "note": "The 85 homes came from the January 2024 meeting; the city contract covers 105."
   }
  ],
  "p2p-308-w-5th-ave": [
@@ -3202,6 +3240,18 @@
    "was": {},
    "unset": [],
    "note": "Added from the permit list (monthly permit report (Raw Data, as of 2026-08-01) · Accela export (Commercial Building New, as of 2026-12-04))"
+  },
+  {
+   "at": "2026-12-22T06:58:12Z",
+   "file": "2026/12/20261222T065812Z-city-b2405741bldc-fin006.json",
+   "set": {
+    "description": "Four three-story apartment buildings with 140 homes, and 22 smaller buildings with three or four homes each, plus a clubhouse, a pool, garages and carports."
+   },
+   "was": {
+    "description": "Three new residential buildings: a three-story building with three homes, a two-story building with four, and a three-story building with four."
+   },
+   "unset": [],
+   "note": "Building permits added up: 45+45+25+25, 20 buildings of 4 and 2 of 3 = 226."
   }
  ],
  "plat-dziubenko": [
@@ -3259,6 +3309,48 @@
    },
    "unset": [],
    "note": "The old description covered one of the two buildings"
+  }
+ ],
+ "city-b24m0021pdev": [
+  {
+   "at": "2026-12-22T06:58:08Z",
+   "file": "2026/12/20261222T065808Z-city-b24m0021pdev-fin002.json",
+   "set": {
+    "description": "Two new four-story apartment buildings with 20 homes each."
+   },
+   "was": {
+    "description": "A new four-story apartment building with 20 homes."
+   },
+   "unset": [],
+   "note": "Permits B2415968BLDC and B2415969BLDC, 20 units each."
+  }
+ ],
+ "city-b2500228bldc": [
+  {
+   "at": "2026-12-22T06:58:10Z",
+   "file": "2026/12/20261222T065810Z-city-b2500228bldc-fin004.json",
+   "set": {
+    "description": "Nine homes on two sites: four two-story townhouses at 4315 E Longfellow Ave, and a duplex and a three-unit townhouse building at 3819 E Rich Ave."
+   },
+   "was": {
+    "description": "Four new townhouse buildings with 12 homes, including a four-unit building, a duplex with four bedrooms, a garage, a covered deck, a covered entry area, and air conditioning, and a three-unit townhouse."
+   },
+   "unset": [],
+   "note": "Permits B2500228BLDC (4), B2603476BLDR (2) and B2606001BLDC (3). The 12 was an early plan."
+  }
+ ],
+ "city-b25m0096pdev": [
+  {
+   "at": "2026-12-22T06:58:11Z",
+   "file": "2026/12/20261222T065811Z-city-b25m0096pdev-fin005.json",
+   "set": {
+    "description": "Two new three-story apartment buildings with six homes each, plus parking: one on Falls Ave and one on Ohio Ave."
+   },
+   "was": {
+    "description": "Two new three-story multifamily buildings with 10 homes and parking, including a six-home building along Falls Ave. and a four-home building along Ohio St."
+   },
+   "unset": [],
+   "note": "Permits B2601080BLDC and B2601185BLDC, 6 units each. The 10 was an early plan."
   }
  ]
 }

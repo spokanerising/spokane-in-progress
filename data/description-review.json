@@ -490,13 +490,6 @@
   "since": "2026-12-05"
  },
  {
-  "id": "city-b2500228bldc",
-  "name": "Buth Townhouses",
-  "ai": "Four new townhouse buildings with 12 homes, including a four-unit building, a duplex with four bedrooms, a garage, a covered deck, a covered entry area, and air conditioning, and a three-unit townhouse.",
-  "city": "Buth Townhouses 4 New Townhouses, 2 stories above grade. All trade permits to be pulled separately. New Duplex - BUILDING A - OWNER/BUILDER 4 Bedroom New Duplex with garage, covered deck, covered entry area, and air conditioning. New 3 Unit Townhouse - BUILDING B - OWNER/BUILDER 3 Unit Townhouse. Signature Holdings Townhomes New construction 4-unit under new codes. Buth Townhouses 4 new townhouse buildings, 12 units total.",
-  "since": "2026-12-05"
- },
- {
   "id": "city-b24m0099pdev",
   "name": "Cancer Can't Lodge",
   "ai": "A new 20-unit building with 10 homes for short-term patient housing and 10 rental homes to be leased to hospitals.",
@@ -630,13 +623,6 @@
   "since": "2026-12-05"
  },
  {
-  "id": "city-b25m0096pdev",
-  "name": "Falls Ave Multifamily",
-  "ai": "Two new three-story multifamily buildings with 10 homes and parking, including a six-home building along Falls Ave. and a four-home building along Ohio St.",
-  "city": "Falls Ave Multi-Family - Building A New 3 - story apartment building with parking and site work. 6 units. Falls Ave Multi-Family - Building B New 3 - story apartment building with parking and site work. 6 units. Falls Ave Multi-Family Two (2) new 3-story multi-family buildings with a total of 10 dwelling units associated parking. Building A (along Falls) would have 6 units and Building B (along Ohio) would have 4 uits.",
-  "since": "2026-12-05"
- },
- {
   "id": "city-b2500821bldc",
   "name": "Falls Tower",
   "ai": "A new multifamily residential building with 12 stories above grade, one partial level below grade, and 36 homes.",
@@ -760,13 +746,6 @@
   "name": "Lee St Apartments",
   "ai": "A new 14-home apartment building with parking and open space.",
   "city": "Lee St Apartments New 14-unit apartment building with parking and open space.",
-  "since": "2026-12-05"
- },
- {
-  "id": "city-b24m0021pdev",
-  "name": "Madison/Sharp Multifamily",
-  "ai": "A new four-story apartment building with 20 homes.",
-  "city": "New 4 story apartment building. 20 Units.",
   "since": "2026-12-05"
  },
  {
@@ -938,13 +917,6 @@
   "since": "2026-12-05"
  },
  {
-  "id": "city-b25m0032pdev",
-  "name": "St. Agnes Family Haven",
-  "ai": "A new three-story multifamily building with 24 homes and associated site improvements.",
-  "city": "New 3 story multi-family building and associated site improvements. 24 dwelling units.",
-  "since": "2026-12-05"
- },
- {
   "id": "monthly-b2600350",
   "name": "The Crest at Riverview Apartments",
   "ai": "A new three-story active adult apartment building with 31 homes.",
@@ -984,13 +956,6 @@
   "name": "Two Main Suites",
   "ai": "A 10,000 sq. ft. hotel remodel with 22 homes.",
   "city": "Two Main Suites 10,000sf of hotel remodel (22 units).",
-  "since": "2026-12-05"
- },
- {
-  "id": "city-b2405741bldc",
-  "name": "Vistas Apartments at Beacon Hill",
-  "ai": "Three new residential buildings: a three-story building with three homes, a two-story building with four, and a three-story building with four.",
-  "city": "New 3 story 3 unit residential building. New 2 story 4 unit residential building. New 3 story 4 unit residential building.",
   "since": "2026-12-05"
  },
  {
