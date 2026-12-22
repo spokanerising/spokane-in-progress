@@ -83,11 +83,11 @@
   },
   "check.proforma": {
    "checks": {
-    "financing": 0.38,
+    "financing": 0.437,
     "fit": 0.535,
-    "market": 0.487,
-    "resilience": 0.435,
-    "return": 0.424
+    "market": 0.515,
+    "resilience": 0.419,
+    "return": 0.414
    },
    "fits": "whether the pro forma tells projects that happen from ones that stall, as proposed",
    "geo": "City of Spokane",
@@ -97,7 +97,7 @@
    "resized": 12,
    "source": "Spokane in Progress projects, scored by proforma/backtest.js",
    "stalled": {
-    "medianMargin": -0.457,
+    "medianMargin": -0.355,
     "n": 46,
     "verdicts": {
      "below": 44,
@@ -111,9 +111,9 @@
    },
    "status": "observed",
    "unit": "chance a project that went ahead outscores one that stalled",
-   "value": 0.381,
+   "value": 0.371,
    "went": {
-    "medianMargin": -0.501,
+    "medianMargin": -0.424,
     "n": 24,
     "verdicts": {
      "below": 23,
@@ -616,19 +616,19 @@
    "what": "Average contract rent, two-bedroom apartments"
   },
   "rent.3": {
-   "basis": "rent.2 x FMR 2047 / 1494",
+   "basis": "rent.2 x 1.15",
    "expires": "2027-06-27",
    "fits": "existing apartments in Spokane County complexes of 20+ homes, at least two years old",
    "geo": "Spokane County",
    "n": 0,
    "notFor": "any Spokane survey of this bedroom count: there is none, so this is a ratio, not a rent anyone measured",
    "observed": "2026-09-30",
-   "source": "UW survey figure scaled by HUD Fair Market Rents, Spokane metro",
+   "source": "UW survey figure scaled by what newer Spokane-area buildings ask (proforma/new-rentals.json)",
    "sqft": 1150,
    "status": "proxy",
    "unit": "dollars a month",
    "vacancy": 0.047,
-   "value": 1903.13,
+   "value": 1597.35,
    "what": "Rent, three-bedroom apartments, carried over from two-bedroom"
   },
   "rent.new": {
@@ -812,7 +812,7 @@
   },
   "tune.cost.large": {
    "after": 0.0,
-   "before": -0.475,
+   "before": -0.369,
    "fits": "Spokane's building, design and operating costs, which no public survey measures",
    "geo": "City of Spokane",
    "n": 10,
@@ -821,7 +821,7 @@
    "source": "Spokane in Progress projects that went ahead, scored by proforma/backtest.js",
    "status": "proxy",
    "unit": "times the building, design and operating costs",
-   "value": 0.643,
+   "value": 0.696,
    "what": "Cost factor tuned to projects that went ahead, buildings of five or more homes"
   },
   "tune.cost.sell": {
@@ -832,11 +832,18 @@
    "why": "fewer than 5 projects went ahead"
   },
   "tune.cost.small": {
-   "observed": null,
-   "source": null,
-   "status": "unsupported",
-   "what": "Cost factor tuned to projects that went ahead, buildings of three or four homes, and townhomes",
-   "why": "the costs alone can't close the gap within the search's limits"
+   "after": 0.0,
+   "before": -0.434,
+   "fits": "Spokane's building, design and operating costs, which no public survey measures",
+   "geo": "City of Spokane",
+   "n": 10,
+   "notFor": "a bid for any one building; it carries whatever else the pro forma gets wrong about these projects",
+   "observed": "2026-12-22",
+   "source": "Spokane in Progress projects that went ahead, scored by proforma/backtest.js",
+   "status": "proxy",
+   "unit": "times the building, design and operating costs",
+   "value": 0.614,
+   "what": "Cost factor tuned to projects that went ahead, buildings of three or four homes, and townhomes"
   },
   "value.built.large": {
    "fits": "projects built since 2020 whose value has settled; the assessor's estimate, not a sale",
