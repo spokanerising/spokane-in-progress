@@ -48,6 +48,26 @@
     catch (e) { return false; }
   };
 
+  // ---- Save to My list (issue 445, mylist.js) -----------------------------------
+  function wireSave() {
+    const b = document.querySelector("[data-save]");
+    if (!b || !window.MyList || !MyList.on || !window.Share) return;
+    const p = JSON.parse(b.dataset.save);
+    const draw = () => {
+      const on = MyList.has(p.id);
+      b.innerHTML = `${Share.icon("star")}${on ? "Saved" : "Save"}`;
+      b.setAttribute("aria-pressed", String(on));
+    };
+    b.addEventListener("click", () => {
+      const on = MyList.toggle(p);
+      Share.toast(on === null ? "This browser couldn’t save that." : on ? "Saved. Find it under My list on the map." : "Removed from My list");
+      draw();
+    });
+    window.addEventListener("pageshow", draw);   // back from the map, where it may have changed
+    draw();
+    b.hidden = false;
+  }
+
   // ---- Share and Copy link ------------------------------------------------------
   function wireShare() {
     const url = (document.querySelector('link[rel="canonical"]') || {}).href || location.href;
@@ -294,7 +314,7 @@
   }
 
   function start() {
-    wireShare(); pictureBox(); maps(); sectionNav(); printing();
+    wireSave(); wireShare(); pictureBox(); maps(); sectionNav(); printing();
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
   else start();

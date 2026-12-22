@@ -310,6 +310,7 @@ def page(*, origin, path, title, description, heading, kicker="", main="", aside
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{{"token": "0d8e55f3e15f4e3d9fef71d949e24dc5", "spa": true}}'></script>
 <script src="/oops.js"></script>
 <script src="/share.js"></script>
+<script src="/mylist.js"></script>
 <script src="/page.js"></script>
 <script src="/suggest.js"></script>
 <script src="/install.js"></script>
@@ -332,9 +333,16 @@ def atlas_view(outline):
     return f"/atlas?c={(min(xs) + max(xs)) / 2:.5f},{(min(ys) + max(ys)) / 2:.5f}&z={z}"
 
 
-def buttons(map_href, share_title, suggest="", atlas=""):
+def save_button(p):
+    """Save to My list (issue 445): page.js shows it when the browser can keep
+    a list. Carries what mylist.js compares on the reader's next visit."""
+    data = {k: p[k] for k in ("id", "name", "status", "stalledFrom", "units", "homesDone") if p.get(k)}
+    return f'<button type="button" class="sbtn" data-save=\'{e(json.dumps(data, separators=(",", ":")))}\' aria-pressed="false" hidden>Save</button>'
+
+
+def buttons(map_href, share_title, suggest="", atlas="", save=""):
     return (f'<div class="sbtns"><a class="sbtn sbtn--ink" href="{e(map_href)}">Open on the map {ARROW}</a>'
-            + (f'<a class="sbtn" href="{e(atlas)}">What zoning allows here</a>' if atlas else "") +
+            + (f'<a class="sbtn" href="{e(atlas)}">What zoning allows here</a>' if atlas else "") + save +
             f'<button type="button" class="sbtn" data-share data-title="{e(share_title)}" hidden>Share</button>'
             '<button type="button" class="sbtn" data-copy hidden>Copy link</button>'
             f'<button type="button" class="sbtn" data-print hidden>Print</button>{suggest}</div>')
@@ -643,7 +651,7 @@ def project_main(p, ctx):
     return lead["kicker"], "".join([
         f'<p class="spage__where">{" · ".join(where)}</p>' if where else "",
         lead["track"],
-        buttons(f"/?p={p['id']}", p.get("name") or ""),
+        buttons(f"/?p={p['id']}", p.get("name") or "", save=save_button(p)),
         picture(p, ctx.get("street_key")),
         f'<div class="sacts">{suggest_button(p)}</div>',
         reader_photos(p),
