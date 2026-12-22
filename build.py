@@ -1294,6 +1294,17 @@ def stated_stories(text):
     return max(found, default=0) or None
 
 
+def fill_stories(projects, edit_history):
+    """Stories a project's description states and no other source gave (issue
+    452). A count you edited, or cleared, stays as you left it."""
+    for p in projects:
+        yours = any("stories" in (h.get("set") or {}) for h in edit_history.get(p["id"], []))
+        n = None if p.get("stories") or yours else stated_stories(p.get("description"))
+        if n:
+            p["stories"] = n
+            edits.set_detail(p, "stories", n)
+
+
 def relocate(projects, place, warnings):
     """Projects whose location was cleared in the editor (edits.py): the pin
     goes to the address, by the city's locator then the county's parcels.
@@ -1532,14 +1543,6 @@ def main():
                                           hidden_out=hidden, history_out=edit_history, skipped_out=skipped,
                                           units_history=units_history, updates_out=unit_updates)
     relocate(projects, place_address, edit_warnings)
-    # Stories a description states and no other source gave (issue 452). After
-    # your edits, to read your descriptions too; a count you cleared stays blank.
-    for p in projects:
-        cleared = any("stories" in (h.get("set") or {}) for h in edit_history.get(p["id"], []))
-        n = None if p.get("stories") or cleared else stated_stories(p.get("description"))
-        if n:
-            p["stories"] = n
-            edits.set_detail(p, "stories", n)
     # Stages for projects you added permits to, from all of their buildings (finals.py).
     try:
         edit_warnings.extend(finals.stages(projects, records, exports, by_parcel, city, final_days))
@@ -1597,6 +1600,8 @@ def main():
     # Cloudflare Workers AI, every rewrite checked first (describe_ai.py, issue 204).
     # Your edited descriptions are never touched.
     soft("Description rewrites", describe_ai.apply, projects)
+    # Once every description is in, permits' own included.
+    soft("Stories from descriptions", fill_stories, projects, edit_history)
     # Automatic "In the news" links from data/news-matches.json (news_links.py, #15):
     # up to five with your hand-entered ones, one TV story at most, and never one you removed.
     soft("News links", news_links.apply, projects)
