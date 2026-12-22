@@ -186,4 +186,7 @@ check(cs["cost.sqft.pod"]["status"] == "unsupported" and "value" not in cs["cost
 real = ev.cost_sqft(json.load(open("proforma/cost-evidence.json")), date(2026, 12, 16))
 check(all(v["status"] == "observed" and 150 <= v["value"] <= 500 for v in real.values()), f"every type has a cost a sq. ft. from 2+ sources, one of them Spokane's: {[(k, v.get('value')) for k, v in real.items()]}")
 
+icc = next(s for s in json.load(open("proforma/cost-evidence.json"))["sqft"]["sources"] if s["id"] == "icc-bvd")["types"]
+check(icc["tri"] == icc["four"] < icc["town"], "the national table counts triplexes and fourplexes as apartments, townhomes as houses")
+
 print(f"test_evidence: {ok} checks passed")
