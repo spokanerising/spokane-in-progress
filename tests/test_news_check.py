@@ -54,4 +54,21 @@ with tempfile.TemporaryDirectory() as d:
     json.dump({"project": "news-keep-a--status--under-construction", "at": "2026-12-21T00:00:00Z", "set": {"hidden": True}},
               open(os.path.join(d, "20261221T000000Z-x.json"), "w"))
     check(edits.kept_over_news(d) == {("a", "status", "under-construction")}, f"kept {edits.kept_over_news(d)}")
+# A site that refuses us can't use up every night's re-reads: the stories never
+# tried go first the next night.
+class Refusing(news.Web):
+    def get(self, url, *a, **k):
+        return (403, "") if "shut" in url else (200, "<p>Forty homes.</p>")
+
+idx = {f"https://shut.test/{n}": {"read": "ok", "image": "", "outlet": "Shut", "date": f"2026-12-{n + 1:02d}"} for n in range(news.IMAGE_OPENS)}
+idx["https://open.test/1"] = {"read": "ok", "image": "", "outlet": "Open", "date": "2026-11-01"}
+real, news.TODAY = news.TODAY, date(2026, 12, 22)
+for night in (22, 23):
+    check("claims" not in idx["https://open.test/1"], "the older story waits its turn")
+    news.TODAY = date(2026, 12, night)
+    news.image_pass(Refusing(), idx, [{"url": u} for u in idx], {"outlets": []}, {"names": set()}, [])
+check("claims" in idx["https://open.test/1"], "refused stories step aside the next night")
+check(not any("claims" in r for u, r in idx.items() if "shut" in u), "a refused story is still tried again")
+news.TODAY = real
+
 print(f"news_check: {ok} checks passed")

@@ -710,8 +710,12 @@ def image_pass(web, index, matches, sources, known, log):
     todo = sorted({m["url"] for m in matches if index.get(m["url"], {}).get("read") == "ok"
                    and ("image" not in index[m["url"]]
                         or ("claims" not in index[m["url"]] and index[m["url"]].get("date", "") >= recent))}, key=lambda u: index[u].get("date", ""), reverse=True)
+    # Newest first, but the ones never tried go ahead of any a site refused, so
+    # an outlet that turns us away can't use up every night.
+    todo.sort(key=lambda u: index[u].get("reread", ""))
     for url in todo[:IMAGE_OPENS]:
         rec, o = index[url], by_name.get(index[url].get("outlet"), {})
+        rec["reread"] = TODAY.isoformat()
         if o.get("read") is False:
             rec["image"], rec["claims"] = "", []
             continue
