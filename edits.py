@@ -535,6 +535,27 @@ REPORT = "report-"
 SEPA_KEEP = "sepa-keep-"
 
 
+# Edits for "news-keep-<project>--<field>--<what the story says>" keep the
+# site's version over a news story's (issue 442); news_check.conflicts() drops
+# that difference from /admin/'s list.
+NEWS_KEEP = "news-keep-"
+
+
+def kept_over_news(edits_dir=EDITS_DIR):
+    """{(project id, field, what the story said, as a slug)} kept on /admin/."""
+    found, _ = load(edits_dir)
+    out = set()
+    for edit in found:
+        if not edit["project"].startswith(NEWS_KEEP):
+            continue
+        key = tuple(edit["project"][len(NEWS_KEEP):].rsplit("--", 2))
+        if len(key) == 3 and edit.get("set", {}).get("hidden") is True:
+            out.add(key)
+        if "hidden" in edit.get("unset", []):
+            out.discard(key)
+    return out
+
+
 def kept_checklist_numbers(edits_dir=EDITS_DIR):
     """{(project id, field, checklist number)} kept on /admin/."""
     found, _ = load(edits_dir)
@@ -589,7 +610,7 @@ def apply(projects, normalise_stage, stage_rank, edits_dir=EDITS_DIR, hidden_out
                 skips.pop(key, None)
     dropped = {k.upper() for k in skips}
     for edit in found:
-        if edit["project"].startswith((REPORT, SEPA_KEEP, CANDIDATE)):
+        if edit["project"].startswith((REPORT, SEPA_KEEP, NEWS_KEEP, CANDIDATE)):
             continue
         project, problem = find(edit, by_id, projects)
         if problem:

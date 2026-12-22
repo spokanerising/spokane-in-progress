@@ -141,6 +141,12 @@ json.dump([{"project": "some-project", "permits": [], "url": STORY_A, "link": ST
            {"project": detailed["id"], "permits": [], "url": STORY_B, "link": STORY_B, "headline": "Old news",
             "outlet": "Spokane Journal of Business", "date": "2026-04-01", "tier": "possible", "why": "address 1 n x", "firstSeen": _today}],
           open(os.path.join(site, "data", "news-candidates.json"), "w"))
+# The news says otherwise (issue 442): a home count, and one settled since the list was made.
+json.dump([{"project": "some-project", "url": STORY_A, "link": STORY_A, "headline": "Dalke grows", "outlet": "The Spokesman-Review",
+            "date": "2026-11-03", "field": "units", "says": 61, "ours": next(p for p in data["projects"] if p["id"] == "some-project")["units"]},
+           {"project": "some-project", "url": STORY_B, "link": STORY_B, "headline": "Settled", "outlet": "KREM",
+            "date": "2026-11-02", "field": "status", "says": "Complete", "ours": "Not its stage"}],
+          open(os.path.join(site, "data", "news-conflicts.json"), "w"))
 # Accela exports (issue 158)
 json.dump({"types": {"Commercial Building New": {"records": 1120, "asOf": "2026-12-04"},
                      "SEPA Review": {"records": 151, "asOf": "2026-09-01"}}, "files": {}},
@@ -759,17 +765,17 @@ with sync_playwright() as pw:
 
     # To review (issues 124, 145): one table, grouped by what to decide.
     heads = pg.eval_on_selector_all("#cands .admin__grouphead button", "bs => bs.map(b => b.textContent.trim())")
-    check(heads == ["Unit updates 1", "Part of a project on the map? 2", "Ready to approve 1", "Checklist differences 1", "News to review 2", "Missing reports 2",
+    check(heads == ["Unit updates 1", "Part of a project on the map? 2", "Ready to approve 1", "Checklist differences 1", "The news says otherwise 1", "News to review 2", "Missing reports 2",
                     "Found only in a city contract 2", "Would publish on their own 1", "AI descriptions 2", "No pin yet 2", "Edits that point nowhere 1", "Fix a file 1"], heads)
     chips = pg.eval_on_selector_all("#chips [data-f]", "bs => bs.map(b => b.dataset.f)")
-    check(chips == ["all", "units", "part", "likely", "sepa", "news", "reports", "contract", "sure", "desc", "pin", "orphan", "fix"], chips)
+    check(chips == ["all", "units", "part", "likely", "sepa", "newsays", "news", "reports", "contract", "sure", "desc", "pin", "orphan", "fix"], chips)
     pg.click('#chips [data-f="part"]')
     shown = pg.eval_on_selector_all("#cands .admin__group", "gs => gs.filter(g => g.offsetParent).map(g => g.dataset.group)")
     check(shown == ["part"] and pg.get_attribute('#chips [data-f="part"]', "aria-pressed") == "true", f"a chip filters {shown}")
     pg.click('#chips [data-f="all"]')
     check("Dry run" in pg.inner_text("#cands") and "around Dec. 16" in pg.inner_text("#cands"), "dry run said")
     check(pg.locator("text=Unplaced File").is_hidden(), "fix a file starts closed")
-    check(pg.inner_text("#n-needs") == "15" and pg.inner_text("#s-needs") == "to decide · plus 1 that would publish, 2 AI descriptions to check", (pg.inner_text("#n-needs"), pg.inner_text("#s-needs")))
+    check(pg.inner_text("#n-needs") == "16" and pg.inner_text("#s-needs") == "to decide · plus 1 that would publish, 2 AI descriptions to check", (pg.inner_text("#n-needs"), pg.inner_text("#s-needs")))
     kodiak = pg.locator('#cands tr[data-key="B2503736BLDC"]')
     check("Part of Dalke Commons?" in kodiak.text_content() and "Kodiak Lacey Townhouses" in kodiak.text_content(), kodiak.text_content())
     check(pg.locator("#d-B2503736BLDC").is_hidden(), "details start closed")
@@ -795,7 +801,7 @@ with sync_playwright() as pw:
     check(sent["name"] == "Khinda 4-unit Apartments" and sent["permits"] == "B2610907BLDC" and sent["parcelId"] == "35084.1234"
           and sent["units"] == 3 and sent["status"] == "Approved" and sent["statusUpdated"] == "2026-07-27"
           and sent["sourceUrls"] == ["https://example.gov/r.pdf"], f"approve sent {sent}")
-    check(pg.inner_text("#n-needs") == "15" and pg.inner_text("#s-needs") == "to decide · plus 2 AI descriptions to check", "approving a dry-run row counts down 'would publish'")
+    check(pg.inner_text("#n-needs") == "16" and pg.inner_text("#s-needs") == "to decide · plus 2 AI descriptions to check", "approving a dry-run row counts down 'would publish'")
     pg.click('[data-act="merge"][data-key="B2503736BLDC"]')
     pg.wait_for_function("document.querySelector('tr[data-key=B2503736BLDC]').classList.contains('is-done')")
     check(posts[-1]["project"] == "some-project" and posts[-1]["set"] == {"addPermits": ["B2503736BLDC", "B2503879BLDR"]},
@@ -895,6 +901,17 @@ with sync_playwright() as pw:
     check(posts[-1] == {"project": "some-project", "name": "Dalke Commons", "set": {"units": 44}, "was": {"units": 52},
                         "note": "Kept my unit count over the city's 52"}, f"keep sent {posts[-1]}")
     check(pg.inner_text('#chips [data-f="units"] b') == "0", "the chip counts it down")
+
+    # The news says otherwise (issue 442): Keep and Use, like the checklists.
+    says = pg.inner_text("#newsays-rows")
+    check("Story: 61 homes" in says and "Settled" not in says, f"a difference listed, a settled one not {says!r}")
+    pg.locator("#newsays-group").screenshot(path=os.path.join(SHOTS, "admin-newsays.png"))
+    check(pg.evaluate("""() => { const g = document.querySelector('#newsays-group').getBoundingClientRect();
+        return [...document.querySelectorAll('#newsays-rows .btn')].every((b) => b.getBoundingClientRect().right <= g.right + 1); }"""),
+          "both buttons fit in the table")
+    pg.click("#newsays-rows [data-ours]")
+    pg.wait_for_function("document.querySelector('#newsays-rows .admin__diff').classList.contains('is-done')")
+    check(posts[-1]["project"] == "news-keep-some-project--units--61" and posts[-1]["set"] == {"hidden": True}, f"keep sent {posts[-1]}")
 
     # News to review (#15, Phase 3): one story, a row per project; Include and
     # Reject save the project's whole list, with the old one as "was".

@@ -36,7 +36,7 @@ jobs:
           git config user.name "github-actions"
           git config user.email "github-actions@github.com"
           for try in 1 2 3; do
-            git add data/news-index.json data/news-matches.json data/news-candidates.json data/news-archive.json
+            git add data/news-index.json data/news-matches.json data/news-candidates.json data/news-conflicts.json data/news-archive.json
             git diff --staged --quiet && { echo "Nothing changed."; exit 0; }
             git commit --quiet -m "Refresh news links"
             if git pull --quiet --rebase origin "$GITHUB_REF_NAME" && git push --quiet origin "HEAD:$GITHUB_REF_NAME"; then

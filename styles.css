@@ -3982,6 +3982,13 @@ html.vt-wait::view-transition-old(root), html.vt-wait::view-transition-new(root)
 .admin__table--sepa td:first-child { padding-left: 0; }
 .admin__table--sepa small { display: block; color: var(--muted); }
 .admin__diff { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 3px 0; }
+/* The news says otherwise (issue 442): the buttons sit under the two answers. */
+.admin__table--says { table-layout: fixed; }
+.admin__table--says td { vertical-align: top; }
+.admin__table--says td:first-child { padding-left: 0; }
+.admin__table--says small { display: block; margin-top: 4px; color: var(--muted); font-size: var(--fs-sm); }
+.admin__table--says .admin__diff { flex-wrap: wrap; padding: 0; }
+.admin__table--says .admin__act { width: auto; text-align: left; }
 .admin__diff.is-done { color: var(--muted); }
 
 /* /admin/ tabs (issue 197): Needs you · Upload · Log. Big, boxed, the selected one in ink. */
