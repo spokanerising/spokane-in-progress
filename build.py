@@ -706,7 +706,25 @@ def monthly_match(records, monthly):
         if (_numbers(row["address"]) & _numbers(addresses)) or (_words(row["title"]) & _words(notes)):
             if best is None or row["as_of"] > best["as_of"]:
                 best = row
-    return best
+    return add_up_buildings(best, records, monthly) if best else None
+
+
+def add_up_buildings(row, records, monthly):
+    """The report's "Raw Data" tab has a line per building, not per project:
+    a site with three buildings needs all three lines. Permits withdrawn or
+    expired don't count. The other tables already list the whole project."""
+    if row["table"] != "Raw Data":
+        return row
+    latest = {}
+    for r in records:
+        if cr.stage_of(r["status"]) is None:
+            continue
+        for other in monthly.get(r["id"], []):
+            if other["table"] == "Raw Data" and other["as_of"] >= latest.get(r["id"], other)["as_of"]:
+                latest[r["id"]] = other
+    if len(latest) < 2:
+        return row
+    return {**row, "units": str(sum(int(other["units"]) for other in latest.values()))}
 
 
 def stage_rank(stage):
