@@ -5,7 +5,7 @@
 .mnav a { display: inline-flex; align-items: center; min-height: 28px; color: var(--ink-2); text-decoration: none; }
 .mnav a:hover { color: var(--ink); text-decoration: underline; }
 .month__dek { margin: 0 0 14px; font: var(--deck-weight) var(--fs-intro)/1.4 var(--deck); color: var(--ink-2); }
-.month__dek b { color: var(--ink); font-weight: 600; }
+.month__dek :is(b, strong) { color: var(--ink); font-weight: 600; }
 .month__by { margin: 0; padding-bottom: 18px; border-bottom: 1px solid var(--rule); font-size: var(--fs-ui); color: var(--muted); }
 .month__part { margin-top: 44px; }
 .month__part > h2 { margin: 0 0 14px; padding-top: 10px; border-top: 1px solid var(--ink); font: var(--display-weight) var(--fs-h2)/1.15 var(--display); letter-spacing: var(--ls-tight); }
@@ -55,7 +55,7 @@
 .mlist li > i { width: 20px; height: 20px; margin-top: 2px; border-radius: 50%; color: var(--paper); font: 700 11px/20px var(--sans); text-align: center; }
 .mlist li > i:empty { width: 10px; height: 10px; margin: 7px 5px 0; }
 .mlist a { font-size: var(--fs-body); font-weight: 600; }
-.mlist span { color: var(--muted); }
+.mlist span:not([data-edit], [data-edit] *) { color: var(--muted); }
 
 .rk { list-style: none; margin: 0; padding: 0; font-size: var(--fs-ui); }
 .rk li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 10px; padding: 8px 0 9px; border-top: 1px solid var(--rule); line-height: 1.35; }
@@ -89,9 +89,11 @@
 
 /* The signed-in editor's box (month.js) */
 .medit { margin: 18px 0 0; padding: 14px 16px; border: 1px solid var(--rule); background: var(--paper-2); font-size: var(--fs-ui); }
+.medit .textedit__btn { margin: 0; }
+.page--month .textedit__actions .textedit__msg { margin: 0; font: 400 var(--fs-ui)/1.4 var(--sans); }
 .medit__row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
 .medit label { display: block; margin: 14px 0 4px; font-weight: 600; }
-.medit input, .medit textarea { box-sizing: border-box; width: 100%; padding: 9px 10px; border: 1px solid var(--other); background: var(--surface); color: var(--ink); font: 400 var(--fs-body)/1.45 var(--sans); }
+.medit textarea { box-sizing: border-box; width: 100%; padding: 9px 10px; border: 1px solid var(--other); background: var(--surface); color: var(--ink); font: 400 var(--fs-body)/1.45 var(--sans); }
 .medit form .medit__row { margin-top: 12px; }
 .medit p { margin: 10px 0 0; line-height: 1.45; color: var(--ink-2); }
 

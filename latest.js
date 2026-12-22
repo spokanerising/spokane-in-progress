@@ -304,6 +304,10 @@
       m = await res.json();
     } catch { return; }
     if (!m || !m.title || !/^\/month\/\d{4}-\d{2}\/$/.test(m.url || "")) return;
+    try {   // his own headline, if he changed it since this morning
+      const own = ((await (await fetch("/data/page-text.json", { cache: "no-store" })).json()).month || {})[m.month];
+      if (own && own.title) m.title = own.title;
+    } catch { /* the one the build wrote */ }
     box.innerHTML = `<div class="rail__hed"><h2>This month in housing</h2><small>${esc(m.label.split(" ")[0])}</small></div>
       <p class="monthcard__hed"><a href="${m.url}">${esc(m.title)}</a></p>
       <div class="wrapup__tiles">${(m.figures || []).map((f) => `<div><b>${esc(f.n)}</b><span>${esc(f.what)}</span></div>`).join("")}</div>

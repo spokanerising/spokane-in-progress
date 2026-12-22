@@ -1,6 +1,9 @@
-// In-place text editor for Stats and About. Loaded only in a browser where
-// you've signed in at /admin/ (stats.js and about.js check), so the public
+// In-place text editor for Stats, About and This month in housing. Loaded only in a browser where
+// you've signed in at /admin/ (stats.js, about.js and month.js check), so the public
 // never downloads it.
+//
+// This month in housing uses it too (month.js, window.MonthText): any heading or
+// paragraph, with "Back to automatic"; saved to data/page-text.json.
 //
 // "Edit text" (the editor's ink button, under the byline) turns editing on:
 // every headline, subhead and note is outlined. Click one, type, and Save.
@@ -15,6 +18,8 @@
   "use strict";
   const STATS = !!window.PageText;
   const PT = window.PageText;
+  const MT = window.MonthText;
+  const AUTO = STATS || !!MT;   // pages whose words are written from the numbers
   const PENCIL = '<svg class="icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M4 16l.8-3.6L13 4.2 15.8 7l-8.2 8.2z"/><path d="M11.4 5.8l2.8 2.8"/></svg>';
   const FIELDS = { title: "headline", dek: "subhead", note: "note" };
   const main = document.querySelector("main");
@@ -27,7 +32,7 @@
   btn.className = "editbtn textedit__btn";
   btn.innerHTML = `${PENCIL}<span>Edit text</span>`;
   const byline = main.querySelector(".byline");
-  (byline || main.firstElementChild).after(btn);
+  if (MT) MT.tools.prepend(btn); else (byline || main.firstElementChild).after(btn);
 
   const bar = document.createElement("div");
   bar.className = "textedit__bar";
@@ -111,7 +116,8 @@
 
   // ---- one block at a time ----------------------------------------------------
   let before = "", actions = null, linkBox = null, savedRange = null;
-  const valueOf = (el) => (STATS ? el.textContent.replace(/\s+/g, " ").trim() : tidy(el.innerHTML));
+  const PLAIN = (el) => STATS || (!!MT && el.dataset.edit === "title");   // words only, no bold or links
+  const valueOf = (el) => (PLAIN(el) ? el.textContent.replace(/\s+/g, " ").trim() : tidy(el.innerHTML));
   const changed = () => active && valueOf(active) !== before;
 
   // The markup as the page will keep it: numbers.js's bold wrappers unwrapped.
@@ -124,7 +130,7 @@
 
   function open(el) {
     active = el;
-    if (!STATS) el.innerHTML = tidy(el.innerHTML);
+    if (!PLAIN(el)) el.innerHTML = tidy(el.innerHTML);
     before = valueOf(el);
     el.contentEditable = "true";
     el.spellcheck = true;
@@ -133,13 +139,13 @@
     el.addEventListener("paste", onPaste);
     actions = document.createElement("div");
     actions.className = "textedit__actions";
-    const auto = STATS ? autoNote(el) : "";
-    actions.innerHTML = `${STATS ? "" : `<span class="textedit__fmt">
+    const auto = AUTO ? autoNote(el) : "";
+    actions.innerHTML = `${PLAIN(el) ? "" : `<span class="textedit__fmt">
         <button type="button" class="btn" data-cmd="bold" aria-label="Bold"><b>B</b></button>
         <button type="button" class="btn" data-cmd="italic" aria-label="Italic"><i>I</i></button>
         <button type="button" class="btn" data-cmd="link">Link</button></span>`}
       <p class="textedit__msg" role="status" aria-live="polite">${auto}</p>
-      ${STATS && hasMine(el) ? `<button type="button" class="linkbtn" data-auto>Back to automatic</button>` : ""}
+      ${AUTO && hasMine(el) ? `<button type="button" class="linkbtn" data-auto>Back to automatic</button>` : ""}
       <button type="button" class="btn" data-cancel>Cancel</button>
       <button type="button" class="btn btn--ink" data-save>Save</button>`;
     // The bar goes under the block; a note's sits under its line.
@@ -156,9 +162,11 @@
   }
 
   function hasMine(el) {
+    if (MT) return MT.mine(el.dataset.edit);
     return typeof PT.mine(chartOf(el))[fieldOf(el)] === "string";
   }
   function autoNote(el) {
+    if (MT) return hasMine(el) ? "You wrote this. Back to automatic brings back the site’s own words." : "Yours stays as you write it, even if the numbers behind it change.";
     const id = chartOf(el), field = fieldOf(el);
     const words = FIELDS[field];
     if (hasMine(el)) return `You wrote this ${words}. Back to automatic brings back the one written from the numbers.`;
@@ -175,7 +183,7 @@
     el.removeEventListener("keydown", onKey);
     el.removeEventListener("paste", onPaste);
     if (restore && changed()) {
-      if (STATS) el.textContent = before; else el.innerHTML = before;
+      if (PLAIN(el)) el.textContent = before; else el.innerHTML = before;
     }
     if (actions) actions.remove();
     actions = null; linkBox = null; active = null;
@@ -283,6 +291,11 @@
         PT.set(reply.stats);
         PT.apply(id);
         done(document.getElementById(`chart-${id}`), goBack ? "Back to automatic. The live site follows in about a minute." : "Saved. The live site has it in about a minute.");
+      } else if (MT) {
+        const reply = await send({ page: "month", month: MT.month, key: el.dataset.edit, text: goBack ? null : value });
+        close(false);
+        MT.set(reply.words);
+        done(el, goBack ? "Back to automatic. Readers see it in about a minute." : "Saved. Readers see it in about a minute.");
       } else {
         const reply = await send({ page: "about", key: el.dataset.edit, html: value });
         before = reply.html;

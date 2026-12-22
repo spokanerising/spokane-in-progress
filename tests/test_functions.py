@@ -306,17 +306,25 @@ check((await get("../secret")).status === 404 && (await get("city-b1/notes.txt")
 
   // This month in housing: a month's own headline and note, beside the Stats words.
   await save({ page: "stats", chart: "top", field: "title", text: "Mine" });
-  r = await save({ page: "month", month: "2026-10", title: " A  slow month ", note: "One.\r\n\r\nTwo." });
+  const words = (key, text, month = "2026-10") => save({ page: "month", month, key, text });
   const kept = () => JSON.parse(files["data/page-text.json"].text);
-  check(r.status === 200 && r.body.words.title === "A slow month" && kept().month["2026-10"].note === "One.\n\nTwo.", "a month's words saved " + JSON.stringify(r));
+  r = await words("title", " A  slow <month> ");
+  check(r.status === 200 && r.body.words.title === "A slow <month>", "a month's headline saved " + JSON.stringify(r));
+  await words("note", "One.\r\n\r\nTwo.");
+  r = await words("one-B2610856BLDC", 'It <b>grew</b>.<script>x()</script> <a href="javascript:x">Why</a> <a href="/p/a/">See</a>');
+  check(r.body.words.text["one-B2610856BLDC"] === 'It <strong>grew</strong>. Why <a href="/p/a/">See</a>', "a paragraph keeps only light markup " + JSON.stringify(r));
+  check(kept().month["2026-10"].note === "One.\n\nTwo." && kept().month["2026-10"].title, "each save leaves the month's other words");
   check(stats().top.title === "Mine", "saving a month leaves the Stats words alone");
   await save({ page: "stats", chart: "top", field: "title", text: null });
-  check(kept().month["2026-10"].title === "A slow month", "saving Stats leaves the month's words alone");
-  r = await save({ page: "month", month: "2026-10", title: "", note: "" });
-  check(r.status === 200 && !("2026-10" in kept().month), "empty words drop the month: automatic again");
-  check((await save({ page: "month", month: "2026-13", title: "x", note: "" })).status === 400, "odd month refused");
-  check((await save({ page: "month", month: "2026-10", title: "x", note: "x".repeat(3001) })).status === 400, "note length");
-  check((await save({ page: "month", month: "2026-10", title: "x", note: "" }, token({ email: "x@y.z" }))).status === 401, "only the editor changes a month");
+  check(kept().month["2026-10"].title === "A slow <month>", "saving Stats leaves the month's words alone");
+  r = await words("one-B2610856BLDC", null);
+  check(r.status === 200 && !("text" in r.body.words), "back to automatic drops his words");
+  await words("title", null); await words("note", "");
+  check(!("2026-10" in kept().month), "nothing left: the month goes");
+  check((await words("title", "x", "2026-13")).status === 400, "odd month refused");
+  check((await words("no spaces", "x")).status === 400 && (await words("dek", " ")).status === 400, "odd key and empty words refused");
+  check((await words("note", "x".repeat(3001))).status === 400 && (await words("title", "x".repeat(161))).status === 400, "too long refused");
+  check((await save({ page: "month", month: "2026-10", key: "title", text: "x" }, token({ email: "x@y.z" }))).status === 401, "only the editor changes a month");
 
   // About: the one block with the key gets the cleaned words; the rest of the page is untouched.
   r = await save({ page: "about", key: "how-2", html: 'New <b>bold</b> and <i>it</i>, <a href="https://x.org/a?b=1&amp;c=2" onclick="evil()">a link</a><script>alert(1)</script>, <b class="num">12</b>&nbsp;homes <img src=x onerror=alert(1)><a href="javascript:alert(1)">bad</a>' });

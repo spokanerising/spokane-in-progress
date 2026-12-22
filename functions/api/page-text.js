@@ -8,10 +8,12 @@
 //         One block of the About page: the element in about.html that carries
 //         data-edit="<key>" gets the new words, so the page stays plain HTML.
 //
-//       { page: "month", month: "2026-10", title, note }
-//         A month's own headline and note on This month in housing (month.js),
-//         kept in the same file under "month". Empty = the automatic headline,
-//         or no note.
+//       { page: "month", month: "2026-10", key, text }
+//         This month in housing (month.py, month.js). key "title" is the month's
+//         headline, "note" Anthony's own note (plain words, blank lines between
+//         paragraphs), and anything else the block with that data-edit key, as
+//         light HTML. text null (or an empty note) goes back to automatic. Kept
+//         in the same file: { month: { "2026-10": { title, note, text: {} } } }.
 //
 // Each save reads the file from GitHub, changes the one thing, and writes it
 // back with the sha it read, so two saves at once can't silently undo each
@@ -23,6 +25,7 @@ const STATS_PATH = "data/page-text.json";
 const ABOUT_PATH = "about.html";
 const CHARTS = /^[a-z][a-z0-9-]{0,30}$/;
 const KEYS = /^[a-z][a-z0-9-]{0,30}$/;
+const MONTH_KEYS = /^[a-z][A-Za-z0-9-]{0,120}$/;
 const MAX = { title: 160, dek: 400, note: 800 };
 const MAX_HTML = 6000;
 const MAX_NOTE = 3000;   // a month's note
@@ -147,22 +150,32 @@ export async function onRequestPost({ request, env }) {
     } else if (body.page === "month") {
       const month = String(body.month || "");
       if (!/^20\d{2}-(0[1-9]|1[0-2])$/.test(month)) return json({ error: "Unknown month." }, 400);
-      if (typeof body.title !== "string" || typeof body.note !== "string") return json({ error: "That couldn't be read." }, 400);
-      const title = body.title.replace(/\s+/g, " ").trim();
-      const note = body.note.replace(/\r\n?/g, "\n").trim();
-      if (title.length > MAX.title) return json({ error: `Keep the headline to ${MAX.title} characters (it's ${title.length}).` }, 400);
-      if (note.length > MAX_NOTE) return json({ error: `Keep the note to ${MAX_NOTE} characters (it's ${note.length}).` }, 400);
+      const key = String(body.key || ""), back = body.text === null;
+      if (!MONTH_KEYS.test(key)) return json({ error: "Unknown part of the page." }, 400);
+      if (!back && typeof body.text !== "string") return json({ error: "That couldn't be read." }, 400);
+      const text = back ? "" : key === "title" ? body.text.replace(/\s+/g, " ").trim()
+        : key === "note" ? body.text.replace(/\r\n?/g, "\n").trim() : cleanHtml(body.text);
+      if (!text && !back && key !== "note") return json({ error: "Write something, or go back to the automatic words." }, 400);
+      const most = key === "title" ? MAX.title : key === "note" ? MAX_NOTE : MAX_HTML;
+      if (text.length > most) return json({ error: `Keep it to ${most} characters (it's ${text.length}).` }, 400);
       path = STATS_PATH;
       const file = await readFile(`https://api.github.com/repos/${repo}/contents/${path}`, branch, headers);
       sha = file.sha;
       let data = {};
       try { data = file.text ? JSON.parse(file.text) : {}; } catch { return json({ error: "The saved words couldn't be read, so nothing was changed." }, 502); }
       const months = (data.month && typeof data.month === "object") ? data.month : {};
-      const words = { ...(title ? { title } : {}), ...(note ? { note } : {}) };
-      if (title || note) months[month] = words; else delete months[month];
+      const words = { ...(months[month] || {}) };
+      if (key === "title" || key === "note") {
+        if (text) words[key] = text; else delete words[key];
+      } else {
+        words.text = { ...(words.text || {}) };
+        if (text) words.text[key] = text; else delete words.text[key];
+        if (!Object.keys(words.text).length) delete words.text;
+      }
+      if (Object.keys(words).length) months[month] = words; else delete months[month];
       data.month = months;
       content = JSON.stringify(data, null, 2) + "\n";
-      message = `This month in housing: words for ${month}`;
+      message = `This month in housing: ${month} ${key}${back ? " back to automatic" : ""}`;
       reply = { ok: true, words };
     } else if (body.page === "about") {
       const key = String(body.key || "");
