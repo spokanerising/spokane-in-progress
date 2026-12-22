@@ -37,13 +37,6 @@
    "what": "Legacy rent per sq. ft. (used only without the survey)",
    "why": "no free, unattended Spokane source yet; labeled Estimate on the card"
   },
-  "assume.salePerSqFt1400": {
-   "observed": "2026-12-11",
-   "source": "Spokane in Progress placeholder (data/proforma.json)",
-   "status": "scenario",
-   "what": "Sale price per sq. ft. for new homes",
-   "why": "no free, unattended Spokane source yet; labeled Estimate on the card"
-  },
   "assume.site": {
    "observed": "2026-12-11",
    "source": "Spokane in Progress placeholder (data/proforma.json)",
@@ -83,11 +76,11 @@
   },
   "check.proforma": {
    "checks": {
-    "financing": 0.428,
+    "financing": 0.409,
     "fit": 0.535,
     "market": 0.515,
-    "resilience": 0.42,
-    "return": 0.415
+    "resilience": 0.425,
+    "return": 0.419
    },
    "fits": "whether the pro forma tells projects that happen from ones that stall, as proposed",
    "geo": "City of Spokane",
@@ -97,11 +90,10 @@
    "resized": 12,
    "source": "Spokane in Progress projects, scored by proforma/backtest.js",
    "stalled": {
-    "medianMargin": -0.36,
+    "medianMargin": -0.378,
     "n": 46,
     "verdicts": {
-     "below": 44,
-     "depends": 1,
+     "below": 45,
      "meets": 1
     }
    },
@@ -111,13 +103,13 @@
    },
    "status": "observed",
    "unit": "chance a project that went ahead outscores one that stalled",
-   "value": 0.377,
+   "value": 0.373,
    "went": {
-    "medianMargin": -0.426,
+    "medianMargin": -0.45,
     "n": 24,
     "verdicts": {
      "below": 23,
-     "meets": 1
+     "depends": 1
     }
    },
    "what": "Pro forma backtest: projects that went ahead vs. ones that stalled"
@@ -141,6 +133,15 @@
     "2025-12-16"
    ],
    "what": "Holdout test: last 12 months of house sales, predicted from the 12 months before"
+  },
+  "check.townSale": {
+   "n": 0,
+   "observed": null,
+   "projects": 0,
+   "source": null,
+   "status": "unsupported",
+   "what": "The Atlas's townhome price against real sales",
+   "why": "no county parcel pages read yet"
   },
   "cost.labor": {
    "geo": "Spokane-Spokane Valley, with Seattle and the U.S.",
@@ -697,7 +698,7 @@
   "sale.condo": {
    "geo": "City of Spokane and its edge",
    "n": 3,
-   "notFor": "price per sq. ft. (county records carry no size or year built)",
+   "notFor": "price per sq. ft. (the county's sales records carry no size; sale.sqft.town has it for new townhomes)",
    "observed": "2026-12-16",
    "source": "Spokane County Assessor, OpenData/Property sales layers",
    "span": [
@@ -714,7 +715,7 @@
    "hi": 498000,
    "lo": 290000,
    "n": 3877,
-   "notFor": "price per sq. ft. (county records carry no size or year built)",
+   "notFor": "price per sq. ft. (the county's sales records carry no size; sale.sqft.town has it for new townhomes)",
    "observed": "2026-12-16",
    "source": "Spokane County Assessor, OpenData/Property sales layers",
    "span": [
@@ -769,7 +770,7 @@
    "hi": 493000,
    "lo": 319000,
    "n": 165,
-   "notFor": "price per sq. ft. (county records carry no size or year built)",
+   "notFor": "price per sq. ft. (the county's sales records carry no size; sale.sqft.town has it for new townhomes)",
    "observed": "2026-12-16",
    "source": "Spokane County Assessor, OpenData/Property sales layers",
    "span": [
@@ -780,6 +781,15 @@
    "unit": "dollars",
    "value": 385000,
    "what": "Two to four homes, whole property sold"
+  },
+  "sale.sqft.town": {
+   "n": 0,
+   "observed": null,
+   "projects": 0,
+   "source": null,
+   "status": "unsupported",
+   "what": "New townhomes sold, price a sq. ft. of living area",
+   "why": "no county parcel pages read yet"
   },
   "time.build.large": {
    "census": 21.2,
@@ -847,7 +857,7 @@
   },
   "tune.cost.large": {
    "after": 0.0,
-   "before": -0.369,
+   "before": -0.389,
    "fits": "Spokane's building, design and operating costs, which no public survey measures",
    "geo": "City of Spokane",
    "n": 10,
@@ -856,7 +866,7 @@
    "source": "Spokane in Progress projects that went ahead, scored by proforma/backtest.js",
    "status": "proxy",
    "unit": "times the building, design and operating costs",
-   "value": 0.696,
+   "value": 0.679,
    "what": "Cost factor tuned to projects that went ahead, buildings of five or more homes"
   },
   "tune.cost.sell": {
@@ -867,18 +877,11 @@
    "why": "fewer than 5 projects went ahead"
   },
   "tune.cost.small": {
-   "after": 0.0,
-   "before": -0.444,
-   "fits": "Spokane's building, design and operating costs, which no public survey measures",
-   "geo": "City of Spokane",
-   "n": 10,
-   "notFor": "a bid for any one building; it carries whatever else the pro forma gets wrong about these projects",
-   "observed": "2026-12-22",
-   "source": "Spokane in Progress projects that went ahead, scored by proforma/backtest.js",
-   "status": "proxy",
-   "unit": "times the building, design and operating costs",
-   "value": 0.613,
-   "what": "Cost factor tuned to projects that went ahead, buildings of three or four homes, and townhomes"
+   "observed": null,
+   "source": null,
+   "status": "unsupported",
+   "what": "Cost factor tuned to projects that went ahead, buildings of three or four homes, and townhomes",
+   "why": "the costs alone can't close the gap within the search's limits"
   },
   "value.built.large": {
    "fits": "projects built since 2020 whose value has settled; the assessor's estimate, not a sale",

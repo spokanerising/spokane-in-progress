@@ -27,7 +27,7 @@ with sync_playwright() as pw:
     pg.on("request", lambda r: not r.url.startswith(SITE) and ("unpkg.com" in r.url or "fonts.g" in r.url) and outside.append(r.url))
     for path, ready in [("/", "#cards > *"), (f"/?p={pid}", "#detail:not([hidden])"), ("/stats", ".chart"),
                         ("/about", "main"), ("/glossary", "#glossary .gloss__term, #glossary dt, #glossary h3"), ("/privacy", "main"),
-                        ("/use-the-data", "main"), ("/nope", "body")]:
+                        ("/use-the-data", "main"), ("/corrections", "#corr li"), ("/nope", "body")]:
         pg.goto(SITE + path)
         pg.wait_for_selector(ready)
         pg.wait_for_timeout(300)
@@ -37,7 +37,7 @@ with sync_playwright() as pw:
         check(not bad, f"{path}: links to .html addresses {bad}")
         check(len(own) > 0, f"{path}: has internal links")
         # The extensionless addresses really work here, as on Cloudflare.
-        for h in {h.split("#")[0] for h in own if h.split("#")[0] in ("/stats", "/about", "/glossary", "/privacy", "/use-the-data")}:
+        for h in {h.split("#")[0] for h in own if h.split("#")[0] in ("/stats", "/about", "/glossary", "/privacy", "/use-the-data", "/corrections")}:
             check(pg.evaluate("(u) => fetch(u).then(r => r.status)", SITE + h) == 200, f"{h} serves a page")
     check(not outside, f"nothing comes from unpkg or Google Fonts: {outside}")
     # A link to an id that's gone opens the project now carrying that permit,
@@ -67,7 +67,7 @@ with sync_playwright() as pw:
     browser.close()
 
 # Canonical and share addresses, and the sitemap.
-for name in ("stats", "about", "glossary", "privacy", "use-the-data"):
+for name in ("stats", "about", "glossary", "privacy", "use-the-data", "corrections"):
     text = open(os.path.join(REPO, f"{name}.html"), encoding="utf-8").read()
     check(f'rel="canonical" href="https://projects.spokanerising.com/{name}"' in text, f"{name}: canonical without .html")
     check(f'og:url" content="https://projects.spokanerising.com/{name}"' in text, f"{name}: og:url without .html")

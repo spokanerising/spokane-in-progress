@@ -968,9 +968,11 @@ body[data-panel="closed"] .paneltoggle svg { transform: scaleX(-1); }
   color: var(--ink-2);
 }
 
-.track__label b, .track__done b { color: var(--ink); font-weight: 700; }
+.track__label b, .track__done b, .track__fresh b { color: var(--ink); font-weight: 700; }
 .track__label:has(+ .track__done) { margin-bottom: 3px; }
 .track__done { margin: 0 0 20px; font-size: var(--fs-ui); color: var(--ink-2); }
+.track__label:has(+ .track__fresh), .track__done:has(+ .track__fresh) { margin-bottom: 3px; }
+.track__fresh { margin: 0 0 20px; font-size: var(--fs-ui); color: var(--muted); }   /* issue 440 */
 
 .specs {
   margin: 0 0 18px;
@@ -1512,6 +1514,29 @@ body.page {
 .deflist dd { margin: 0; color: var(--ink-2); }
 
 .limits li, .sources li { margin-bottom: 10px; }
+/* How current each source is (issue 444). */
+.srcs { width: 100%; margin: 6px 0 24px; border-collapse: collapse; font-size: var(--fs-ui); }
+.srcs th, .srcs td { padding: 9px 14px 9px 0; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top; }
+.srcs th { color: var(--ink); font-weight: 600; }
+.srcs td { color: var(--ink-2); white-space: nowrap; }
+.srcs thead th { border-bottom-color: var(--ink); color: var(--muted); font-size: var(--fs-sm); font-weight: 500; }
+.srcs small { display: block; margin-top: 2px; color: var(--muted); font-size: var(--fs-sm); font-weight: 400; }
+.srcs .is-late { color: var(--ink); font-weight: 600; }
+.srcs__k { display: none; }
+@media (max-width: 700px) {
+  .srcs thead { display: none; }
+  .srcs tr { display: block; padding: 10px 0; border-bottom: 1px solid var(--rule); }
+  .srcs th, .srcs td { display: block; padding: 0; border: 0; white-space: normal; }
+  .srcs td { margin-top: 3px; }
+  .srcs__k { display: inline; color: var(--muted); font-weight: 400; }
+}
+/* Corrections (issue 443). */
+.article .corr { margin: 0; padding: 0; list-style: none; }
+.corr li { margin: 0; padding: 16px 0; border-bottom: 1px solid var(--rule); }
+.corr time { display: block; margin-bottom: 3px; color: var(--muted); font-size: var(--fs-sm); }
+.corr p { margin: 0; color: var(--ink-2); }
+.corr b { color: var(--ink); }
+.corr a { color: inherit; }
 .limits strong { color: var(--ink); }
 .sources { font-size: var(--fs-body); color: var(--ink-2); }
 
@@ -3982,6 +4007,13 @@ html.vt-wait::view-transition-old(root), html.vt-wait::view-transition-new(root)
 .admin__table--sepa td:first-child { padding-left: 0; }
 .admin__table--sepa small { display: block; color: var(--muted); }
 .admin__diff { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 3px 0; }
+/* The news says otherwise (issue 442): the buttons sit under the two answers. */
+.admin__table--says { table-layout: fixed; }
+.admin__table--says td { vertical-align: top; }
+.admin__table--says td:first-child { padding-left: 0; }
+.admin__table--says small { display: block; margin-top: 4px; color: var(--muted); font-size: var(--fs-sm); }
+.admin__table--says .admin__diff { flex-wrap: wrap; padding: 0; }
+.admin__table--says .admin__act { width: auto; text-align: left; }
 .admin__diff.is-done { color: var(--muted); }
 
 /* /admin/ tabs (issue 197): Needs you · Upload · Log. Big, boxed, the selected one in ink. */

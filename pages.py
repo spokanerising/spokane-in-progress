@@ -58,10 +58,10 @@ SAFE_ID = re.compile(r"^[A-Za-z0-9._-]+$")
 GONE_MARK = '<meta name="sip-page" content="gone">'
 ROBOTS_GONE = '<meta name="robots" content="noindex">'
 DATES_FILE = os.path.join("data", "page-dates.json")
-# The one line on a project page that changes every morning whatever else
-# does. A page whose only change is this hasn't changed, for the sitemap's
+# The lines on a project page that change with the calendar whatever else
+# does ("Last checked", and "Quiet for N months"). A page whose only change is these hasn't changed, for the sitemap's
 # dates and for IndexNow (indexnow.py).
-LAST_CHECKED = re.compile(r" Last checked against city records [^<]*?\d{4}\.")
+LAST_CHECKED = re.compile(r" Last checked against city records [^<]*?\d{4}\.| <b>Quiet for [^<]*</b>")
 REDIRECTS_START = "# Moved projects (pages.py): an old project id -> the project that has its permit now."
 STAGE_PHRASE = F.STAGE_PHRASE
 AP_MONTHS = F.AP_MONTHS
@@ -303,7 +303,7 @@ def page(*, origin, path, title, description, heading, kicker="", main="", aside
 
 <footer class="colophon colophon--page spage__colophon">
   <p><strong>Spokane in Progress</strong> is produced by Anthony Gill, writer of <a href="https://spokanerising.com">Spokane Rising</a>. It is an independent project, not affiliated with, endorsed by, or speaking for the City of Spokane. Information is from public records and may be incomplete, out of date, or wrong. Check with the City of Spokane before relying on it. Text and data are free to reuse under <a href="/about#h-reuse">CC BY 4.0</a>. Corrections: <a href="mailto:spokanerising@gmail.com">spokanerising@gmail.com</a>.</p>
-  <p class="spage__links"><a href="/projects/">All projects</a> · <a href="/">Map</a> · <a href="/stats">Stats</a> · <a href="/glossary">Glossary</a> · <a href="/about">About</a> · <a href="/use-the-data">Use the data</a></p>
+  <p class="spage__links"><a href="/projects/">All projects</a> · <a href="/">Map</a> · <a href="/stats">Stats</a> · <a href="/glossary">Glossary</a> · <a href="/about">About</a> · <a href="/use-the-data">Use the data</a> · <a href="/corrections">Corrections</a></p>
 </footer>
 
 {data_tag}<script src="/theme.js"></script>
@@ -365,6 +365,18 @@ def suggest_button(p):
             + icon.format('<path d="M3 7h3.2l1.4-2h4.8l1.4 2H17v9H3z"/><circle cx="10" cy="11.3" r="2.7"/>') + 'Add a photo</button>'
             f'<button type="button" class="sbtn" data-suggest=\'{e(json.dumps(data, separators=(",", ":")))}\' hidden>'
             + icon.format('<path d="M4 16l.8-3.6L13 4.2 15.8 7l-8.2 8.2z"/><path d="M11.4 5.8l2.8 2.8"/>') + 'Suggest an edit</button>')
+
+
+def seen_box(p, today=""):
+    """"Seen this site lately?" (issue 441), on projects the city has said
+    nothing about in six months. Hidden until suggest.js can send an answer."""
+    if not F.quiet_months(p, today):
+        return ""
+    return ('<section class="seen" data-seen aria-labelledby="h-seen" hidden><h2 class="seen__hed" id="h-seen">Seen this site lately?</h2><div class="seen__row">'
+            + "".join(f'<button type="button" data-say="{k}" aria-pressed="false">{label}</button>'
+                      for k, label in (("nothing", "Nothing yet"), ("construction", branding.STAGE_LABEL["Under Construction"]), ("open", "Open")))
+            + '</div><p class="seen__note" role="status">One tap, no account. Answers are checked before anything changes.</p>'
+              '<div class="seen__check"></div></section>')
 
 
 def reader_photos(p):
@@ -652,6 +664,7 @@ def project_main(p, ctx):
         f'<p class="spage__where">{" · ".join(where)}</p>' if where else "",
         lead["track"],
         buttons(f"/?p={p['id']}", p.get("name") or "", save=save_button(p)),
+        seen_box(p, ctx.get("today", "")),
         picture(p, ctx.get("street_key")),
         f'<div class="sacts">{suggest_button(p)}</div>',
         reader_photos(p),
@@ -1216,7 +1229,7 @@ def write_all(projects, root=".", origin=ORIGIN, totals=None, street_key=None, t
     # there), so the sitemap lists the address a page actually lives at.
     # <lastmod> is when a page's facts last changed. The home page, Stats and
     # the Glossary get theirs from prerender.py; About and Privacy go without.
-    paths = ["/", "/latest", "/atlas", "/atlas-methods", "/wrapped", "/projects/", "/stats", "/charts/", "/about", "/use-the-data", "/glossary", "/privacy"]
+    paths = ["/", "/latest", "/atlas", "/atlas-methods", "/wrapped", "/projects/", "/stats", "/charts/", "/about", "/corrections", "/use-the-data", "/glossary", "/privacy"]
     paths += [f"/{kind}/{name}/" for kind in ("p", "n", "d", "by") for name in sorted(current[kind])]
     dates = {k: v for k, v in dates.items() if k in paths}
     write_if_changed(os.path.join(root, DATES_FILE), json.dumps(dates, indent=0, sort_keys=True) + "\n")

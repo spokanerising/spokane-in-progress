@@ -32,6 +32,14 @@
       const stale = F ? F.staleNote(payload) : "";
       const asof = document.getElementById("asof");
       if (when) asof.textContent = `Data as of ${when}. Updated every morning from the city’s permit records${weekly ? `; ${weekly}` : ""}.`;
+      const rows = F ? F.sourceRows(payload) : [], box = document.getElementById("current");
+      if (rows.length && box) {
+        box.innerHTML = `<h3 class="subhed" id="h-current">How current each source is</h3>
+          <table class="srcs"><thead><tr><th scope="col">Source</th><th scope="col">Current through</th><th scope="col">Status</th></tr></thead><tbody>${
+            rows.map((r) => `<tr><th scope="row">${esc(r.name)}<small>${esc(r.what)}</small></th><td><span class="srcs__k">Current through </span>${esc(r.through)}</td>`
+              + `<td${r.late ? ' class="is-late"' : ""}><span class="srcs__k">Status: </span>${esc(r.status)}</td></tr>`).join("")}</tbody></table>`;
+        box.hidden = false;
+      }
       if (stale) {
         const note = document.createElement("strong");
         note.className = "stale";

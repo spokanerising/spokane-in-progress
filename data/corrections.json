@@ -1,0 +1,48 @@
+[
+ {
+  "date": "2026-12-21",
+  "name": "Seven projects",
+  "text": "were shown as unfinished after their homes were done, including 4th Avenue and 37th Avenue. They now read Complete."
+ },
+ {
+  "date": "2026-12-21",
+  "name": "Vistas at Beacon Hill",
+  "text": "has 226 homes, not 195. Some of its permits were listed but not counted.",
+  "project": "city-b2405741bldc"
+ },
+ {
+  "date": "2026-12-13",
+  "name": "2214 W Rowan Ave",
+  "text": "is complete. It was shown as under construction.",
+  "project": "plat-rowan-cochran"
+ },
+ {
+  "date": "2026-12-09",
+  "name": "31 projects",
+  "text": "showed the day this site noticed a permit as the day the city issued it. Those dates now come from the permits themselves."
+ },
+ {
+  "date": "2026-12-08",
+  "name": "Dalton Avenue Townhouses",
+  "text": "is under exploration. It was shown as stalled. A reader told us.",
+  "project": "city-b24m0094pdev"
+ },
+ {
+  "date": "2026-12-05",
+  "name": "St. Agnes Family Haven",
+  "text": "is at 701 S Government. It was shown at 2834 W Sunset Blvd.",
+  "project": "city-b25m0032pdev"
+ },
+ {
+  "date": "2026-12-05",
+  "name": "West Cora Multifamily",
+  "text": "was named East Cora Multifamily and drawn in the wrong place.",
+  "project": "city-b24m0008pdev"
+ },
+ {
+  "date": "2026-11-28",
+  "name": "Ben Burr Townhomes",
+  "text": "was drawn in the wrong place on the map.",
+  "project": "city-b2615342bldc"
+ }
+]

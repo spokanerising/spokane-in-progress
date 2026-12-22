@@ -120,6 +120,17 @@ def milestones_for(project, records, by_parcel, weekly, exports=None):
     for i, (d, _) in known.items():
         if i in shown:
             shown[i]["issued"] = d          # changes.py dates "issued" lines with it
+    # The last thing the city filed or issued here, trade and utility permits
+    # included (issue 440). Estimated issue dates and your own edits aren't filings.
+    # Every date is one the page's permit table or timeline can show.
+    days = [opened(i) for i in ids] + [d for d, guess in known.values() if not guess]
+    days.append((project.get("plat") or {}).get("finalDate") or "")
+    if not (project.get("stageSource") or "").startswith("edited by hand"):
+        days.append(project.get("lastActivity") or "")
+    days = [d[:10] for d in days if re.match(r"\d{4}-\d{2}-\d{2}", d or "") and d[:10] <= date.today().isoformat()]
+    project.pop("lastFiling", None)
+    if days:
+        project["lastFiling"] = max(days)
     dated = sorted(known[i] for i in buildings if i in known)
     if dated:
         events.append({"date": dated[0][0], "label": "Building permit issued", "estimated": dated[0][1]})
