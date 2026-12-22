@@ -242,52 +242,141 @@
     mail.addEventListener("click", (ev) => { ev.preventDefault(); open(p, false); });
   }
 
-  // "Seen this site lately?" (issue 441): one tap sends an answer to /suggest,
-  // which gathers a project's answers on one card in /admin/. The spam check
-  // loads on the tap, not before.
-  function seen(box) {
-    if (!box) return;
-    const note = box.querySelector(".seen__note"), all = [...box.querySelectorAll("[data-say]")];
-    const press = (b) => all.forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
-    const check = () => new Promise((done, fail) => {
-      const go = () => window.turnstile.render(box.querySelector(".seen__check"), {
-        sitekey: SITE_KEY, appearance: "interaction-only", action: "seen", callback: done, "error-callback": () => fail(new Error()),
-      });
-      if (window.turnstile) return go();
+  // Quick checks (issue 452): the "Can you help?" card. One question at a time,
+  // about what we don't know; each tap goes to /suggest while the next question
+  // shows, and lands on the project's one card in /admin/. Its last step shows
+  // how much of the neighborhood readers have checked, and a site nearby. The
+  // spam check loads on the first tap, not before.
+  const ASKED = "sip-checks", ASK_AGAIN = 60 * 86400000;   // projects this browser answered or skipped, and when
+  const icon = (d) => `<svg viewBox="0 0 32 32" aria-hidden="true"><path d="${d}"/></svg>`;
+  const OPTIONS = {
+    seen: [["nothing", icon("M3 26h26M6 26V15M13 26V15M20 26V15M27 26V15M4 18h25M4 22h25") + "Nothing yet"],
+           ["digging", icon("M27 4l-13 13M24 3l5 5M11 14l7 7-5 5c-3 3-9 2-9 2s-1-6 2-9z") + "Digging"],
+           ["up", icon("M4 27h24M7 27V9h18v18M7 15h18M7 21h18M13 9v18M19 9v18M7 9l6 6M19 15l6 6") + "Going up"],
+           ["finished", icon("M4 27h24M7 27V13l9-8 9 8v14M13 27v-7h6v7M11 14h3M18 14h3") + "Looks finished"]],
+    floors: ["1", "2", "3", "4", "5", "6"].map((n) => [n, n === "6" ? "6+" : n]),
+  };
+
+  function asked() {
+    let all;
+    try { all = JSON.parse(localStorage.getItem(ASKED) || "{}"); } catch { /* blocked, or not ours */ }
+    const now = Date.now();
+    return Object.fromEntries(Object.entries(all && typeof all === "object" ? all : {}).filter(([, at]) => now - at < ASK_AGAIN));
+  }
+  const setAsked = (id) => { try { localStorage.setItem(ASKED, JSON.stringify({ ...asked(), [id]: Date.now() })); } catch { /* blocked */ } };
+
+  function quickChecks(box, page) {
+    let data;
+    try { data = JSON.parse(box.dataset.checks); } catch { return; }
+    if (asked()[page.id]) return;
+    const asks = data.asks;
+    box.innerHTML = '<div class="qc__body"></div><div class="qc__check"></div>';
+    const body = box.firstElementChild, spot = box.lastElementChild;
+    let checked = [], unsent = [], queue = Promise.resolve();
+
+    // A new pass for each answer: Turnstile's work once.
+    const pass = () => new Promise((done, fail) => {
+      const lost = () => fail(new Error("The spam check didn’t load."));
+      const go = () => {
+        const el = document.createElement("div");
+        spot.replaceChildren(el);
+        window.turnstile.render(el, { sitekey: SITE_KEY, appearance: "interaction-only", action: "seen", callback: done, "error-callback": lost });
+      };
+      if (window.turnstile) { go(); return; }
       const s = document.createElement("script");
       s.src = TURNSTILE;
       s.async = true;
       s.onload = go;
-      s.onerror = () => fail(new Error());
+      s.onerror = lost;
       document.head.appendChild(s);
     });
-    let pass = null;
-    all.forEach((b) => b.addEventListener("click", async () => {
-      press(b);
-      all.forEach((x) => { x.disabled = true; });
-      note.textContent = "Sending…";
+
+    async function send(ask, value) {
       try {
-        pass = pass || check();
-        const t = await pass.catch(() => { throw new Error("The spam check didn’t load. Try again in a minute."); });
-        const body = new FormData();
-        body.append("project", page.id);
-        body.append("name", page.name);
-        body.append("seen", b.dataset.say);
-        body.append("status", page.status);
-        body.append("cf-turnstile-response", t);
-        const res = await fetch("/suggest", { method: "POST", body });
+        const form = new FormData();
+        form.append("project", page.id);
+        form.append("name", page.name);
+        form.append(ask.k, value);
+        form.append("status", page.status);
+        if (ask.part) form.append("part", "yes");
+        form.append("cf-turnstile-response", await pass());
+        const res = await fetch("/suggest", { method: "POST", body: form });
         const reply = await res.json().catch(() => ({}));
-        if (!res.ok) throw new Error(reply.error || "That didn’t send. Try again in a minute.");
-        note.innerHTML = 'Thanks. Anthony checks answers before anything changes. <button type="button">Add a photo</button>';
-        note.querySelector("button").addEventListener("click", () => open(page, true));
+        if (!res.ok) throw new Error(reply.error);
+        checked = reply.checked || [];
       } catch (e) {
-        note.textContent = e.message;
-        press(null);
-        all.forEach((x) => { x.disabled = false; });
-        pass = null;
-        box.querySelector(".seen__check").replaceChildren();   // a fresh check next time
+        unsent.push([ask, value, e.message]);
       }
-    }));
+    }
+    const later = (ask, value) => { queue = queue.then(() => send(ask, value)); };
+
+    // Draws a step; after the first, its heading takes focus so a screen reader reads on.
+    function draw(html, first) {
+      body.innerHTML = html;
+      if (!first) body.querySelector(".qc__q").focus({ preventScroll: true });
+    }
+    const hed = (text) => `<h2 class="qc__q" tabindex="-1">${esc(text)}</h2>`;
+
+    function question(i) {
+      const ask = asks[i];
+      draw(`<p class="qc__top">Can you help? We’re missing something.${asks.length > 1 ? `<span>${i + 1} of ${asks.length}</span>` : ""}</p>
+        ${hed(ask.q)}<p class="qc__why">${esc(ask.why)}</p>
+        <div class="qc__row${ask.k === "floors" ? " qc__row--floors" : ""}">${OPTIONS[ask.k].map(([v, label]) =>
+          `<button type="button" data-say="${v}"${v === "6" ? ' aria-label="6 or more"' : ""}>${label}</button>`).join("")}</div>
+        <div class="qc__foot"><button type="button" data-skip>${i ? "I’m not sure" : "I haven’t seen it"}</button><span>No account needed</span></div>`, !i);
+      body.querySelectorAll("[data-say]").forEach((b) => b.addEventListener("click", () => {
+        setAsked(page.id);
+        later(ask, b.dataset.say);
+        // Nothing to count the stories of until it's going up.
+        const early = ask.k === "seen" && !ask.part && (b.dataset.say === "nothing" || b.dataset.say === "digging");
+        if (asks[i + 1] && !early) question(i + 1); else finish();
+      }));
+      body.querySelector("[data-skip]").addEventListener("click", () => {
+        setAsked(page.id);
+        if (i) finish(); else close();
+      });
+    }
+
+    function close() {
+      box.hidden = true;
+      const h1 = document.querySelector("h1");
+      if (h1) { h1.tabIndex = -1; h1.focus({ preventScroll: true }); }
+    }
+
+    async function finish() {
+      draw(`${hed("Thank you.")}<p class="qc__why" role="status">Sending…</p>`);
+      await queue;
+      const why = body.querySelector(".qc__why");
+      if (unsent.length) {
+        why.textContent = `${unsent[0][2] || "That didn’t send."} `;
+        const foot = document.createElement("div");
+        foot.className = "qc__foot";
+        foot.innerHTML = '<button type="button">Try again</button>';
+        foot.firstChild.addEventListener("click", () => {
+          const again = unsent;
+          unsent = [];
+          again.forEach(([ask, value]) => later(ask, value));
+          finish();
+        });
+        body.append(foot);
+        return;
+      }
+      why.textContent = "We’ll check your answer before anything changes.";
+      const { hood, next } = data, done = new Set(checked), mine = asked();
+      const n = hood ? hood.ids.filter((id) => done.has(id)).length : 0;
+      const to = (next || []).find(([id]) => !done.has(id) && !mine[id]);
+      const rest = document.createElement("div");
+      rest.innerHTML = (n ? `<div class="qc__hood"><span class="qc__sq" aria-hidden="true">${hood.ids.map((_, k) => `<i${k < n ? ' class="on"' : ""}></i>`).join("")}</span>${n === hood.ids.length
+          ? `Readers have now checked all <b>${n}</b> building sites in ${esc(hood.name)}.`
+          : `Readers have checked <b>${n} of ${hood.ids.length}</b> building sites in ${esc(hood.name)} lately.`}</div>` : "")
+        + (to ? `<a class="qc__next" href="/p/${encodeURIComponent(to[0])}/"><span>${esc(to[1])}<small>${esc(to[2])}</small></span><span>Check it →</span></a>` : "")
+        + '<div class="qc__foot"><button type="button" data-photo>Add a photo of this one</button><button type="button" data-close>Close</button></div>';
+      body.append(rest);
+      rest.querySelector("[data-photo]").addEventListener("click", () => open(page, true));
+      rest.querySelector("[data-close]").addEventListener("click", close);
+    }
+
+    question(0);
     box.hidden = false;
   }
 
@@ -306,6 +395,7 @@
     add.addEventListener("click", () => open(page, true));
   });
   adopt(document, page);
-  seen(document.querySelector("[data-seen]"));
+  const checks = document.querySelector("[data-checks]");
+  if (checks) quickChecks(checks, page);
   if (location.hash === "#suggest") open(page, false);
 })();

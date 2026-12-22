@@ -24,10 +24,12 @@
     return days === 1 ? "yesterday" : `${days} days ago`;
   }
 
-  // "2 readers tapped “Under construction.” 1 tapped “Nothing yet.”" (issue 441)
-  const SAID = { nothing: "Nothing yet", construction: "Under construction", open: "Open" };
-  const tally = (seen) => Object.keys(SAID).filter((k) => seen[k]).sort((a, b) => seen[b] - seen[a])
-    .map((k, i) => `${i ? seen[k] : plural(seen[k], "reader", "readers")} tapped “${SAID[k]}.”`).join(" ");
+  // Quick checks (issue 452): "2 readers tapped “Going up.” 1 tapped “Nothing yet.”"
+  const SAID = { nothing: "Nothing yet", digging: "Digging", up: "Going up", finished: "Looks finished", construction: "Under construction", open: "Open" };
+  const FLOORS = { 1: "1 story", 2: "2 stories", 3: "3 stories", 4: "4 stories", 5: "5 stories", 6: "6 or more stories" };
+  const said = (tally, words) => Object.keys(words).filter((k) => tally[k]).sort((a, b) => tally[b] - tally[a])
+    .map((k, i) => `${i ? tally[k] : plural(tally[k], "reader", "readers")} tapped “${words[k]}.”`).join(" ");
+  const count = (tally) => Object.values(tally || {}).reduce((n, x) => n + x, 0);
   const AP_MONTHS = ["Jan.", "Feb.", "March", "April", "May", "June", "July", "Aug.", "Sept.", "Oct.", "Nov.", "Dec."];
   const apDate = (v) => { const [y, m, d] = v.split("-").map(Number); return `${AP_MONTHS[m - 1]} ${d}, ${y}`; };
 
@@ -62,10 +64,10 @@
 
   function card(s) {
     const changes = Object.keys(s.changes || {}).length, photos = (s.photos || []).length;
-    const readers = Object.values(s.seen || {}).reduce((n, x) => n + x, 0);
+    const readers = Math.max(count(s.seen), count(s.floors));
     const who = s.seen ? `${plural(readers, "reader", "readers")} · last one ${esc(ago(s.last || s.at))}` : `${esc(s.credit || "A reader")} · ${esc(ago(s.at))}${s.email ? " · can reply by email" : ""}`;
     const filed = (projects.get(s.project) || {}).lastFiling;
-    const quote = s.seen ? `<blockquote class="quote">${esc(tally(s.seen))}${filed ? `<small>Last city filing ${esc(apDate(filed))}.</small>` : ""}</blockquote>`
+    const quote = s.seen ? `<blockquote class="quote">${esc([said(s.seen, SAID), said(s.floors || {}, FLOORS)].filter(Boolean).join(" "))}${filed ? `<small>Last city filing ${esc(apDate(filed))}.</small>` : ""}</blockquote>`
       : s.note || s.source ? `<blockquote class="quote">${s.note ? esc(s.note) : ""}<small>${s.source
       ? `Source: ${/^https?:\/\//i.test(s.source) ? `<a href="${esc(s.source)}" target="_blank" rel="noopener">${esc(s.source.replace(/^https?:\/\//, "").slice(0, 60))}</a>` : esc(s.source)}`
       : "No source given."}</small></blockquote>` : "";
@@ -78,7 +80,7 @@
     return `<article class="card" data-id="${esc(s.id)}">
       <div class="card__head"><h3><a href="/p/${encodeURIComponent(s.project)}/" target="_blank" rel="noopener">${esc(s.name || s.project)}</a></h3><span class="card__who">${who}</span></div>
       <div class="card__body">
-        ${changes ? `<p class="card__lbl">${s.seen ? "Seen on site" : changes === 1 ? "Suggested change" : "Suggested changes"}</p>${changeRows(s)}` : ""}
+        ${changes ? `<p class="card__lbl">${s.seen ? "From quick checks" : changes === 1 ? "Suggested change" : "Suggested changes"}</p>${changeRows(s)}` : ""}
         ${quote ? `${changes ? "" : '<p class="card__lbl">Note</p>'}${quote}` : ""}
         ${photos ? `<p class="card__lbl">${photos === 1 ? "Photo" : `${photos} photos`}</p>${photoTiles(s)}` : ""}
       </div>

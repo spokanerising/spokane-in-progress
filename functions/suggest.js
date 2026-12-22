@@ -15,8 +15,9 @@
 //   _inbox/s/<id>.json          waiting for review
 //   _inbox/p/<id>-<n>.jpg       its photos (n = 1 to 3)
 //   _inbox/d/<day>/<id>.json    published or rejected (the "Done today" list)
-//   _inbox/seen/<project>.json  which waiting card holds the project's "Seen this
-//                               site lately?" answers, or what you last settled
+//   _inbox/seen/<project>.json  which waiting card holds the project's quick
+//                               answers, or what you last settled
+//   _inbox/checked/<project>    empty: a reader answered about it lately
 //   _inbox/.rate/<day>/<hash>   how many a visitor sent today (a hash, never the address)
 // sweep() (below) clears yesterday's done list and counts, and anything older
 // than 90 days, as the Privacy page promises.
@@ -32,9 +33,13 @@ export const MAX_WAITING = 300;    // the inbox is full past this
 export const MAX_PHOTOS = 3;
 export const MAX_PHOTO_BYTES = 3 * 1024 * 1024;
 export const FIELDS = ["status", "units", "stories", "developer", "architect"];
-// "Seen this site lately?" (issue 441): each answer as a stage.
-export const SEEN = { nothing: "", construction: "Under Construction", open: "Complete" };
-export const SEEN_PER_DAY = 25;    // answers per visitor per day
+// Quick checks (issue 452): "What's on the site right now?", each answer as a
+// stage. The last two are what the question's first version (issue 441) sent.
+export const SEEN = { nothing: "", digging: "Under Construction", up: "Under Construction", finished: "Complete",
+                      construction: "Under Construction", open: "Complete" };
+const FLOORS = /^[1-6]$/;          // "How many stories is it?"; 6 means 6 or more
+const CHECKED = "_inbox/checked/";
+export const SEEN_PER_DAY = 50;    // quick answers per visitor per day
 const SETTLED_DAYS = 60;           // an answer you've dealt with stays quiet this long
 const STATUSES = ["Pre-Application", "Applied", "Approved", "Under Construction", "Complete", "Stalled"];
 const ORIGINS = /^https:\/\/(projects\.spokanerising\.com|[a-z0-9-]+\.spokane-in-progress\.pages\.dev)$/;
@@ -123,32 +128,58 @@ const newId = (now) => {
 };
 
 // What an answer would change the stage to; "" when the site already says so.
-// "Nothing yet" only disagrees with a project shown as under construction.
-export function seenStage(answer, status) {
-  const to = answer === "nothing" ? (status === "Under Construction" ? "Approved" : "") : SEEN[answer];
+// "Nothing yet" only disagrees with a project shown as under construction, and
+// not when part of it is finished (part).
+export function seenStage(answer, status, part) {
+  const to = answer === "nothing" ? (status === "Under Construction" && !part ? "Approved" : "") : SEEN[answer];
   return to === status ? "" : to;
 }
 
-// One answer: added to the project's waiting card, or starts one. An answer
-// that agrees with the site, or repeats one settled lately, needs nobody.
-async function keepSeen(bucket, { project, name, answer, status }, now) {
-  const key = `_inbox/seen/${project}.json`, at = now.toISOString().replace(/\.\d+Z$/, "Z");
-  const mark = await load(bucket, key), to = seenStage(answer, status);
-  const card = mark && mark.id ? await load(bucket, `_inbox/s/${mark.id}.json`) : null;
-  if (card) {
-    card.seen[answer] = (card.seen[answer] || 0) + 1;
-    card.last = at;
-    // The card suggests what most readers said, of the answers that change something.
-    const top = Object.keys(card.seen).filter((k) => seenStage(k, status)).sort((a, b) => card.seen[b] - card.seen[a])[0];
-    if (top) card.changes = { status: { from: status, to: seenStage(top, status) } };
-    return save(bucket, `_inbox/s/${card.id}.json`, card);
+// The answer most readers gave, counting answers that mean the same together.
+function most(tally, means) {
+  const sum = {};
+  for (const [k, n] of Object.entries(tally || {})) {
+    const v = means(k);
+    if (v) sum[v] = (sum[v] || 0) + n;
   }
-  if (!to) return null;
-  if (mark && mark.settled === to && now - new Date(mark.at) < SETTLED_DAYS * 86400000) return null;
-  const id = newId(now);
-  await save(bucket, `_inbox/s/${id}.json`, { id, at, last: at, project, name, seen: { [answer]: 1 }, changes: { status: { from: status, to } },
-    note: "", source: "", credit: "", email: "", photos: [] });
-  return save(bucket, key, { id });
+  return Object.keys(sum).sort((a, b) => sum[b] - sum[a])[0] || "";
+}
+
+// One quick answer (issue 452): added to the project's waiting card, or starts
+// one. An answer that agrees with the site, or repeats one settled lately,
+// needs nobody. answer: what's on the site; floors: how many stories.
+async function keepAnswer(bucket, { project, name, answer, floors, status, part }, now) {
+  const key = `_inbox/seen/${project}.json`, at = now.toISOString().replace(/\.\d+Z$/, "Z");
+  const mark = await load(bucket, key) || {};
+  let card = mark.id ? await load(bucket, `_inbox/s/${mark.id}.json`) : null;
+  if (!card) {
+    const to = answer ? seenStage(answer, status, part) : floors;
+    const settled = answer ? mark.settled : mark.floors;
+    if (!to || (settled === to && now - new Date(mark.at) < SETTLED_DAYS * 86400000)) return null;
+    card = { id: newId(now), at, project, name, seen: {}, changes: {}, note: "", source: "", credit: "", email: "", photos: [] };
+    await save(bucket, key, { ...mark, id: card.id });
+  }
+  if (answer) card.seen[answer] = (card.seen[answer] || 0) + 1;
+  else card.floors = { ...card.floors, [floors]: ((card.floors || {})[floors] || 0) + 1 };
+  card.last = at;
+  // The card suggests what most readers said, of the answers that change something.
+  const stage = most(card.seen, (k) => seenStage(k, status, part)), tall = most(card.floors, (k) => k);
+  if (stage) card.changes.status = { from: status, to: stage };
+  if (tall) card.changes.stories = { from: "", to: tall };
+  return save(bucket, `_inbox/s/${card.id}.json`, card);
+}
+
+// The projects readers have checked in the last KEEP_DAYS: one empty file for
+// each, holding nothing about who.
+async function checkedLately(bucket, now) {
+  const out = [];
+  let cursor;
+  do {
+    const page = await bucket.list({ prefix: CHECKED, cursor, limit: 1000 });
+    for (const o of page.objects) if (now - new Date(o.uploaded) < KEEP_DAYS * 86400000) out.push(o.key.slice(CHECKED.length));
+    cursor = page.truncated ? page.cursor : undefined;
+  } while (cursor);
+  return out;
 }
 
 export async function onRequestPost({ request, env, waitUntil }) {
@@ -162,8 +193,11 @@ export async function onRequestPost({ request, env, waitUntil }) {
 
   const project = text(form.get("project"), 120);
   if (!ID.test(project)) return json({ error: "Unknown project." }, 400);
-  const answer = text(form.get("seen"), 20), status = text(form.get("status"), 40);
-  if (answer && (!Object.hasOwn(SEEN, answer) || !STATUSES.includes(status))) return json({ error: "That answer couldn't be read." }, 400);
+  const answer = text(form.get("seen"), 20), floors = text(form.get("floors"), 20), status = text(form.get("status"), 40);
+  const quick = answer || floors;
+  if (quick && ((answer && floors) || (answer ? !Object.hasOwn(SEEN, answer) : !FLOORS.test(floors)) || !STATUSES.includes(status))) {
+    return json({ error: "That answer couldn't be read." }, 400);
+  }
   const changes = changesFrom(form.get("changes"));
   if (!changes) return json({ error: "Homes and stories should be whole numbers." }, 400);
   const note = text(form.get("note"), 2000), source = text(form.get("source"), 500);
@@ -174,7 +208,7 @@ export async function onRequestPost({ request, env, waitUntil }) {
   if (files.length && form.get("permission") !== "yes") {
     return json({ error: "Tick the box to say you took the photos and may share them." }, 400);
   }
-  if (!answer && !Object.keys(changes).length && !note && !files.length) return json({ error: "Nothing to send yet." }, 400);
+  if (!quick && !Object.keys(changes).length && !note && !files.length) return json({ error: "Nothing to send yet." }, 400);
   const photos = [];
   for (const f of files) {
     if (f.size > MAX_PHOTO_BYTES) return json({ error: "A photo is too big." }, 413);
@@ -190,24 +224,25 @@ export async function onRequestPost({ request, env, waitUntil }) {
   }
   const now = new Date(), today = day(now);
   const visitor = await sha(`${today}|${ip}|${env.TURNSTILE_SECRET}`);
-  const rateKey = `_inbox/.rate/${today}/${visitor}${answer ? "-seen" : ""}`;
+  const rateKey = `_inbox/.rate/${today}/${visitor}${quick ? "-seen" : ""}`;
   const seen = await env.MEDIA.get(rateKey);
   const count = seen ? Number(await seen.text()) || 0 : 0;
-  if (count >= (answer ? SEEN_PER_DAY : PER_DAY)) return json({ error: "That's a lot for one day. Try again tomorrow." }, 429);
+  if (count >= (quick ? SEEN_PER_DAY : PER_DAY)) return json({ error: "That's a lot for one day. Try again tomorrow." }, 429);
   const waiting = await env.MEDIA.list({ prefix: "_inbox/s/", limit: MAX_WAITING });
   if (waiting.objects.length >= MAX_WAITING) return json({ error: "The inbox is full right now. Try again in a few days." }, 503);
 
-  if (answer) {
-    // One answer a day per visitor for each project; a second tap changes nothing.
-    const once = `_inbox/.rate/${today}/${visitor}-${project}`;
+  if (quick) {
+    // One answer a day per visitor to each question; a second tap changes nothing.
+    const once = `_inbox/.rate/${today}/${visitor}-${project}${floors ? "-floors" : ""}`;
     if (!(await env.MEDIA.head(once))) {
       await env.MEDIA.put(once, "1");
       await env.MEDIA.put(rateKey, String(count + 1));
-      await keepSeen(env.MEDIA, { project, name: text(form.get("name"), 200), answer, status }, now);
+      await env.MEDIA.put(CHECKED + project, "");
+      await keepAnswer(env.MEDIA, { project, name: text(form.get("name"), 200), answer, floors, status, part: form.get("part") === "yes" }, now);
     }
     const tidy = sweep(env.MEDIA, now);
     if (waitUntil) waitUntil(tidy); else await tidy;
-    return json({ ok: true });
+    return json({ ok: true, checked: await checkedLately(env.MEDIA, now) });
   }
 
   const at = now.toISOString().replace(/\.\d+Z$/, "Z"), id = newId(now);
@@ -238,7 +273,7 @@ export async function sweep(bucket, now = new Date()) {
       let cursor;
       do {
         const page = await bucket.list({ prefix, cursor, limit: 1000 });
-        for (const o of page.objects) await each(o.key);
+        for (const o of page.objects) await each(o.key, o);
         cursor = page.truncated ? page.cursor : undefined;
       } while (cursor && gone.length < 5000);
     };
@@ -257,6 +292,9 @@ export async function sweep(bucket, now = new Date()) {
       const mark = await load(bucket, key) || {};
       const when = (mark.id || (mark.at || "").replace(/[-:]/g, "")).slice(0, 15);
       if (when < cutoff) gone.push(key);
+    });
+    await all(CHECKED, async (key, o) => {
+      if (now - new Date(o.uploaded) >= KEEP_DAYS * 86400000) gone.push(key);
     });
     for (const prefix of ["_inbox/.rate/", "_inbox/.swept/"]) {
       await all(prefix, async (key) => {

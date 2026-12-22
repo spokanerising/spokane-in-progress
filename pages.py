@@ -63,6 +63,7 @@ DATES_FILE = os.path.join("data", "page-dates.json")
 # does ("Last checked", and "Quiet for N months"). A page whose only change is these hasn't changed, for the sitemap's
 # dates and for IndexNow (indexnow.py).
 LAST_CHECKED = re.compile(r" Last checked against city records [^<]*?\d{4}\.| <b>Quiet for [^<]*</b>")
+CHECKS_DATA = re.compile(r"data-checks='[^']*'")
 REDIRECTS_START = "# Moved projects (pages.py): an old project id -> the project that has its permit now."
 STAGE_PHRASE = F.STAGE_PHRASE
 AP_MONTHS = F.AP_MONTHS
@@ -173,8 +174,9 @@ ARROW = '<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill
 
 
 def content_key(text):
-    """A page's text without the daily "Last checked" line."""
-    return LAST_CHECKED.sub("", text)
+    """A page's text without the daily "Last checked" line, or the quick
+    checks' list of sites nearby, which moves when other projects do."""
+    return CHECKS_DATA.sub("", LAST_CHECKED.sub("", text))
 
 
 def json_ld(things):
@@ -368,16 +370,46 @@ def suggest_button(p):
             + icon.format('<path d="M4 16l.8-3.6L13 4.2 15.8 7l-8.2 8.2z"/><path d="M11.4 5.8l2.8 2.8"/>') + 'Suggest an edit</button>')
 
 
-def seen_box(p, today=""):
-    """"Seen this site lately?" (issue 441), on projects the city has said
-    nothing about in six months. Hidden until suggest.js can send an answer."""
-    if not F.quiet_months(p, today):
+CHECK_NEXT, CHECK_MILES = 8, 2       # building sites offered after an answer, and how far off
+
+
+def quick_checks(p, today=""):
+    """The questions a project page asks readers (issue 452), only about what
+    we don't know: what's on the site now, and how many stories."""
+    asks, status = [], p.get("status")
+    part = F.homes_done(p)
+    if status in ("Approved", "Under Construction") or F.quiet_months(p, today):
+        if part:
+            asks.append({"k": "seen", "part": 1, "q": "What’s happening with the rest of it?",
+                         "why": f"City records show {part[0]}{part[1]}."})
+        else:
+            asks.append({"k": "seen", "q": "What’s on the site right now?",
+                         "why": "City records tell us about permits, not what you’d see from the sidewalk."})
+    known = p.get("stories") or any(f.get("label") == "Stories" and f.get("value") for f in p.get("fields") or [])
+    if status in ("Under Construction", "Complete") and not known and p.get("projectType") != "Short plat":
+        asks.append({"k": "floors", "q": "How many stories is it?",
+                     "why": "Count the ground floor. If there’s more than one building, count the tallest."})
+    return asks
+
+
+def checks_box(p, ctx):
+    """The "Can you help?" card (issue 452), drawn by suggest.js once it can
+    send an answer. It carries the neighborhood's building sites, for the
+    progress shown at the end, and the nearest ones to check next."""
+    asks = quick_checks(p, ctx.get("today", ""))
+    if not asks:
         return ""
-    return ('<section class="seen" data-seen aria-labelledby="h-seen" hidden><h2 class="seen__hed" id="h-seen">Seen this site lately?</h2><div class="seen__row">'
-            + "".join(f'<button type="button" data-say="{k}" aria-pressed="false">{label}</button>'
-                      for k, label in (("nothing", "Nothing yet"), ("construction", branding.STAGE_LABEL["Under Construction"]), ("open", "Open")))
-            + '</div><p class="seen__note" role="status">One tap, no account. Answers are checked before anything changes.</p>'
-              '<div class="seen__check"></div></section>')
+    sites = [q for q in ctx.get("projects") or [] if q.get("status") == "Under Construction"]
+    data = {"asks": asks}
+    hood = p.get("neighborhoodCouncil")
+    mine = [q["id"] for q in sites if hood and q.get("neighborhoodCouncil") == hood]
+    if p["id"] in mine and len(mine) > 1:
+        data["hood"] = {"name": hood, "ids": mine}
+    data["next"] = [[q["id"], q.get("name") or "", " · ".join(v for v in (
+                         f"{F.comma(units_of(q))} {'home' if units_of(q) == 1 else 'homes'}" if units_of(q) else "",
+                         f"{'<0.1' if d < 0.1 else F.js_fixed(d, 1)} mi away") if v)]
+                    for d, q in nearest(p, sites, CHECK_NEXT) if d <= CHECK_MILES]
+    return f'<aside class="qc" data-checks=\'{e(json.dumps(data, ensure_ascii=False, separators=(",", ":")))}\' aria-label="Questions for readers" hidden></aside>'
 
 
 def reader_photos(p):
@@ -665,7 +697,7 @@ def project_main(p, ctx):
         f'<p class="spage__where">{" · ".join(where)}</p>' if where else "",
         lead["track"],
         buttons(f"/?p={p['id']}", p.get("name") or "", save=save_button(p)),
-        seen_box(p, ctx.get("today", "")),
+        checks_box(p, ctx),
         picture(p, ctx.get("street_key")),
         f'<div class="sacts">{suggest_button(p)}</div>',
         reader_photos(p),
