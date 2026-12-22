@@ -1351,12 +1351,36 @@
    "text": "Construction finished on 6206 N Smith St, one home in Hillyard."
   }
  ],
- "pending": {},
+ "pending": {
+  "city-b21m0114pdev": {
+   "status": {
+    "seen": "2026-12-21",
+    "value": "Complete"
+   },
+   "units": {
+    "seen": "2026-12-21",
+    "value": 88
+   }
+  },
+  "plat-schroeder": {
+   "status": {
+    "seen": "2026-12-21",
+    "value": "Complete"
+   },
+   "units": {
+    "seen": "2026-12-21",
+    "value": 1
+   }
+  }
+ },
  "since": "2026-12-06",
  "snapshot": {
   "city-b21m0114pdev": {
    "docs": [],
-   "permits": {},
+   "permits": {
+    "B2402088BLDC": "CO Final",
+    "B2402095BLDC": "CO Final"
+   },
    "stalledFrom": "Pre-Application",
    "status": "Stalled",
    "units": 60
@@ -1433,10 +1457,15 @@
   },
   "city-b23m0040pdev": {
    "docs": [],
-   "permits": {},
-   "stalledFrom": "Pre-Application",
-   "status": "Stalled",
-   "units": 16
+   "permits": {
+    "B2313228BLDR": "CO Final",
+    "B2313234BLDR": "CO Final",
+    "B2313235BLDR": "CO Final",
+    "B2313236BLDR": "CO Final"
+   },
+   "stalledFrom": "",
+   "status": "Complete",
+   "units": 8
   },
   "city-b23m0047pdev": {
    "docs": [],
@@ -1475,10 +1504,19 @@
   },
   "city-b23m0067pdev": {
    "docs": [],
-   "permits": {},
-   "stalledFrom": "Pre-Application",
-   "status": "Stalled",
-   "units": 4
+   "permits": {
+    "B2404675BLDR": "CO Final",
+    "B2404691BLDR": "CO Final",
+    "B2404694BLDR": "CO Final",
+    "B2404696BLDR": "CO Final",
+    "B2404704BLDR": "CO Final",
+    "B2404705BLDR": "CO Final",
+    "B2404706BLDR": "CO Final",
+    "B2404707BLDR": "CO Final"
+   },
+   "stalledFrom": "",
+   "status": "Complete",
+   "units": 8
   },
   "city-b23m0072pdev": {
    "docs": [],
@@ -3693,9 +3731,11 @@
   },
   "plat-dziubenko": {
    "docs": [],
-   "permits": {},
+   "permits": {
+    "B2315676BLDR": "CO Final"
+   },
    "stalledFrom": "",
-   "status": "Applied",
+   "status": "Complete",
    "units": 1
   },
   "plat-east-5th-ave-townhomes": {
@@ -3814,9 +3854,12 @@
   },
   "plat-luxury-townhomes": {
    "docs": [],
-   "permits": {},
+   "permits": {
+    "B2303881BLDR": "CO Final",
+    "B2303882BLDR": "CO Final"
+   },
    "stalledFrom": "",
-   "status": "Approved",
+   "status": "Complete",
    "units": 2
   },
   "plat-minnehaha-park-homes": {
@@ -3887,7 +3930,9 @@
   },
   "plat-schroeder": {
    "docs": [],
-   "permits": {},
+   "permits": {
+    "B2604291BLDR": "Final Inspection Done"
+   },
    "stalledFrom": "",
    "status": "Applied",
    "units": 2

@@ -1492,6 +1492,19 @@
    "was": {},
    "unset": [],
    "note": "Moved from the hand-curated project file(s)."
+  },
+  {
+   "at": "2026-12-22T05:13:48Z",
+   "file": "2026/12/20261222T051348Z-city-b21m0114pdev-81bbea.json",
+   "set": {
+    "addPermits": [
+     "B2402088BLDC",
+     "B2402095BLDC"
+    ]
+   },
+   "was": {},
+   "unset": [],
+   "note": "Added from the permit list (finished building permits at the project's address, finish date from SRTC)"
   }
  ],
  "monthly-b2600350": [
@@ -2308,6 +2321,21 @@
    },
    "unset": [],
    "note": "Issue 247 finding 7: tidied city wording, approved by Anthony"
+  },
+  {
+   "at": "2026-12-22T05:14:06Z",
+   "file": "2026/12/20261222T051406Z-city-b23m0040pdev-fb0567.json",
+   "set": {
+    "addPermits": [
+     "B2313228BLDR",
+     "B2313234BLDR",
+     "B2313235BLDR",
+     "B2313236BLDR"
+    ]
+   },
+   "was": {},
+   "unset": [],
+   "note": "Added from the permit list (finished building permits at the project's address, finish date from SRTC)"
   }
  ],
  "city-b23m0056pdev": [
@@ -2476,6 +2504,25 @@
    "was": {},
    "unset": [],
    "note": "Moved from the hand-curated project file(s)."
+  },
+  {
+   "at": "2026-12-22T05:13:59Z",
+   "file": "2026/12/20261222T051359Z-city-b23m0067pdev-e82012.json",
+   "set": {
+    "addPermits": [
+     "B2404675BLDR",
+     "B2404691BLDR",
+     "B2404694BLDR",
+     "B2404696BLDR",
+     "B2404704BLDR",
+     "B2404705BLDR",
+     "B2404706BLDR",
+     "B2404707BLDR"
+    ]
+   },
+   "was": {},
+   "unset": [],
+   "note": "Added from the permit list (finished building permits at the project's address, finish date from SRTC)"
   }
  ],
  "city-b23m0117pdev": [
@@ -3125,6 +3172,49 @@
    "was": {},
    "unset": [],
    "note": "Added from the permit list (monthly permit report (Raw Data, as of 2026-08-01) · Accela export (Commercial Building New, as of 2026-12-04))"
+  }
+ ],
+ "plat-dziubenko": [
+  {
+   "at": "2026-12-22T05:14:12Z",
+   "file": "2026/12/20261222T051412Z-plat-dziubenko-03822b.json",
+   "set": {
+    "addPermits": [
+     "B2315676BLDR"
+    ]
+   },
+   "was": {},
+   "unset": [],
+   "note": "Added from the permit list (finished building permits at the project's address, finish date from SRTC)"
+  }
+ ],
+ "plat-luxury-townhomes": [
+  {
+   "at": "2026-12-22T05:14:18Z",
+   "file": "2026/12/20261222T051418Z-plat-luxury-townhomes-02634b.json",
+   "set": {
+    "addPermits": [
+     "B2303881BLDR",
+     "B2303882BLDR"
+    ]
+   },
+   "was": {},
+   "unset": [],
+   "note": "Added from the permit list (finished building permits at the project's address, finish date from SRTC)"
+  }
+ ],
+ "plat-schroeder": [
+  {
+   "at": "2026-12-22T05:14:22Z",
+   "file": "2026/12/20261222T051422Z-plat-schroeder-b85d7e.json",
+   "set": {
+    "addPermits": [
+     "B2604291BLDR"
+    ]
+   },
+   "was": {},
+   "unset": [],
+   "note": "Added from the permit list (finished building permits at the project's address)"
   }
  ]
 }

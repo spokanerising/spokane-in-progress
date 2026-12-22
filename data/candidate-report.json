@@ -1,6 +1,6 @@
 {
- "rows": 303,
- "permits": 291,
+ "rows": 302,
+ "permits": 290,
  "dropped": {
   "report total lines": 1,
   "permits from old report tables, nothing new since 2026": 13,
@@ -8,7 +8,7 @@
   "permits finished before 2026 (filed before Oct. 2025, now final)": 123,
   "lone ADUs (the ADUs layer)": 20,
   "projects you skipped": 7,
-  "detached single-family houses (issue 123)": 49
+  "detached single-family houses (issue 123)": 48
  },
  "droppedPermits": {
   "report total lines": [
@@ -261,7 +261,6 @@
    "B2603238BLDR",
    "B2603460BLDR",
    "B2603868BLDR",
-   "B2604291BLDR",
    "B2605018BLDR",
    "B2606802BLDR",
    "B2606816BLDR",
@@ -308,8 +307,8 @@
  },
  "groups": 0,
  "groupedRows": 0,
- "items": 30,
- "partOf": 6,
+ "items": 24,
+ "partOf": 0,
  "filled": {
   "address": 8,
   "parcelId": 0,

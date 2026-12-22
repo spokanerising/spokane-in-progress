@@ -1617,7 +1617,6 @@
    "url": "https://spokesman.com/stories/2026/oct/04/the-dirt-ohana-dance-secure-land-for-studio"
   },
   {
-   "context": "The first housing permit filed in Audubon/Downriver in 2026.",
    "date": "2026-10-01",
    "homes": 2,
    "id": "filed:city-b2615612bldr:2026-10-01",
@@ -1945,6 +1944,19 @@
    "source": "city",
    "stage": "Under Construction",
    "text": "Building permit issued for 6127 N Howard Duplex, two homes in North Hill."
+  },
+  {
+   "context": "Issued 4 months after its first permit was filed.",
+   "date": "2026-07-29",
+   "homes": 1,
+   "id": "issued:plat-schroeder:2026-07-29",
+   "kind": "issued",
+   "name": "3595 W Princeton Ave",
+   "neighborhood": "Audubon/Downriver",
+   "project": "plat-schroeder",
+   "source": "city",
+   "stage": "Complete",
+   "text": "Building permit issued for 3595 W Princeton Ave, one home in Audubon/Downriver."
   },
   {
    "context": "Issued 9 months after its first permit was filed, faster than the median of 11 months for similar projects (apartment buildings and other larger projects).",
@@ -3037,6 +3049,18 @@
    ],
    "source": "news",
    "url": "https://spokanejournal.com/articles/18066-two-housing-projects-near-down-to-be-occupied-this-year"
+  },
+  {
+   "date": "2026-03-26",
+   "homes": 1,
+   "id": "filed:plat-schroeder:2026-03-26",
+   "kind": "filed",
+   "name": "3595 W Princeton Ave",
+   "neighborhood": "Audubon/Downriver",
+   "project": "plat-schroeder",
+   "source": "city",
+   "stage": "Complete",
+   "text": "Building permit filed for 3595 W Princeton Ave, one home in Audubon/Downriver."
   },
   {
    "date": "2026-03-24",
@@ -4522,7 +4546,7 @@
    "homes": 1,
    "name": "3986 S Trainor Rd",
    "neighborhood": "Grandview/Thorpe",
-   "stage": "Applied"
+   "stage": "Complete"
   },
   "plat-emanuel-unit-lot": {
    "homes": 1,
@@ -4590,6 +4614,12 @@
    "neighborhood": "Northwest",
    "stage": "Complete"
   },
+  "plat-schroeder": {
+   "homes": 1,
+   "name": "3595 W Princeton Ave",
+   "neighborhood": "Audubon/Downriver",
+   "stage": "Complete"
+  },
   "plat-siaz": {
    "homes": 1,
    "name": "1107 S Greene St",
@@ -4637,7 +4667,7 @@
     "month": "2026-02"
    },
    {
-    "homes": 79,
+    "homes": 80,
     "month": "2026-03"
    },
    {

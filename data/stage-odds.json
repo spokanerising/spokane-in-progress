@@ -119,7 +119,7 @@
    "addr": 119,
    "name": 16,
    "parcel": 68,
-   "project": 36
+   "project": 39
   },
   "waitToPermit": {
    "medianMonths": 8.0,
@@ -181,7 +181,6 @@
    "plat-thor-townhomes",
    "plat-atlantic-cottages-unit-lot-subdivision",
    "plat-14th-ave-ferris-ct",
-   "plat-schroeder",
    "plat-palazzo-addition",
    "plat-hartson-unit-lot-subdivision",
    "plat-south-riverton",
@@ -191,7 +190,6 @@
    "plat-ah-land",
    "plat-ah-land-sp",
    "plat-locarno",
-   "plat-dziubenko",
    "plat-garland-avenue",
    "plat-oakbridge-subdivision",
    "plat-cornerstone",
