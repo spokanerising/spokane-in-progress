@@ -12833,6 +12833,21 @@
   ],
   "addressesNoDir": [],
   "capIds": [],
+  "claims": [
+   {
+    "addresses": [
+     "4911 s freya"
+    ],
+    "addressesNoDir": [],
+    "names": [
+     "the threshold"
+    ],
+    "stage": "",
+    "units": [
+     29
+    ]
+   }
+  ],
   "crime": false,
   "date": "2026-06-04",
   "devs": [
@@ -12885,6 +12900,19 @@
   ],
   "addressesNoDir": [],
   "capIds": [],
+  "claims": [
+   {
+    "addresses": [
+     "619 s cedar"
+    ],
+    "addressesNoDir": [],
+    "names": [],
+    "stage": "",
+    "units": [
+     20
+    ]
+   }
+  ],
   "crime": false,
   "date": "2026-06-04",
   "devs": [],
@@ -13088,6 +13116,7 @@
   ],
   "addressesNoDir": [],
   "capIds": [],
+  "claims": [],
   "crime": false,
   "date": "2026-08-13",
   "devs": [
@@ -13191,6 +13220,58 @@
   ],
   "addressesNoDir": [],
   "capIds": [],
+  "claims": [
+   {
+    "addresses": [
+     "1175 w summit"
+    ],
+    "addressesNoDir": [],
+    "names": [
+     "kendall yards podium"
+    ],
+    "stage": "",
+    "units": [
+     200
+    ]
+   },
+   {
+    "addresses": [
+     "1841 e upriver"
+    ],
+    "addressesNoDir": [],
+    "names": [],
+    "stage": "",
+    "units": [
+     82
+    ]
+   },
+   {
+    "addresses": [
+     "127 w mission"
+    ],
+    "addressesNoDir": [],
+    "names": [
+     "nodo normandie"
+    ],
+    "stage": "",
+    "units": [
+     236
+    ]
+   },
+   {
+    "addresses": [
+     "2720 w elliott"
+    ],
+    "addressesNoDir": [],
+    "names": [
+     "river family haven"
+    ],
+    "stage": "",
+    "units": [
+     72
+    ]
+   }
+  ],
   "crime": false,
   "date": "2026-08-27",
   "devs": [
@@ -13211,13 +13292,11 @@
    "7724 n austin",
    "819 s hatch"
   ],
-  "image": "https://www.spokanejournal.com/ext/resources/2026/08/25/Apartment-%28159%29_web.jpg?height=635&t=1787814073&width=1200",
+  "image": "https://www.spokanejournal.com/ext/resources/2026/08/25/Apartment-%28159%29_web.jpg?height=635&t=1797301633&width=1200",
   "lead": {
    "addresses": [],
    "addressesNoDir": [],
-   "names": [
-    "falls tower"
-   ]
+   "names": []
   },
   "link": "https://www.spokanejournal.com/articles/18633-multifamily-permits-here-strong-through-july",
   "names": [
@@ -13351,6 +13430,30 @@
   ],
   "addressesNoDir": [],
   "capIds": [],
+  "claims": [
+   {
+    "addresses": [
+     "4911 s freya"
+    ],
+    "addressesNoDir": [],
+    "names": [],
+    "stage": "",
+    "units": [
+     29
+    ]
+   },
+   {
+    "addresses": [
+     "3199 e 10th"
+    ],
+    "addressesNoDir": [],
+    "names": [],
+    "stage": "",
+    "units": [
+     3
+    ]
+   }
+  ],
   "crime": true,
   "date": "2026-10-22",
   "devs": [
@@ -23011,6 +23114,38 @@
   "streets": [
    "college",
    "government"
+  ],
+  "tries": 1
+ },
+ "https://spokanepublicradio.org/regional-news/2026-12-21/idaho-advocate-the-time-is-now-for-zoning-land-use-law-updates-to-increase-housing-supply": {
+  "addresses": [],
+  "addressesNoDir": [],
+  "capIds": [],
+  "claims": [],
+  "crime": false,
+  "date": "2026-12-21",
+  "devs": [],
+  "firstSeen": "2026-12-22",
+  "headline": "Idaho advocate: ‘The time is now’ for zoning, land use law updates to increase housing supply",
+  "housing": true,
+  "housingNear": [],
+  "image": "",
+  "lead": {
+   "addresses": [],
+   "addressesNoDir": [],
+   "names": []
+  },
+  "link": "https://www.spokanepublicradio.org/regional-news/2026-12-21/idaho-advocate-the-time-is-now-for-zoning-land-use-law-updates-to-increase-housing-supply",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "Spokane Public Radio",
+  "permits": [],
+  "read": "ok",
+  "scope": "article",
+  "spokane": false,
+  "streets": [
+   "coeur",
+   "old"
   ],
   "tries": 1
  },
