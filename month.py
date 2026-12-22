@@ -8,7 +8,7 @@ shorter version of the same month to paste into Substack.
 Where the facts come from:
   data/month-reports.json  what each monthly city report says (read_reports)
   data/latest.json         the month's filings, council votes and news stories
-  data/page-text.json      Anthony's own headline and note ("month": {"2026-10": {title, note}})
+  data/page-text.json      Anthony's own words ("month": {"2026-10": {title, note, text: {key: html}}})
   data/uw-rents.json, data/forecast.json, data/housing-target.json
 
 Writes:
@@ -589,19 +589,21 @@ def rent_text(x):
 
 
 def ahead(x, link=lambda p, t: t):
-    """Coming up, and what has happened since: [(when, html)]."""
+    """Coming up, and what has happened since: [(key for his own words, when, html)]."""
     out = []
     for a in x["site"].get("after") or []:
         p = x["by_id"].get(a["project"])
         text = e(a["text"])
         if p:
             text = text.replace(e(p["name"]), link(p, e(p["name"])), 1)
-        out.append((day_of(a["date"]), text))
+        key = f"next-{a['project']}-{a['date']}"
+        again = sum(k.startswith(key) for k, _, _ in out)      # two votes on one project in a day
+        out.append((f"{key}-{again + 1}" if again else key, day_of(a["date"]), text))
     f = x["site"].get("forecast")
     if f and f["homes"]:
         y, q = f["quarter"].split("-Q")
         a, b = MONTHS[3 * int(q) - 3], MONTHS[3 * int(q) - 1]
-        out.append((f"{ {'1': 'Early', '2': 'Spring', '3': 'Summer', '4': 'Late'}[q] } {y}",
+        out.append(("next-forecast", f"{ {'1': 'Early', '2': 'Spring', '3': 'Summer', '4': 'Late'}[q] } {y}",
                     f"About {comma(round(f['homes'], -1))} homes are likely to open from {a} to {b}, by {link(None, 'this site’s forecast')}."))
     return out
 
@@ -631,6 +633,30 @@ def new_lead(rows):
     if len(rows) > 1 and top <= 6:
         return f"A quiet month: {many[0].lower() + many[1:]}, none bigger than {({6: 'a sixplex', 5: 'a fiveplex', 4: 'a fourplex', 3: 'a triplex'}).get(top, 'a duplex')}."
     return many + "."
+
+
+# ---------------------------------------------------------------------------
+# Anthony's own words. Every heading and paragraph carries a key (data-edit); what he
+# saves with "Edit text" on the page (text-editor.js) wins over the automatic words,
+# on the page, in the newsletter and in the pictures.
+# ---------------------------------------------------------------------------
+
+def words(x, key, auto):
+    mine = (x["words"].get("text") or {}).get(key)
+    if not mine:
+        return auto
+    x.setdefault("autos", {})[key] = auto
+    return mine
+
+
+def ed(x, tag, key, auto, cls=""):
+    return f'<{tag}{f" class=\"{cls}\"" if cls else ""} data-edit="{e(key)}">{words(x, key, auto)}</{tag}>'
+
+
+def autos(x):
+    """The automatic words he has replaced, for "Back to automatic" (month.js)."""
+    text = json.dumps(x.get("autos") or {}, ensure_ascii=False, sort_keys=True).replace("</", "<\\/")
+    return f'<script type="application/json" id="month-auto">{text}</script>'
 
 
 # ---------------------------------------------------------------------------
@@ -704,7 +730,7 @@ def pictures(x, outline):
                 f'<small>Spokane in Progress · Source: City of Spokane</small></div>')
     out, line = {}, x["line"].get(x["month"]) or {}
     if charted(x) and line.get("review") is not None:
-        out["line"] = card(review_head(x), "Homes in permit review at the time of each city report", review_svg(x, 500, 250), 550)
+        out["line"] = card(plain(words(x, "chart-review", review_head(x))), "Homes in permit review at the time of each city report", review_svg(x, 500, 250), 550)
     new = [p for p, _ in listed(x)[0]][:9]
     if spots(new):
         total = sum(pages.units_of(p) for p in new)
@@ -821,19 +847,19 @@ def bars(rows, top):
         f'<b>{comma(n)}</b><span class="rk__b"><i style="width:{100 * n / top:.0f}%"></i></span></li>' for t, p, n, small in rows) + "</ol>"
 
 
-def section(title, body, cls=""):
-    return f'<section class="month__part{" " + cls if cls else ""}"><h2>{title}</h2>{body}</section>'
+def section(x, key, title, body):
+    return f'<section class="month__part">{ed(x, "h2", "h-" + key, title)}{body}</section>'
 
 
 def note_html(note):
     return "".join(f"<p>{e(t.strip())}</p>" for t in re.split(r"\n\s*\n", note or "") if t.strip())
 
 
-def project_list(rows, numbered):
+def project_list(x, rows, numbered):
     more = len(rows) - 9
     items = "".join(f'<li><i style="background:{F.project_css(p)}">{n if numbered and len(rows) > 1 else ""}</i><div><a href="/p/{e(p["id"])}/">{e(p["name"])}</a> '
                     f'<span>{" · ".join(t for t in (plural(pages.units_of(p), "home", "homes") if pages.units_of(p) else "", e(p.get("neighborhoodCouncil") or p.get("neighborhood") or "")) if t)}</span>'
-                    f'<br>{step_line(p, s)}</div></li>' for n, (p, s) in enumerate(rows[:9], 1))
+                    f'<br>{ed(x, 'span', 'item-' + p['id'], step_line(p, s))}</div></li>' for n, (p, s) in enumerate(rows[:9], 1))
     return f'<ol class="mlist">{items}</ol>' + (f'<p class="month__note">And {num(more)} more on <a href="/latest">Latest</a>.</p>' if more > 0 else "")
 
 
@@ -851,53 +877,54 @@ def neighbors(x, all_):
 
 def body(x, all_, outline):
     m, now, out = x["month"], x["line"].get(x["month"]) or {}, []
-    out.append(f'<p class="month__dek">{x["dek"]}</p>')
+    x["autos"] = {}
+    out.append(ed(x, "p", "dek", x["dek"], "month__dek"))
     source = ("From the city’s " + name_of(m) + " permit report and this site’s own records." if x["report"] else
               "From this site’s own records. Homes permitted and cleared are worked out from the city’s next report." if now.get("permitted") is not None else
               "From this site’s own records. The city’s numbers go in when its report arrives.")
-    out.append(f'<p class="month__by">{source}</p>')
+    out.append(ed(x, "p", "by", source, "month__by"))
     out.append('<div class="mfigs">' + "".join(f'<div><b>{n}</b><span>{w.replace("move-in", "<span class=\"nowrap\">move-in</span>")}{f"<small>{s}</small>" if s else ""}</span></div>' for n, w, s in figures(x)) + "</div>")
     out.append(f'<div class="month__words" id="note"{"" if x["words"].get("note") else " hidden"}>{note_html(x["words"].get("note"))}</div>')
 
     text = big_picture(x)
     if text:
         extra = mix(x)
-        part = f"<p>{text}{' ' + extra if extra else ''}</p>"
+        part = ed(x, "p", "big", f"{text}{' ' + extra if extra else ''}")
         if charted(x):
             head, hot = permits_head(x)
-            part += (f'<div class="mtwo"><figure><h3>{head}</h3><p class="month__sub">Homes permitted by month</p>{permits_svg(x, hot=hot)}</figure>'
-                     f'<figure><h3>{review_head(x)}</h3><p class="month__sub">Homes in permit review at the time of each city report</p>{review_svg(x)}</figure></div>')
+            part += (f'<div class="mtwo"><figure>{ed(x, "h3", "chart-permits", head)}{ed(x, "p", "chart-permits-sub", "Homes permitted by month", "month__sub")}{permits_svg(x, hot=hot)}</figure>'
+                     f'<figure>{ed(x, "h3", "chart-review", review_head(x))}{ed(x, "p", "chart-review-sub", "Homes in permit review at the time of each city report", "month__sub")}{review_svg(x)}</figure></div>')
             gaps = [k for k in frame_months(x) if k not in reported(x)]
             if gaps:
                 names = F.oxford([name_of(k) for k in gaps])
-                part += (f'<p class="month__note">The city’s {names} {"report isn’t" if len(gaps) == 1 else "reports aren’t"} in hand. Permits for '
-                         f'{"that month" if len(gaps) == 1 else "those months"} are worked out from the year-to-date totals. Homes in review can’t be, so the line is dotted.</p>')
-        out.append(section("The big picture", part))
+                part += ed(x, "p", "gaps", (f'The city’s {names} {"report isn’t" if len(gaps) == 1 else "reports aren’t"} in hand. Permits for '
+                         f'{"that month" if len(gaps) == 1 else "those months"} are worked out from the year-to-date totals. Homes in review can’t be, so the line is dotted.'), "month__note")
+        out.append(section(x, "big", "The big picture", part))
 
     one = one_text(x)
     if one:
-        p, words = one
+        p, lines = one
         spot = pages.svg_map([pages.dot(p)], f"Map of Spokane showing {p['name']}", outline, 200, 190) if pages.placed(p) else ""
         n = (x["site"]["one"].get("homes") or pages.units_of(p))
-        out.append(section(f"One to know: {e(p['name'])}", f'<div class="mknow"><div><p class="month__tag"><i style="background:{F.project_css(p)}"></i>{e(F.stage_label(p.get("status")))}'
+        out.append(section(x, "one-" + p["id"], f"One to know: {e(p['name'])}", f'<div class="mknow"><div><p class="month__tag"><i style="background:{F.project_css(p)}"></i>{e(F.stage_label(p.get("status")))}'
                            f' · <b>{plural(n, "home", "homes")}</b>{" · " + e(p.get("neighborhoodCouncil") or "") if p.get("neighborhoodCouncil") else ""}</p>'
-                           f'<p>{" ".join(words)}</p><p><a href="/p/{e(p["id"])}/">See the full project</a></p></div><div class="mknow__map">{spot}</div></div>'))
+                           f'{ed(x, "p", "one-" + p["id"], " ".join(lines))}<p><a href="/p/{e(p["id"])}/">See the full project</a></p></div><div class="mknow__map">{spot}</div></div>'))
 
     new, moved = listed(x)
     if new:
         dots = spots([p for p, _ in new[:9]])
         spot = pages.svg_map(dots, "Map of Spokane showing the new projects", outline, 250, 240) if dots else ""
-        out.append(section("New on the map", f'{f"<p>{new_lead(new)}</p>" if new_lead(new) else ""}<div class="mnew"><div>{project_list(new, True)}</div><div>{spot}</div></div>'))
+        out.append(section(x, "new", "New on the map", f'{ed(x, "p", "new", new_lead(new)) if new_lead(new) else ""}<div class="mnew"><div>{project_list(x, new, True)}</div><div>{spot}</div></div>'))
     if moved:
-        out.append(section("Moving ahead", project_list(moved, False)))
+        out.append(section(x, "moved", "Moving ahead", project_list(x, moved, False)))
 
     lists, notes = heavy(x)
     if lists.get("queue") or lists.get("issued"):
         top = max(n for rows in lists.values() for _, _, n, _ in rows)
-        cols = "".join(f'<div><h3>{h}</h3><p class="month__sub">{s}</p>{bars(lists[k], top)}</div>' for k, h, s in
+        cols = "".join(f'<div>{ed(x, "h3", k, h)}{ed(x, "p", k + "-sub", s, "month__sub")}{bars(lists[k], top)}</div>' for k, h, s in
                        (("queue", "Biggest in line", "Homes, still in permit review"), ("issued", "Biggest permitted", f"Homes, so far in {m[:4]}")) if lists.get(k))
         differ = f" The map shows {F.oxford([f'{comma(n)} at {e(t)}' for t, n in notes])}." if notes else ""
-        out.append(section("The heavyweights", f'<div class="mtwo">{cols}</div><p class="month__note">From the city’s lists of its 10 costliest projects, with the city’s home counts.{differ}</p>'))
+        out.append(section(x, "heavy", "The heavyweights", f'<div class="mtwo">{cols}</div>' + ed(x, "p", "heavy", f"From the city’s lists of its 10 costliest projects, with the city’s home counts.{differ}", "month__note")))
 
     fire = fire_text(x)
     if fire:
@@ -905,28 +932,28 @@ def body(x, all_, outline):
         tiles = [(f["filed"], "homes with rebuilding permits filed"), (f["permitted"], "of those permitted")]
         if f.get("cleared") and f.get("demos"):
             tiles.append((f["cleared"], f"demolitions finished, of {comma(f['demos'])} opened"))
-        out.append(section("Rebuilding after the Old Trails Fire", f'<p>{" ".join(fire)}</p><div class="mfigs mfigs--3">' + "".join(f"<div><b>{comma(n)}</b><span>{w}</span></div>" for n, w in tiles) + "</div>"))
+        out.append(section(x, "fire", "Rebuilding after the Old Trails Fire", f'{ed(x, "p", "fire", " ".join(fire))}<div class="mfigs mfigs--3">' + "".join(f"<div><b>{comma(n)}</b><span>{w}</span></div>" for n, w in tiles) + "</div>"))
 
     pair = ""
     d = x["report"].get("districts")
     if d and sum(d.values()) == now.get("permittedYear"):
         rows = [(f"District {k}", None, d[k], {"1": "Northeast", "2": "South", "3": "Northwest"}[k]) for k in sorted(d)]
-        pair += section("Where it’s happening", f'<p class="month__sub">Homes permitted by City Council district, {"January" if m.endswith("-01") else "January to " + name_of(m)}</p>{bars(rows, max(d.values()))}')
+        pair += section(x, "where", "Where it’s happening", ed(x, "p", "where", f'Homes permitted by City Council district, {"January" if m.endswith("-01") else "January to " + name_of(m)}', "month__sub") + bars(rows, max(d.values())))
     rent = rent_text(x)
     if rent:
-        pair += section("What renters are paying", f'<p>{rent}</p><p class="month__note">University of Washington survey, updated each quarter.</p>')
+        pair += section(x, "rent", "What renters are paying", ed(x, "p", "rent", rent) + ed(x, "p", "rent-source", "University of Washington survey, updated each quarter.", "month__note"))
     if pair:
         out.append(f'<div class="mtwo mtwo--parts">{pair}</div>')
 
     rows = ahead(x, page_link)
     if rows:
-        out.append(section("Since then, and coming up" if x["site"].get("after") else "Coming up", '<dl class="mnext">' + "".join(f"<dt>{a}</dt><dd>{b}</dd>" for a, b in rows) + "</dl>"))
+        out.append(section(x, "next", "Since then, and coming up" if x["site"].get("after") else "Coming up", '<dl class="mnext">' + "".join(f"<dt>{a}</dt><dd>{ed(x, 'span', k, b)}</dd>" for k, a, b in rows) + "</dl>"))
     if x["site"]["stories"]:
-        out.append(section("Worth reading", '<ul class="mreads">' + "".join(
+        out.append(section(x, "reads", "Worth reading", '<ul class="mreads">' + "".join(
             f'<li><a href="{e(s["link"])}" target="_blank" rel="noopener">{e(s["headline"])} ↗</a><span>{e(s["outlet"])}, {day_of(s["date"])}</span></li>' for s in x["site"]["stories"]) + "</ul>"))
     file = x["report"].get("file")
-    out.append(f'<p class="month__note month__src">Sources: {f"<a href=\"https://github.com/spokanerising/spokane-in-progress/blob/main/permit-reports/monthly/{e(file)}\">City of Spokane, {label_of(m)} Permit Report</a> (PDF); " if file else ""}'
-               f'city permit records{"; Washington Center for Real Estate Research" if rent else ""}. The city’s totals count every new home, including houses and accessory units. The main map shows projects with two or more.</p>')
+    out.append(ed(x, "p", "src", f'Sources: {f"<a href=\"https://github.com/spokanerising/spokane-in-progress/blob/main/permit-reports/monthly/{e(file)}\">City of Spokane, {label_of(m)} Permit Report</a> (PDF); " if file else ""}'
+               f'city permit records{"; Washington Center for Real Estate Research" if rent else ""}. The city’s totals count every new home, including houses and accessory units. The main map shows projects with two or more.', "month__note month__src"))
     out.append(neighbors(x, all_))
     return "\n".join(out)
 
@@ -940,26 +967,28 @@ def newsletter(x, images, origin):
     url = f"{origin}/{DIR}/{x['month']}/"
     link = lambda p, t: f'<a href="{origin}/p/{e(p["id"])}/">{t}</a>' if p else f'<a href="{origin}/stats">{t}</a>'
     img = lambda key, alt: f'<img src="{origin}/{IMAGES}/{images[key]}" alt="{e(alt)}">' if images.get(key) else ""
-    out = [f"<p>{x['dek']}</p>", '<div id="note"></div>']
+    x["autos"] = {}
+    out = [ed(x, "p", "dek", x["dek"]), '<div id="note"></div>']
     if big_picture(x):
-        out.append(f"<h2>The big picture</h2><p>{big_picture(x)}</p>" + (img("line", f"Chart: {review_head(x)}.") if charted(x) else ""))
+        out.append(ed(x, "h2", "h-big", "The big picture") + ed(x, "p", "big", big_picture(x)) + (img("line", f"Chart: {plain(words(x, 'chart-review', review_head(x)))}.") if charted(x) else ""))
     one = one_text(x)
     if one:
-        out.append(f"<h2>One to know: {e(one[0]['name'])}</h2><p>{' '.join(one[1])} {link(one[0], 'See the full project')}.</p>")
+        out.append(ed(x, "h2", "h-one-" + one[0]["id"], f"One to know: {e(one[0]['name'])}") + ed(x, "p", "one-" + one[0]["id"], " ".join(one[1])) + f"<p>{link(one[0], 'See the full project')}</p>")
     new, moved = listed(x)
-    row = lambda p, s: f"<li>{link(p, e(p['name']))}{', ' + homes(pages.units_of(p)) if pages.units_of(p) else ''} in {e(p.get('neighborhoodCouncil') or 'Spokane')}. {said(s)} {day_of(s['date'])}.</li>"
+    row = lambda p, s: f"<li>{link(p, e(p['name']))}{', ' + homes(pages.units_of(p)) if pages.units_of(p) else ''} in {e(p.get('neighborhoodCouncil') or 'Spokane')}. {ed(x, 'span', 'item-' + p['id'], f"{said(s)} {day_of(s['date'])}.")}</li>"
     if new:
-        out.append(f"<h2>New on the map</h2>{img('new', 'Map of the new projects listed below.')}<ol>{''.join(row(*r) for r in new[:9])}</ol>")
+        out.append(ed(x, "h2", "h-new", "New on the map") + f"{img('new', 'Map of the new projects listed below.')}<ol>{''.join(row(*r) for r in new[:9])}</ol>")
     if moved:
-        out.append(f"<h2>Moving ahead</h2><ul>{''.join(row(*r) for r in moved[:5])}</ul>")
+        out.append(ed(x, "h2", "h-moved", "Moving ahead") + f"<ul>{''.join(row(*r) for r in moved[:5])}</ul>")
     if fire_text(x):
-        out.append(f"<h2>Rebuilding after the Old Trails Fire</h2><p>{' '.join(fire_text(x))}</p>")
+        out.append(ed(x, "h2", "h-fire", "Rebuilding after the Old Trails Fire") + ed(x, "p", "fire", " ".join(fire_text(x))))
     if ahead(x):
-        out.append(f"<h2>{'Since then, and coming up' if x['site'].get('after') else 'Coming up'}</h2><ul>{''.join(f'<li><b>{a}:</b> {b}</li>' for a, b in ahead(x, link))}</ul>")
+        out.append(ed(x, "h2", "h-next", "Since then, and coming up" if x["site"].get("after") else "Coming up") + f"<ul>{''.join(f'<li><b>{a}:</b> {ed(x, "span", k, b)}</li>' for k, a, b in ahead(x, link))}</ul>")
     if x["site"]["stories"]:
-        out.append("<h2>Worth reading</h2><ul>" + "".join(f'<li><a href="{e(s["link"])}">{e(s["headline"])}</a> ({e(s["outlet"])})</li>' for s in x["site"]["stories"]) + "</ul>")
+        out.append(ed(x, "h2", "h-reads", "Worth reading") + "<ul>" + "".join(f'<li><a href="{e(s["link"])}">{e(s["headline"])}</a> ({e(s["outlet"])})</li>' for s in x["site"]["stories"]) + "</ul>")
     out.append(f'<p><a href="{url}">See the full month</a> on Spokane in Progress, with more charts and every project linked.</p>')
-    return f'<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>{e(x["title"])}</title><style>body{{max-width:600px;margin:30px auto;padding:0 20px;font:18px/1.55 Georgia,serif}}img{{width:100%}}</style></head>\n<body>{"".join(out)}</body></html>\n'
+    letter = "".join(out).replace('href="/', f'href="{origin}/')      # his own links can be short ones
+    return f'<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>{e(x["title"])}</title><style>body{{max-width:600px;margin:30px auto;padding:0 20px;font:18px/1.55 Georgia,serif}}img{{width:100%}}</style>{autos(x)}</head>\n<body>{letter}</body></html>\n'
 
 
 def dress(html_, x=None):
@@ -967,8 +996,9 @@ def dress(html_, x=None):
     tag = f' data-month="{x["month"]}" data-auto="{e(x["autoTitle"])}"' if x else ""
     return (html_.replace("</head>", '<link href="/month.css" rel="stylesheet">\n</head>', 1)
             .replace('<body class="page spage">', f'<body class="page spage page--month"{tag}>', 1)
+            .replace('<h1 class="spage__hed"', '<h1 class="spage__hed"' + (' data-edit="title"' if x else ""), 1)
             .replace('data-tab="latest"', 'data-tab="latest" aria-current="page"', 1)
-            .replace('<script src="/install.js"></script>', '<script src="/install.js"></script>' + ('\n<script src="/month.js"></script>' if x else ""), 1))
+            .replace('<script src="/install.js"></script>', '<script src="/install.js"></script>' + (f"\n{autos(x)}" if x else "") + '\n<script src="/month.js"></script>', 1))
 
 
 def plain(html_):
@@ -992,7 +1022,7 @@ def run(root=ROOT, today=None, origin=None):
         images = {k: image_name(x, k, h) for k, h in pictures(x, outline).items()}
         images = {k: n for k, n in images.items() if os.path.exists(os.path.join(root, IMAGES, n))}
         card = {"path": f"/{IMAGES}/{images['share']}", "type": "image/jpeg", "width": 1200, "height": 630, "alt": f"{label_of(m)}: {x['title']}"} if images.get("share") else None
-        text = plain(x["dek"])
+        text = plain(words(x, "dek", x["dek"]))
         page = pages.page(origin=origin, path=f"/{DIR}/{m}/", title=f"{label_of(m)}: {NAME.lower()}", og_title=f"{x['title']} · {label_of(m)}",
                           description=text if len(text) <= 165 else text[:162].rsplit(" ", 1)[0] + "…", heading=x["title"],
                           kicker=f"{NAME} · {label_of(m)}", main=body(x, all_, outline), current="/latest", card=card)
