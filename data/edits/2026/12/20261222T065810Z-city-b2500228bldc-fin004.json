@@ -1,0 +1,20 @@
+{
+  "project": "city-b2500228bldc",
+  "permits": [
+    "B2500228BLDC",
+    "B2603476BLDR",
+    "B2606001BLDC",
+    "B24M0106PDEV",
+    "B26M0014PDEV"
+  ],
+  "at": "2026-12-22T06:58:10Z",
+  "by": "Claude, for Anthony",
+  "set": {
+    "description": "Nine homes on two sites: four two-story townhouses at 4315 E Longfellow Ave, and a duplex and a three-unit townhouse building at 3819 E Rich Ave."
+  },
+  "was": {
+    "description": "Four new townhouse buildings with 12 homes, including a four-unit building, a duplex with four bedrooms, a garage, a covered deck, a covered entry area, and air conditioning, and a three-unit townhouse."
+  },
+  "unset": [],
+  "note": "Permits B2500228BLDC (4), B2603476BLDR (2) and B2606001BLDC (3). The 12 was an early plan."
+}

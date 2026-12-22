@@ -4,7 +4,7 @@
    follow by themselves. This file is only their layout and the few parts
    the panel doesn't have. */
 
-.spage__wrap { max-width: 1100px; margin: 0 auto; padding: 18px var(--gutter) 40px; }
+.spage__wrap { max-width: calc(1100px + 2 * var(--gutter)); margin: 0 auto; padding: 18px var(--gutter) 40px; }
 .spage__cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(260px, 320px); gap: 48px; align-items: start; }
 .spage__cols--one { grid-template-columns: minmax(0, 760px); }
 @media (max-width: 900px) { .spage__cols { grid-template-columns: minmax(0, 1fr); gap: 32px; } }
@@ -65,6 +65,13 @@
 .sbtn:hover { border-color: var(--ink); }
 .sbtn--ink { background: var(--ink); border-color: var(--ink); color: var(--paper); padding: 0 20px; }
 .sbtn--ink:hover { opacity: .88; }
+/* Phones: the map (and the Atlas) get their own rows, and the small buttons
+   share one, so none is left alone on a line. */
+@media (max-width: 600px) {
+  .sbtns { gap: 8px; }
+  .sbtn { flex: 1 1 auto; justify-content: center; padding: 0 10px; white-space: nowrap; }
+  .sbtns > a.sbtn { flex-basis: 100%; }
+}
 .sbtn:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
 /* Readers' two buttons, two-up under the picture, as in the map's panel. */
 /* Seen this site lately? (issue 441) */
@@ -154,7 +161,7 @@
 .ptab__group i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 8px; }
 .ptab__group span { font-weight: 400; color: var(--muted); }
 
-.spage__colophon { max-width: 1100px; }
+.spage__colophon { max-width: calc(1100px + 2 * var(--gutter)); }
 .spage__links { font-size: var(--fs-sm); }
 
 /* Print (issue 235): the page as a clean record. Controls go; a photo prints,

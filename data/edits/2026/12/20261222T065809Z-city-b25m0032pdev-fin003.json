@@ -1,0 +1,18 @@
+{
+  "project": "city-b25m0032pdev",
+  "permits": [
+    "B2513640BLDC",
+    "B2513641BLDC",
+    "B25M0032PDEV"
+  ],
+  "at": "2026-12-22T06:58:09Z",
+  "by": "Claude, for Anthony",
+  "set": {
+    "description": "Two new three-story apartment buildings with 24 homes each, plus site improvements."
+  },
+  "was": {
+    "description": "A new three-story multifamily building with 24 homes and associated site improvements."
+  },
+  "unset": [],
+  "note": "Permits B2513640BLDC and B2513641BLDC, 24 units each."
+}

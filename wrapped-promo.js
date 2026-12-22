@@ -119,5 +119,20 @@
 
   if (!phone()) return;
   if (seen()) bubble();
-  else setTimeout(welcome, 900);   // after the map has drawn, so it reads as news, not a wall
+  else setTimeout(whenMapIsClear, 900);   // after the map has drawn, so it reads as news, not a wall
+
+  // A reader who came for one project (a shared link) reads it first: the card
+  // waits until the project is closed and the map is back.
+  function whenMapIsClear() {
+    const busy = () => document.body.dataset.detail === "open";
+    if (!busy() && !new URLSearchParams(location.search).has("p")) return welcome();
+    let opened = busy();
+    const watch = new MutationObserver(() => {
+      if (busy()) { opened = true; return; }
+      if (!opened) return;
+      watch.disconnect();
+      welcome();
+    });
+    watch.observe(document.body, { attributes: true, attributeFilter: ["data-detail"] });
+  }
 })();

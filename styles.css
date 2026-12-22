@@ -168,13 +168,15 @@ a:hover { text-decoration-thickness: 2px; }
   font-weight: 600;
   letter-spacing: var(--ls-caps);
   text-transform: uppercase;
-  color: var(--ink);
+  color: var(--muted);
   text-decoration: none;
-  border-bottom: 1px solid var(--ink);
-  padding-bottom: 1px;
+  border-bottom: 2px solid transparent;
+  padding-bottom: 2px;
 }
 
-.masthead__nav a:hover { color: var(--link); border-bottom-color: var(--link); }
+/* The same menu as every other page (.pagenav). */
+.masthead__nav a:hover { color: var(--ink); }
+.masthead__nav a[aria-current="page"] { color: var(--ink); border-bottom-color: var(--ink); }
 
 /* ---------- the stage chart under the masthead ---------- */
 
@@ -253,15 +255,14 @@ a:hover { text-decoration-thickness: 2px; }
 .spine__seg { transition: flex-grow 0.35s ease; min-width: 3px; }
 @media (prefers-reduced-motion: reduce) { .spine__grp, .spine__seg { transition: none; } }
 /* The same bar on project, neighborhood, district, developer and All projects pages (pages.py spine). */
-.spine--page .spine__lbl, .spine--page .spine__stall { overflow: hidden; text-overflow: ellipsis; }
+/* A group can be a sliver: its name and stalled count wrap onto two lines
+   instead of being cut off, and the group keeps room for them. */
+.spine--page .spine__grp { min-width: 5.5em; }
+.spine--page .spine__lbl, .spine--page .spine__stall { white-space: normal; }
 .spine__key--page { margin-bottom: 14px; }
 /* In a project's Neighborhood section: room under the key, and a hairline
    between the chart and the rows below it. */
 .psec .spine--page { margin-top: 4px; }
-/* There a group can be a sliver: its name and stalled count wrap onto two
-   lines instead of being cut off, and the group keeps room for them. */
-.psec .spine--page .spine__grp { min-width: 5.5em; }
-.psec .spine--page .spine__lbl, .psec .spine--page .spine__stall { overflow: visible; text-overflow: clip; white-space: normal; }
 .psec .spine--page .spine__lbl { display: flex; align-items: flex-end; min-height: 2.5em; }
 /* The key as on the map's key card: two columns that read down, in stage
    order, then room and a hairline before the rows below. */
@@ -1171,9 +1172,12 @@ body.page {
 .pagenav a:hover { color: var(--ink); }
 .pagenav a[aria-current="page"] { color: var(--ink); border-bottom-color: var(--ink); }
 
+/* Every page's text starts under the logo, where the header's 1,100px column
+   begins. Pages with a contents sidebar (.tocpage) put the sidebar there and
+   the text beside it. */
 .article {
   max-width: 720px;
-  margin: 0 auto;
+  margin: 0 auto 0 max(0px, calc(50% - 550px - var(--gutter)));
   padding: clamp(28px, 4vw, 48px) var(--gutter) 40px;
   font-size: var(--fs-lead);
   line-height: 1.6;
@@ -1225,6 +1229,13 @@ body.page {
 .stat { display: grid; gap: 4px; border-top: 2px solid var(--ink); padding-top: 8px; }
 .stat > b { font-family: var(--sans); font-weight: 800; font-size: var(--fs-num); line-height: 1; font-variant-numeric: lining-nums tabular-nums; }
 .stat span { font-size: var(--fs-ui); line-height: 1.35; color: var(--ink-2); }
+
+/* Phones: the three opening numbers stay on one row. */
+@media (max-width: 600px) {
+  #stats { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px 14px; }
+  #stats .stat { align-content: start; }
+  #stats .stat small { white-space: normal; }
+}
 
 .section { margin-top: 44px; }
 
@@ -1553,7 +1564,7 @@ body.page {
 
 .button:hover { background: var(--ink-2); }
 
-.colophon--page { max-width: 720px; margin: 40px auto 0; padding: 18px var(--gutter) 40px; }
+.colophon--page { max-width: 720px; margin: 40px auto 0 max(0px, calc(50% - 550px - var(--gutter))); padding: 18px var(--gutter) 40px; }
 
 @media (max-width: 600px) {
   .bars__row { grid-template-columns: minmax(0, 1fr) 70px; gap: 4px 10px; }
@@ -3551,6 +3562,7 @@ p, li, dd, figcaption, .prov, .note { text-wrap: pretty; }
    on a tile), so the links read as stories worth opening. */
 .pnews .pnews__item { display: grid; grid-template-columns: 132px 1fr; gap: 14px; align-items: start; padding: 12px 0; }
 .pnews__art { display: block; aspect-ratio: 1.91 / 1; overflow: hidden; border-radius: 2px; background: var(--paper-2); text-decoration: none; }
+.pnews__tile[hidden] { display: none; }
 .pnews__art img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .pnews__tile { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%; padding: 6px;
   text-align: center; border-top: 3px solid var(--ink); font: var(--display-weight) var(--fs-sm)/1.1 var(--display); color: var(--ink); }
@@ -4237,7 +4249,7 @@ html.vt-wait::view-transition-old(root), html.vt-wait::view-transition-new(root)
 
 /* Build your own chart (charts/, issue 217). Settings on the left, the
    chart on the right; on phones the chart comes first and the settings follow. */
-.builder { max-width: 1240px; margin: 0 auto; padding: clamp(28px, 4vw, 44px) var(--gutter) 48px; }
+.builder { max-width: calc(1100px + 2 * var(--gutter)); margin: 0 auto; padding: clamp(28px, 4vw, 48px) var(--gutter) 48px; }
 .builder .kicker a { color: inherit; text-decoration: none; }
 .builder .kicker a:hover { text-decoration: underline; }
 .builder__intro { max-width: 720px; margin: 0 0 26px; font-family: var(--deck); font-weight: var(--deck-weight); font-size: var(--fs-intro); line-height: 1.4; color: var(--ink-2); }
@@ -4359,11 +4371,11 @@ html.vt-wait::view-transition-old(root), html.vt-wait::view-transition-new(root)
 .bfield > legend { margin-bottom: 8px; }
 
 /* ---- Latest (latest.html, issue 242): a feed of news stories and city actions ---- */
-.latest { max-width: 1040px; }
+.latest { max-width: calc(1100px + 2 * var(--gutter)); }
 .latest > .kicker, .latest > .article__hed, .latest > .article__dek, .latest > .byline, .latest__bar, .latest__note { max-width: 680px; }
 .latest__cols { display: grid; grid-template-columns: minmax(0, 1fr); }
 @media (min-width: 1000px) {
-  .latest__cols { grid-template-columns: minmax(0, 680px) 280px; gap: 48px; align-items: start; }
+  .latest__cols { grid-template-columns: minmax(0, 720px) 300px; justify-content: space-between; gap: 48px; align-items: start; }
   .latest__rail { position: sticky; top: 24px; padding-top: 10px; }
 }
 /* Phones and narrow windows: no wrap-up; Most covered after the feed. */
@@ -4640,9 +4652,9 @@ body.is-textediting .textedit__on { outline: 2px solid var(--link) !important; o
 .toc__where { display: none; }
 
 @media (min-width: 1180px) {
-  .tocpage .article, .tocpage .colophon--page { margin-left: max(320px, calc(50vw - 330px)); margin-right: auto; }
+  .tocpage .article, .tocpage .colophon--page { margin-left: max(320px, calc(50vw - 254px)); margin-right: auto; }
   .statspage .jumpbar, .tocpage .jumps, .tocbar { display: none; }
-  .toc { position: fixed; top: var(--toc-top, 0px); bottom: 0; left: max(24px, calc(50vw - 626px)); z-index: 4; width: 236px; overflow-y: auto; padding: 18px 18px 24px 0; border-right: 1px solid var(--rule); scrollbar-width: thin; }
+  .toc { position: fixed; top: var(--toc-top, 0px); bottom: 0; left: max(24px, calc(50vw - 550px)); z-index: 4; width: 236px; overflow-y: auto; padding: 18px 18px 24px 0; border-right: 1px solid var(--rule); scrollbar-width: thin; }
   .toc > ol > li { margin: 0 0 8px; }
   .toc a { padding: 2px 0 2px 10px; margin-left: -3px; border-left: 3px solid transparent; }
   .toc ol ol a { display: flex; align-items: center; min-height: 24px; padding-left: 26px; font-size: var(--fs-sm); line-height: 1.3; color: var(--muted); }

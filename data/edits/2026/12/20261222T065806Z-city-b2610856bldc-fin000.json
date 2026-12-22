@@ -1,0 +1,18 @@
+{
+  "project": "city-b2610856bldc",
+  "permits": [
+    "B2610856BLDC"
+  ],
+  "at": "2026-12-22T06:58:06Z",
+  "by": "Claude, for Anthony",
+  "set": {
+    "description": "A new six-story apartment building with 200 homes over two levels of underground parking, with ground-floor shops and offices and a rooftop lounge.",
+    "stories": 6
+  },
+  "was": {
+    "description": "New six-story multifamily building with 200 housing units, ground-floor commercial space, undeground parking, and a rooftop amenity area.",
+    "stories": 8
+  },
+  "unset": [],
+  "note": "The permit (B2610856BLDC) says six stories over two underground parking levels; 8 counted the parking."
+}

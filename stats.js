@@ -582,7 +582,7 @@ function waffleChart() {
     ? `Middle housing is most of the projects but only ${pct(shareH)}% of the homes`
     : `Middle housing is ${pct(shareP)}% of the projects and ${pct(shareH)}% of the homes`;
   const unsized = projects.filter((p) => !(p.units > 0)), unsizedMid = unsized.filter((p) => p.middleHousing).length;
-  const left = unsized.length ? ` Leaves out ${plural(unsized.length, "project", "projects")} with no home count yet${unsizedMid ? `, ${fmt(unsizedMid)} of them middle housing` : ""}.` : "";
+  const left = unsized.length ? ` Leaves out ${plural(unsized.length, "project", "projects")} with no home count yet${!unsizedMid ? "" : unsized.length === 1 ? ", a middle housing project" : `, ${fmt(unsizedMid)} of them middle housing`}.` : "";
   const byP = COUNT === "projects", per = byP ? 1 : 10, m = byP ? byProjects : sumUnits, N = countNoun();
   const scale = byP ? "Each square is one project" : `Each square is ${per} homes`;
   const groups = [

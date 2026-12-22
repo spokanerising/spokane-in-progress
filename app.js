@@ -1887,7 +1887,9 @@ function drawInView() {
   const inView = shown.filter((p) => Number.isFinite(p.lng) && bounds.contains([p.lng, p.lat]));
   const homes = unitsOf(inView);
   countText(box,
-    inView.length === shown.length
+    !shown.length ? "No matching projects"
+      : !inView.length ? "No projects in view"
+      : inView.length === shown.length
       ? `All ${plural(inView.length, "project", "projects")} in view`
       : `${plural(inView.length, "project", "projects")}${homes ? ` with ${plural(homes, "home", "homes")}` : ""} in view`);
 }
@@ -2236,6 +2238,7 @@ function filingLine(p) {
   const [y, m, d] = p.lastFiling.split("-").map(Number), now = new Date();
   const n = (now.getFullYear() - y) * 12 + now.getMonth() + 1 - m - (now.getDate() < d ? 1 : 0);
   const quiet = n >= 6 && p.status !== "Stalled" ? ` <b>Quiet for ${n < 10 ? SMALL[n] : n} months.</b>` : "";
+  if (!quiet && p.lastFiling === p.statusUpdated) return "";   // the stage line above just gave this date
   return `<p class="track__fresh">Last city filing ${escapeHtml(apDate(p.lastFiling))}.${quiet}</p>`;
 }
 

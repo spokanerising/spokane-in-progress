@@ -822,7 +822,7 @@ def news_section(p):
                 f'<span class="pnews__day">{int(d.group(3))}</span><span class="pnews__yr">{d.group(1)}</span>') if d else e(n.get("outlet") or host)
         # The date tile already says when, so the line under the headline doesn't.
         meta = " · ".join(e(x) for x in [n.get("outlet"), ap_date(n.get("date")) if n.get("date") and (img or not d) else ""] if x)
-        art = (f'<img src="{e(img)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">' if img
+        art = (f'<img src="{e(img)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="pnews__tile" hidden>{tile}</span>' if img
                else f'<span class="pnews__tile">{tile}</span>')
         lis.append(f'<li class="pnews__item"><a class="pnews__art" href="{e(n["url"])}" rel="noopener" tabindex="-1" aria-hidden="true">{art}</a>'
                    f'<div class="pnews__text">{"<span class=\"pnews__col\">Spokane Rising</span>" if n.get("column") else ""}'
@@ -1041,6 +1041,8 @@ def filing_line(p, today=""):
         return ""
     n = 0 if p.get("status") == "Stalled" else quiet_months(p, today)
     quiet = f" <b>Quiet for {SMALL[n] if n < 10 else n} months.</b>" if n else ""
+    if not quiet and p["lastFiling"] == p.get("statusUpdated"):
+        return ""   # the stage line above just gave this date
     return f'<p class="track__fresh">Last city filing {e(ap_date(p["lastFiling"]))}.{quiet}</p>'
 
 
