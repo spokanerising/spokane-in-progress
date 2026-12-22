@@ -1,26 +1,26 @@
 {
- "asOf": "2026-12-20",
+ "asOf": "2026-12-22",
  "permits": {
   "draws": 200,
   "futures": {
-   "order": 0.545,
-   "pickIsBuilt": 0.158,
-   "type": 0.895
+   "order": 0.571,
+   "pickIsBuilt": 0.224,
+   "type": 0.897
   },
   "margin": {
-   "order": 0.555,
-   "pickIsBuilt": 0.263,
-   "type": 0.912
+   "order": 0.572,
+   "pickIsBuilt": 0.345,
+   "type": 0.897
   },
-  "n": 73,
+  "n": 74,
   "rows": [
    {
-    "futuresPick": "town",
+    "futuresPick": "walk",
     "key": "permit:3018 E EVERETT AVE",
-    "margin": -0.748,
+    "margin": -0.67,
     "met": 0,
     "miss": true,
-    "pick": "town",
+    "pick": "walk",
     "range": [
      7,
      31
@@ -36,7 +36,7 @@
    {
     "futuresPick": "town",
     "key": "permit:608 E 7TH AVE",
-    "margin": -0.734,
+    "margin": -0.656,
     "met": 0,
     "miss": false,
     "pick": "town",
@@ -55,7 +55,7 @@
    {
     "futuresPick": "town",
     "key": "permit:1615 W GARLAND AVE",
-    "margin": -0.684,
+    "margin": -0.593,
     "met": 0,
     "miss": true,
     "pick": "town",
@@ -74,12 +74,12 @@
    {
     "futuresPick": "town",
     "key": "permit:2513 N REGAL ST",
-    "margin": -0.631,
+    "margin": -0.527,
     "met": 0,
     "miss": false,
     "pick": "town",
     "range": [
-     33,
+     51,
      206
     ],
     "type": "walk",
@@ -93,7 +93,7 @@
    {
     "futuresPick": "walk",
     "key": "permit:6030 N RUBY ST",
-    "margin": -0.718,
+    "margin": -0.637,
     "met": 0,
     "miss": false,
     "pick": "walk",
@@ -112,12 +112,12 @@
    {
     "futuresPick": "town",
     "key": "permit:3003 N NAPA ST",
-    "margin": -0.768,
+    "margin": -0.691,
     "met": 0,
     "miss": true,
     "pick": "town",
     "range": [
-     8,
+     9,
      30
     ],
     "type": "walk",
@@ -131,12 +131,12 @@
    {
     "futuresPick": "town",
     "key": "permit:1916 N WALL ST",
-    "margin": -0.659,
+    "margin": -0.578,
     "met": 0,
     "miss": false,
     "pick": "town",
     "range": [
-     6,
+     7,
      23
     ],
     "type": "four",
@@ -150,12 +150,12 @@
    {
     "futuresPick": "town",
     "key": "permit:1221 N MONROE ST",
-    "margin": -0.719,
+    "margin": -0.625,
     "met": 0,
     "miss": false,
     "pick": "town",
     "range": [
-     5,
+     7,
      28
     ],
     "type": "walk",
@@ -169,12 +169,12 @@
    {
     "futuresPick": "town",
     "key": "permit:812 E 5TH AVE",
-    "margin": -0.702,
+    "margin": -0.61,
     "met": 0,
     "miss": false,
     "pick": "town",
     "range": [
-     11,
+     16,
      67
     ],
     "type": "walk",
@@ -188,7 +188,7 @@
    {
     "futuresPick": "town",
     "key": "permit:1622 E SHARP AVE",
-    "margin": -0.732,
+    "margin": -0.652,
     "met": 0,
     "miss": false,
     "pick": "town",
@@ -207,7 +207,7 @@
    {
     "futuresPick": "town",
     "key": "permit:514 W 1ST AVE",
-    "margin": -0.727,
+    "margin": -0.642,
     "met": 0,
     "miss": false,
     "pick": "town",
@@ -226,12 +226,12 @@
    {
     "futuresPick": "town",
     "key": "permit:1606 N FISKE ST",
-    "margin": -0.561,
+    "margin": -0.463,
     "met": 0,
     "miss": false,
-    "pick": "town",
+    "pick": "walk",
     "range": [
-     14,
+     22,
      80
     ],
     "type": "walk",
@@ -245,12 +245,12 @@
    {
     "futuresPick": "town",
     "key": "permit:4001 W CROWN AVE",
-    "margin": -0.584,
+    "margin": -0.5,
     "met": 0,
     "miss": true,
     "pick": "walk",
     "range": [
-     9,
+     14,
      54
     ],
     "type": "walk",
@@ -262,9 +262,9 @@
     ]
    },
    {
-    "futuresPick": "town",
+    "futuresPick": "walk",
     "key": "permit:3002 N CRESTLINE ST",
-    "margin": -0.552,
+    "margin": -0.473,
     "met": 0,
     "miss": false,
     "pick": "walk",
@@ -283,7 +283,7 @@
    {
     "futuresPick": "town",
     "key": "permit:3602 N MONROE ST",
-    "margin": -0.5,
+    "margin": -0.471,
     "met": 0,
     "miss": false,
     "pick": "town",
@@ -302,12 +302,12 @@
    {
     "futuresPick": "town",
     "key": "permit:628 S PERRY ST",
-    "margin": -0.515,
+    "margin": -0.411,
     "met": 0,
     "miss": false,
-    "pick": "town",
+    "pick": "walk",
     "range": [
-     46,
+     71,
      250
     ],
     "type": "walk",
@@ -321,7 +321,7 @@
    {
     "futuresPick": "town",
     "key": "permit:1307 S ADAMS ST",
-    "margin": -0.625,
+    "margin": -0.591,
     "met": 0,
     "miss": false,
     "pick": "town",
@@ -340,12 +340,12 @@
    {
     "futuresPick": "town",
     "key": "permit:2308 W 2ND AVE",
-    "margin": -0.603,
+    "margin": -0.511,
     "met": 0,
     "miss": false,
     "pick": "town",
     "range": [
-     14,
+     10,
      46
     ],
     "type": "walk",
@@ -359,7 +359,7 @@
    {
     "futuresPick": "town",
     "key": "permit:605 S ADAMS ST",
-    "margin": -0.676,
+    "margin": -0.594,
     "met": 0,
     "miss": false,
     "pick": "town",
@@ -378,7 +378,7 @@
    {
     "futuresPick": "town",
     "key": "permit:617 S ADAMS ST",
-    "margin": -0.678,
+    "margin": -0.596,
     "met": 0,
     "miss": false,
     "pick": "town",
@@ -397,7 +397,7 @@
    {
     "futuresPick": "town",
     "key": "permit:1818 E PACIFIC AVE",
-    "margin": -0.544,
+    "margin": -0.513,
     "met": 0,
     "miss": false,
     "pick": "town",
@@ -416,12 +416,12 @@
    {
     "futuresPick": "town",
     "key": "permit:714 S HATCH ST",
-    "margin": -0.535,
+    "margin": -0.441,
     "met": 0,
     "miss": false,
     "pick": "town",
     "range": [
-     16,
+     23,
      94
     ],
     "type": "walk",
@@ -433,14 +433,14 @@
     ]
    },
    {
-    "futuresPick": "town",
+    "futuresPick": "walk",
     "key": "permit:2002 N MONROE ST",
-    "margin": -0.349,
+    "margin": -0.242,
     "met": 0,
     "miss": true,
     "pick": "walk",
     "range": [
-     31,
+     43,
      194
     ],
     "type": "walk",
@@ -452,14 +452,14 @@
     ]
    },
    {
-    "futuresPick": "town",
+    "futuresPick": "walk",
     "key": "permit:1451 N MADELIA ST",
-    "margin": -0.638,
+    "margin": -0.557,
     "met": 0,
     "miss": false,
-    "pick": "town",
+    "pick": "walk",
     "range": [
-     30,
+     41,
      167
     ],
     "type": "walk",
@@ -471,14 +471,14 @@
     ]
    },
    {
-    "futuresPick": "town",
+    "futuresPick": "walk",
     "key": "permit:1449 N MADELIA ST",
-    "margin": -0.678,
+    "margin": -0.599,
     "met": 0,
     "miss": false,
-    "pick": "town",
+    "pick": "walk",
     "range": [
-     30,
+     34,
      187
     ],
     "type": "walk",
@@ -490,14 +490,14 @@
     ]
    },
    {
-    "futuresPick": "town",
+    "futuresPick": "walk",
     "key": "permit:1655 E SINTO AVE",
-    "margin": -0.641,
+    "margin": -0.56,
     "met": 0,
     "miss": false,
-    "pick": "town",
+    "pick": "walk",
     "range": [
-     30,
+     34,
      187
     ],
     "type": "walk",
@@ -511,10 +511,10 @@
    {
     "futuresPick": "town",
     "key": "permit:1411 E IRON BRIDGE WAY",
-    "margin": -0.578,
+    "margin": -0.493,
     "met": 0,
     "miss": false,
-    "pick": "town",
+    "pick": "walk",
     "range": [
      49,
      124
@@ -530,7 +530,7 @@
    {
     "futuresPick": "town",
     "key": "permit:1801 W MALLON AVE",
-    "margin": -0.616,
+    "margin": -0.529,
     "met": 0,
     "miss": false,
     "pick": "town",
@@ -549,12 +549,12 @@
    {
     "futuresPick": "walk",
     "key": "permit:6020 N ASTOR ST",
-    "margin": -0.44,
+    "margin": -0.341,
     "met": 0,
     "miss": false,
     "pick": "walk",
     "range": [
-     10,
+     14,
      46
     ],
     "type": "walk",
@@ -568,7 +568,7 @@
    {
     "futuresPick": "town",
     "key": "permit:3508 E 34TH AVE",
-    "margin": -0.505,
+    "margin": -0.429,
     "met": 0,
     "miss": false,
     "pick": "town",
@@ -587,7 +587,7 @@
    {
     "futuresPick": "four",
     "key": "permit:2901 E BALDWIN AVE",
-    "margin": -0.532,
+    "margin": -0.453,
     "met": 0,
     "miss": false,
     "pick": "four",
@@ -606,7 +606,7 @@
    {
     "futuresPick": "town",
     "key": "permit:2907 E BALDWIN AVE",
-    "margin": -0.527,
+    "margin": -0.447,
     "met": 0,
     "miss": false,
     "pick": "town",
@@ -625,12 +625,12 @@
    {
     "futuresPick": "town",
     "key": "permit:4747 N HAVEN ST",
-    "margin": -0.347,
+    "margin": -0.243,
     "met": 0,
     "miss": true,
-    "pick": "town",
+    "pick": "walk",
     "range": [
-     15,
+     22,
      88
     ],
     "type": "walk",
@@ -644,10 +644,10 @@
    {
     "futuresPick": "town",
     "key": "permit:907 E INDIANA AVE",
-    "margin": -0.552,
+    "margin": -0.476,
     "met": 0,
     "miss": false,
-    "pick": "town",
+    "pick": "walk",
     "range": [
      9,
      27
@@ -663,7 +663,7 @@
    {
     "futuresPick": "town",
     "key": "permit:206 W 8TH AVE",
-    "margin": -0.535,
+    "margin": -0.437,
     "met": 0,
     "miss": false,
     "pick": "town",
@@ -682,12 +682,12 @@
    {
     "futuresPick": "walk",
     "key": "permit:1651 E NORTH FOOTHILLS DR",
-    "margin": -0.445,
+    "margin": -0.343,
     "met": 0,
     "miss": true,
     "pick": "walk",
     "range": [
-     45,
+     70,
      250
     ],
     "type": "walk",
@@ -701,12 +701,12 @@
    {
     "futuresPick": "town",
     "key": "permit:1517 S GRAND BLVD",
-    "margin": -0.618,
+    "margin": -0.545,
     "met": 0,
     "miss": false,
     "pick": "town",
     "range": [
-     8,
+     6,
      26
     ],
     "type": "walk",
@@ -720,7 +720,7 @@
    {
     "futuresPick": "town",
     "key": "permit:2017 W 9TH AVE",
-    "margin": -0.624,
+    "margin": -0.547,
     "met": 0,
     "miss": false,
     "pick": "town",
@@ -739,12 +739,12 @@
    {
     "futuresPick": "town",
     "key": "permit:1924 W GARDNER AVE",
-    "margin": -0.702,
+    "margin": -0.627,
     "met": 0,
     "miss": false,
     "pick": "town",
     "range": [
-     11,
+     15,
      61
     ],
     "type": "walk",
@@ -758,12 +758,12 @@
    {
     "futuresPick": "town",
     "key": "permit:3134 N STUART ST",
-    "margin": -0.574,
+    "margin": -0.491,
     "met": 0,
     "miss": true,
     "pick": "walk",
     "range": [
-     8,
+     13,
      54
     ],
     "type": "walk",
@@ -777,12 +777,12 @@
    {
     "futuresPick": "town",
     "key": "permit:3165 N STUART ST",
-    "margin": -0.641,
+    "margin": -0.565,
     "met": 0,
     "miss": true,
     "pick": "town",
     "range": [
-     8,
+     6,
      27
     ],
     "type": "walk",
@@ -796,7 +796,7 @@
    {
     "futuresPick": "town",
     "key": "permit:1323 W 8TH AVE",
-    "margin": -0.74,
+    "margin": -0.67,
     "met": 0,
     "miss": false,
     "pick": "town",
@@ -815,7 +815,7 @@
    {
     "futuresPick": "town",
     "key": "permit:1222 E MARIETTA AVE",
-    "margin": -0.545,
+    "margin": -0.467,
     "met": 0,
     "miss": false,
     "pick": "town",
@@ -834,12 +834,12 @@
    {
     "futuresPick": "town",
     "key": "permit:951 W WALTON AVE",
-    "margin": -0.329,
+    "margin": -0.22,
     "met": 0,
     "miss": true,
-    "pick": "town",
+    "pick": "walk",
     "range": [
-     11,
+     17,
      68
     ],
     "type": "walk",
@@ -853,7 +853,7 @@
    {
     "futuresPick": "town",
     "key": "permit:1010 E 11TH AVE",
-    "margin": -0.581,
+    "margin": -0.554,
     "met": 0,
     "miss": false,
     "pick": "town",
@@ -872,10 +872,10 @@
    {
     "futuresPick": "town",
     "key": "permit:city-b24m0016pdev",
-    "margin": -0.545,
+    "margin": -0.467,
     "met": 0,
     "miss": false,
-    "pick": "town",
+    "pick": "walk",
     "range": [
      6,
      18
@@ -891,7 +891,7 @@
    {
     "futuresPick": "town",
     "key": "permit:2404 W COLLEGE AVE",
-    "margin": -0.597,
+    "margin": -0.518,
     "met": 0,
     "miss": false,
     "pick": "town",
@@ -910,12 +910,12 @@
    {
     "futuresPick": "town",
     "key": "permit:4107 E 28TH AVE",
-    "margin": -0.648,
+    "margin": -0.578,
     "met": 0,
     "miss": true,
     "pick": "town",
     "range": [
-     17,
+     23,
      102
     ],
     "type": "walk",
@@ -929,7 +929,7 @@
    {
     "futuresPick": "town",
     "key": "permit:city-b2404320bldc",
-    "margin": -0.506,
+    "margin": -0.452,
     "met": 0,
     "miss": true,
     "pick": "town",
@@ -946,9 +946,9 @@
     ]
    },
    {
-    "futuresPick": "town",
+    "futuresPick": "walk",
     "key": "permit:2501 E UPRIVER DR",
-    "margin": -0.577,
+    "margin": -0.501,
     "met": 0,
     "miss": false,
     "pick": "walk",
@@ -967,7 +967,7 @@
    {
     "futuresPick": "town",
     "key": "permit:2328 E 28TH AVE",
-    "margin": -0.55,
+    "margin": -0.479,
     "met": 0,
     "miss": false,
     "pick": "town",
@@ -986,12 +986,12 @@
    {
     "futuresPick": "town",
     "key": "permit:city-b2406223bldc",
-    "margin": -0.362,
+    "margin": -0.262,
     "met": 0,
     "miss": false,
     "pick": "town",
     "range": [
-     7,
+     5,
      20
     ],
     "type": "walk",
@@ -1005,7 +1005,7 @@
    {
     "futuresPick": "town",
     "key": "permit:4341 N DEARBORN DR",
-    "margin": -0.512,
+    "margin": -0.437,
     "met": 0,
     "miss": false,
     "pick": "town",
@@ -1024,10 +1024,10 @@
    {
     "futuresPick": "town",
     "key": "permit:1027 W AUGUSTA AVE",
-    "margin": -0.478,
+    "margin": -0.398,
     "met": 0,
     "miss": false,
-    "pick": "four",
+    "pick": "walk",
     "range": [
      4,
      12
@@ -1043,10 +1043,10 @@
    {
     "futuresPick": "town",
     "key": "permit:city-b2422146bldc",
-    "margin": -0.514,
+    "margin": -0.434,
     "met": 0,
     "miss": false,
-    "pick": "four",
+    "pick": "town",
     "range": [
      4,
      13
@@ -1062,7 +1062,7 @@
    {
     "futuresPick": "town",
     "key": "permit:city-b2500228bldc",
-    "margin": -0.045,
+    "margin": -0.044,
     "met": 0,
     "miss": true,
     "pick": "town",
@@ -1079,12 +1079,12 @@
     ]
    },
    {
-    "futuresPick": "town",
+    "futuresPick": "walk",
     "key": "permit:city-b2500821bldc",
-    "margin": -0.78,
+    "margin": -0.725,
     "met": 0,
     "miss": false,
-    "pick": "town",
+    "pick": "walk",
     "range": [
      400,
      400
@@ -1100,7 +1100,7 @@
    {
     "futuresPick": "town",
     "key": "permit:2812 E 4TH AVE",
-    "margin": -0.516,
+    "margin": -0.487,
     "met": 0,
     "miss": false,
     "pick": "town",
@@ -1118,8 +1118,27 @@
    },
    {
     "futuresPick": "town",
+    "key": "permit:plat-8th-ave-duplexes",
+    "margin": -0.439,
+    "met": 0,
+    "miss": false,
+    "pick": "town",
+    "range": [
+     4,
+     6
+    ],
+    "type": "four",
+    "units": 4,
+    "went": true,
+    "wide": [
+     4,
+     6
+    ]
+   },
+   {
+    "futuresPick": "town",
     "key": "permit:city-b2505565bldc",
-    "margin": -0.498,
+    "margin": -0.418,
     "met": 0,
     "miss": false,
     "pick": "four",
@@ -1138,10 +1157,10 @@
    {
     "futuresPick": "town",
     "key": "permit:city-b2506988bldc",
-    "margin": -0.565,
+    "margin": -0.486,
     "met": 0,
     "miss": false,
-    "pick": "town",
+    "pick": "walk",
     "range": [
      19,
      48
@@ -1155,14 +1174,14 @@
     ]
    },
    {
-    "futuresPick": "town",
+    "futuresPick": "walk",
     "key": "permit:229 E AUGUSTA AVE",
-    "margin": -0.576,
+    "margin": -0.494,
     "met": 0,
     "miss": false,
-    "pick": "tri",
+    "pick": "walk",
     "range": [
-     5,
+     6,
      14
     ],
     "type": "walk",
@@ -1176,7 +1195,7 @@
    {
     "futuresPick": "town",
     "key": "permit:city-b2511463bldr",
-    "margin": -0.472,
+    "margin": -0.396,
     "met": 0,
     "miss": false,
     "pick": "town",
@@ -1195,7 +1214,7 @@
    {
     "futuresPick": "town",
     "key": "permit:city-b2511997bldc",
-    "margin": -0.207,
+    "margin": -0.206,
     "met": 0,
     "miss": false,
     "pick": "town",
@@ -1214,7 +1233,7 @@
    {
     "futuresPick": "town",
     "key": "permit:city-b25m0032pdev",
-    "margin": -0.326,
+    "margin": -0.222,
     "met": 0,
     "miss": false,
     "pick": "town",
@@ -1233,7 +1252,7 @@
    {
     "futuresPick": "town",
     "key": "permit:city-b2515401bldc",
-    "margin": -0.507,
+    "margin": -0.448,
     "met": 0,
     "miss": false,
     "pick": "town",
@@ -1252,12 +1271,12 @@
    {
     "futuresPick": "walk",
     "key": "permit:city-b24m0048pdev",
-    "margin": -0.403,
+    "margin": -0.304,
     "met": 0,
     "miss": false,
     "pick": "walk",
     "range": [
-     128,
+     168,
      250
     ],
     "type": "walk",
@@ -1271,7 +1290,7 @@
    {
     "futuresPick": "walk",
     "key": "permit:city-b25m0044pdev",
-    "margin": -0.499,
+    "margin": -0.404,
     "met": 0,
     "miss": false,
     "pick": "walk",
@@ -1290,7 +1309,7 @@
    {
     "futuresPick": "walk",
     "key": "permit:monthly-b2600350",
-    "margin": -0.375,
+    "margin": -0.268,
     "met": 0,
     "miss": false,
     "pick": "walk",
@@ -1309,12 +1328,12 @@
    {
     "futuresPick": "town",
     "key": "permit:city-b2600511bldc",
-    "margin": -0.266,
+    "margin": -0.156,
     "met": 0,
     "miss": true,
     "pick": "walk",
     "range": [
-     15,
+     22,
      88
     ],
     "type": "walk",
@@ -1328,7 +1347,7 @@
    {
     "futuresPick": "town",
     "key": "permit:city-b25m0094pdev",
-    "margin": -0.504,
+    "margin": -0.404,
     "met": 0,
     "miss": false,
     "pick": "town",
@@ -1347,8 +1366,8 @@
    {
     "futuresPick": "town",
     "key": "permit:city-b25m0112pdev",
-    "margin": 0.181,
-    "met": 109,
+    "margin": 0.183,
+    "met": 110,
     "miss": true,
     "pick": "town",
     "range": [
@@ -1366,7 +1385,7 @@
    {
     "futuresPick": "town",
     "key": "permit:city-b2607209bldr",
-    "margin": -0.505,
+    "margin": -0.447,
     "met": 0,
     "miss": false,
     "pick": "town",
@@ -1385,7 +1404,7 @@
    {
     "futuresPick": "walk",
     "key": "permit:city-b25m0035pdev",
-    "margin": -0.375,
+    "margin": -0.314,
     "met": 0,
     "miss": false,
     "pick": "walk",
@@ -1394,7 +1413,7 @@
      14
     ],
     "type": "town",
-    "units": 4,
+    "units": 6,
     "went": true,
     "wide": [
      2,
@@ -1403,31 +1422,31 @@
    }
   ],
   "size": {
-   "explore": 0.912,
-   "quick": 0.404
+   "explore": 0.914,
+   "quick": 0.397
   },
   "skipped": 0,
   "stalled": 16,
-  "went": 57
+  "went": 58
  },
  "site": {
   "draws": 200,
   "futures": {
-   "order": 0.339,
-   "pickIsBuilt": 0.182,
-   "type": 0.955
+   "order": 0.343,
+   "pickIsBuilt": 0.208,
+   "type": 0.958
   },
   "margin": {
-   "order": 0.379,
-   "pickIsBuilt": 0.182,
-   "type": 0.955
+   "order": 0.377,
+   "pickIsBuilt": 0.208,
+   "type": 0.958
   },
-  "n": 68,
+  "n": 70,
   "rows": [
    {
     "futuresPick": "town",
     "key": "city-b25m0066pdev",
-    "margin": 0.247,
+    "margin": 0.249,
     "met": 181,
     "miss": false,
     "pick": "town",
@@ -1446,7 +1465,7 @@
    {
     "futuresPick": "walk",
     "key": "city-b24m0117pdev",
-    "margin": 0.051,
+    "margin": 0.053,
     "met": 0,
     "miss": true,
     "pick": "walk",
@@ -1465,7 +1484,7 @@
    {
     "futuresPick": "town",
     "key": "city-b2505565bldc",
-    "margin": -0.498,
+    "margin": -0.418,
     "met": 0,
     "miss": false,
     "pick": "four",
@@ -1484,12 +1503,12 @@
    {
     "futuresPick": "walk",
     "key": "city-b2503883elec",
-    "margin": -0.435,
+    "margin": -0.334,
     "met": 0,
     "miss": true,
     "pick": "walk",
     "range": [
-     45,
+     70,
      250
     ],
     "type": "walk",
@@ -1503,7 +1522,7 @@
    {
     "futuresPick": "town",
     "key": "city-b25m0055pdev",
-    "margin": -0.629,
+    "margin": -0.55,
     "met": 0,
     "miss": false,
     "pick": "town",
@@ -1522,10 +1541,10 @@
    {
     "futuresPick": "town",
     "key": "city-b25m0052pdev",
-    "margin": -0.363,
+    "margin": -0.253,
     "met": 0,
     "miss": false,
-    "pick": "town",
+    "pick": "walk",
     "range": [
      13,
      51
@@ -1541,8 +1560,8 @@
    {
     "futuresPick": "town",
     "key": "city-b25m0112pdev",
-    "margin": 0.18,
-    "met": 105,
+    "margin": 0.182,
+    "met": 108,
     "miss": true,
     "pick": "town",
     "range": [
@@ -1560,12 +1579,12 @@
    {
     "futuresPick": "town",
     "key": "city-b2400924bldc",
-    "margin": -0.447,
+    "margin": -0.339,
     "met": 0,
     "miss": false,
     "pick": "town",
     "range": [
-     56,
+     72,
      250
     ],
     "type": "walk",
@@ -1579,7 +1598,7 @@
    {
     "futuresPick": "town",
     "key": "p2p-308-w-5th-ave",
-    "margin": -0.575,
+    "margin": -0.491,
     "met": 0,
     "miss": false,
     "pick": "town",
@@ -1598,12 +1617,12 @@
    {
     "futuresPick": "town",
     "key": "city-b25m0010pdev",
-    "margin": -0.261,
+    "margin": -0.149,
     "met": 0,
     "miss": true,
-    "pick": "town",
+    "pick": "walk",
     "range": [
-     18,
+     26,
      106
     ],
     "type": "walk",
@@ -1617,12 +1636,12 @@
    {
     "futuresPick": "town",
     "key": "city-b2322189bldc",
-    "margin": -0.489,
+    "margin": -0.383,
     "met": 0,
     "miss": false,
     "pick": "town",
     "range": [
-     17,
+     22,
      107
     ],
     "type": "walk",
@@ -1636,7 +1655,7 @@
    {
     "futuresPick": "town",
     "key": "city-b25m0033pdev",
-    "margin": -0.468,
+    "margin": -0.37,
     "met": 0,
     "miss": false,
     "pick": "town",
@@ -1655,7 +1674,7 @@
    {
     "futuresPick": "town",
     "key": "city-b25m0026pdev",
-    "margin": 0.081,
+    "margin": 0.083,
     "met": 4,
     "miss": false,
     "pick": "town",
@@ -1674,7 +1693,7 @@
    {
     "futuresPick": "town",
     "key": "city-b25m0021pdev",
-    "margin": -0.245,
+    "margin": -0.132,
     "met": 0,
     "miss": false,
     "pick": "town",
@@ -1693,12 +1712,12 @@
    {
     "futuresPick": "town",
     "key": "city-b2604501bldc",
-    "margin": -0.424,
+    "margin": -0.331,
     "met": 0,
     "miss": true,
     "pick": "town",
     "range": [
-     40,
+     56,
      248
     ],
     "type": "walk",
@@ -1712,8 +1731,8 @@
    {
     "futuresPick": "town",
     "key": "city-b25m0017pdev",
-    "margin": 0.132,
-    "met": 42,
+    "margin": 0.134,
+    "met": 46,
     "miss": false,
     "pick": "town",
     "range": [
@@ -1731,7 +1750,7 @@
    {
     "futuresPick": "town",
     "key": "city-b25m0094pdev",
-    "margin": -0.508,
+    "margin": -0.409,
     "met": 0,
     "miss": false,
     "pick": "town",
@@ -1750,12 +1769,12 @@
    {
     "futuresPick": "town",
     "key": "city-b2402843bldc",
-    "margin": -0.548,
+    "margin": -0.453,
     "met": 0,
     "miss": false,
     "pick": "town",
     "range": [
-     13,
+     16,
      67
     ],
     "type": "walk",
@@ -1769,10 +1788,10 @@
    {
     "futuresPick": "town",
     "key": "city-b2515401bldc",
-    "margin": -0.528,
+    "margin": -0.471,
     "met": 0,
     "miss": false,
-    "pick": "town",
+    "pick": "walk",
     "range": [
      16,
      48
@@ -1788,7 +1807,7 @@
    {
     "futuresPick": "town",
     "key": "city-b25m0002pdev",
-    "margin": -0.61,
+    "margin": -0.525,
     "met": 0,
     "miss": false,
     "pick": "town",
@@ -1807,7 +1826,7 @@
    {
     "futuresPick": "town",
     "key": "city-b24m0152pdev",
-    "margin": -0.025,
+    "margin": -0.024,
     "met": 0,
     "miss": false,
     "pick": "town",
@@ -1826,12 +1845,12 @@
    {
     "futuresPick": "town",
     "key": "city-b2415962bldc",
-    "margin": -0.464,
+    "margin": -0.354,
     "met": 0,
     "miss": false,
     "pick": "town",
     "range": [
-     35,
+     41,
      213
     ],
     "type": "walk",
@@ -1845,7 +1864,7 @@
    {
     "futuresPick": "town",
     "key": "city-b2608030elec",
-    "margin": -0.498,
+    "margin": -0.424,
     "met": 0,
     "miss": false,
     "pick": "town",
@@ -1864,12 +1883,12 @@
    {
     "futuresPick": "walk",
     "key": "city-b24m0146pdev",
-    "margin": -0.333,
+    "margin": -0.22,
     "met": 0,
     "miss": false,
     "pick": "walk",
     "range": [
-     12,
+     16,
      71
     ],
     "type": "walk",
@@ -1883,7 +1902,7 @@
    {
     "futuresPick": "town",
     "key": "city-b24m0145pdev",
-    "margin": -0.547,
+    "margin": -0.467,
     "met": 0,
     "miss": false,
     "pick": "town",
@@ -1902,12 +1921,12 @@
    {
     "futuresPick": "town",
     "key": "city-b2607616bldc",
-    "margin": -0.575,
+    "margin": -0.519,
     "met": 0,
     "miss": false,
     "pick": "town",
     "range": [
-     20,
+     25,
      100
     ],
     "type": "walk",
@@ -1921,7 +1940,7 @@
    {
     "futuresPick": "town",
     "key": "city-b25m0096pdev",
-    "margin": -0.589,
+    "margin": -0.505,
     "met": 0,
     "miss": false,
     "pick": "town",
@@ -1940,7 +1959,7 @@
    {
     "futuresPick": "town",
     "key": "city-b2607209bldr",
-    "margin": -0.505,
+    "margin": -0.447,
     "met": 0,
     "miss": false,
     "pick": "town",
@@ -1959,12 +1978,12 @@
    {
     "futuresPick": "town",
     "key": "city-b24m0137pdev",
-    "margin": -0.557,
+    "margin": -0.479,
     "met": 0,
     "miss": false,
     "pick": "town",
     "range": [
-     4,
+     5,
      17
     ],
     "type": "four",
@@ -1978,7 +1997,7 @@
    {
     "futuresPick": "town",
     "key": "city-b24m0036pdev",
-    "margin": -0.531,
+    "margin": -0.472,
     "met": 0,
     "miss": false,
     "pick": "town",
@@ -1997,12 +2016,12 @@
    {
     "futuresPick": "town",
     "key": "city-b24m0128pdev",
-    "margin": -0.549,
+    "margin": -0.469,
     "met": 0,
     "miss": false,
     "pick": "town",
     "range": [
-     13,
+     9,
      38
     ],
     "type": "walk",
@@ -2016,7 +2035,7 @@
    {
     "futuresPick": "town",
     "key": "city-b24m0129pdev",
-    "margin": -0.459,
+    "margin": -0.378,
     "met": 0,
     "miss": false,
     "pick": "town",
@@ -2035,7 +2054,7 @@
    {
     "futuresPick": "town",
     "key": "city-b24m0122pdev",
-    "margin": -0.296,
+    "margin": -0.186,
     "met": 0,
     "miss": false,
     "pick": "town",
@@ -2052,14 +2071,14 @@
     ]
    },
    {
-    "futuresPick": "town",
+    "futuresPick": "walk",
     "key": "city-b24m0105pdev",
-    "margin": -0.393,
+    "margin": -0.287,
     "met": 0,
     "miss": false,
     "pick": "walk",
     "range": [
-     37,
+     49,
      228
     ],
     "type": "walk",
@@ -2073,7 +2092,7 @@
    {
     "futuresPick": "town",
     "key": "city-b24m0096pdev",
-    "margin": -0.405,
+    "margin": -0.382,
     "met": 0,
     "miss": false,
     "pick": "town",
@@ -2092,7 +2111,7 @@
    {
     "futuresPick": "town",
     "key": "city-b2510514bldr",
-    "margin": -0.558,
+    "margin": -0.557,
     "met": 0,
     "miss": false,
     "pick": "town",
@@ -2111,7 +2130,7 @@
    {
     "futuresPick": "town",
     "key": "city-b24m0094pdev",
-    "margin": -0.209,
+    "margin": -0.208,
     "met": 0,
     "miss": false,
     "pick": "town",
@@ -2130,7 +2149,7 @@
    {
     "futuresPick": "town",
     "key": "city-b24m0087pdev",
-    "margin": -0.242,
+    "margin": -0.241,
     "met": 0,
     "miss": false,
     "pick": "town",
@@ -2149,7 +2168,7 @@
    {
     "futuresPick": "town",
     "key": "city-b2511463bldr",
-    "margin": -0.526,
+    "margin": -0.456,
     "met": 0,
     "miss": false,
     "pick": "town",
@@ -2167,11 +2186,30 @@
    },
    {
     "futuresPick": "town",
+    "key": "plat-8th-ave-duplexes",
+    "margin": -0.439,
+    "met": 0,
+    "miss": false,
+    "pick": "town",
+    "range": [
+     4,
+     6
+    ],
+    "type": "four",
+    "units": 4,
+    "went": true,
+    "wide": [
+     4,
+     6
+    ]
+   },
+   {
+    "futuresPick": "town",
     "key": "city-b24m0057pdev",
-    "margin": -0.264,
+    "margin": -0.263,
     "met": 0,
     "miss": true,
-    "pick": "town",
+    "pick": "walk",
     "range": [
      3,
      5
@@ -2187,12 +2225,12 @@
    {
     "futuresPick": "town",
     "key": "city-b24m0052pdev",
-    "margin": -0.633,
+    "margin": -0.557,
     "met": 0,
     "miss": true,
     "pick": "town",
     "range": [
-     8,
+     9,
      29
     ],
     "type": "walk",
@@ -2206,12 +2244,12 @@
    {
     "futuresPick": "town",
     "key": "city-b24m0053pdev",
-    "margin": -0.594,
+    "margin": -0.519,
     "met": 0,
     "miss": false,
     "pick": "town",
     "range": [
-     10,
+     7,
      32
     ],
     "type": "walk",
@@ -2225,7 +2263,7 @@
    {
     "futuresPick": "town",
     "key": "city-b24m0045pdev",
-    "margin": -0.491,
+    "margin": -0.411,
     "met": 0,
     "miss": false,
     "pick": "town",
@@ -2244,7 +2282,7 @@
    {
     "futuresPick": "walk",
     "key": "city-b24m0064pdev",
-    "margin": -0.533,
+    "margin": -0.469,
     "met": 0,
     "miss": false,
     "pick": "walk",
@@ -2263,10 +2301,10 @@
    {
     "futuresPick": "town",
     "key": "city-b24m0016pdev",
-    "margin": -0.549,
+    "margin": -0.471,
     "met": 0,
     "miss": false,
-    "pick": "town",
+    "pick": "walk",
     "range": [
      6,
      18
@@ -2282,7 +2320,7 @@
    {
     "futuresPick": "town",
     "key": "city-b2500228bldc",
-    "margin": -0.082,
+    "margin": -0.08,
     "met": 0,
     "miss": true,
     "pick": "walk",
@@ -2301,7 +2339,7 @@
    {
     "futuresPick": "town",
     "key": "city-b24m0008pdev",
-    "margin": -0.4,
+    "margin": -0.299,
     "met": 0,
     "miss": true,
     "pick": "walk",
@@ -2320,7 +2358,7 @@
    {
     "futuresPick": "town",
     "key": "city-b24m0003pdev",
-    "margin": -0.607,
+    "margin": -0.522,
     "met": 0,
     "miss": false,
     "pick": "town",
@@ -2339,7 +2377,7 @@
    {
     "futuresPick": "town",
     "key": "city-b2510826bldr",
-    "margin": -0.506,
+    "margin": -0.428,
     "met": 0,
     "miss": false,
     "pick": "walk",
@@ -2358,7 +2396,7 @@
    {
     "futuresPick": "town",
     "key": "city-b2404320bldc",
-    "margin": -0.496,
+    "margin": -0.442,
     "met": 0,
     "miss": true,
     "pick": "town",
@@ -2377,7 +2415,7 @@
    {
     "futuresPick": "town",
     "key": "monthly-b23m0147pdev",
-    "margin": -0.465,
+    "margin": -0.364,
     "met": 0,
     "miss": false,
     "pick": "town",
@@ -2396,7 +2434,7 @@
    {
     "futuresPick": "town",
     "key": "city-b23m0140pdev",
-    "margin": -0.314,
+    "margin": -0.203,
     "met": 0,
     "miss": false,
     "pick": "town",
@@ -2413,14 +2451,14 @@
     ]
    },
    {
-    "futuresPick": "town",
+    "futuresPick": "walk",
     "key": "city-b23m0139pdev",
-    "margin": -0.468,
+    "margin": -0.365,
     "met": 0,
     "miss": false,
-    "pick": "town",
+    "pick": "walk",
     "range": [
-     27,
+     37,
      172
     ],
     "type": "walk",
@@ -2434,7 +2472,7 @@
    {
     "futuresPick": "town",
     "key": "city-b23m0126pdev",
-    "margin": -0.156,
+    "margin": -0.155,
     "met": 0,
     "miss": false,
     "pick": "town",
@@ -2453,7 +2491,7 @@
    {
     "futuresPick": "town",
     "key": "city-b23m0117pdev",
-    "margin": -0.597,
+    "margin": -0.518,
     "met": 0,
     "miss": false,
     "pick": "town",
@@ -2472,7 +2510,7 @@
    {
     "futuresPick": "town",
     "key": "city-b23m0106pdev",
-    "margin": -0.543,
+    "margin": -0.499,
     "met": 0,
     "miss": false,
     "pick": "town",
@@ -2491,7 +2529,7 @@
    {
     "futuresPick": "town",
     "key": "city-b23m0098pdev",
-    "margin": -0.307,
+    "margin": -0.306,
     "met": 0,
     "miss": true,
     "pick": "town",
@@ -2508,9 +2546,9 @@
     ]
    },
    {
-    "futuresPick": "walk",
+    "futuresPick": "town",
     "key": "city-b23m0092pdev",
-    "margin": -0.3,
+    "margin": -0.299,
     "met": 0,
     "miss": false,
     "pick": "walk",
@@ -2529,7 +2567,7 @@
    {
     "futuresPick": "town",
     "key": "city-b23m0072pdev",
-    "margin": -0.552,
+    "margin": -0.508,
     "met": 0,
     "miss": false,
     "pick": "town",
@@ -2547,8 +2585,27 @@
    },
    {
     "futuresPick": "town",
+    "key": "plat-lacrosse-townhomes",
+    "margin": -0.423,
+    "met": 0,
+    "miss": false,
+    "pick": "town",
+    "range": [
+     2,
+     5
+    ],
+    "type": "town",
+    "units": 3,
+    "went": true,
+    "wide": [
+     2,
+     5
+    ]
+   },
+   {
+    "futuresPick": "town",
     "key": "city-b23m0061pdev",
-    "margin": -0.33,
+    "margin": -0.22,
     "met": 0,
     "miss": false,
     "pick": "town",
@@ -2567,7 +2624,7 @@
    {
     "futuresPick": "town",
     "key": "city-b23m0054pdev",
-    "margin": -0.456,
+    "margin": -0.364,
     "met": 0,
     "miss": false,
     "pick": "town",
@@ -2584,9 +2641,9 @@
     ]
    },
    {
-    "futuresPick": "town",
+    "futuresPick": "walk",
     "key": "city-b23m0056pdev",
-    "margin": -0.478,
+    "margin": -0.386,
     "met": 0,
     "miss": false,
     "pick": "walk",
@@ -2605,7 +2662,7 @@
    {
     "futuresPick": "town",
     "key": "city-b23m0047pdev",
-    "margin": -0.193,
+    "margin": -0.191,
     "met": 0,
     "miss": false,
     "pick": "town",
@@ -2624,7 +2681,7 @@
    {
     "futuresPick": "town",
     "key": "city-b23m0040pdev",
-    "margin": -0.48,
+    "margin": -0.419,
     "met": 0,
     "miss": false,
     "pick": "town",
@@ -2643,12 +2700,12 @@
    {
     "futuresPick": "town",
     "key": "city-b23m0026pdev",
-    "margin": -0.465,
+    "margin": -0.355,
     "met": 0,
     "miss": false,
     "pick": "town",
     "range": [
-     11,
+     14,
      71
     ],
     "type": "walk",
@@ -2662,7 +2719,7 @@
    {
     "futuresPick": "town",
     "key": "city-b22m0123pdev",
-    "margin": -0.627,
+    "margin": -0.542,
     "met": 0,
     "miss": false,
     "pick": "town",
@@ -2681,12 +2738,12 @@
    {
     "futuresPick": "town",
     "key": "city-b2406223bldc",
-    "margin": -0.362,
+    "margin": -0.262,
     "met": 0,
     "miss": false,
     "pick": "town",
     "range": [
-     7,
+     5,
      20
     ],
     "type": "walk",
@@ -2698,14 +2755,14 @@
     ]
    },
    {
-    "futuresPick": "town",
+    "futuresPick": "walk",
     "key": "city-b21m0114pdev",
-    "margin": -0.463,
+    "margin": -0.356,
     "met": 0,
     "miss": false,
     "pick": "walk",
     "range": [
-     98,
+     152,
      250
     ],
     "type": "walk",
@@ -2718,12 +2775,12 @@
    }
   ],
   "size": {
-   "explore": 0.864,
-   "quick": 0.318
+   "explore": 0.875,
+   "quick": 0.375
   },
   "skipped": 0,
   "stalled": 46,
-  "went": 22
+  "went": 24
  },
  "version": 1
 }

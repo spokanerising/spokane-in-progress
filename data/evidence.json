@@ -70,24 +70,24 @@
    "model": null,
    "observed": "2026-12-16",
    "plain": {
-    "absError": 0.135,
-    "bias": -0.135,
+    "absError": 0.158,
+    "bias": -0.158,
     "inBand": null,
     "n": 5
    },
    "ratio": null,
-   "ratioFrom": 4,
+   "ratioFrom": 7,
    "source": "Spokane County Assessor, OpenData/Property sales layers",
    "status": "unsupported",
    "what": "Holdout test for houses with same-parcel permits, without proof of completion"
   },
   "check.proforma": {
    "checks": {
-    "financing": 0.437,
+    "financing": 0.428,
     "fit": 0.535,
     "market": 0.515,
-    "resilience": 0.419,
-    "return": 0.414
+    "resilience": 0.42,
+    "return": 0.415
    },
    "fits": "whether the pro forma tells projects that happen from ones that stall, as proposed",
    "geo": "City of Spokane",
@@ -97,7 +97,7 @@
    "resized": 12,
    "source": "Spokane in Progress projects, scored by proforma/backtest.js",
    "stalled": {
-    "medianMargin": -0.355,
+    "medianMargin": -0.36,
     "n": 46,
     "verdicts": {
      "below": 44,
@@ -111,9 +111,9 @@
    },
    "status": "observed",
    "unit": "chance a project that went ahead outscores one that stalled",
-   "value": 0.371,
+   "value": 0.377,
    "went": {
-    "medianMargin": -0.424,
+    "medianMargin": -0.426,
     "n": 24,
     "verdicts": {
      "below": 23,
@@ -124,7 +124,7 @@
   },
   "check.sales": {
    "absError": 0.159,
-   "bias": -0.015,
+   "bias": -0.014,
    "fits": "the nearby-median benchmark the card shows for houses",
    "holdout": [
     "2025-12-16",
@@ -666,7 +666,7 @@
    "observed": "2026-12-16",
    "source": "Spokane County Assessor, OpenData/Property sales layers",
    "span": [
-    "2025-12-20",
+    "2025-12-22",
     "2026-12-16"
    ],
    "status": "unsupported",
@@ -676,14 +676,14 @@
   },
   "sale.house": {
    "geo": "City of Spokane and its edge",
-   "hi": 497000,
+   "hi": 498000,
    "lo": 290000,
-   "n": 3878,
+   "n": 3877,
    "notFor": "price per sq. ft. (county records carry no size or year built)",
    "observed": "2026-12-16",
    "source": "Spokane County Assessor, OpenData/Property sales layers",
    "span": [
-    "2025-12-20",
+    "2025-12-22",
     "2026-12-16"
    ],
    "status": "observed",
@@ -705,11 +705,11 @@
      "missingParcel": 0,
      "unknownKind": 411
     },
-    "inputRows": 5196,
+    "inputRows": 5195,
     "permits": {
      "parcel": 7,
      "proximityOnly": 45,
-     "unmatched": 3994
+     "unmatched": 3993
     }
    },
    "n": 7,
@@ -738,7 +738,7 @@
    "observed": "2026-12-16",
    "source": "Spokane County Assessor, OpenData/Property sales layers",
    "span": [
-    "2025-12-20",
+    "2025-12-22",
     "2026-12-16"
    ],
    "status": "observed",
@@ -833,7 +833,7 @@
   },
   "tune.cost.small": {
    "after": 0.0,
-   "before": -0.434,
+   "before": -0.444,
    "fits": "Spokane's building, design and operating costs, which no public survey measures",
    "geo": "City of Spokane",
    "n": 10,
@@ -842,7 +842,7 @@
    "source": "Spokane in Progress projects that went ahead, scored by proforma/backtest.js",
    "status": "proxy",
    "unit": "times the building, design and operating costs",
-   "value": 0.614,
+   "value": 0.613,
    "what": "Cost factor tuned to projects that went ahead, buildings of three or four homes, and townhomes"
   },
   "value.built.large": {

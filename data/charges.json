@@ -2,8 +2,8 @@
  "version": 1,
  "sources": {
   "gfc": {
-   "status": "ok",
-   "checked": "2026-12-20",
+   "status": "failed",
+   "checked": "2026-12-22",
    "asOf": "2026-12-14",
    "sha256": "43e70aa4f545d57649ed18b7e38d6f6d7ad61d511eaddc664abfd3319ad93373",
    "table": {
@@ -51,11 +51,12 @@
       "6\"": 337208
      }
     }
-   }
+   },
+   "note": "no 'Water GFC Rates' table"
   },
   "salesTax": {
    "status": "ok",
-   "checked": "2026-12-20",
+   "checked": "2026-12-22",
    "asOf": "2026-12-14",
    "sha256": "f74bb5cf623e926114da6931faa230ec3add1e416fc4798aebe9dfd24ebf454b",
    "table": {
@@ -65,7 +66,7 @@
   },
   "reet": {
    "status": "ok",
-   "checked": "2026-12-20",
+   "checked": "2026-12-22",
    "asOf": "2026-12-15",
    "sha256": "5ad86e75adf3a0f5025f914096e6ec7595b217dbb2481598824c226a4738d8c1",
    "table": [
@@ -115,7 +116,7 @@
   },
   "reetLocal": {
    "status": "ok",
-   "checked": "2026-12-20",
+   "checked": "2026-12-22",
    "asOf": "2026-12-14",
    "sha256": "47d6155eed0531d24aeea357f6f90676d5b42fe9302f10655b2f6d0804070ca6",
    "table": {
@@ -126,7 +127,7 @@
   },
   "levy": {
    "status": "ok",
-   "checked": "2026-12-20",
+   "checked": "2026-12-22",
    "asOf": "2026-12-20",
    "sha256": "c09c9650135deb40dc755afa41425f562bce03efe0361a19d0c79abd1d7af4f8",
    "table": {
@@ -161,24 +162,18 @@
    }
   },
   "permits": {
-   "checked": "2026-12-20",
+   "checked": "2026-12-22",
    "doc": "development-fee-schedule-2026.pdf",
    "seen": [],
    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
    "status": "failed"
   },
   "tif": {
-   "checked": "2026-12-20",
+   "checked": "2026-12-22",
    "doc": "appendix-a-2026-impact-fee-rate-schedules-effective-2026-01-01.pdf",
-   "seen": [
-    "appendix-a-2023-impact-fee-rate-schedules-effective-2023-03-14-2023-03-20.pdf",
-    "appendix-a-2024-impact-fee-rate-schedules-effective-1-1-24.pdf",
-    "appendix-a-2024-impact-fee-rate-schedules-effective-6-12-24.pdf",
-    "appendix-a-2025-impact-fee-rate-schedules-effective-2025-01-01.pdf",
-    "appendix-a-2026-impact-fee-rate-schedules-effective-2026-01-01.pdf"
-   ],
-   "sha256": "b8858df1e971a00d9bdda19e04fa184a43157c31cc99a142d7a999dbe9e2a5cf",
-   "status": "ok"
+   "seen": [],
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "status": "failed"
   }
  },
  "changes": [
@@ -211,9 +206,10 @@
    "source": "levy"
   }
  ],
- "checked": "2026-12-20",
+ "checked": "2026-12-22",
  "flags": [
-  "Property tax by tax code area: updated from the source: levy.rates[3].rate None -> 0.008811; levy.rates[4].rate None -> 0.009766",
-  "Building permit fee schedule: couldn't see the city's list of schedules; the 2026 figures stand."
+  "Water and sewer connection charges: couldn't read the source (no 'Water GFC Rates' table). Kept the last good figures from 2026-12-14.",
+  "Building permit fee schedule: couldn't see the city's list of schedules; the 2026 figures stand.",
+  "Transportation impact fees: couldn't see the city's list of schedules; the 2026 figures stand."
  ]
 }

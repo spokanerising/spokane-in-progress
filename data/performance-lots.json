@@ -1,26 +1,26 @@
 {
- "asOf": "2026-12-20",
+ "asOf": "2026-12-22",
  "rows": [
   {
    "key": "city-b2505565bldc",
    "live": {
-    "margin": -0.297,
-    "own": -0.481,
+    "margin": -0.296,
+    "own": -0.401,
     "pass": false,
     "pick": "four",
     "pickUnits": 4,
     "tenure": "rent"
    },
    "measured": {
-    "margin": -0.33,
-    "own": -0.506,
+    "margin": -0.326,
+    "own": -0.427,
     "pass": false,
     "pick": "four",
     "pickUnits": 4,
     "tenure": "rent"
    },
    "profiles": {
-    "margin": 0.221,
+    "margin": 0.15,
     "pass": true,
     "pick": "four",
     "pickUnits": 4,
@@ -32,26 +32,26 @@
   {
    "key": "city-b2503883elec",
    "live": {
-    "margin": -0.027,
-    "own": -0.389,
+    "margin": -0.062,
+    "own": -0.287,
     "pass": false,
     "pick": "walk",
     "pickUnits": 100,
     "tenure": "rent"
    },
    "measured": {
-    "margin": -0.085,
-    "own": -0.413,
+    "margin": -0.113,
+    "own": -0.312,
     "pass": false,
     "pick": "walk",
-    "pickUnits": 100,
+    "pickUnits": 79,
     "tenure": "rent"
    },
    "profiles": {
-    "margin": 0.37,
+    "margin": 0.261,
     "pass": true,
     "pick": "walk",
-    "pickUnits": 79,
+    "pickUnits": 99,
     "tenure": "rent"
    },
    "type": "walk",
@@ -60,23 +60,23 @@
   {
    "key": "city-b25m0112pdev",
    "live": {
-    "margin": 0.046,
-    "own": 0.196,
+    "margin": 0.047,
+    "own": 0.198,
     "pass": false,
     "pick": "town",
     "pickUnits": 6,
     "tenure": "sell"
    },
    "measured": {
-    "margin": 0.046,
-    "own": 0.196,
+    "margin": 0.047,
+    "own": 0.198,
     "pass": false,
     "pick": "town",
     "pickUnits": 6,
     "tenure": "sell"
    },
    "profiles": {
-    "margin": 0.399,
+    "margin": 0.413,
     "pass": true,
     "pick": "town",
     "pickUnits": 6,
@@ -88,26 +88,26 @@
   {
    "key": "city-b2400924bldc",
    "live": {
-    "margin": -0.2,
-    "own": -0.371,
+    "margin": -0.148,
+    "own": -0.261,
     "pass": false,
-    "pick": "town",
-    "pickUnits": 40,
-    "tenure": "sell"
+    "pick": "walk",
+    "pickUnits": 101,
+    "tenure": "rent"
    },
    "measured": {
-    "margin": -0.2,
-    "own": -0.396,
+    "margin": -0.185,
+    "own": -0.287,
     "pass": false,
-    "pick": "town",
-    "pickUnits": 40,
-    "tenure": "sell"
+    "pick": "walk",
+    "pickUnits": 110,
+    "tenure": "rent"
    },
    "profiles": {
-    "margin": 0.173,
+    "margin": 0.159,
     "pass": true,
     "pick": "walk",
-    "pickUnits": 88,
+    "pickUnits": 110,
     "tenure": "rent"
    },
    "type": "walk",
@@ -116,26 +116,26 @@
   {
    "key": "p2p-308-w-5th-ave",
    "live": {
-    "margin": -0.038,
-    "own": -0.575,
+    "margin": -0.036,
+    "own": -0.491,
     "pass": false,
     "pick": "town",
     "pickUnits": 37,
     "tenure": "sell"
    },
    "measured": {
-    "margin": -0.038,
-    "own": -0.592,
+    "margin": -0.036,
+    "own": -0.509,
     "pass": false,
     "pick": "town",
     "pickUnits": 37,
     "tenure": "sell"
    },
    "profiles": {
-    "margin": 0.125,
+    "margin": 0.119,
     "pass": true,
     "pick": "walk",
-    "pickUnits": 57,
+    "pickUnits": 90,
     "tenure": "rent"
    },
    "type": "pod",
@@ -144,26 +144,26 @@
   {
    "key": "city-b2322189bldc",
    "live": {
-    "margin": -0.169,
-    "own": -0.463,
+    "margin": -0.168,
+    "own": -0.361,
     "pass": false,
     "pick": "town",
     "pickUnits": 17,
     "tenure": "sell"
    },
    "measured": {
-    "margin": -0.169,
-    "own": -0.483,
+    "margin": -0.168,
+    "own": -0.383,
     "pass": false,
     "pick": "town",
     "pickUnits": 17,
     "tenure": "sell"
    },
    "profiles": {
-    "margin": 0.186,
+    "margin": 0.183,
     "pass": true,
     "pick": "walk",
-    "pickUnits": 27,
+    "pickUnits": 46,
     "tenure": "rent"
    },
    "type": "walk",
@@ -172,26 +172,26 @@
   {
    "key": "city-b2604501bldc",
    "live": {
-    "margin": 0.129,
-    "own": -0.435,
+    "margin": 0.131,
+    "own": -0.346,
     "pass": false,
     "pick": "town",
     "pickUnits": 40,
     "tenure": "sell"
    },
    "measured": {
-    "margin": 0.129,
-    "own": -0.459,
+    "margin": 0.131,
+    "own": -0.371,
     "pass": false,
     "pick": "town",
     "pickUnits": 40,
     "tenure": "sell"
    },
    "profiles": {
-    "margin": 0.36,
+    "margin": 0.32,
     "pass": true,
     "pick": "walk",
-    "pickUnits": 79,
+    "pickUnits": 99,
     "tenure": "rent"
    },
    "type": "walk",
@@ -200,23 +200,23 @@
   {
    "key": "city-b25m0094pdev",
    "live": {
-    "margin": -0.065,
-    "own": -0.484,
+    "margin": -0.063,
+    "own": -0.385,
     "pass": false,
     "pick": "town",
     "pickUnits": 7,
     "tenure": "sell"
    },
    "measured": {
-    "margin": -0.065,
-    "own": -0.502,
+    "margin": -0.063,
+    "own": -0.404,
     "pass": false,
     "pick": "town",
     "pickUnits": 7,
     "tenure": "sell"
    },
    "profiles": {
-    "margin": 0.126,
+    "margin": 0.14,
     "pass": true,
     "pick": "town",
     "pickUnits": 6,
@@ -228,23 +228,23 @@
   {
    "key": "city-b2515401bldc",
    "live": {
-    "margin": -0.195,
-    "own": -0.514,
+    "margin": -0.149,
+    "own": -0.46,
     "pass": false,
     "pick": "walk",
-    "pickUnits": 40,
+    "pickUnits": 24,
     "tenure": "rent"
    },
    "measured": {
-    "margin": -0.232,
-    "own": -0.537,
+    "margin": -0.185,
+    "own": -0.482,
     "pass": false,
     "pick": "walk",
-    "pickUnits": 40,
+    "pickUnits": 24,
     "tenure": "rent"
    },
    "profiles": {
-    "margin": 0.245,
+    "margin": 0.242,
     "pass": true,
     "pick": "walk",
     "pickUnits": 40,
@@ -256,26 +256,26 @@
   {
    "key": "city-b2415962bldc",
    "live": {
-    "margin": -0.124,
-    "own": -0.455,
+    "margin": -0.107,
+    "own": -0.35,
     "pass": false,
-    "pick": "town",
-    "pickUnits": 40,
-    "tenure": "sell"
+    "pick": "walk",
+    "pickUnits": 86,
+    "tenure": "rent"
    },
    "measured": {
-    "margin": -0.124,
-    "own": -0.477,
+    "margin": -0.123,
+    "own": -0.373,
     "pass": false,
     "pick": "town",
     "pickUnits": 40,
     "tenure": "sell"
    },
    "profiles": {
-    "margin": 0.221,
+    "margin": 0.208,
     "pass": true,
     "pick": "walk",
-    "pickUnits": 69,
+    "pickUnits": 86,
     "tenure": "rent"
    },
    "type": "walk",
@@ -284,23 +284,23 @@
   {
    "key": "city-b2608030elec",
    "live": {
-    "margin": 0.23,
-    "own": -0.472,
+    "margin": 0.232,
+    "own": -0.398,
     "pass": true,
     "pick": "town",
     "pickUnits": 5,
     "tenure": "sell"
    },
    "measured": {
-    "margin": 0.23,
-    "own": -0.497,
+    "margin": 0.232,
+    "own": -0.424,
     "pass": true,
     "pick": "town",
     "pickUnits": 5,
     "tenure": "sell"
    },
    "profiles": {
-    "margin": 0.475,
+    "margin": 0.489,
     "pass": true,
     "pick": "town",
     "pickUnits": 5,
@@ -312,26 +312,26 @@
   {
    "key": "city-b2607616bldc",
    "live": {
-    "margin": -0.232,
-    "own": -0.594,
+    "margin": -0.165,
+    "own": -0.511,
     "pass": false,
-    "pick": "town",
-    "pickUnits": 16,
-    "tenure": "sell"
+    "pick": "walk",
+    "pickUnits": 42,
+    "tenure": "rent"
    },
    "measured": {
-    "margin": -0.232,
-    "own": -0.61,
+    "margin": -0.198,
+    "own": -0.526,
     "pass": false,
-    "pick": "town",
-    "pickUnits": 16,
-    "tenure": "sell"
+    "pick": "walk",
+    "pickUnits": 42,
+    "tenure": "rent"
    },
    "profiles": {
-    "margin": 0.187,
+    "margin": 0.185,
     "pass": true,
     "pick": "walk",
-    "pickUnits": 29,
+    "pickUnits": 75,
     "tenure": "rent"
    },
    "type": "walk",
@@ -340,26 +340,26 @@
   {
    "key": "city-b25m0096pdev",
    "live": {
-    "margin": -0.239,
-    "own": -0.585,
+    "margin": -0.238,
+    "own": -0.503,
     "pass": false,
     "pick": "town",
     "pickUnits": 10,
     "tenure": "sell"
    },
    "measured": {
-    "margin": -0.239,
-    "own": -0.6,
+    "margin": -0.238,
+    "own": -0.518,
     "pass": false,
     "pick": "town",
     "pickUnits": 10,
     "tenure": "sell"
    },
    "profiles": {
-    "margin": 0.096,
+    "margin": 0.068,
     "pass": true,
     "pick": "walk",
-    "pickUnits": 22,
+    "pickUnits": 26,
     "tenure": "rent"
    },
    "type": "walk",
@@ -368,26 +368,26 @@
   {
    "key": "city-b2607209bldr",
    "live": {
-    "margin": -0.254,
-    "own": -0.495,
+    "margin": -0.253,
+    "own": -0.437,
     "pass": false,
     "pick": "town",
     "pickUnits": 5,
     "tenure": "sell"
    },
    "measured": {
-    "margin": -0.254,
-    "own": -0.519,
+    "margin": -0.253,
+    "own": -0.46,
     "pass": false,
     "pick": "town",
     "pickUnits": 5,
     "tenure": "sell"
    },
    "profiles": {
-    "margin": 0.174,
+    "margin": 0.145,
     "pass": true,
     "pick": "walk",
-    "pickUnits": 12,
+    "pickUnits": 16,
     "tenure": "rent"
    },
    "type": "four",
@@ -396,21 +396,21 @@
   {
    "key": "city-b2605532elec",
    "live": {
-    "margin": -0.044,
+    "margin": -0.02,
     "pass": false,
     "pick": "walk",
     "pickUnits": 250,
     "tenure": "rent"
    },
    "measured": {
-    "margin": -0.096,
+    "margin": -0.07,
     "pass": false,
     "pick": "walk",
     "pickUnits": 250,
     "tenure": "rent"
    },
    "profiles": {
-    "margin": 0.323,
+    "margin": 0.309,
     "pass": true,
     "pick": "walk",
     "pickUnits": 250,
@@ -430,27 +430,27 @@
   {
    "key": "city-b2510514bldr",
    "live": {
-    "margin": -0.578,
-    "own": -0.558,
+    "margin": -0.577,
+    "own": -0.557,
     "pass": false,
     "pick": "town",
     "pickUnits": 2,
     "tenure": "sell"
    },
    "measured": {
-    "margin": -0.578,
-    "own": -0.558,
+    "margin": -0.577,
+    "own": -0.557,
     "pass": false,
     "pick": "town",
     "pickUnits": 2,
     "tenure": "sell"
    },
    "profiles": {
-    "margin": -0.042,
+    "margin": -0.101,
     "pass": false,
     "pick": "town",
     "pickUnits": 2,
-    "tenure": "rent"
+    "tenure": "sell"
    },
    "type": "town",
    "units": 3
@@ -458,26 +458,80 @@
   {
    "key": "city-b2511463bldr",
    "live": {
-    "margin": -0.024,
-    "own": -0.502,
+    "margin": -0.023,
+    "own": -0.432,
     "pass": false,
     "pick": "town",
     "pickUnits": 5,
     "tenure": "sell"
    },
    "measured": {
-    "margin": -0.024,
-    "own": -0.526,
+    "margin": -0.023,
+    "own": -0.456,
     "pass": false,
     "pick": "town",
     "pickUnits": 5,
     "tenure": "sell"
    },
    "profiles": {
-    "margin": 0.405,
+    "margin": 0.419,
     "pass": true,
     "pick": "town",
     "pickUnits": 5,
+    "tenure": "sell"
+   },
+   "type": "four",
+   "units": 4
+  },
+  {
+   "key": "plat-8th-ave-duplexes",
+   "live": {
+    "margin": -0.313,
+    "own": -0.408,
+    "pass": false,
+    "pick": "four",
+    "pickUnits": 4,
+    "tenure": "rent"
+   },
+   "measured": {
+    "margin": -0.342,
+    "own": -0.433,
+    "pass": false,
+    "pick": "four",
+    "pickUnits": 4,
+    "tenure": "rent"
+   },
+   "profiles": {
+    "margin": 0.134,
+    "pass": true,
+    "pick": "four",
+    "pickUnits": 4,
+    "tenure": "rent"
+   },
+   "type": "four",
+   "units": 4
+  },
+  {
+   "key": "plat-liberty-ave-duplexes",
+   "live": {
+    "margin": -0.376,
+    "pass": false,
+    "pick": "town",
+    "pickUnits": 2,
+    "tenure": "sell"
+   },
+   "measured": {
+    "margin": -0.376,
+    "pass": false,
+    "pick": "town",
+    "pickUnits": 2,
+    "tenure": "sell"
+   },
+   "profiles": {
+    "margin": 0.1,
+    "pass": true,
+    "pick": "town",
+    "pickUnits": 2,
     "tenure": "sell"
    },
    "type": "four",
@@ -486,26 +540,26 @@
   {
    "key": "city-b24m0064pdev",
    "live": {
-    "margin": -0.119,
-    "own": -0.495,
+    "margin": -0.045,
+    "own": -0.433,
     "pass": false,
     "pick": "walk",
-    "pickUnits": 76,
+    "pickUnits": 64,
     "tenure": "rent"
    },
    "measured": {
-    "margin": -0.163,
-    "own": -0.519,
+    "margin": -0.082,
+    "own": -0.457,
     "pass": false,
     "pick": "walk",
-    "pickUnits": 76,
+    "pickUnits": 64,
     "tenure": "rent"
    },
    "profiles": {
-    "margin": 0.307,
+    "margin": 0.285,
     "pass": true,
     "pick": "walk",
-    "pickUnits": 42,
+    "pickUnits": 47,
     "tenure": "rent"
    },
    "type": "four",
@@ -514,26 +568,26 @@
   {
    "key": "city-b24m0016pdev",
    "live": {
-    "margin": -0.303,
-    "own": -0.5,
+    "margin": -0.213,
+    "own": -0.422,
     "pass": false,
     "pick": "walk",
-    "pickUnits": 16,
+    "pickUnits": 17,
     "tenure": "rent"
    },
    "measured": {
-    "margin": -0.315,
-    "own": -0.524,
+    "margin": -0.235,
+    "own": -0.447,
     "pass": false,
-    "pick": "town",
-    "pickUnits": 5,
-    "tenure": "sell"
+    "pick": "walk",
+    "pickUnits": 17,
+    "tenure": "rent"
    },
    "profiles": {
-    "margin": 0.182,
+    "margin": 0.184,
     "pass": true,
     "pick": "walk",
-    "pickUnits": 13,
+    "pickUnits": 17,
     "tenure": "rent"
    },
    "type": "four",
@@ -542,26 +596,26 @@
   {
    "key": "city-b2500228bldc",
    "live": {
-    "margin": -0.014,
-    "own": -0.074,
+    "margin": -0.032,
+    "own": -0.072,
     "pass": false,
     "pick": "walk",
     "pickUnits": 34,
     "tenure": "rent"
    },
    "measured": {
-    "margin": -0.054,
-    "own": -0.074,
+    "margin": -0.053,
+    "own": -0.072,
     "pass": false,
     "pick": "town",
     "pickUnits": 18,
     "tenure": "sell"
    },
    "profiles": {
-    "margin": 0.417,
+    "margin": 0.351,
     "pass": true,
     "pick": "walk",
-    "pickUnits": 34,
+    "pickUnits": 48,
     "tenure": "rent"
    },
    "type": "town",
@@ -570,26 +624,26 @@
   {
    "key": "city-b2510826bldr",
    "live": {
-    "margin": -0.339,
-    "own": -0.474,
+    "margin": -0.327,
+    "own": -0.396,
     "pass": false,
     "pick": "walk",
     "pickUnits": 5,
     "tenure": "rent"
    },
    "measured": {
-    "margin": -0.368,
-    "own": -0.497,
+    "margin": -0.354,
+    "own": -0.42,
     "pass": false,
     "pick": "walk",
     "pickUnits": 5,
     "tenure": "rent"
    },
    "profiles": {
-    "margin": 0.184,
+    "margin": 0.114,
     "pass": true,
-    "pick": "tri",
-    "pickUnits": 3,
+    "pick": "walk",
+    "pickUnits": 5,
     "tenure": "rent"
    },
    "type": "four",
@@ -598,30 +652,54 @@
   {
    "key": "city-b2404320bldc",
    "live": {
-    "margin": 0.211,
-    "own": -0.458,
+    "margin": 0.213,
+    "own": -0.404,
     "pass": true,
     "pick": "town",
     "pickUnits": 40,
     "tenure": "sell"
    },
    "measured": {
-    "margin": 0.211,
-    "own": -0.488,
+    "margin": 0.213,
+    "own": -0.433,
     "pass": true,
     "pick": "town",
     "pickUnits": 40,
     "tenure": "sell"
    },
    "profiles": {
-    "margin": 0.468,
+    "margin": 0.303,
     "pass": true,
     "pick": "walk",
-    "pickUnits": 106,
+    "pickUnits": 180,
     "tenure": "rent"
    },
    "type": "four",
    "units": 24
+  },
+  {
+   "key": "plat-9th-avenue-townhomes",
+   "live": {},
+   "measured": {},
+   "profiles": {},
+   "type": "town",
+   "units": 5
+  },
+  {
+   "key": "plat-4th-avenue-townhomes",
+   "live": {},
+   "measured": {},
+   "profiles": {},
+   "type": "town",
+   "units": 5
+  },
+  {
+   "key": "plat-37th-avenue-townhomes",
+   "live": {},
+   "measured": {},
+   "profiles": {},
+   "type": "town",
+   "units": 4
   },
   {
    "key": "city-b2405741bldc",
@@ -629,31 +707,59 @@
    "measured": {},
    "profiles": {},
    "type": "walk",
-   "units": 195
+   "units": 226
+  },
+  {
+   "key": "plat-lacrosse-townhomes",
+   "live": {
+    "margin": -0.35,
+    "own": -0.422,
+    "pass": false,
+    "pick": "town",
+    "pickUnits": 5,
+    "tenure": "rent"
+   },
+   "measured": {
+    "margin": -0.378,
+    "own": -0.422,
+    "pass": false,
+    "pick": "town",
+    "pickUnits": 5,
+    "tenure": "rent"
+   },
+   "profiles": {
+    "margin": 0.09,
+    "pass": true,
+    "pick": "town",
+    "pickUnits": 5,
+    "tenure": "rent"
+   },
+   "type": "town",
+   "units": 3
   },
   {
    "key": "city-b2406223bldc",
    "live": {
-    "margin": -0.1,
-    "own": -0.328,
+    "margin": -0.099,
+    "own": -0.229,
     "pass": false,
     "pick": "town",
     "pickUnits": 5,
     "tenure": "sell"
    },
    "measured": {
-    "margin": -0.1,
-    "own": -0.351,
+    "margin": -0.099,
+    "own": -0.252,
     "pass": false,
     "pick": "town",
     "pickUnits": 5,
     "tenure": "sell"
    },
    "profiles": {
-    "margin": 0.283,
+    "margin": 0.274,
     "pass": true,
     "pick": "walk",
-    "pickUnits": 12,
+    "pickUnits": 17,
     "tenure": "rent"
    },
    "type": "walk",
@@ -662,26 +768,26 @@
   {
    "key": "permit:3018 E EVERETT AVE",
    "live": {
-    "margin": -0.179,
-    "own": -0.525,
+    "margin": -0.178,
+    "own": -0.447,
     "pass": false,
     "pick": "town",
     "pickUnits": 5,
     "tenure": "sell"
    },
    "measured": {
-    "margin": -0.179,
-    "own": -0.542,
+    "margin": -0.178,
+    "own": -0.464,
     "pass": false,
     "pick": "town",
     "pickUnits": 5,
     "tenure": "sell"
    },
    "profiles": {
-    "margin": 0.307,
+    "margin": 0.313,
     "pass": true,
     "pick": "walk",
-    "pickUnits": 16,
+    "pickUnits": 23,
     "tenure": "rent"
    },
    "type": "walk",
@@ -690,26 +796,26 @@
   {
    "key": "permit:608 E 7TH AVE",
    "live": {
-    "margin": -0.235,
-    "own": -0.529,
+    "margin": -0.234,
+    "own": -0.452,
     "pass": false,
     "pick": "town",
     "pickUnits": 5,
     "tenure": "sell"
    },
    "measured": {
-    "margin": -0.235,
-    "own": -0.553,
+    "margin": -0.234,
+    "own": -0.476,
     "pass": false,
     "pick": "town",
     "pickUnits": 5,
     "tenure": "sell"
    },
    "profiles": {
-    "margin": 0.144,
+    "margin": 0.123,
     "pass": true,
     "pick": "walk",
-    "pickUnits": 14,
+    "pickUnits": 15,
     "tenure": "rent"
    },
    "type": "four",
@@ -718,26 +824,26 @@
   {
    "key": "permit:2513 N REGAL ST",
    "live": {
-    "margin": -0.11,
-    "own": -0.38,
+    "margin": -0.038,
+    "own": -0.278,
     "pass": false,
     "pick": "walk",
-    "pickUnits": 88,
+    "pickUnits": 75,
     "tenure": "rent"
    },
    "measured": {
-    "margin": -0.158,
-    "own": -0.404,
+    "margin": -0.08,
+    "own": -0.303,
     "pass": false,
     "pick": "walk",
-    "pickUnits": 88,
+    "pickUnits": 75,
     "tenure": "rent"
    },
    "profiles": {
-    "margin": 0.301,
+    "margin": 0.28,
     "pass": true,
     "pick": "walk",
-    "pickUnits": 67,
+    "pickUnits": 75,
     "tenure": "rent"
    },
    "type": "walk",
@@ -746,26 +852,26 @@
   {
    "key": "permit:3003 N NAPA ST",
    "live": {
-    "margin": -0.211,
-    "own": -0.601,
+    "margin": -0.238,
+    "own": -0.526,
     "pass": false,
     "pick": "walk",
-    "pickUnits": 16,
+    "pickUnits": 14,
     "tenure": "rent"
    },
    "measured": {
-    "margin": -0.246,
-    "own": -0.616,
+    "margin": -0.269,
+    "own": -0.54,
     "pass": false,
     "pick": "walk",
-    "pickUnits": 16,
+    "pickUnits": 14,
     "tenure": "rent"
    },
    "profiles": {
-    "margin": 0.267,
+    "margin": 0.206,
     "pass": true,
     "pick": "walk",
-    "pickUnits": 12,
+    "pickUnits": 22,
     "tenure": "rent"
    },
    "type": "walk",
@@ -774,26 +880,26 @@
   {
    "key": "permit:1916 N WALL ST",
    "live": {
-    "margin": -0.271,
-    "own": -0.44,
+    "margin": -0.25,
+    "own": -0.36,
     "pass": false,
-    "pick": "town",
-    "pickUnits": 4,
-    "tenure": "sell"
+    "pick": "walk",
+    "pickUnits": 10,
+    "tenure": "rent"
    },
    "measured": {
-    "margin": -0.271,
-    "own": -0.467,
+    "margin": -0.27,
+    "own": -0.387,
     "pass": false,
     "pick": "town",
     "pickUnits": 4,
     "tenure": "sell"
    },
    "profiles": {
-    "margin": 0.245,
+    "margin": 0.273,
     "pass": true,
     "pick": "walk",
-    "pickUnits": 14,
+    "pickUnits": 22,
     "tenure": "rent"
    },
    "type": "four",
@@ -802,26 +908,26 @@
   {
    "key": "permit:1622 E SHARP AVE",
    "live": {
-    "margin": -0.208,
-    "own": -0.542,
+    "margin": -0.143,
+    "own": -0.463,
     "pass": false,
-    "pick": "town",
-    "pickUnits": 11,
-    "tenure": "sell"
+    "pick": "walk",
+    "pickUnits": 30,
+    "tenure": "rent"
    },
    "measured": {
-    "margin": -0.208,
-    "own": -0.566,
+    "margin": -0.173,
+    "own": -0.488,
     "pass": false,
-    "pick": "town",
-    "pickUnits": 11,
-    "tenure": "sell"
+    "pick": "walk",
+    "pickUnits": 30,
+    "tenure": "rent"
    },
    "profiles": {
-    "margin": 0.231,
+    "margin": 0.227,
     "pass": true,
     "pick": "walk",
-    "pickUnits": 26,
+    "pickUnits": 40,
     "tenure": "rent"
    },
    "type": "four",
@@ -830,23 +936,23 @@
   {
    "key": "permit:514 W 1ST AVE",
    "live": {
-    "margin": -0.118,
-    "own": -0.618,
+    "margin": -0.113,
+    "own": -0.535,
     "pass": false,
-    "pick": "town",
-    "pickUnits": 12,
-    "tenure": "sell"
+    "pick": "walk",
+    "pickUnits": 58,
+    "tenure": "rent"
    },
    "measured": {
-    "margin": -0.118,
-    "own": -0.633,
+    "margin": -0.117,
+    "own": -0.55,
     "pass": false,
     "pick": "town",
     "pickUnits": 12,
     "tenure": "sell"
    },
    "profiles": {
-    "margin": 0.208,
+    "margin": 0.227,
     "pass": true,
     "pick": "walk",
     "pickUnits": 32,
@@ -858,26 +964,26 @@
   {
    "key": "permit:1606 N FISKE ST",
    "live": {
-    "margin": -0.133,
-    "own": -0.421,
+    "margin": -0.081,
+    "own": -0.324,
     "pass": false,
     "pick": "walk",
-    "pickUnits": 50,
+    "pickUnits": 38,
     "tenure": "rent"
    },
    "measured": {
-    "margin": -0.176,
-    "own": -0.442,
+    "margin": -0.111,
+    "own": -0.345,
     "pass": false,
     "pick": "walk",
-    "pickUnits": 50,
+    "pickUnits": 38,
     "tenure": "rent"
    },
    "profiles": {
-    "margin": 0.294,
+    "margin": 0.278,
     "pass": true,
     "pick": "walk",
-    "pickUnits": 50,
+    "pickUnits": 67,
     "tenure": "rent"
    },
    "type": "walk",
@@ -886,26 +992,26 @@
   {
    "key": "permit:4001 W CROWN AVE",
    "live": {
-    "margin": -0.069,
-    "own": -0.525,
+    "margin": -0.09,
+    "own": -0.443,
     "pass": false,
     "pick": "walk",
     "pickUnits": 27,
     "tenure": "rent"
    },
    "measured": {
-    "margin": -0.113,
-    "own": -0.541,
+    "margin": -0.129,
+    "own": -0.46,
     "pass": false,
     "pick": "walk",
     "pickUnits": 27,
     "tenure": "rent"
    },
    "profiles": {
-    "margin": 0.377,
+    "margin": 0.323,
     "pass": true,
     "pick": "walk",
-    "pickUnits": 27,
+    "pickUnits": 36,
     "tenure": "rent"
    },
    "type": "walk",
@@ -914,26 +1020,26 @@
   {
    "key": "permit:3002 N CRESTLINE ST",
    "live": {
-    "margin": -0.23,
-    "own": -0.49,
+    "margin": -0.191,
+    "own": -0.411,
     "pass": false,
     "pick": "walk",
-    "pickUnits": 25,
+    "pickUnits": 18,
     "tenure": "rent"
    },
    "measured": {
-    "margin": -0.263,
-    "own": -0.515,
+    "margin": -0.222,
+    "own": -0.436,
     "pass": false,
     "pick": "walk",
     "pickUnits": 18,
     "tenure": "rent"
    },
    "profiles": {
-    "margin": 0.239,
+    "margin": 0.236,
     "pass": true,
     "pick": "walk",
-    "pickUnits": 18,
+    "pickUnits": 26,
     "tenure": "rent"
    },
    "type": "four",
@@ -942,26 +1048,26 @@
   {
    "key": "permit:628 S PERRY ST",
    "live": {
-    "margin": -0.13,
-    "own": -0.425,
+    "margin": -0.078,
+    "own": -0.322,
     "pass": false,
     "pick": "walk",
-    "pickUnits": 82,
+    "pickUnits": 98,
     "tenure": "rent"
    },
    "measured": {
-    "margin": -0.176,
-    "own": -0.45,
+    "margin": -0.121,
+    "own": -0.349,
     "pass": false,
     "pick": "walk",
-    "pickUnits": 82,
+    "pickUnits": 98,
     "tenure": "rent"
    },
    "profiles": {
-    "margin": 0.278,
+    "margin": 0.228,
     "pass": true,
     "pick": "walk",
-    "pickUnits": 82,
+    "pickUnits": 98,
     "tenure": "rent"
    },
    "type": "walk",
@@ -970,23 +1076,23 @@
   {
    "key": "permit:1307 S ADAMS ST",
    "live": {
-    "margin": -0.14,
-    "own": -0.545,
+    "margin": -0.138,
+    "own": -0.515,
     "pass": false,
     "pick": "town",
     "pickUnits": 3,
     "tenure": "sell"
    },
    "measured": {
-    "margin": -0.14,
-    "own": -0.568,
+    "margin": -0.138,
+    "own": -0.536,
     "pass": false,
     "pick": "town",
     "pickUnits": 3,
     "tenure": "sell"
    },
    "profiles": {
-    "margin": 0.233,
+    "margin": 0.245,
     "pass": true,
     "pick": "town",
     "pickUnits": 2,
@@ -998,23 +1104,23 @@
   {
    "key": "permit:605 S ADAMS ST",
    "live": {
-    "margin": -0.201,
-    "own": -0.624,
+    "margin": -0.2,
+    "own": -0.543,
     "pass": false,
     "pick": "town",
     "pickUnits": 2,
     "tenure": "sell"
    },
    "measured": {
-    "margin": -0.201,
-    "own": -0.637,
+    "margin": -0.2,
+    "own": -0.556,
     "pass": false,
     "pick": "town",
     "pickUnits": 2,
     "tenure": "sell"
    },
    "profiles": {
-    "margin": 0.263,
+    "margin": 0.276,
     "pass": true,
     "pick": "town",
     "pickUnits": 2,
@@ -1026,23 +1132,23 @@
   {
    "key": "permit:617 S ADAMS ST",
    "live": {
-    "margin": -0.116,
-    "own": -0.625,
+    "margin": -0.115,
+    "own": -0.544,
     "pass": false,
     "pick": "town",
     "pickUnits": 3,
     "tenure": "sell"
    },
    "measured": {
-    "margin": -0.116,
-    "own": -0.639,
+    "margin": -0.115,
+    "own": -0.558,
     "pass": false,
     "pick": "town",
     "pickUnits": 3,
     "tenure": "sell"
    },
    "profiles": {
-    "margin": 0.251,
+    "margin": 0.264,
     "pass": true,
     "pick": "town",
     "pickUnits": 3,
@@ -1054,23 +1160,23 @@
   {
    "key": "permit:1818 E PACIFIC AVE",
    "live": {
-    "margin": -0.303,
-    "own": -0.485,
+    "margin": -0.232,
+    "own": -0.46,
     "pass": false,
     "pick": "walk",
     "pickUnits": 14,
     "tenure": "rent"
    },
    "measured": {
-    "margin": -0.316,
-    "own": -0.511,
+    "margin": -0.258,
+    "own": -0.484,
     "pass": false,
-    "pick": "town",
-    "pickUnits": 5,
-    "tenure": "sell"
+    "pick": "walk",
+    "pickUnits": 14,
+    "tenure": "rent"
    },
    "profiles": {
-    "margin": 0.18,
+    "margin": 0.168,
     "pass": true,
     "pick": "walk",
     "pickUnits": 14,
@@ -1082,26 +1188,26 @@
   {
    "key": "permit:714 S HATCH ST",
    "live": {
-    "margin": -0.18,
-    "own": -0.484,
+    "margin": -0.131,
+    "own": -0.391,
     "pass": false,
     "pick": "walk",
-    "pickUnits": 50,
+    "pickUnits": 48,
     "tenure": "rent"
    },
    "measured": {
-    "margin": -0.191,
-    "own": -0.502,
+    "margin": -0.162,
+    "own": -0.41,
     "pass": false,
-    "pick": "town",
-    "pickUnits": 18,
-    "tenure": "sell"
+    "pick": "walk",
+    "pickUnits": 48,
+    "tenure": "rent"
    },
    "profiles": {
-    "margin": 0.258,
+    "margin": 0.216,
     "pass": true,
     "pick": "walk",
-    "pickUnits": 38,
+    "pickUnits": 48,
     "tenure": "rent"
    },
    "type": "walk",
@@ -1110,26 +1216,26 @@
   {
    "key": "permit:1451 N MADELIA ST",
    "live": {
-    "margin": -0.179,
-    "own": -0.597,
+    "margin": -0.102,
+    "own": -0.517,
     "pass": false,
     "pick": "walk",
-    "pickUnits": 92,
+    "pickUnits": 80,
     "tenure": "rent"
    },
    "measured": {
-    "margin": -0.22,
-    "own": -0.613,
+    "margin": -0.138,
+    "own": -0.533,
     "pass": false,
     "pick": "walk",
-    "pickUnits": 50,
+    "pickUnits": 80,
     "tenure": "rent"
    },
    "profiles": {
-    "margin": 0.25,
+    "margin": 0.227,
     "pass": true,
     "pick": "walk",
-    "pickUnits": 50,
+    "pickUnits": 59,
     "tenure": "rent"
    },
    "type": "walk",
@@ -1138,26 +1244,26 @@
   {
    "key": "permit:1449 N MADELIA ST",
    "live": {
-    "margin": -0.149,
-    "own": -0.639,
+    "margin": -0.07,
+    "own": -0.56,
     "pass": false,
     "pick": "walk",
-    "pickUnits": 73,
+    "pickUnits": 90,
     "tenure": "rent"
    },
    "measured": {
-    "margin": -0.197,
-    "own": -0.653,
+    "margin": -0.11,
+    "own": -0.575,
     "pass": false,
     "pick": "walk",
-    "pickUnits": 73,
+    "pickUnits": 90,
     "tenure": "rent"
    },
    "profiles": {
-    "margin": 0.269,
+    "margin": 0.25,
     "pass": true,
     "pick": "walk",
-    "pickUnits": 56,
+    "pickUnits": 66,
     "tenure": "rent"
    },
    "type": "walk",
@@ -1166,23 +1272,23 @@
   {
    "key": "permit:1411 E IRON BRIDGE WAY",
    "live": {
-    "margin": -0.207,
-    "own": -0.526,
+    "margin": -0.159,
+    "own": -0.441,
     "pass": false,
     "pick": "walk",
-    "pickUnits": 38,
+    "pickUnits": 24,
     "tenure": "rent"
    },
    "measured": {
-    "margin": -0.241,
-    "own": -0.549,
+    "margin": -0.194,
+    "own": -0.465,
     "pass": false,
-    "pick": "town",
-    "pickUnits": 9,
-    "tenure": "sell"
+    "pick": "walk",
+    "pickUnits": 24,
+    "tenure": "rent"
    },
    "profiles": {
-    "margin": 0.235,
+    "margin": 0.232,
     "pass": true,
     "pick": "walk",
     "pickUnits": 38,
@@ -1194,27 +1300,27 @@
   {
    "key": "permit:1801 W MALLON AVE",
    "live": {
-    "margin": -0.184,
-    "own": -0.563,
+    "margin": -0.183,
+    "own": -0.476,
     "pass": false,
     "pick": "town",
     "pickUnits": 4,
     "tenure": "sell"
    },
    "measured": {
-    "margin": -0.184,
-    "own": -0.579,
+    "margin": -0.183,
+    "own": -0.493,
     "pass": false,
     "pick": "town",
     "pickUnits": 4,
     "tenure": "sell"
    },
    "profiles": {
-    "margin": 0.179,
+    "margin": 0.128,
     "pass": true,
-    "pick": "four",
+    "pick": "town",
     "pickUnits": 4,
-    "tenure": "rent"
+    "tenure": "sell"
    },
    "type": "walk",
    "units": 9
@@ -1222,26 +1328,26 @@
   {
    "key": "permit:6020 N ASTOR ST",
    "live": {
-    "margin": -0.179,
-    "own": -0.363,
+    "margin": -0.085,
+    "own": -0.264,
     "pass": false,
     "pick": "walk",
-    "pickUnits": 20,
+    "pickUnits": 24,
     "tenure": "rent"
    },
    "measured": {
-    "margin": -0.214,
-    "own": -0.384,
+    "margin": -0.118,
+    "own": -0.287,
     "pass": false,
     "pick": "walk",
-    "pickUnits": 20,
+    "pickUnits": 24,
     "tenure": "rent"
    },
    "profiles": {
-    "margin": 0.315,
+    "margin": 0.317,
     "pass": true,
     "pick": "walk",
-    "pickUnits": 31,
+    "pickUnits": 42,
     "tenure": "rent"
    },
    "type": "walk",
@@ -1251,22 +1357,22 @@
    "key": "permit:2901 E BALDWIN AVE",
    "live": {
     "margin": -0.28,
-    "own": -0.48,
+    "own": -0.4,
     "pass": false,
     "pick": "four",
     "pickUnits": 4,
     "tenure": "rent"
    },
    "measured": {
-    "margin": -0.313,
-    "own": -0.505,
+    "margin": -0.308,
+    "own": -0.426,
     "pass": false,
     "pick": "four",
     "pickUnits": 4,
     "tenure": "rent"
    },
    "profiles": {
-    "margin": 0.238,
+    "margin": 0.169,
     "pass": true,
     "pick": "four",
     "pickUnits": 4,
@@ -1278,26 +1384,26 @@
   {
    "key": "permit:2907 E BALDWIN AVE",
    "live": {
-    "margin": -0.372,
-    "own": -0.474,
+    "margin": -0.32,
+    "own": -0.394,
     "pass": false,
-    "pick": "town",
-    "pickUnits": 3,
-    "tenure": "sell"
+    "pick": "walk",
+    "pickUnits": 9,
+    "tenure": "rent"
    },
    "measured": {
-    "margin": -0.372,
-    "own": -0.5,
+    "margin": -0.338,
+    "own": -0.42,
     "pass": false,
-    "pick": "town",
-    "pickUnits": 3,
-    "tenure": "sell"
+    "pick": "walk",
+    "pickUnits": 9,
+    "tenure": "rent"
    },
    "profiles": {
-    "margin": 0.158,
+    "margin": 0.125,
     "pass": true,
-    "pick": "tri",
-    "pickUnits": 3,
+    "pick": "four",
+    "pickUnits": 4,
     "tenure": "rent"
    },
    "type": "four",
@@ -1306,26 +1412,26 @@
   {
    "key": "permit:206 W 8TH AVE",
    "live": {
-    "margin": -0.014,
-    "own": -0.484,
+    "margin": -0.013,
+    "own": -0.386,
     "pass": false,
     "pick": "town",
     "pickUnits": 21,
     "tenure": "sell"
    },
    "measured": {
-    "margin": -0.014,
-    "own": -0.507,
+    "margin": -0.013,
+    "own": -0.41,
     "pass": false,
     "pick": "town",
     "pickUnits": 21,
     "tenure": "sell"
    },
    "profiles": {
-    "margin": 0.138,
+    "margin": 0.136,
     "pass": true,
     "pick": "walk",
-    "pickUnits": 32,
+    "pickUnits": 85,
     "tenure": "rent"
    },
    "type": "walk",
@@ -1334,23 +1440,23 @@
   {
    "key": "permit:1517 S GRAND BLVD",
    "live": {
-    "margin": 0.22,
-    "own": -0.58,
+    "margin": 0.221,
+    "own": -0.508,
     "pass": true,
     "pick": "town",
     "pickUnits": 6,
     "tenure": "sell"
    },
    "measured": {
-    "margin": 0.22,
-    "own": -0.595,
+    "margin": 0.221,
+    "own": -0.523,
     "pass": true,
     "pick": "town",
     "pickUnits": 6,
     "tenure": "sell"
    },
    "profiles": {
-    "margin": 0.421,
+    "margin": 0.435,
     "pass": true,
     "pick": "town",
     "pickUnits": 6,
@@ -1362,26 +1468,26 @@
   {
    "key": "permit:3134 N STUART ST",
    "live": {
-    "margin": -0.163,
-    "own": -0.526,
+    "margin": -0.174,
+    "own": -0.442,
     "pass": false,
     "pick": "walk",
     "pickUnits": 22,
     "tenure": "rent"
    },
    "measured": {
-    "margin": -0.203,
-    "own": -0.543,
+    "margin": -0.21,
+    "own": -0.46,
     "pass": false,
     "pick": "walk",
     "pickUnits": 22,
     "tenure": "rent"
    },
    "profiles": {
-    "margin": 0.3,
+    "margin": 0.26,
     "pass": true,
     "pick": "walk",
-    "pickUnits": 26,
+    "pickUnits": 40,
     "tenure": "rent"
    },
    "type": "walk",
@@ -1390,26 +1496,26 @@
   {
    "key": "permit:3165 N STUART ST",
    "live": {
-    "margin": -0.264,
-    "own": -0.598,
+    "margin": -0.265,
+    "own": -0.522,
     "pass": false,
     "pick": "walk",
-    "pickUnits": 11,
+    "pickUnits": 12,
     "tenure": "rent"
    },
    "measured": {
-    "margin": -0.296,
-    "own": -0.612,
+    "margin": -0.294,
+    "own": -0.536,
     "pass": false,
     "pick": "walk",
-    "pickUnits": 11,
+    "pickUnits": 12,
     "tenure": "rent"
    },
    "profiles": {
-    "margin": 0.23,
+    "margin": 0.199,
     "pass": true,
     "pick": "walk",
-    "pickUnits": 13,
+    "pickUnits": 20,
     "tenure": "rent"
    },
    "type": "walk",
@@ -1418,23 +1524,23 @@
   {
    "key": "permit:1323 W 8TH AVE",
    "live": {
-    "margin": -0.004,
-    "own": -0.705,
+    "margin": -0.003,
+    "own": -0.634,
     "pass": false,
     "pick": "town",
     "pickUnits": 10,
     "tenure": "sell"
    },
    "measured": {
-    "margin": -0.004,
-    "own": -0.717,
+    "margin": -0.003,
+    "own": -0.646,
     "pass": false,
     "pick": "town",
     "pickUnits": 10,
     "tenure": "sell"
    },
    "profiles": {
-    "margin": 0.147,
+    "margin": 0.145,
     "pass": true,
     "pick": "walk",
     "pickUnits": 33,
@@ -1446,26 +1552,26 @@
   {
    "key": "permit:951 W WALTON AVE",
    "live": {
-    "margin": -0.156,
-    "own": -0.265,
+    "margin": -0.137,
+    "own": -0.156,
     "pass": false,
     "pick": "walk",
     "pickUnits": 22,
     "tenure": "rent"
    },
    "measured": {
-    "margin": -0.196,
-    "own": -0.299,
+    "margin": -0.175,
+    "own": -0.192,
     "pass": false,
     "pick": "walk",
     "pickUnits": 22,
     "tenure": "rent"
    },
    "profiles": {
-    "margin": 0.323,
+    "margin": 0.311,
     "pass": true,
     "pick": "walk",
-    "pickUnits": 34,
+    "pickUnits": 51,
     "tenure": "rent"
    },
    "type": "walk",
@@ -1474,26 +1580,26 @@
   {
    "key": "permit:1010 E 11TH AVE",
    "live": {
-    "margin": -0.205,
-    "own": -0.538,
+    "margin": -0.174,
+    "own": -0.513,
     "pass": false,
-    "pick": "town",
-    "pickUnits": 10,
-    "tenure": "sell"
-   },
-   "measured": {
-    "margin": -0.205,
-    "own": -0.561,
-    "pass": false,
-    "pick": "town",
-    "pickUnits": 10,
-    "tenure": "sell"
-   },
-   "profiles": {
-    "margin": 0.231,
-    "pass": true,
     "pick": "walk",
     "pickUnits": 27,
+    "tenure": "rent"
+   },
+   "measured": {
+    "margin": -0.203,
+    "own": -0.535,
+    "pass": false,
+    "pick": "walk",
+    "pickUnits": 27,
+    "tenure": "rent"
+   },
+   "profiles": {
+    "margin": 0.208,
+    "pass": true,
+    "pick": "walk",
+    "pickUnits": 38,
     "tenure": "rent"
    },
    "type": "tri",
@@ -1502,23 +1608,23 @@
   {
    "key": "permit:2404 W COLLEGE AVE",
    "live": {
-    "margin": -0.204,
-    "own": -0.554,
+    "margin": -0.203,
+    "own": -0.475,
     "pass": false,
     "pick": "town",
     "pickUnits": 4,
     "tenure": "sell"
    },
    "measured": {
-    "margin": -0.204,
-    "own": -0.577,
+    "margin": -0.203,
+    "own": -0.498,
     "pass": false,
     "pick": "town",
     "pickUnits": 4,
     "tenure": "sell"
    },
    "profiles": {
-    "margin": 0.111,
+    "margin": 0.124,
     "pass": true,
     "pick": "town",
     "pickUnits": 2,
@@ -1530,26 +1636,26 @@
   {
    "key": "permit:4107 E 28TH AVE",
    "live": {
-    "margin": 0.126,
-    "own": -0.607,
+    "margin": 0.127,
+    "own": -0.537,
     "pass": false,
     "pick": "town",
     "pickUnits": 26,
     "tenure": "sell"
    },
    "measured": {
-    "margin": 0.126,
-    "own": -0.621,
+    "margin": 0.127,
+    "own": -0.552,
     "pass": false,
     "pick": "town",
     "pickUnits": 26,
     "tenure": "sell"
    },
    "profiles": {
-    "margin": 0.353,
+    "margin": 0.328,
     "pass": true,
     "pick": "walk",
-    "pickUnits": 51,
+    "pickUnits": 70,
     "tenure": "rent"
    },
    "type": "walk",
@@ -1558,26 +1664,26 @@
   {
    "key": "permit:2501 E UPRIVER DR",
    "live": {
-    "margin": -0.175,
-    "own": -0.533,
+    "margin": -0.101,
+    "own": -0.457,
     "pass": false,
     "pick": "walk",
-    "pickUnits": 33,
+    "pickUnits": 30,
     "tenure": "rent"
    },
    "measured": {
-    "margin": -0.213,
-    "own": -0.557,
+    "margin": -0.133,
+    "own": -0.481,
     "pass": false,
     "pick": "walk",
-    "pickUnits": 33,
+    "pickUnits": 30,
     "tenure": "rent"
    },
    "profiles": {
-    "margin": 0.277,
+    "margin": 0.262,
     "pass": true,
     "pick": "walk",
-    "pickUnits": 26,
+    "pickUnits": 30,
     "tenure": "rent"
    },
    "type": "four",
@@ -1586,23 +1692,23 @@
   {
    "key": "permit:2328 E 28TH AVE",
    "live": {
-    "margin": 0.196,
-    "own": -0.502,
+    "margin": 0.198,
+    "own": -0.431,
     "pass": true,
     "pick": "town",
     "pickUnits": 8,
     "tenure": "sell"
    },
    "measured": {
-    "margin": 0.196,
-    "own": -0.527,
+    "margin": 0.198,
+    "own": -0.456,
     "pass": true,
     "pick": "town",
     "pickUnits": 8,
     "tenure": "sell"
    },
    "profiles": {
-    "margin": 0.328,
+    "margin": 0.343,
     "pass": true,
     "pick": "town",
     "pickUnits": 8,
@@ -1615,25 +1721,25 @@
    "key": "permit:1027 W AUGUSTA AVE",
    "live": {
     "margin": -0.219,
-    "own": -0.439,
+    "own": -0.358,
     "pass": false,
-    "pick": "four",
-    "pickUnits": 4,
+    "pick": "walk",
+    "pickUnits": 11,
     "tenure": "rent"
    },
    "measured": {
-    "margin": -0.254,
-    "own": -0.466,
+    "margin": -0.24,
+    "own": -0.386,
     "pass": false,
-    "pick": "four",
-    "pickUnits": 4,
+    "pick": "walk",
+    "pickUnits": 15,
     "tenure": "rent"
    },
    "profiles": {
-    "margin": 0.296,
+    "margin": 0.196,
     "pass": true,
-    "pick": "four",
-    "pickUnits": 4,
+    "pick": "walk",
+    "pickUnits": 11,
     "tenure": "rent"
    },
    "type": "four",
@@ -1642,26 +1748,26 @@
   {
    "key": "permit:city-b2422146bldc",
    "live": {
-    "margin": -0.273,
-    "own": -0.48,
+    "margin": -0.332,
+    "own": -0.4,
     "pass": false,
-    "pick": "four",
-    "pickUnits": 4,
+    "pick": "walk",
+    "pickUnits": 8,
     "tenure": "rent"
    },
    "measured": {
-    "margin": -0.306,
-    "own": -0.506,
+    "margin": -0.332,
+    "own": -0.426,
     "pass": false,
-    "pick": "four",
+    "pick": "town",
     "pickUnits": 4,
-    "tenure": "rent"
+    "tenure": "sell"
    },
    "profiles": {
-    "margin": 0.244,
+    "margin": 0.138,
     "pass": true,
-    "pick": "four",
-    "pickUnits": 4,
+    "pick": "walk",
+    "pickUnits": 12,
     "tenure": "rent"
    },
    "type": "four",
@@ -1670,54 +1776,90 @@
   {
    "key": "permit:city-b2500821bldc",
    "live": {
-    "margin": -0.281,
-    "own": -0.756,
+    "margin": -0.2,
+    "own": -0.701,
     "pass": false,
     "pick": "walk",
-    "pickUnits": 159,
+    "pickUnits": 190,
     "tenure": "rent"
    },
    "measured": {
-    "margin": -0.318,
-    "own": -0.767,
+    "margin": -0.234,
+    "own": -0.713,
     "pass": false,
     "pick": "walk",
-    "pickUnits": 241,
+    "pickUnits": 214,
     "tenure": "rent"
    },
    "profiles": {
-    "margin": 0.114,
+    "margin": 0.084,
     "pass": true,
     "pick": "walk",
-    "pickUnits": 126,
+    "pickUnits": 214,
     "tenure": "rent"
    },
    "type": "mid",
    "units": 36
   },
   {
-   "key": "permit:city-b2506988bldc",
+   "key": "permit:plat-8th-ave-duplexes",
    "live": {
-    "margin": -0.201,
-    "own": -0.552,
+    "margin": -0.313,
+    "own": -0.408,
     "pass": false,
-    "pick": "walk",
-    "pickUnits": 36,
+    "pick": "four",
+    "pickUnits": 4,
     "tenure": "rent"
    },
    "measured": {
-    "margin": -0.22,
-    "own": -0.576,
+    "margin": -0.342,
+    "own": -0.433,
     "pass": false,
-    "pick": "town",
-    "pickUnits": 14,
-    "tenure": "sell"
+    "pick": "four",
+    "pickUnits": 4,
+    "tenure": "rent"
    },
    "profiles": {
-    "margin": 0.24,
+    "margin": 0.134,
     "pass": true,
+    "pick": "four",
+    "pickUnits": 4,
+    "tenure": "rent"
+   },
+   "type": "four",
+   "units": 4
+  },
+  {
+   "key": "permit:plat-liberty-ave-duplexes",
+   "live": {},
+   "measured": {},
+   "profiles": {},
+   "type": "four",
+   "units": 4
+  },
+  {
+   "key": "permit:city-b2506988bldc",
+   "live": {
+    "margin": -0.168,
+    "own": -0.474,
+    "pass": false,
     "pick": "walk",
     "pickUnits": 28,
+    "tenure": "rent"
+   },
+   "measured": {
+    "margin": -0.204,
+    "own": -0.498,
+    "pass": false,
+    "pick": "walk",
+    "pickUnits": 28,
+    "tenure": "rent"
+   },
+   "profiles": {
+    "margin": 0.234,
+    "pass": true,
+    "pick": "walk",
+    "pickUnits": 37,
     "tenure": "rent"
    },
    "type": "four",
@@ -1726,25 +1868,25 @@
   {
    "key": "permit:city-b2510826bldr",
    "live": {
-    "margin": -0.492,
+    "margin": -0.491,
     "pass": false,
     "pick": "town",
     "pickUnits": 2,
     "tenure": "sell"
    },
    "measured": {
-    "margin": -0.492,
+    "margin": -0.491,
     "pass": false,
     "pick": "town",
     "pickUnits": 2,
     "tenure": "sell"
    },
    "profiles": {
-    "margin": 0.025,
-    "pass": true,
+    "margin": -0.015,
+    "pass": false,
     "pick": "town",
     "pickUnits": 2,
-    "tenure": "rent"
+    "tenure": "sell"
    },
    "type": "four",
    "units": 4
@@ -1752,26 +1894,26 @@
   {
    "key": "permit:city-b2511997bldc",
    "live": {
-    "margin": -0.198,
-    "own": -0.187,
+    "margin": -0.181,
+    "own": -0.186,
     "pass": false,
-    "pick": "town",
-    "pickUnits": 16,
-    "tenure": "sell"
+    "pick": "walk",
+    "pickUnits": 32,
+    "tenure": "rent"
    },
    "measured": {
-    "margin": -0.198,
-    "own": -0.187,
+    "margin": -0.197,
+    "own": -0.186,
     "pass": false,
     "pick": "town",
     "pickUnits": 16,
     "tenure": "sell"
    },
    "profiles": {
-    "margin": 0.224,
+    "margin": 0.215,
     "pass": true,
     "pick": "walk",
-    "pickUnits": 32,
+    "pickUnits": 31,
     "tenure": "rent"
    },
    "type": "town",
@@ -1780,26 +1922,26 @@
   {
    "key": "permit:city-b25m0032pdev",
    "live": {
-    "margin": -0.043,
-    "own": -0.29,
+    "margin": 0.041,
+    "own": -0.186,
     "pass": false,
     "pick": "walk",
-    "pickUnits": 148,
+    "pickUnits": 169,
     "tenure": "rent"
    },
    "measured": {
-    "margin": -0.104,
-    "own": -0.321,
+    "margin": -0.001,
+    "own": -0.218,
     "pass": false,
     "pick": "walk",
-    "pickUnits": 148,
+    "pickUnits": 230,
     "tenure": "rent"
    },
    "profiles": {
-    "margin": 0.332,
+    "margin": 0.315,
     "pass": true,
     "pick": "walk",
-    "pickUnits": 148,
+    "pickUnits": 169,
     "tenure": "rent"
    },
    "type": "walk",
@@ -1808,26 +1950,26 @@
   {
    "key": "permit:city-b24m0048pdev",
    "live": {
-    "margin": 0.214,
-    "own": -0.372,
+    "margin": 0.216,
+    "own": -0.274,
     "pass": true,
     "pick": "town",
     "pickUnits": 40,
     "tenure": "sell"
    },
    "measured": {
-    "margin": 0.214,
-    "own": -0.4,
+    "margin": 0.216,
+    "own": -0.303,
     "pass": true,
     "pick": "town",
     "pickUnits": 40,
     "tenure": "sell"
    },
    "profiles": {
-    "margin": 0.336,
+    "margin": 0.332,
     "pass": true,
     "pick": "walk",
-    "pickUnits": 201,
+    "pickUnits": 231,
     "tenure": "rent"
    },
    "type": "walk",
@@ -1844,21 +1986,21 @@
   {
    "key": "permit:city-b2322426bldr",
    "live": {
-    "margin": -0.429,
+    "margin": -0.398,
     "pass": false,
     "pick": "tri",
     "pickUnits": 3,
     "tenure": "rent"
    },
    "measured": {
-    "margin": -0.454,
+    "margin": -0.421,
     "pass": false,
     "pick": "tri",
     "pickUnits": 3,
     "tenure": "rent"
    },
    "profiles": {
-    "margin": 0.105,
+    "margin": 0.067,
     "pass": true,
     "pick": "tri",
     "pickUnits": 3,
@@ -1870,23 +2012,23 @@
   {
    "key": "permit:city-b25m0044pdev",
    "live": {
-    "margin": -0.142,
-    "own": -0.472,
+    "margin": -0.074,
+    "own": -0.377,
     "pass": false,
     "pick": "walk",
     "pickUnits": 250,
     "tenure": "rent"
    },
    "measured": {
-    "margin": -0.194,
-    "own": -0.5,
+    "margin": -0.127,
+    "own": -0.407,
     "pass": false,
     "pick": "walk",
     "pickUnits": 250,
     "tenure": "rent"
    },
    "profiles": {
-    "margin": 0.224,
+    "margin": 0.184,
     "pass": true,
     "pick": "walk",
     "pickUnits": 250,
@@ -1898,26 +2040,26 @@
   {
    "key": "permit:monthly-b2600350",
    "live": {
-    "margin": -0.084,
-    "own": -0.344,
+    "margin": -0.011,
+    "own": -0.237,
     "pass": false,
     "pick": "walk",
-    "pickUnits": 103,
+    "pickUnits": 88,
     "tenure": "rent"
    },
    "measured": {
-    "margin": -0.131,
-    "own": -0.372,
+    "margin": -0.057,
+    "own": -0.267,
     "pass": false,
     "pick": "walk",
-    "pickUnits": 79,
+    "pickUnits": 88,
     "tenure": "rent"
    },
    "profiles": {
-    "margin": 0.324,
+    "margin": 0.296,
     "pass": true,
     "pick": "walk",
-    "pickUnits": 79,
+    "pickUnits": 88,
     "tenure": "rent"
    },
    "type": "walk",
@@ -1926,26 +2068,26 @@
   {
    "key": "permit:city-b2600511bldc",
    "live": {
-    "margin": -0.1,
-    "own": -0.279,
+    "margin": -0.067,
+    "own": -0.174,
     "pass": false,
     "pick": "walk",
     "pickUnits": 28,
     "tenure": "rent"
    },
    "measured": {
-    "margin": -0.142,
-    "own": -0.309,
+    "margin": -0.107,
+    "own": -0.206,
     "pass": false,
     "pick": "walk",
     "pickUnits": 28,
     "tenure": "rent"
    },
    "profiles": {
-    "margin": 0.365,
+    "margin": 0.363,
     "pass": true,
     "pick": "walk",
-    "pickUnits": 45,
+    "pickUnits": 66,
     "tenure": "rent"
    },
    "type": "walk",
@@ -1954,54 +2096,54 @@
   {
    "key": "permit:city-b25m0035pdev",
    "live": {
-    "margin": -0.154,
-    "own": -0.376,
+    "margin": -0.084,
+    "own": -0.315,
     "pass": false,
     "pick": "walk",
-    "pickUnits": 41,
+    "pickUnits": 38,
     "tenure": "rent"
    },
    "measured": {
-    "margin": -0.199,
-    "own": -0.376,
+    "margin": -0.113,
+    "own": -0.315,
     "pass": false,
     "pick": "walk",
-    "pickUnits": 41,
+    "pickUnits": 38,
     "tenure": "rent"
    },
    "profiles": {
-    "margin": 0.277,
+    "margin": 0.273,
     "pass": true,
     "pick": "walk",
-    "pickUnits": 41,
+    "pickUnits": 38,
     "tenure": "rent"
    },
    "type": "town",
-   "units": 4
+   "units": 6
   },
   {
    "key": "town:6110 N BUFFALO ST",
    "live": {
-    "margin": -0.191,
-    "own": -0.33,
+    "margin": -0.124,
+    "own": -0.329,
     "pass": false,
     "pick": "walk",
-    "pickUnits": 17,
+    "pickUnits": 24,
     "tenure": "rent"
    },
    "measured": {
-    "margin": -0.224,
-    "own": -0.33,
+    "margin": -0.156,
+    "own": -0.329,
     "pass": false,
     "pick": "walk",
-    "pickUnits": 17,
+    "pickUnits": 24,
     "tenure": "rent"
    },
    "profiles": {
-    "margin": 0.28,
+    "margin": 0.249,
     "pass": true,
     "pick": "walk",
-    "pickUnits": 17,
+    "pickUnits": 24,
     "tenure": "rent"
    },
    "type": "town",
@@ -2024,72 +2166,28 @@
    "units": 3
   },
   {
-   "key": "town:2228 E 4TH AVE",
-   "live": {},
-   "measured": {},
-   "profiles": {},
-   "type": "town",
-   "units": 5
-  },
-  {
-   "key": "town:2007 W 9TH AVE",
-   "live": {
-    "margin": -0.133,
-    "own": -0.18,
-    "pass": false,
-    "pick": "town",
-    "pickUnits": 9,
-    "tenure": "sell"
-   },
-   "measured": {
-    "margin": -0.133,
-    "own": -0.18,
-    "pass": false,
-    "pick": "town",
-    "pickUnits": 9,
-    "tenure": "sell"
-   },
-   "profiles": {
-    "margin": 0.085,
-    "pass": true,
-    "pick": "town",
-    "pickUnits": 4,
-    "tenure": "sell"
-   },
-   "type": "town",
-   "units": 5
-  },
-  {
-   "key": "town:1918 E 37TH AVE",
-   "live": {},
-   "measured": {},
-   "profiles": {},
-   "type": "town",
-   "units": 4
-  },
-  {
    "key": "town:2502 W SUMMIT PKWY",
    "live": {
-    "margin": -0.219,
-    "own": -0.358,
+    "margin": -0.218,
+    "own": -0.357,
     "pass": false,
     "pick": "town",
     "pickUnits": 12,
     "tenure": "sell"
    },
    "measured": {
-    "margin": -0.219,
-    "own": -0.358,
+    "margin": -0.218,
+    "own": -0.357,
     "pass": false,
     "pick": "town",
     "pickUnits": 12,
     "tenure": "sell"
    },
    "profiles": {
-    "margin": 0.102,
+    "margin": 0.077,
     "pass": true,
     "pick": "walk",
-    "pickUnits": 23,
+    "pickUnits": 31,
     "tenure": "rent"
    },
    "type": "town",
@@ -2106,23 +2204,23 @@
   {
    "key": "town:2778 E DALKE LN",
    "live": {
-    "margin": -0.302,
-    "own": 0.022,
+    "margin": -0.224,
+    "own": 0.023,
     "pass": false,
     "pick": "walk",
-    "pickUnits": 12,
+    "pickUnits": 18,
     "tenure": "rent"
    },
    "measured": {
-    "margin": -0.33,
-    "own": 0.022,
+    "margin": -0.245,
+    "own": 0.023,
     "pass": false,
     "pick": "walk",
-    "pickUnits": 12,
+    "pickUnits": 18,
     "tenure": "rent"
    },
    "profiles": {
-    "margin": 0.209,
+    "margin": 0.223,
     "pass": true,
     "pick": "town",
     "pickUnits": 5,
@@ -2134,26 +2232,26 @@
   {
    "key": "town:324 E 10TH AVE",
    "live": {
-    "margin": -0.219,
-    "own": -0.36,
+    "margin": -0.185,
+    "own": -0.359,
     "pass": false,
-    "pick": "town",
-    "pickUnits": 9,
-    "tenure": "sell"
+    "pick": "walk",
+    "pickUnits": 28,
+    "tenure": "rent"
    },
    "measured": {
-    "margin": -0.219,
-    "own": -0.36,
+    "margin": -0.213,
+    "own": -0.359,
     "pass": false,
-    "pick": "town",
-    "pickUnits": 9,
-    "tenure": "sell"
+    "pick": "walk",
+    "pickUnits": 28,
+    "tenure": "rent"
    },
    "profiles": {
-    "margin": 0.223,
+    "margin": 0.188,
     "pass": true,
     "pick": "walk",
-    "pickUnits": 20,
+    "pickUnits": 29,
     "tenure": "rent"
    },
    "type": "town",
@@ -2162,26 +2260,26 @@
   {
    "key": "town:27 E EVERETT AVE",
    "live": {
-    "margin": -0.296,
-    "own": -0.373,
+    "margin": -0.242,
+    "own": -0.372,
     "pass": false,
-    "pick": "pod",
-    "pickUnits": 30,
+    "pick": "walk",
+    "pickUnits": 18,
     "tenure": "rent"
    },
    "measured": {
-    "margin": -0.309,
-    "own": -0.373,
+    "margin": -0.263,
+    "own": -0.372,
     "pass": false,
-    "pick": "town",
-    "pickUnits": 6,
-    "tenure": "sell"
+    "pick": "walk",
+    "pickUnits": 18,
+    "tenure": "rent"
    },
    "profiles": {
-    "margin": 0.187,
+    "margin": 0.154,
     "pass": true,
-    "pick": "four",
-    "pickUnits": 4,
+    "pick": "walk",
+    "pickUnits": 18,
     "tenure": "rent"
    },
    "type": "town",
@@ -2200,131 +2298,130 @@
   "bar": 0.15,
   "bars": {
    "rent": {
-    "a": -0.595,
-    "b": 0.032,
-    "n": 62
+    "a": -0.532,
+    "b": 0.04,
+    "n": 64
    },
    "sell": {
-    "a": -0.631,
-    "b": 0.24,
+    "a": -0.642,
+    "b": 0.239,
     "n": 11
    }
   },
   "variants": {
    "live": {
-    "built": 76,
+    "built": 79,
     "builtTypes": {
-     "four": 22,
+     "four": 25,
      "mid": 1,
      "pod": 3,
      "town": 12,
      "tri": 3,
      "walk": 35
     },
-    "howMuch": 0.051,
-    "level": -0.484,
+    "howMuch": 0.054,
+    "level": -0.408,
     "medianMargin": {
-     "built": -0.179,
-     "random": -0.259
+     "built": -0.148,
+     "random": -0.247
     },
     "picks": {
      "built": {
       "four": 4,
-      "pod": 1,
-      "town": 38,
+      "town": 29,
       "tri": 1,
-      "walk": 32
+      "walk": 45
      },
      "random": {
-      "four": 29,
+      "four": 14,
       "high": 1,
-      "town": 385,
-      "tri": 4,
-      "walk": 175
+      "town": 340,
+      "tri": 3,
+      "walk": 236
      }
     },
     "random": 594,
     "randomEmpty": 93,
-    "skipped": 9,
-    "what": 0.355,
-    "where": 0.617,
-    "whereEmpty": 0.337
+    "skipped": 11,
+    "what": 0.367,
+    "where": 0.62,
+    "whereEmpty": 0.338
    },
    "measured": {
-    "built": 76,
+    "built": 79,
     "builtTypes": {
-     "four": 22,
+     "four": 25,
      "mid": 1,
      "pod": 3,
      "town": 12,
      "tri": 3,
      "walk": 35
     },
-    "howMuch": 0.051,
-    "level": -0.506,
+    "howMuch": 0.054,
+    "level": -0.433,
     "medianMargin": {
-     "built": -0.199,
-     "random": -0.277
+     "built": -0.175,
+     "random": -0.266
     },
     "picks": {
      "built": {
       "four": 4,
-      "town": 45,
+      "town": 35,
       "tri": 1,
-      "walk": 26
+      "walk": 39
      },
      "random": {
-      "four": 23,
+      "four": 11,
       "high": 1,
-      "town": 434,
-      "tri": 4,
-      "walk": 132
+      "town": 394,
+      "tri": 3,
+      "walk": 185
      }
     },
     "random": 594,
     "randomEmpty": 93,
-    "skipped": 9,
-    "what": 0.368,
-    "where": 0.604,
-    "whereEmpty": 0.329
+    "skipped": 11,
+    "what": 0.367,
+    "where": 0.606,
+    "whereEmpty": 0.333
    },
    "profiles": {
-    "built": 76,
+    "built": 79,
     "builtTypes": {
-     "four": 22,
+     "four": 25,
      "mid": 1,
      "pod": 3,
      "town": 12,
      "tri": 3,
      "walk": 35
     },
-    "howMuch": 0.955,
+    "howMuch": 0.931,
     "level": null,
     "medianMargin": {
-     "built": 0.242,
-     "random": 0.179
+     "built": 0.227,
+     "random": 0.153
     },
     "picks": {
      "built": {
-      "four": 6,
-      "town": 14,
-      "tri": 3,
-      "walk": 53
+      "four": 5,
+      "town": 16,
+      "tri": 1,
+      "walk": 57
      },
      "random": {
-      "four": 91,
+      "four": 9,
       "pod": 2,
-      "town": 135,
-      "tri": 4,
-      "walk": 362
+      "town": 167,
+      "tri": 3,
+      "walk": 413
      }
     },
     "random": 594,
     "randomEmpty": 93,
-    "skipped": 9,
-    "what": 0.5,
-    "where": 0.67,
-    "whereEmpty": 0.298
+    "skipped": 11,
+    "what": 0.494,
+    "where": 0.659,
+    "whereEmpty": 0.293
    }
   }
  },
