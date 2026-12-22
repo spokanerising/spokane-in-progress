@@ -68,7 +68,7 @@ def h(s, n):
 
 SITE_FILES = ["index.html", "brand.css", "stages.js", "about.html", "stats.html", "glossary.html", "privacy.html", "app.js", "about.js", "stats.js", "styles.css", "share.js", "numbers.js", "freshness.js", "og-card.png", "robots.txt", "styleguide.html",
               "404.html", "glossary.js", "glossary.json", "toc.js", "favicon.ico", "favicon.svg", "apple-touch-icon.png", "site.webmanifest", "icon-192.png", "icon-512.png", "icon-maskable-512.png",
-              "install.js", "sw.js", "oops.js", "chartdata.js", "chart-builder.js", "theme.js", "page.js", "page.css", "suggest.js",
+              "install.js", "sw.js", "oops.js", "chartdata.js", "chart-builder.js", "theme.js", "page.js", "page.css", "month.js", "month.css", "suggest.js",
               "notfound.js", "chart-notes-editor.js", "use-the-data.html", "use-the-data.js", "text-editor.js", "latest.html", "latest.js",
               "wrapped.html", "wrapped.js", "wrapped.css",
               "wrapped-promo.js", "wrapped-promo.css", "atlas.html", "atlas.js", "atlas-roofs.js", "atlas.css", "proforma.js", "proforma.css", "proforma/engine.js", "proforma/decision.js", "proforma/answer.js"]
@@ -135,6 +135,9 @@ def make_site(with_facts=True):
     feed = os.path.join(REPO, "data", "latest.json") if LIVE else os.path.join(HERE, "fixtures", "latest.json")
     if os.path.exists(feed):
         shutil.copy(feed, os.path.join(d, "data", "latest.json"))
+    # The newest month for Latest's card (month.py, issue 60).
+    json.dump({"month": "2026-10", "label": "October 2026", "url": "/month/2026-10/", "title": "A test month",
+               "figures": [{"n": "96", "what": "homes permitted"}]}, open(os.path.join(d, "data", "month.json"), "w"))
     # Fake outlines: a box around each neighborhood's projects, and each district's.
     feats = []
     for kind, keyf in (("hood", lambda p: p.get("neighborhoodCouncil")), ("district", lambda p: p.get("councilDistrict"))):

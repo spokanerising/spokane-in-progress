@@ -37,6 +37,7 @@ Standard library only.
 """
 
 import argparse
+import glob
 import html
 import json
 import math
@@ -1209,6 +1210,8 @@ def write_all(projects, root=".", origin=ORIGIN, totals=None, street_key=None, t
     # <lastmod> is when a page's facts last changed. The home page, Stats and
     # the Glossary get theirs from prerender.py; About and Privacy go without.
     paths = ["/", "/latest", "/atlas", "/atlas-methods", "/wrapped", "/projects/", "/stats", "/charts/", "/about", "/use-the-data", "/glossary", "/privacy"]
+    months = sorted(glob.glob(os.path.join(root, "month", "*", "index.html")))   # This month in housing (month.py)
+    paths += (["/month/"] if months else []) + [f"/month/{os.path.basename(os.path.dirname(m))}/" for m in months]
     paths += [f"/{kind}/{name}/" for kind in ("p", "n", "d", "by") for name in sorted(current[kind])]
     dates = {k: v for k, v in dates.items() if k in paths}
     write_if_changed(os.path.join(root, DATES_FILE), json.dumps(dates, indent=0, sort_keys=True) + "\n")

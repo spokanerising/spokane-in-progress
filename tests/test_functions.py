@@ -304,6 +304,20 @@ check((await get("../secret")).status === 404 && (await get("city-b1/notes.txt")
   check((await save({ page: "stats", chart: "top", field: "color", text: "x" })).status === 400, "odd field refused");
   check((await save({ page: "nope" })).status === 400, "odd page refused");
 
+  // This month in housing: a month's own headline and note, beside the Stats words.
+  await save({ page: "stats", chart: "top", field: "title", text: "Mine" });
+  r = await save({ page: "month", month: "2026-10", title: " A  slow month ", note: "One.\r\n\r\nTwo." });
+  const kept = () => JSON.parse(files["data/page-text.json"].text);
+  check(r.status === 200 && r.body.words.title === "A slow month" && kept().month["2026-10"].note === "One.\n\nTwo.", "a month's words saved " + JSON.stringify(r));
+  check(stats().top.title === "Mine", "saving a month leaves the Stats words alone");
+  await save({ page: "stats", chart: "top", field: "title", text: null });
+  check(kept().month["2026-10"].title === "A slow month", "saving Stats leaves the month's words alone");
+  r = await save({ page: "month", month: "2026-10", title: "", note: "" });
+  check(r.status === 200 && !("2026-10" in kept().month), "empty words drop the month: automatic again");
+  check((await save({ page: "month", month: "2026-13", title: "x", note: "" })).status === 400, "odd month refused");
+  check((await save({ page: "month", month: "2026-10", title: "x", note: "x".repeat(3001) })).status === 400, "note length");
+  check((await save({ page: "month", month: "2026-10", title: "x", note: "" }, token({ email: "x@y.z" }))).status === 401, "only the editor changes a month");
+
   // About: the one block with the key gets the cleaned words; the rest of the page is untouched.
   r = await save({ page: "about", key: "how-2", html: 'New <b>bold</b> and <i>it</i>, <a href="https://x.org/a?b=1&amp;c=2" onclick="evil()">a link</a><script>alert(1)</script>, <b class="num">12</b>&nbsp;homes <img src=x onerror=alert(1)><a href="javascript:alert(1)">bad</a>' });
   const page = files["about.html"].text;

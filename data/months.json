@@ -1,0 +1,843 @@
+{
+ "2026-03": {
+  "mark": "538c45ad01be:v1",
+  "steps": [
+   {
+    "project": "city-b26m0031pdev",
+    "new": true,
+    "kind": "predev",
+    "date": "2026-03-17"
+   },
+   {
+    "project": "city-b25m0010pdev",
+    "new": false,
+    "kind": "council",
+    "date": "2026-03-16"
+   },
+   {
+    "project": "city-b26m0034pdev",
+    "new": false,
+    "kind": "predev",
+    "date": "2026-03-27"
+   },
+   {
+    "project": "city-b26m0029pdev",
+    "new": true,
+    "kind": "predev",
+    "date": "2026-03-12"
+   },
+   {
+    "project": "city-b2604501bldc",
+    "new": true,
+    "kind": "filed",
+    "date": "2026-03-31"
+   },
+   {
+    "project": "city-b25m0094pdev",
+    "new": false,
+    "kind": "filed",
+    "date": "2026-03-17"
+   },
+   {
+    "project": "city-b25m0096pdev",
+    "new": false,
+    "kind": "council",
+    "date": "2026-03-16"
+   },
+   {
+    "project": "city-b25m0030pdev",
+    "new": false,
+    "kind": "filed",
+    "date": "2026-03-16"
+   },
+   {
+    "project": "city-b25m0112pdev",
+    "new": false,
+    "kind": "filed",
+    "date": "2026-03-31"
+   },
+   {
+    "project": "plat-hartson-unit-lot-subdivision",
+    "new": false,
+    "kind": "filed",
+    "date": "2026-03-13"
+   },
+   {
+    "project": "city-b2603667bldr",
+    "new": true,
+    "kind": "filed",
+    "date": "2026-03-16"
+   },
+   {
+    "project": "mfte-3123-e-10th-ave",
+    "new": false,
+    "kind": "filed",
+    "date": "2026-03-02"
+   },
+   {
+    "project": "city-b2604527bldc",
+    "new": true,
+    "kind": "filed",
+    "date": "2026-03-31"
+   },
+   {
+    "project": "city-b2603863bldr",
+    "new": true,
+    "kind": "filed",
+    "date": "2026-03-18"
+   },
+   {
+    "project": "city-b2604346bldr",
+    "new": true,
+    "kind": "filed",
+    "date": "2026-03-27"
+   },
+   {
+    "project": "city-b26m0032pdev",
+    "new": true,
+    "kind": "predev",
+    "date": "2026-03-18"
+   }
+  ],
+  "stories": [
+   {
+    "headline": "Riverview Retirement to add senior housing",
+    "link": "https://www.spokanejournal.com/articles/17995-riverview-retirement-to-add-senior-housing",
+    "outlet": "Spokane Journal of Business",
+    "date": "2026-03-01"
+   },
+   {
+    "headline": "Excelsior Wellness makes progress on housing complex",
+    "link": "https://www.spokanejournal.com/articles/18074-excelsior-wellness-focuses-on-generational-housing",
+    "outlet": "Spokane Journal of Business",
+    "date": "2026-03-26"
+   },
+   {
+    "headline": "Urbanism and affordable housing at Spokane City Council",
+    "link": "https://www.rangemedia.co/urbanism-and-affordable-housing-at-spokane-city-council/",
+    "outlet": "RANGE",
+    "date": "2026-03-16"
+   }
+  ],
+  "one": {
+   "project": "city-b2512924bldc",
+   "homes": 97,
+   "filed": "2025-08-01"
+  },
+  "after": []
+ },
+ "2026-04": {
+  "mark": null,
+  "steps": [
+   {
+    "project": "city-b2612084elec",
+    "new": true,
+    "kind": "predev",
+    "date": "2026-04-09"
+   },
+   {
+    "project": "city-b2605532elec",
+    "new": false,
+    "kind": "filed",
+    "date": "2026-04-17"
+   },
+   {
+    "project": "city-b26m0039pdev",
+    "new": true,
+    "kind": "predev",
+    "date": "2026-04-08"
+   },
+   {
+    "project": "city-b25m0048pdev",
+    "new": false,
+    "kind": "filed",
+    "date": "2026-04-02"
+   },
+   {
+    "project": "city-b26m0044pdev",
+    "new": true,
+    "kind": "predev",
+    "date": "2026-04-17"
+   },
+   {
+    "project": "city-b2506988bldc",
+    "new": false,
+    "kind": "issued",
+    "date": "2026-04-10"
+   },
+   {
+    "project": "city-b26m0042pdev",
+    "new": true,
+    "kind": "predev",
+    "date": "2026-04-14"
+   },
+   {
+    "project": "city-b2610050bldr",
+    "new": true,
+    "kind": "filed",
+    "date": "2026-04-30"
+   },
+   {
+    "project": "city-b2604790bldr",
+    "new": true,
+    "kind": "filed",
+    "date": "2026-04-06"
+   },
+   {
+    "project": "city-b2605678bldr",
+    "new": true,
+    "kind": "filed",
+    "date": "2026-04-20"
+   },
+   {
+    "project": "city-b2606128bldr",
+    "new": true,
+    "kind": "filed",
+    "date": "2026-04-27"
+   },
+   {
+    "project": "plat-minnehaha-park-homes",
+    "new": true,
+    "kind": "filed",
+    "date": "2026-04-02"
+   }
+  ],
+  "stories": [],
+  "one": {
+   "project": "city-b2612084elec",
+   "kind": "predev",
+   "date": "2026-04-09"
+  },
+  "after": [
+   {
+    "date": "2026-05-18",
+    "project": "city-d26-043inct",
+    "text": "City Council approved a multifamily tax exemption (MFTE) contract for Millennium Monroe 2, 43 homes in Emerson/Garfield."
+   },
+   {
+    "date": "2026-05-20",
+    "project": "city-b25m0112pdev",
+    "text": "City Council approved a multifamily tax exemption (MFTE) contract for 6030 N Ruby St, seven homes in Nevada Heights."
+   }
+  ]
+ },
+ "2026-05": {
+  "mark": "e1cabca83ecd:v1",
+  "steps": [
+   {
+    "project": "city-b25m0097pdev",
+    "new": false,
+    "kind": "filed",
+    "date": "2026-05-11"
+   },
+   {
+    "project": "city-d26-043inct",
+    "new": false,
+    "kind": "council",
+    "date": "2026-05-18"
+   },
+   {
+    "project": "city-b2607178bldc",
+    "new": true,
+    "kind": "filed",
+    "date": "2026-05-14"
+   },
+   {
+    "project": "city-b26m0060pdev",
+    "new": false,
+    "kind": "predev",
+    "date": "2026-05-27"
+   },
+   {
+    "project": "city-b26m0063pdev",
+    "new": true,
+    "kind": "predev",
+    "date": "2026-05-29"
+   },
+   {
+    "project": "city-b26m0062pdev",
+    "new": true,
+    "kind": "predev",
+    "date": "2026-05-29"
+   },
+   {
+    "project": "city-b2607209bldr",
+    "new": true,
+    "kind": "filed",
+    "date": "2026-05-15"
+   },
+   {
+    "project": "city-b25m0112pdev",
+    "new": false,
+    "kind": "council",
+    "date": "2026-05-20"
+   },
+   {
+    "project": "city-b26m0055pdev",
+    "new": true,
+    "kind": "predev",
+    "date": "2026-05-20"
+   },
+   {
+    "project": "city-b2606433bldr",
+    "new": true,
+    "kind": "filed",
+    "date": "2026-05-03"
+   },
+   {
+    "project": "city-b2607148bldr",
+    "new": true,
+    "kind": "filed",
+    "date": "2026-05-14"
+   },
+   {
+    "project": "city-b26m0050pdev",
+    "new": true,
+    "kind": "predev",
+    "date": "2026-05-05"
+   },
+   {
+    "project": "city-b26m0061pdev",
+    "new": true,
+    "kind": "predev",
+    "date": "2026-05-28"
+   }
+  ],
+  "stories": [
+   {
+    "headline": "$10M townhome project planned in Garland area",
+    "link": "https://www.spokanejournal.com/articles/18264-garland-apartments-to-expand-via-townhomes",
+    "outlet": "Spokane Journal of Business",
+    "date": "2026-05-07"
+   },
+   {
+    "headline": "Missing middle housing gains traction in Spokane",
+    "link": "https://www.spokanejournal.com/articles/18294-missing-middle-housing-gains-traction-in-spokane",
+    "outlet": "Spokane Journal of Business",
+    "date": "2026-05-21"
+   },
+   {
+    "headline": "ZBA stays busy due to housing, shelter needs",
+    "link": "https://www.spokanejournal.com/articles/18256-zba-stays-busy-due-to-housing-shelter-needs",
+    "outlet": "Spokane Journal of Business",
+    "date": "2026-05-07"
+   }
+  ],
+  "one": {
+   "project": "city-b25m0044pdev",
+   "homes": 82,
+   "filed": "2026-01-09"
+  },
+  "after": [
+   {
+    "date": "2026-06-15",
+    "project": "city-d26-043inct",
+    "text": "City Council approved a Parking 2 People contract for Millennium Monroe 2, 43 homes in Emerson/Garfield."
+   }
+  ]
+ },
+ "2026-06": {
+  "mark": "397f37d970bb:v1",
+  "steps": [
+   {
+    "project": "city-d26-043inct",
+    "new": false,
+    "kind": "council",
+    "date": "2026-06-15"
+   },
+   {
+    "project": "city-b25m0014pdev",
+    "new": false,
+    "kind": "filed",
+    "date": "2026-06-24"
+   },
+   {
+    "project": "city-b2608030elec",
+    "new": false,
+    "kind": "filed",
+    "date": "2026-06-01"
+   },
+   {
+    "project": "city-b2508146bldr",
+    "new": false,
+    "kind": "predev",
+    "date": "2026-06-08"
+   },
+   {
+    "project": "city-b2517162bldr",
+    "new": false,
+    "kind": "issued",
+    "date": "2026-06-01"
+   },
+   {
+    "project": "city-b2604346bldr",
+    "new": false,
+    "kind": "issued",
+    "date": "2026-06-01"
+   },
+   {
+    "project": "city-b2609293bldr",
+    "new": true,
+    "kind": "filed",
+    "date": "2026-06-21"
+   },
+   {
+    "project": "city-b2609463bldr",
+    "new": true,
+    "kind": "filed",
+    "date": "2026-06-23"
+   },
+   {
+    "project": "plat-lincoln-street-subdivision",
+    "new": false,
+    "kind": "plat",
+    "date": "2026-06-12"
+   }
+  ],
+  "stories": [
+   {
+    "headline": "CM Development plans two multifamily projects",
+    "link": "https://www.spokanejournal.com/articles/18362-two-walkable-multifamily-projects-planned-in-spokane",
+    "outlet": "Spokane Journal of Business",
+    "date": "2026-06-04"
+   },
+   {
+    "headline": "Multifamily units proposed on lower South Hill",
+    "link": "https://www.spokanejournal.com/articles/18378-20-unit-multifamily-to-begin-construction-on-south-hill",
+    "outlet": "Spokane Journal of Business",
+    "date": "2026-06-04"
+   },
+   {
+    "headline": "Historic Spokane schoolhouse to see new life",
+    "link": "https://www.spokesman.com/stories/2026/jun/07/the-dirt-historic-spokane-schoolhouse-to-see-new-l/",
+    "outlet": "The Spokesman-Review",
+    "date": "2026-06-07"
+   }
+  ],
+  "one": {
+   "project": "city-b2512924bldc",
+   "homes": 97,
+   "filed": "2025-08-01"
+  },
+  "after": [
+   {
+    "date": "2026-07-22",
+    "project": "city-b25m0073pdev",
+    "text": "City Council approved a multifamily tax exemption (MFTE) contract for Pacific Avenue Townhomes, eight homes in Browne’s Addition."
+   }
+  ]
+ },
+ "2026-07": {
+  "mark": "4f2ca506f608:v1",
+  "steps": [
+   {
+    "project": "city-b2610856bldc",
+    "new": true,
+    "kind": "filed",
+    "date": "2026-07-16"
+   },
+   {
+    "project": "city-b25m0044pdev",
+    "new": false,
+    "kind": "issued",
+    "date": "2026-07-27"
+   },
+   {
+    "project": "city-b25m0094pdev",
+    "new": false,
+    "kind": "issued",
+    "date": "2026-07-28"
+   },
+   {
+    "project": "monthly-b2503736",
+    "new": false,
+    "kind": "plat",
+    "date": "2026-07-17"
+   },
+   {
+    "project": "city-b24m0013pdev",
+    "new": false,
+    "kind": "plat",
+    "date": "2026-07-17"
+   },
+   {
+    "project": "city-b2515401bldc",
+    "new": false,
+    "kind": "issued",
+    "date": "2026-07-27"
+   },
+   {
+    "project": "city-b25m0073pdev",
+    "new": false,
+    "kind": "council",
+    "date": "2026-07-22"
+   },
+   {
+    "project": "city-b25m0035pdev",
+    "new": false,
+    "kind": "filed",
+    "date": "2026-07-15"
+   },
+   {
+    "project": "city-b26m0075pdev",
+    "new": true,
+    "kind": "predev",
+    "date": "2026-07-09"
+   },
+   {
+    "project": "city-b2604527bldc",
+    "new": false,
+    "kind": "issued",
+    "date": "2026-07-28"
+   },
+   {
+    "project": "city-b2610907bldc",
+    "new": true,
+    "kind": "issued",
+    "date": "2026-07-27"
+   },
+   {
+    "project": "city-b2600702bldr",
+    "new": false,
+    "kind": "issued",
+    "date": "2026-07-30"
+   }
+  ],
+  "stories": [
+   {
+    "headline": "Large apartment building planned for construction in Kendall Yards",
+    "link": "https://www.spokesman.com/stories/2026/jul/22/large-apartment-building-planned-for-construction-/",
+    "outlet": "The Spokesman-Review",
+    "date": "2026-07-22"
+   },
+   {
+    "headline": "Townhomes planned for Cora Avenue",
+    "link": "https://www.spokesman.com/stories/2026/jul/19/the-dirt-townhomes-planned-for-cora-avenue/",
+    "outlet": "The Spokesman-Review",
+    "date": "2026-07-19"
+   }
+  ],
+  "one": {
+   "project": "city-b2610856bldc",
+   "homes": 200,
+   "filed": "2026-07-16"
+  },
+  "after": []
+ },
+ "2026-08": {
+  "mark": "8ddbdfff62da:v1",
+  "steps": [
+   {
+    "project": "city-b2612084elec",
+    "new": false,
+    "kind": "filed",
+    "date": "2026-08-05"
+   },
+   {
+    "project": "city-b26m0088pdev",
+    "new": true,
+    "kind": "predev",
+    "date": "2026-08-27"
+   },
+   {
+    "project": "city-b26m0087pdev",
+    "new": true,
+    "kind": "predev",
+    "date": "2026-08-19"
+   }
+  ],
+  "stories": [
+   {
+    "headline": "Year-to-date apartment permits rise through July",
+    "link": "https://www.spokanejournal.com/articles/18633-multifamily-permits-here-strong-through-july",
+    "outlet": "Spokane Journal of Business",
+    "date": "2026-08-27"
+   }
+  ],
+  "one": {
+   "project": "city-b2502198bldc",
+   "homes": 64,
+   "filed": "2025-02-10"
+  },
+  "after": [
+   {
+    "date": "2026-09-28",
+    "project": "conversion-126-w-sinto-ave",
+    "text": "City Council approved a Commercial Conversion contract for Fleet Building Apartments, 25 homes in Emerson/Garfield."
+   },
+   {
+    "date": "2026-09-30",
+    "project": "city-b25m0014pdev",
+    "text": "City Council approved a multifamily tax exemption (MFTE) contract for Cora Townhomes, 12 homes in Emerson/Garfield."
+   }
+  ]
+ },
+ "2026-09": {
+  "mark": null,
+  "steps": [
+   {
+    "project": "conversion-126-w-sinto-ave",
+    "new": false,
+    "kind": "council",
+    "date": "2026-09-28"
+   },
+   {
+    "project": "city-b25m0014pdev",
+    "new": false,
+    "kind": "council",
+    "date": "2026-09-30"
+   },
+   {
+    "project": "city-b2615342bldc",
+    "new": true,
+    "kind": "filed",
+    "date": "2026-09-28"
+   },
+   {
+    "project": "city-b26m0091pdev",
+    "new": true,
+    "kind": "predev",
+    "date": "2026-09-03"
+   },
+   {
+    "project": "city-b26m0095pdev",
+    "new": true,
+    "kind": "predev",
+    "date": "2026-09-16"
+   },
+   {
+    "project": "city-b25m0093pdev",
+    "new": false,
+    "kind": "filed",
+    "date": "2026-09-28"
+   },
+   {
+    "project": "city-b26m0099pdev",
+    "new": true,
+    "kind": "predev",
+    "date": "2026-09-25"
+   },
+   {
+    "project": "city-b2614022bldc",
+    "new": true,
+    "kind": "filed",
+    "date": "2026-09-08"
+   },
+   {
+    "project": "city-b2614510bldc",
+    "new": true,
+    "kind": "filed",
+    "date": "2026-09-15"
+   },
+   {
+    "project": "city-b26m0097pdev",
+    "new": true,
+    "kind": "predev",
+    "date": "2026-09-16"
+   }
+  ],
+  "stories": [
+   {
+    "headline": "Apartment units planned near Spokane River",
+    "link": "https://www.spokesman.com/stories/2026/sep/20/the-dirt-apartment-units-planned-near-spokane-rive/",
+    "outlet": "The Spokesman-Review",
+    "date": "2026-09-20"
+   }
+  ],
+  "one": {
+   "project": "city-b25m0014pdev",
+   "kind": "council",
+   "date": "2026-09-30"
+  },
+  "after": []
+ },
+ "2026-10": {
+  "mark": "3ba0fcadd83e:v1",
+  "steps": [
+   {
+    "project": "city-b26m0109pdev",
+    "new": true,
+    "kind": "predev",
+    "date": "2026-10-26"
+   },
+   {
+    "project": "city-b26m0117pdev",
+    "new": true,
+    "kind": "filed",
+    "date": "2026-10-14"
+   },
+   {
+    "project": "city-b2615612bldr",
+    "new": true,
+    "kind": "filed",
+    "date": "2026-10-01"
+   },
+   {
+    "project": "city-b2616976bldr",
+    "new": true,
+    "kind": "filed",
+    "date": "2026-10-22"
+   }
+  ],
+  "stories": [
+   {
+    "headline": "New infill housing targets public sector workers",
+    "link": "https://www.spokanejournal.com/articles/18824-new-infill-housing-coming-to-south-hill",
+    "outlet": "Spokane Journal of Business",
+    "date": "2026-10-22"
+   },
+   {
+    "headline": "Project seeks to build 11 townhomes near Liberty Park",
+    "link": "https://www.spokesman.com/stories/2026/oct/15/the-dirt-project-seeks-to-build-11-townhomes-near-/",
+    "outlet": "The Spokesman-Review",
+    "date": "2026-10-15"
+   }
+  ],
+  "one": {
+   "project": "city-b2610856bldc",
+   "homes": 200,
+   "filed": "2026-07-16"
+  },
+  "after": [
+   {
+    "date": "2026-11-11",
+    "project": "city-b2610856bldc",
+    "text": "City Council approved a multifamily tax exemption (MFTE) contract for Kendall Yards Podium, 200 homes in West Central."
+   },
+   {
+    "date": "2026-11-11",
+    "project": "city-b2600511bldc",
+    "text": "City Council approved a Parking 2 People contract for Great Northern Flats Apartments, 29 homes in Hillyard."
+   }
+  ],
+  "forecast": {
+   "quarter": "2027-Q1",
+   "homes": 191
+  }
+ },
+ "2026-11": {
+  "mark": null,
+  "steps": [
+   {
+    "project": "city-b2610856bldc",
+    "new": false,
+    "kind": "council",
+    "date": "2026-11-11"
+   },
+   {
+    "project": "city-b2600511bldc",
+    "new": false,
+    "kind": "council",
+    "date": "2026-11-11"
+   },
+   {
+    "project": "city-b26m0119pdev",
+    "new": true,
+    "kind": "predev",
+    "date": "2026-11-18"
+   },
+   {
+    "project": "city-b2604501bldc",
+    "new": false,
+    "kind": "issued",
+    "date": "2026-11-16"
+   },
+   {
+    "project": "city-b26m0039pdev",
+    "new": false,
+    "kind": "filed",
+    "date": "2026-11-12"
+   },
+   {
+    "project": "city-b2618265bldc",
+    "new": true,
+    "kind": "filed",
+    "date": "2026-11-12"
+   },
+   {
+    "project": "city-b26m0015pdev",
+    "new": false,
+    "kind": "filed",
+    "date": "2026-11-18"
+   },
+   {
+    "project": "city-b2607616bldc",
+    "new": false,
+    "kind": "issued",
+    "date": "2026-11-18"
+   },
+   {
+    "project": "city-b26m0117pdev",
+    "new": false,
+    "kind": "predev",
+    "date": "2026-11-11"
+   },
+   {
+    "project": "city-b2618273bldc",
+    "new": true,
+    "kind": "filed",
+    "date": "2026-11-12"
+   },
+   {
+    "project": "city-b26m0111pdev",
+    "new": true,
+    "kind": "predev",
+    "date": "2026-11-05"
+   },
+   {
+    "project": "city-b26m0112pdev",
+    "new": true,
+    "kind": "predev",
+    "date": "2026-11-05"
+   },
+   {
+    "project": "city-b2616976bldr",
+    "new": false,
+    "kind": "issued",
+    "date": "2026-11-17"
+   },
+   {
+    "project": "city-b2617887bldr",
+    "new": true,
+    "kind": "filed",
+    "date": "2026-11-05"
+   },
+   {
+    "project": "city-b26m0123pdev",
+    "new": true,
+    "kind": "predev",
+    "date": "2026-11-24"
+   }
+  ],
+  "stories": [
+   {
+    "headline": "Millennium Northwest unveils another apartment building",
+    "link": "https://www.spokesman.com/stories/2026/nov/08/the-dirt-millennium-northwest-unveils-another-apar/",
+    "outlet": "The Spokesman-Review",
+    "date": "2026-11-08"
+   },
+   {
+    "headline": "Riverfront apartments planned near Gonzaga",
+    "link": "https://www.spokesman.com/stories/2026/nov/29/the-dirt-riverfront-apartments-planned/",
+    "outlet": "The Spokesman-Review",
+    "date": "2026-11-29"
+   }
+  ],
+  "one": {
+   "project": "city-b2600511bldc",
+   "kind": "council",
+   "date": "2026-11-11"
+  },
+  "after": [
+   {
+    "date": "2026-12-16",
+    "project": "city-b26m0099pdev",
+    "text": "City Council approved a multifamily tax exemption (MFTE) contract for 4111 Longfellow Multifamily, four homes in Hillyard."
+   }
+  ],
+  "forecast": {
+   "quarter": "2027-Q1",
+   "homes": 191
+  }
+ }
+}
