@@ -1,11 +1,16 @@
 {
-  "builtAt": "2026-12-22T04:41:28.662443+00:00",
+  "builtAt": "2026-12-22T04:45:13.326857+00:00",
   "sourceDates": {
     "monthlyTables": "2026-08-01",
-    "cityRecords": "2026-12-22T04:40:45+00:00",
+    "cityRecords": "2026-12-22T04:44:35+00:00",
     "weeklyReport": "2026-11-22",
     "zoning": "2026-11-27",
-    "transit": "2026-12-21"
+    "transit": "2026-12-21",
+    "plats": "2026-12-22T04:44:36+00:00",
+    "portal": "2026-12-07",
+    "finishDates": "2026-02-06",
+    "county": "2026-12-21",
+    "news": "2026-12-21"
   },
   "stages": [
     {
@@ -1505,7 +1510,7 @@
       "status": "Under Construction",
       "statusUpdated": "2026-12-21",
       "stageSource": "city permit records: water meter permit filed since the building permit",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Duplex",
       "units": 2,
       "unitsSource": "city weekly permit report",
@@ -1766,6 +1771,7 @@
       "reformRules": [
         "type"
       ],
+      "lastFiling": "2026-12-17",
       "milestones": [
         {
           "date": "2025-05-02",
@@ -1802,7 +1808,7 @@
       "status": "Stalled",
       "statusUpdated": "2026-12-20",
       "stageSource": "city permit records: no filings since 2025-06-20 (18 months)",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Townhomes",
       "units": 6,
       "unitsSource": "edited by hand on 2026-11-28",
@@ -2001,6 +2007,7 @@
         "type",
         "density"
       ],
+      "lastFiling": "2025-06-20",
       "milestones": [
         {
           "date": "2025-06-20",
@@ -2033,7 +2040,7 @@
       "status": "Stalled",
       "statusUpdated": "2026-12-17",
       "stageSource": "city permit records: no filings since 2025-06-17 (18 months)",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Townhomes",
       "units": 4,
       "unitsSource": "permit description",
@@ -2231,6 +2238,7 @@
       "reformRules": [
         "type"
       ],
+      "lastFiling": "2025-12-22",
       "milestones": [
         {
           "date": "2024-09-25",
@@ -2283,7 +2291,7 @@
       "status": "Stalled",
       "statusUpdated": "2026-12-17",
       "stageSource": "city permit records: no filings since 2025-06-17 (18 months)",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Cottage housing",
       "units": 4,
       "unitsSource": "city MFTE contract",
@@ -2478,6 +2486,7 @@
       "reformRules": [
         "density"
       ],
+      "lastFiling": "2025-06-17",
       "milestones": [
         {
           "date": "2025-06-17",
@@ -2499,7 +2508,7 @@
       "status": "Applied",
       "statusUpdated": "2026-12-14",
       "stageSource": "city plat map: preliminary plat on file; no building permit yet",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "units": 12,
       "unitsSource": "city plat map (homes on the plat)",
       "stories": null,
@@ -2628,7 +2637,7 @@
       "status": "Applied",
       "statusUpdated": "2026-12-14",
       "stageSource": "city plat map: preliminary plat on file; no building permit yet",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "units": 2,
       "unitsSource": "city plat map (homes on the plat)",
       "stories": null,
@@ -2799,7 +2808,7 @@
       "status": "Complete",
       "statusUpdated": "2026-12-11",
       "stageSource": "city permit records: every building permit is finaled",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Triplex or fourplex",
       "units": 4,
       "unitsSource": "permit description",
@@ -3076,6 +3085,7 @@
         "type",
         "density"
       ],
+      "lastFiling": "2026-11-27",
       "milestones": [
         {
           "date": "2025-04-07",
@@ -3112,7 +3122,7 @@
       "status": "Under Construction",
       "statusUpdated": "2026-12-10",
       "stageSource": "city permit records: 1 trade permit(s) issued since the building permit",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Duplex",
       "units": 2,
       "unitsSource": "permit description",
@@ -3277,6 +3287,7 @@
         "type",
         "density"
       ],
+      "lastFiling": "2026-12-08",
       "milestones": [
         {
           "date": "2025-08-22",
@@ -3308,7 +3319,7 @@
       "status": "Under Construction",
       "statusUpdated": "2026-12-10",
       "stageSource": "city plat map: final plat recorded; 2 building permit(s) on its lots",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "units": 2,
       "unitsSource": "city permit map (new homes permitted on the plat's lots)",
       "stories": null,
@@ -3459,6 +3470,7 @@
       "reformRules": [
         "density"
       ],
+      "lastFiling": "2026-09-28",
       "milestones": [
         {
           "date": "2026-06-12",
@@ -3480,7 +3492,7 @@
       "status": "Pre-Application",
       "statusUpdated": "2026-12-07",
       "stageSource": "city permit records: pre-development meeting held",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Duplex",
       "units": 2,
       "unitsSource": "permit description",
@@ -3651,6 +3663,7 @@
         "type",
         "density"
       ],
+      "lastFiling": "2026-12-07",
       "milestones": [
         {
           "date": "2026-12-07",
@@ -3672,7 +3685,7 @@
       "status": "Complete",
       "statusUpdated": "2026-12-05",
       "stageSource": "city permit records: every building permit is finaled",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Apartments",
       "units": 48,
       "unitsSource": "city weekly permit report",
@@ -4137,6 +4150,7 @@
       "wui": "intermix",
       "reformEnabled": false,
       "reformRules": [],
+      "lastFiling": "2026-10-05",
       "milestones": [
         {
           "date": "2025-03-25",
@@ -4195,7 +4209,7 @@
       "status": "Complete",
       "statusUpdated": "2026-12-03",
       "stageSource": "city permit records: every new-building electrical permit is finaled (the building permit isn't on the city's map)",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Apartments",
       "units": 36,
       "unitsSource": "city MFTE contract",
@@ -4483,6 +4497,7 @@
       "wui": "",
       "reformEnabled": false,
       "reformRules": [],
+      "lastFiling": "2026-11-25",
       "milestones": [
         {
           "date": "2024-09-16",
@@ -4514,7 +4529,7 @@
       "status": "Stalled",
       "statusUpdated": "2026-12-03",
       "stageSource": "city permit records: no filings since 2025-06-03 (18 months)",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Apartments",
       "units": 53,
       "unitsSource": "edited by hand on 2026-11-28",
@@ -4738,6 +4753,7 @@
       "wui": "",
       "reformEnabled": false,
       "reformRules": [],
+      "lastFiling": "2025-06-03",
       "milestones": [
         {
           "date": "2025-06-03",
@@ -4765,7 +4781,7 @@
       "status": "Under Construction",
       "statusUpdated": "2026-12-02",
       "stageSource": "city permit records: 2 trade permit(s) issued since the building permit",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Duplex",
       "units": 2,
       "unitsSource": "city weekly permit report",
@@ -4992,6 +5008,7 @@
       "wui": "",
       "reformEnabled": false,
       "reformRules": [],
+      "lastFiling": "2026-12-10",
       "milestones": [
         {
           "date": "2026-10-22",
@@ -5028,7 +5045,7 @@
       "status": "Applied",
       "statusUpdated": "2026-12-02",
       "stageSource": "city plat map: preliminary plat on file; no building permit yet",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "units": 3,
       "unitsSource": "city plat map (homes on the plat)",
       "stories": null,
@@ -5161,7 +5178,7 @@
       "status": "Applied",
       "statusUpdated": "2026-12-02",
       "stageSource": "city plat map: preliminary plat on file; no building permit yet",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "units": 2,
       "unitsSource": "city plat map (homes on the plat)",
       "stories": null,
@@ -5327,7 +5344,7 @@
       "status": "Applied",
       "statusUpdated": "2026-12-02",
       "stageSource": "city plat map: preliminary plat on file; no building permit yet",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "units": 4,
       "unitsSource": "city plat map (homes on the plat)",
       "stories": null,
@@ -5474,7 +5491,7 @@
       "status": "Applied",
       "statusUpdated": "2026-12-02",
       "stageSource": "city plat map: preliminary plat on file; no building permit yet",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "units": 6,
       "unitsSource": "city plat map (homes on the plat)",
       "stories": null,
@@ -5858,6 +5875,7 @@
       "wui": "",
       "reformEnabled": false,
       "reformRules": [],
+      "lastFiling": "2026-01-09",
       "milestones": [
         {
           "date": "2026-01-09",
@@ -5915,7 +5933,7 @@
       "status": "Stalled",
       "statusUpdated": "2026-11-30",
       "stageSource": "city permit records: no filings since 2025-05-30 (18 months)",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Apartments",
       "units": 48,
       "unitsSource": "edited by hand on 2026-12-08",
@@ -6071,6 +6089,7 @@
       "wui": "",
       "reformEnabled": false,
       "reformRules": [],
+      "lastFiling": "2025-05-30",
       "milestones": [
         {
           "date": "2025-05-30",
@@ -6092,7 +6111,7 @@
       "status": "Pre-Application",
       "statusUpdated": "2026-11-24",
       "stageSource": "edited by hand on 2026-11-27",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Townhomes",
       "units": null,
       "unitsSource": "",
@@ -6226,6 +6245,7 @@
       "wui": "",
       "reformEnabled": false,
       "reformRules": [],
+      "lastFiling": "2026-11-24",
       "milestones": [
         {
           "date": "2026-11-24",
@@ -6247,7 +6267,7 @@
       "status": "Under Construction",
       "statusUpdated": "2026-11-23",
       "stageSource": "city permit records: 4 trade permit(s) issued since the building permit",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Conversion or addition",
       "units": 96,
       "unitsSource": "city monthly permit report (as of 2026-08-01)",
@@ -6525,6 +6545,7 @@
       "wui": "",
       "reformEnabled": false,
       "reformRules": [],
+      "lastFiling": "2026-11-23",
       "milestones": [
         {
           "date": "2024-03-12",
@@ -6556,7 +6577,7 @@
       "status": "Applied",
       "statusUpdated": "2026-11-18",
       "stageSource": "city permit records: in plan review",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Fiveplex or sixplex",
       "units": 12,
       "unitsSource": "edited by hand on 2026-11-27",
@@ -6775,6 +6796,7 @@
       "reformRules": [
         "density"
       ],
+      "lastFiling": "2026-11-18",
       "milestones": [
         {
           "date": "2026-02-11",
@@ -6812,7 +6834,7 @@
       "status": "Pre-Application",
       "statusUpdated": "2026-11-18",
       "stageSource": "edited by hand on 2026-11-27",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Apartments",
       "units": 24,
       "unitsSource": "edited by hand on 2026-11-27",
@@ -6994,6 +7016,7 @@
       "wui": "",
       "reformEnabled": false,
       "reformRules": [],
+      "lastFiling": "2026-11-18",
       "milestones": [
         {
           "date": "2026-11-18",
@@ -7015,7 +7038,7 @@
       "status": "Under Construction",
       "statusUpdated": "2026-11-17",
       "stageSource": "city permit records: 2 trade permit(s) issued since the building permit",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Townhomes",
       "units": 7,
       "unitsSource": "permit description",
@@ -7320,6 +7343,7 @@
       "wui": "",
       "reformEnabled": false,
       "reformRules": [],
+      "lastFiling": "2026-11-17",
       "milestones": [
         {
           "date": "2025-10-30",
@@ -7603,6 +7627,7 @@
         "type",
         "density"
       ],
+      "lastFiling": "2026-08-26",
       "milestones": [
         {
           "date": "2025-02-20",
@@ -7781,7 +7806,7 @@
       "status": "Applied",
       "statusUpdated": "2026-11-12",
       "stageSource": "city permit records: in plan review",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Apartments",
       "units": 18,
       "unitsSource": "edited by hand on 2026-11-27",
@@ -7986,6 +8011,7 @@
       "wui": "",
       "reformEnabled": false,
       "reformRules": [],
+      "lastFiling": "2026-11-12",
       "milestones": [
         {
           "date": "2026-04-08",
@@ -8023,7 +8049,7 @@
       "status": "Applied",
       "statusUpdated": "2026-11-12",
       "stageSource": "edited by hand on 2026-11-27",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Triplex or fourplex",
       "units": 4,
       "unitsSource": "permit description (B2618273BLDC, from an Accela export)",
@@ -8177,6 +8203,7 @@
         "type",
         "density"
       ],
+      "lastFiling": "2026-11-12",
       "milestones": [
         {
           "date": "2026-11-12",
@@ -8198,7 +8225,7 @@
       "status": "Applied",
       "statusUpdated": "2026-11-12",
       "stageSource": "edited by hand on 2026-12-05",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Triplex or fourplex",
       "units": 16,
       "unitsSource": "edited by hand on 2026-12-05",
@@ -8365,6 +8392,7 @@
         "type",
         "density"
       ],
+      "lastFiling": "2026-11-12",
       "milestones": [
         {
           "date": "2026-11-12",
@@ -8386,7 +8414,7 @@
       "status": "Pre-Application",
       "statusUpdated": "2026-11-11",
       "stageSource": "edited by hand on 2026-11-27",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Fiveplex or sixplex",
       "units": 6,
       "unitsSource": "permit description",
@@ -8639,6 +8667,7 @@
       "reformRules": [
         "type"
       ],
+      "lastFiling": "2026-11-11",
       "milestones": [
         {
           "date": "2026-10-14",
@@ -8675,7 +8704,7 @@
       "status": "Under Construction",
       "statusUpdated": "2026-11-06",
       "stageSource": "city permit records: 3 trade permit(s) issued since the building permit",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Duplex",
       "units": 2,
       "unitsSource": "permit description",
@@ -8836,6 +8865,7 @@
         "type",
         "density"
       ],
+      "lastFiling": "2026-12-09",
       "milestones": [
         {
           "date": "2026-06-23",
@@ -8867,7 +8897,7 @@
       "status": "Applied",
       "statusUpdated": "2026-11-05",
       "stageSource": "city permit records: in plan review",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "House + ADU",
       "units": 2,
       "unitsSource": "permit description",
@@ -9026,6 +9056,7 @@
       "wui": "intermix",
       "reformEnabled": false,
       "reformRules": [],
+      "lastFiling": "2026-11-05",
       "milestones": [
         {
           "date": "2026-11-05",
@@ -9047,7 +9078,7 @@
       "status": "Pre-Application",
       "statusUpdated": "2026-11-05",
       "stageSource": "edited by hand on 2026-12-07",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Triplex or fourplex",
       "units": 4,
       "unitsSource": "edited by hand on 2026-12-07",
@@ -9231,6 +9262,7 @@
       "wui": "",
       "reformEnabled": false,
       "reformRules": [],
+      "lastFiling": "2026-11-05",
       "milestones": [
         {
           "date": "2026-11-05",
@@ -9252,7 +9284,7 @@
       "status": "Pre-Application",
       "statusUpdated": "2026-11-05",
       "stageSource": "city permit records: pre-development meeting held",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Triplex or fourplex",
       "units": 4,
       "unitsSource": "edited by hand on 2026-11-28",
@@ -9422,6 +9454,7 @@
       "reformRules": [
         "density"
       ],
+      "lastFiling": "2026-11-05",
       "milestones": [
         {
           "date": "2026-11-05",
@@ -9443,7 +9476,7 @@
       "status": "Stalled",
       "statusUpdated": "2026-10-29",
       "stageSource": "city permit records: no filings since 2025-04-29 (18 months)",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Conversion or addition",
       "units": 2,
       "unitsSource": "permit description",
@@ -9607,6 +9640,7 @@
       "wui": "",
       "reformEnabled": false,
       "reformRules": [],
+      "lastFiling": "2025-04-29",
       "milestones": [
         {
           "date": "2025-04-29",
@@ -9628,7 +9662,7 @@
       "status": "Pre-Application",
       "statusUpdated": "2026-10-26",
       "stageSource": "city permit records: pre-development meeting held",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Fiveplex or sixplex",
       "units": 6,
       "unitsSource": "permit description",
@@ -9790,6 +9824,7 @@
       "wui": "interface",
       "reformEnabled": false,
       "reformRules": [],
+      "lastFiling": "2026-10-26",
       "milestones": [
         {
           "date": "2026-10-26",
@@ -10235,6 +10270,7 @@
         "type",
         "density"
       ],
+      "lastFiling": "2026-09-11",
       "milestones": [
         {
           "date": "2026-02-13",
@@ -10261,7 +10297,7 @@
       "status": "Under Construction",
       "statusUpdated": "2026-10-15",
       "stageSource": "city permit records: water meter permit filed since the building permit",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Apartments",
       "units": 236,
       "unitsSource": "city monthly permit report (as of 2026-05-31)",
@@ -10809,6 +10845,7 @@
       "wui": "",
       "reformEnabled": false,
       "reformRules": [],
+      "lastFiling": "2026-10-16",
       "milestones": [
         {
           "date": "2024-01-17",
@@ -10840,7 +10877,7 @@
       "status": "Pre-Application",
       "statusUpdated": "2026-10-15",
       "stageSource": "city permit records: pre-development meeting held",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Townhomes",
       "units": 12,
       "unitsSource": "edited by hand on 2026-11-28",
@@ -11024,6 +11061,7 @@
       "reformRules": [
         "density"
       ],
+      "lastFiling": "2026-10-15",
       "milestones": [
         {
           "date": "2024-10-16",
@@ -11051,7 +11089,7 @@
       "status": "Under Construction",
       "statusUpdated": "2026-10-14",
       "stageSource": "city permit records: 2 trade permit(s) issued since the building permit",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "units": 2,
       "unitsSource": "building permits, added up",
       "stories": null,
@@ -11184,6 +11222,7 @@
       "wui": "intermix",
       "reformEnabled": false,
       "reformRules": [],
+      "lastFiling": "2026-04-02",
       "milestones": [
         {
           "date": "2026-04-02",
@@ -11367,7 +11406,7 @@
       "status": "Applied",
       "statusUpdated": "2026-10-01",
       "stageSource": "city permit records: in plan review",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Duplex",
       "units": 2,
       "unitsSource": "permit description",
@@ -11528,6 +11567,7 @@
         "type",
         "density"
       ],
+      "lastFiling": "2026-10-01",
       "milestones": [
         {
           "date": "2026-10-01",
@@ -11549,7 +11589,7 @@
       "status": "Under Construction",
       "statusUpdated": "2026-09-29",
       "stageSource": "city plat map: preliminary plat on file; 2 building permit(s) on its lots",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "units": 2,
       "unitsSource": "city permit map (new homes permitted on the plat's lots)",
       "stories": null,
@@ -11697,6 +11737,7 @@
       "reformRules": [
         "density"
       ],
+      "lastFiling": "2026-09-29",
       "milestones": [],
       "stageSinceExact": false,
       "people": []
@@ -11712,7 +11753,7 @@
       "status": "Stalled",
       "statusUpdated": "2026-09-28",
       "stageSource": "city permit records: no filings since 2025-03-28 (18 months)",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Apartments",
       "units": 35,
       "unitsSource": "city Parking 2 People contract",
@@ -11949,6 +11990,7 @@
       "wui": "interface",
       "reformEnabled": false,
       "reformRules": [],
+      "lastFiling": "2025-03-28",
       "milestones": [
         {
           "date": "2025-02-07",
@@ -11976,7 +12018,7 @@
       "status": "Applied",
       "statusUpdated": "2026-09-28",
       "stageSource": "city permit records: in plan review",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Triplex or fourplex",
       "units": 4,
       "unitsSource": "permit description",
@@ -12163,6 +12205,7 @@
         "type",
         "density"
       ],
+      "lastFiling": "2026-09-28",
       "milestones": [
         {
           "date": "2025-09-11",
@@ -12189,7 +12232,7 @@
       "status": "Applied",
       "statusUpdated": "2026-09-28",
       "stageSource": "city permit records: in plan review",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Townhomes",
       "units": 11,
       "unitsSource": "edited by hand on 2026-12-10",
@@ -12396,6 +12439,7 @@
       "reformRules": [
         "type"
       ],
+      "lastFiling": "2026-09-28",
       "milestones": [
         {
           "date": "2026-09-28",
@@ -12590,7 +12634,7 @@
       "status": "Under Construction",
       "statusUpdated": "2026-09-25",
       "stageSource": "city permit records: water meter permit filed since the building permit",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Apartments",
       "units": 24,
       "unitsSource": "city monthly permit report (as of 2026-05-31)",
@@ -12825,6 +12869,7 @@
       "wui": "",
       "reformEnabled": false,
       "reformRules": [],
+      "lastFiling": "2026-09-25",
       "milestones": [
         {
           "date": "2023-12-20",
@@ -12856,7 +12901,7 @@
       "status": "Stalled",
       "statusUpdated": "2026-09-25",
       "stageSource": "city permit records: no filings since 2025-03-25 (18 months)",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Apartments",
       "units": 101,
       "unitsSource": "city monthly permit report (as of 2026-08-01)",
@@ -13087,6 +13132,7 @@
         "height",
         "density"
       ],
+      "lastFiling": "2026-02-17",
       "milestones": [
         {
           "date": "2025-03-25",
@@ -13108,7 +13154,7 @@
       "status": "Pre-Application",
       "statusUpdated": "2026-09-25",
       "stageSource": "city permit records: pre-development meeting held",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Triplex or fourplex",
       "units": 4,
       "unitsSource": "edited by hand on 2026-12-05",
@@ -13339,6 +13385,7 @@
       "reformRules": [
         "type"
       ],
+      "lastFiling": "2026-10-28",
       "milestones": [
         {
           "date": "2026-09-25",
@@ -13360,7 +13407,7 @@
       "status": "Under Construction",
       "statusUpdated": "2026-09-24",
       "stageSource": "city permit records: water meter permit filed since the building permit",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Duplex",
       "units": 2,
       "unitsSource": "permit description",
@@ -13553,6 +13600,7 @@
       "wui": "",
       "reformEnabled": false,
       "reformRules": [],
+      "lastFiling": "2026-09-24",
       "milestones": [
         {
           "date": "2026-05-03",
@@ -13584,7 +13632,7 @@
       "status": "Stalled",
       "statusUpdated": "2026-09-21",
       "stageSource": "city permit records: no filings since 2025-03-21 (18 months)",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Townhomes",
       "units": 4,
       "unitsSource": "city monthly permit report (as of 2026-08-01)",
@@ -13692,6 +13740,7 @@
       "reformRules": [
         "type"
       ],
+      "lastFiling": "2025-03-21",
       "milestones": [
         {
           "date": "2025-03-21",
@@ -13713,7 +13762,7 @@
       "status": "Stalled",
       "statusUpdated": "2026-09-19",
       "stageSource": "city permit records: no filings since 2025-03-19 (18 months)",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Fiveplex or sixplex",
       "units": 6,
       "unitsSource": "permit description (B2504375SEPA, from an Accela export)",
@@ -13861,6 +13910,7 @@
       "reformRules": [
         "type"
       ],
+      "lastFiling": "2025-04-29",
       "milestones": [
         {
           "date": "2024-12-23",
@@ -13888,7 +13938,7 @@
       "status": "Pre-Application",
       "statusUpdated": "2026-09-16",
       "stageSource": "city permit records: pre-development meeting held",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Fiveplex or sixplex",
       "units": 6,
       "unitsSource": "permit description",
@@ -14072,6 +14122,7 @@
       "reformRules": [
         "type"
       ],
+      "lastFiling": "2026-10-05",
       "milestones": [
         {
           "date": "2026-09-16",
@@ -14093,7 +14144,7 @@
       "status": "Pre-Application",
       "statusUpdated": "2026-09-16",
       "stageSource": "city permit records: pre-development meeting held",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Triplex or fourplex",
       "units": 3,
       "unitsSource": "permit description",
@@ -14232,6 +14283,7 @@
       "wui": "interface",
       "reformEnabled": false,
       "reformRules": [],
+      "lastFiling": "2026-10-15",
       "milestones": [
         {
           "date": "2026-09-16",
@@ -14253,7 +14305,7 @@
       "status": "Stalled",
       "statusUpdated": "2026-09-16",
       "stageSource": "city permit records: building permits withdrawn or expired",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Townhomes",
       "units": 4,
       "unitsSource": "edited by hand on 2026-12-07",
@@ -14396,6 +14448,7 @@
       "reformRules": [
         "type"
       ],
+      "lastFiling": "2026-03-16",
       "milestones": [
         {
           "date": "2026-03-16",
@@ -14417,7 +14470,7 @@
       "status": "Applied",
       "statusUpdated": "2026-09-15",
       "stageSource": "city permit records: in plan review",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Triplex or fourplex",
       "units": 3,
       "unitsSource": "permit description",
@@ -14578,6 +14631,7 @@
       "wui": "",
       "reformEnabled": false,
       "reformRules": [],
+      "lastFiling": "2026-09-15",
       "milestones": [
         {
           "date": "2026-09-15",
@@ -14599,7 +14653,7 @@
       "status": "Applied",
       "statusUpdated": "2026-09-08",
       "stageSource": "city permit records: in plan review",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Townhomes",
       "units": 3,
       "unitsSource": "permit description",
@@ -14777,6 +14831,7 @@
         "type",
         "density"
       ],
+      "lastFiling": "2026-09-08",
       "milestones": [
         {
           "date": "2026-09-08",
@@ -14798,7 +14853,7 @@
       "status": "Stalled",
       "statusUpdated": "2026-09-06",
       "stageSource": "city permit records: no filings since 2025-03-06 (18 months)",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Apartments",
       "units": 76,
       "unitsSource": "city monthly permit report (as of 2026-08-01)",
@@ -14975,6 +15030,7 @@
       "wui": "interface",
       "reformEnabled": false,
       "reformRules": [],
+      "lastFiling": "2025-03-06",
       "milestones": [
         {
           "date": "2025-03-06",
@@ -14996,7 +15052,7 @@
       "status": "Under Construction",
       "statusUpdated": "2026-09-04",
       "stageSource": "city permit records: 1 trade permit(s) issued since the building permit",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Apartments",
       "units": 22,
       "unitsSource": "city weekly permit report",
@@ -15259,6 +15315,7 @@
         "type",
         "density"
       ],
+      "lastFiling": "2026-12-15",
       "milestones": [
         {
           "date": "2026-03-31",
@@ -15295,7 +15352,7 @@
       "status": "Stalled",
       "statusUpdated": "2026-09-03",
       "stageSource": "city permit records: no filings since 2025-03-03 (18 months)",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Apartments",
       "units": 22,
       "unitsSource": "permit description",
@@ -15484,6 +15541,7 @@
       "wui": "",
       "reformEnabled": false,
       "reformRules": [],
+      "lastFiling": "2025-03-31",
       "milestones": [
         {
           "date": "2025-03-03",
@@ -15505,7 +15563,7 @@
       "status": "Pre-Application",
       "statusUpdated": "2026-09-03",
       "stageSource": "city permit records: pre-development meeting held",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Apartments",
       "units": 8,
       "unitsSource": "permit description",
@@ -15662,6 +15720,7 @@
         "type",
         "density"
       ],
+      "lastFiling": "2026-09-03",
       "milestones": [
         {
           "date": "2026-09-03",
@@ -15683,7 +15742,7 @@
       "status": "Stalled",
       "statusUpdated": "2026-09-03",
       "stageSource": "city permit records: no filings since 2025-03-03 (18 months)",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Townhomes",
       "units": 4,
       "unitsSource": "edited by hand on 2026-12-01",
@@ -15851,6 +15910,7 @@
         "type",
         "density"
       ],
+      "lastFiling": "2025-03-03",
       "milestones": [
         {
           "date": "2025-03-03",
@@ -15872,7 +15932,7 @@
       "status": "Under Construction",
       "statusUpdated": "2026-09-02",
       "stageSource": "city permit records: 2 trade permit(s) issued since the building permit",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Townhomes",
       "units": 2,
       "unitsSource": "permit description",
@@ -16023,6 +16083,7 @@
       "wui": "interface",
       "reformEnabled": false,
       "reformRules": [],
+      "lastFiling": "2026-11-02",
       "milestones": [
         {
           "date": "2026-06-21",
@@ -16085,7 +16146,7 @@
       "status": "Under Construction",
       "statusUpdated": "2026-08-27",
       "stageSource": "city permit records: water meter permit filed since the building permit",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Duplex",
       "units": 2,
       "unitsSource": "permit description",
@@ -16273,6 +16334,7 @@
         "type",
         "density"
       ],
+      "lastFiling": "2026-08-27",
       "milestones": [
         {
           "date": "2026-04-06",
@@ -16304,7 +16366,7 @@
       "status": "Pre-Application",
       "statusUpdated": "2026-08-27",
       "stageSource": "edited by hand on 2026-12-08",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Senior & group living",
       "units": 25,
       "unitsSource": "edited by hand on 2026-12-08",
@@ -16508,6 +16570,7 @@
       "wui": "interface",
       "reformEnabled": false,
       "reformRules": [],
+      "lastFiling": "2026-08-27",
       "milestones": [
         {
           "date": "2026-08-27",
@@ -16540,7 +16603,7 @@
       "status": "Under Construction",
       "statusUpdated": "2026-08-26",
       "stageSource": "city permit records: 3 trade permit(s) issued since the building permit",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Duplex",
       "units": 2,
       "unitsSource": "city weekly permit report",
@@ -16795,6 +16858,7 @@
         "type",
         "density"
       ],
+      "lastFiling": "2026-11-19",
       "milestones": [
         {
           "date": "2026-01-16",
@@ -16831,7 +16895,7 @@
       "status": "Under Construction",
       "statusUpdated": "2026-08-25",
       "stageSource": "city permit records: 4 trade permit(s) issued since the building permit",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Triplex or fourplex",
       "units": 3,
       "unitsSource": "edited by hand on 2026-11-27",
@@ -17137,6 +17201,7 @@
       "reformRules": [
         "type"
       ],
+      "lastFiling": "2026-11-30",
       "milestones": [
         {
           "date": "2026-04-30",
@@ -17184,7 +17249,7 @@
       "status": "Under Construction",
       "statusUpdated": "2026-08-24",
       "stageSource": "city permit records: 3 trade permit(s) issued since the building permit",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Conversion or addition",
       "units": 3,
       "unitsSource": "permit description (B2604527BLDC, from an Accela export)",
@@ -17417,6 +17482,7 @@
       "reformRules": [
         "density"
       ],
+      "lastFiling": "2026-12-15",
       "milestones": [
         {
           "date": "2026-03-31",
@@ -17448,7 +17514,7 @@
       "status": "Under Construction",
       "statusUpdated": "2026-08-19",
       "stageSource": "city permit records: 1 trade permit(s) issued since the building permit",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Fiveplex or sixplex",
       "units": 32,
       "unitsSource": "city monthly permit report (as of 2026-08-01)",
@@ -17852,6 +17918,7 @@
       "wui": "",
       "reformEnabled": false,
       "reformRules": [],
+      "lastFiling": "2026-08-28",
       "milestones": [
         {
           "date": "2024-04-25",
@@ -17893,7 +17960,7 @@
       "status": "Pre-Application",
       "statusUpdated": "2026-08-19",
       "stageSource": "edited by hand on 2026-11-27",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Duplex",
       "units": 4,
       "unitsSource": "permit description (B26M0087PDEV, from an Accela export)",
@@ -18050,6 +18117,7 @@
       "wui": "interface",
       "reformEnabled": false,
       "reformRules": [],
+      "lastFiling": "2026-08-19",
       "milestones": [
         {
           "date": "2026-08-19",
@@ -18077,7 +18145,7 @@
       "status": "Under Construction",
       "statusUpdated": "2026-08-12",
       "stageSource": "city permit records: 3 trade permit(s) issued since the building permit",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Duplex",
       "units": 2,
       "unitsSource": "permit description",
@@ -18259,6 +18327,7 @@
         "type",
         "density"
       ],
+      "lastFiling": "2026-08-20",
       "milestones": [
         {
           "date": "2026-04-20",
@@ -18295,7 +18364,7 @@
       "status": "Approved",
       "statusUpdated": "2026-08-11",
       "stageSource": "city permit records: building permit issued",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Townhomes",
       "units": 6,
       "unitsSource": "building permits, added up",
@@ -18502,6 +18571,7 @@
       "wui": "interface",
       "reformEnabled": false,
       "reformRules": [],
+      "lastFiling": "2026-08-11",
       "milestones": [
         {
           "date": "2025-03-25",
@@ -18564,7 +18634,7 @@
       "status": "Under Construction",
       "statusUpdated": "2026-08-11",
       "stageSource": "city permit records: 4 trade permit(s) issued since the building permit",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Apartments",
       "units": 20,
       "unitsSource": "city weekly permit report",
@@ -18948,6 +19018,7 @@
       "wui": "interface",
       "reformEnabled": false,
       "reformRules": [],
+      "lastFiling": "2026-09-23",
       "milestones": [
         {
           "date": "2025-09-12",
@@ -18989,7 +19060,7 @@
       "status": "Stalled",
       "statusUpdated": "2026-08-08",
       "stageSource": "city permit records: building permits withdrawn or expired",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Apartments",
       "units": 18,
       "unitsSource": "city monthly permit report (as of 2026-03-01)",
@@ -19178,6 +19249,7 @@
       "wui": "",
       "reformEnabled": false,
       "reformRules": [],
+      "lastFiling": "2024-02-21",
       "milestones": [
         {
           "date": "2024-02-21",
@@ -19199,7 +19271,7 @@
       "status": "Under Construction",
       "statusUpdated": "2026-08-06",
       "stageSource": "city permit records: 6 trade permit(s) issued since the building permit",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Triplex or fourplex",
       "units": 8,
       "unitsSource": "city weekly permit report",
@@ -19499,6 +19571,7 @@
       "wui": "",
       "reformEnabled": false,
       "reformRules": [],
+      "lastFiling": "2026-11-19",
       "milestones": [
         {
           "date": "2025-09-12",
@@ -19535,7 +19608,7 @@
       "status": "Under Construction",
       "statusUpdated": "2026-08-05",
       "stageSource": "city permit records: electrical permit for the new building issued (the building permit isn't on the city's map)",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Apartments",
       "units": 156,
       "unitsSource": "electrical permit description",
@@ -19816,6 +19889,7 @@
       "wui": "intermix",
       "reformEnabled": false,
       "reformRules": [],
+      "lastFiling": "2026-08-13",
       "milestones": [
         {
           "date": "2026-04-09",
@@ -20037,6 +20111,7 @@
       },
       "fireHazard": 0,
       "wui": "",
+      "lastFiling": "2024-03-01",
       "milestones": [],
       "stageSinceExact": false,
       "people": []
@@ -20052,7 +20127,7 @@
       "status": "Pre-Application",
       "statusUpdated": "2026-08-01",
       "stageSource": "edited by hand on 2026-12-08",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Apartments",
       "units": 168,
       "unitsSource": "edited by hand on 2026-12-08",
@@ -20217,6 +20292,7 @@
       "reformRules": [
         "density"
       ],
+      "lastFiling": "2025-06-24",
       "milestones": [
         {
           "date": "2025-06-24",
@@ -20238,7 +20314,7 @@
       "status": "Stalled",
       "statusUpdated": "2026-07-31",
       "stageSource": "city permit records: no filings since 2025-01-31 (18 months)",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Conversion or addition",
       "units": 3,
       "unitsSource": "permit description",
@@ -20458,6 +20534,7 @@
       "wui": "interface",
       "reformEnabled": false,
       "reformRules": [],
+      "lastFiling": "2025-01-31",
       "milestones": [
         {
           "date": "2025-01-31",
@@ -20479,7 +20556,7 @@
       "status": "Approved",
       "statusUpdated": "2026-07-27",
       "stageSource": "city permit records: building permit issued",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Apartments",
       "units": 82,
       "unitsSource": "city weekly permit report",
@@ -20709,6 +20786,7 @@
       "reformRules": [
         "height"
       ],
+      "lastFiling": "2026-07-27",
       "milestones": [
         {
           "date": "2025-04-18",
@@ -20740,7 +20818,7 @@
       "status": "Complete",
       "statusUpdated": "2026-07-27",
       "stageSource": "city permit records: every building permit is finaled",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Duplex",
       "units": 2,
       "unitsSource": "permit description",
@@ -20925,6 +21003,7 @@
         "type",
         "density"
       ],
+      "lastFiling": "2026-07-30",
       "milestones": [
         {
           "date": "2026-03-18",
@@ -20961,7 +21040,7 @@
       "status": "Approved",
       "statusUpdated": "2026-07-27",
       "stageSource": "edited by hand on 2026-11-28",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Conversion or addition",
       "units": 3,
       "unitsSource": "city weekly permit report",
@@ -21141,6 +21220,7 @@
       "wui": "",
       "reformEnabled": false,
       "reformRules": [],
+      "lastFiling": "2026-07-27",
       "milestones": [
         {
           "date": "2026-07-16",
@@ -21167,7 +21247,7 @@
       "status": "Applied",
       "statusUpdated": "2026-07-16",
       "stageSource": "edited by hand on 2026-11-27",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Apartments",
       "units": 200,
       "unitsSource": "city MFTE contract",
@@ -21404,6 +21484,7 @@
       "wui": "",
       "reformEnabled": false,
       "reformRules": [],
+      "lastFiling": "2026-07-16",
       "milestones": [
         {
           "date": "2026-07-16",
@@ -21441,7 +21522,7 @@
       "status": "Stalled",
       "statusUpdated": "2026-07-14",
       "stageSource": "city permit records: no filings since 2025-01-14 (18 months)",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Apartments",
       "units": 9,
       "unitsSource": "edited by hand on 2026-12-01",
@@ -21593,6 +21674,7 @@
       "wui": "interface",
       "reformEnabled": false,
       "reformRules": [],
+      "lastFiling": "2025-01-14",
       "milestones": [
         {
           "date": "2025-01-14",
@@ -21614,7 +21696,7 @@
       "status": "Under Construction",
       "statusUpdated": "2026-07-10",
       "stageSource": "city permit records: 1 trade permit(s) issued since the building permit",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Apartments",
       "units": 47,
       "unitsSource": "city monthly permit report (as of 2026-08-01)",
@@ -21866,6 +21948,7 @@
       "reformRules": [
         "height"
       ],
+      "lastFiling": "2026-08-03",
       "milestones": [
         {
           "date": "2024-09-16",
@@ -21902,7 +21985,7 @@
       "status": "Complete",
       "statusUpdated": "2026-07-09",
       "stageSource": "city permit records: every building permit is finaled",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Duplex",
       "units": 2,
       "unitsSource": "permit description",
@@ -22087,6 +22170,7 @@
         "type",
         "density"
       ],
+      "lastFiling": "2026-07-17",
       "milestones": [
         {
           "date": "2024-03-13",
@@ -22123,7 +22207,7 @@
       "status": "Pre-Application",
       "statusUpdated": "2026-07-09",
       "stageSource": "edited by hand on 2026-11-27",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Townhomes",
       "units": 4,
       "unitsSource": "edited by hand on 2026-11-27",
@@ -22330,6 +22414,7 @@
       "wui": "",
       "reformEnabled": false,
       "reformRules": [],
+      "lastFiling": "2026-07-09",
       "milestones": [
         {
           "date": "2026-07-09",
@@ -22717,6 +22802,7 @@
       "wui": "",
       "reformEnabled": false,
       "reformRules": [],
+      "lastFiling": "2026-03-30",
       "milestones": [
         {
           "date": "2024-08-21",
@@ -22753,7 +22839,7 @@
       "status": "Under Construction",
       "statusUpdated": "2026-07-01",
       "stageSource": "city permit records: 5 trade permit(s) issued since the building permit",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Duplex",
       "units": 2,
       "unitsSource": "permit description",
@@ -22992,6 +23078,7 @@
         "type",
         "density"
       ],
+      "lastFiling": "2026-12-10",
       "milestones": [
         {
           "date": "2026-02-25",
@@ -23028,7 +23115,7 @@
       "status": "Applied",
       "statusUpdated": "2026-06-24",
       "stageSource": "edited by hand on 2026-11-27",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Townhomes",
       "units": 12,
       "unitsSource": "edited by hand on 2026-11-27",
@@ -23275,6 +23362,7 @@
         "type",
         "density"
       ],
+      "lastFiling": "2026-06-24",
       "milestones": [
         {
           "date": "2025-02-20",
@@ -23312,7 +23400,7 @@
       "status": "Under Construction",
       "statusUpdated": "2026-06-23",
       "stageSource": "city plat map: final plat recorded; 1 building permit(s) on its lots",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "units": 8,
       "unitsSource": "city plat map (homes on the plat, less the house already there), estimated",
       "stories": null,
@@ -23474,6 +23562,7 @@
       "reformRules": [
         "density"
       ],
+      "lastFiling": "2026-06-23",
       "milestones": [
         {
           "date": "2021-06-18",
@@ -23496,7 +23585,7 @@
       "status": "Under Construction",
       "statusUpdated": "2026-06-22",
       "stageSource": "city permit records: 5 trade permit(s) issued since the building permit",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Duplex",
       "units": 2,
       "unitsSource": "city weekly permit report",
@@ -23731,6 +23820,7 @@
         "type",
         "density"
       ],
+      "lastFiling": "2026-09-10",
       "milestones": [
         {
           "date": "2026-03-27",
@@ -23767,7 +23857,7 @@
       "status": "Stalled",
       "statusUpdated": "2026-06-20",
       "stageSource": "city permit records: no filings since 2024-12-20 (18 months)",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Townhomes",
       "units": 12,
       "unitsSource": "edited by hand on 2026-12-01",
@@ -23915,6 +24005,7 @@
         "type",
         "density"
       ],
+      "lastFiling": "2024-12-20",
       "milestones": [
         {
           "date": "2024-12-20",
@@ -23936,7 +24027,7 @@
       "status": "Under Construction",
       "statusUpdated": "2026-06-19",
       "stageSource": "city permit records: 5 trade permit(s) issued since the building permit",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Duplex",
       "units": 2,
       "unitsSource": "permit description",
@@ -24187,6 +24278,7 @@
         "type",
         "density"
       ],
+      "lastFiling": "2026-11-09",
       "milestones": [
         {
           "date": "2026-02-25",
@@ -24223,7 +24315,7 @@
       "status": "Stalled",
       "statusUpdated": "2026-06-16",
       "stageSource": "city permit records: no filings since 2024-12-16 (18 months)",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Townhomes",
       "units": 5,
       "unitsSource": "city monthly permit report (as of 2026-08-01)",
@@ -24404,6 +24496,7 @@
         "type",
         "density"
       ],
+      "lastFiling": "2024-12-16",
       "milestones": [
         {
           "date": "2024-12-16",
@@ -24425,7 +24518,7 @@
       "status": "Stalled",
       "statusUpdated": "2026-06-11",
       "stageSource": "city permit records: no filings since 2024-12-11 (18 months)",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Townhomes",
       "units": 2,
       "unitsSource": "edited by hand on 2026-12-07",
@@ -24623,6 +24716,7 @@
       "wui": "",
       "reformEnabled": false,
       "reformRules": [],
+      "lastFiling": "2024-12-11",
       "milestones": [
         {
           "date": "2024-12-11",
@@ -24650,7 +24744,7 @@
       "status": "Under Construction",
       "statusUpdated": "2026-06-10",
       "stageSource": "city permit records: 4 trade permit(s) issued since the building permit",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Apartments",
       "units": 30,
       "unitsSource": "edited by hand on 2026-11-28",
@@ -24952,6 +25046,7 @@
       "reformRules": [
         "type"
       ],
+      "lastFiling": "2026-11-23",
       "milestones": [
         {
           "date": "2024-09-06",
@@ -25004,7 +25099,7 @@
       "status": "Complete",
       "statusUpdated": "2026-06-08",
       "stageSource": "city permit records: every building permit is finaled",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Duplex",
       "units": 2,
       "unitsSource": "permit description",
@@ -25268,6 +25363,7 @@
         "type",
         "density"
       ],
+      "lastFiling": "2026-07-07",
       "milestones": [
         {
           "date": "2025-05-20",
@@ -25340,7 +25436,7 @@
       "status": "Under Construction",
       "statusUpdated": "2026-06-01",
       "stageSource": "city permit records: electrical permit for the new building issued (the building permit isn't on the city's map)",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Duplex",
       "units": 4,
       "unitsSource": "electrical permit description",
@@ -25544,6 +25640,7 @@
         "type",
         "density"
       ],
+      "lastFiling": "2026-06-01",
       "milestones": [
         {
           "date": "2026-06-01",
@@ -25859,6 +25956,7 @@
       "reformRules": [
         "type"
       ],
+      "lastFiling": "2026-07-17",
       "milestones": [
         {
           "date": "2025-03-07",
@@ -25890,7 +25988,7 @@
       "status": "Pre-Application",
       "statusUpdated": "2026-05-29",
       "stageSource": "edited by hand on 2026-11-27",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Conversion or addition",
       "units": 10,
       "unitsSource": "edited by hand on 2026-11-27",
@@ -26038,6 +26136,7 @@
       "wui": "",
       "reformEnabled": false,
       "reformRules": [],
+      "lastFiling": "2026-05-29",
       "milestones": [
         {
           "date": "2026-05-29",
@@ -26065,7 +26164,7 @@
       "status": "Pre-Application",
       "statusUpdated": "2026-05-29",
       "stageSource": "edited by hand on 2026-11-27",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Apartments",
       "units": 16,
       "unitsSource": "edited by hand on 2026-11-27",
@@ -26241,6 +26340,7 @@
       "wui": "",
       "reformEnabled": false,
       "reformRules": [],
+      "lastFiling": "2026-05-29",
       "milestones": [
         {
           "date": "2026-05-29",
@@ -26268,7 +26368,7 @@
       "status": "Pre-Application",
       "statusUpdated": "2026-05-28",
       "stageSource": "city permit records: pre-development meeting held",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Duplex",
       "units": 2,
       "unitsSource": "permit description",
@@ -26420,6 +26520,7 @@
       "wui": "interface",
       "reformEnabled": false,
       "reformRules": [],
+      "lastFiling": "2026-05-28",
       "milestones": [
         {
           "date": "2026-05-28",
@@ -26441,7 +26542,7 @@
       "status": "Under Construction",
       "statusUpdated": "2026-05-27",
       "stageSource": "city permit records: 11 trade permit(s) issued since the building permit",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Triplex or fourplex",
       "units": 4,
       "unitsSource": "city weekly permit report",
@@ -26683,6 +26784,7 @@
       "reformRules": [
         "type"
       ],
+      "lastFiling": "2026-08-27",
       "milestones": [
         {
           "date": "2025-05-01",
@@ -26714,7 +26816,7 @@
       "status": "Pre-Application",
       "statusUpdated": "2026-05-27",
       "stageSource": "edited by hand on 2026-11-27",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Apartments",
       "units": 18,
       "unitsSource": "edited by hand on 2026-11-27",
@@ -26927,6 +27029,7 @@
       "reformRules": [
         "density"
       ],
+      "lastFiling": "2026-05-27",
       "milestones": [
         {
           "date": "2026-05-27",
@@ -26954,7 +27057,7 @@
       "status": "Stalled",
       "statusUpdated": "2026-05-26",
       "stageSource": "city permit records: no filings since 2024-11-26 (18 months)",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Apartments",
       "units": 60,
       "unitsSource": "city monthly permit report (as of 2026-08-01)",
@@ -27114,6 +27217,7 @@
       "wui": "",
       "reformEnabled": false,
       "reformRules": [],
+      "lastFiling": "2024-11-26",
       "milestones": [
         {
           "date": "2024-11-26",
@@ -27135,7 +27239,7 @@
       "status": "Stalled",
       "statusUpdated": "2026-05-25",
       "stageSource": "city permit records: no filings since 2024-11-25 (18 months)",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Triplex or fourplex",
       "units": 4,
       "unitsSource": "permit description",
@@ -27302,6 +27406,7 @@
         "type",
         "density"
       ],
+      "lastFiling": "2024-11-25",
       "milestones": [
         {
           "date": "2024-11-25",
@@ -27323,7 +27428,7 @@
       "status": "Under Construction",
       "statusUpdated": "2026-05-22",
       "stageSource": "city permit records: water meter permit filed since the building permit",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Apartments",
       "units": 9,
       "unitsSource": "city weekly permit report",
@@ -27564,6 +27669,7 @@
       "wui": "",
       "reformEnabled": false,
       "reformRules": [],
+      "lastFiling": "2026-11-20",
       "milestones": [
         {
           "date": "2024-03-12",
@@ -27606,7 +27712,7 @@
       "status": "Under Construction",
       "statusUpdated": "2026-05-20",
       "stageSource": "city permit records: 1 trade permit(s) issued since the building permit",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Fiveplex or sixplex",
       "units": 12,
       "unitsSource": "city monthly permit report (as of 2026-05-31)",
@@ -27910,6 +28016,7 @@
         "type",
         "density"
       ],
+      "lastFiling": "2026-05-20",
       "milestones": [
         {
           "date": "2025-09-25",
@@ -27951,7 +28058,7 @@
       "status": "Pre-Application",
       "statusUpdated": "2026-05-20",
       "stageSource": "city permit records: pre-development meeting held",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Fiveplex or sixplex",
       "units": 6,
       "unitsSource": "edited by hand on 2026-11-28",
@@ -28135,6 +28242,7 @@
       "reformRules": [
         "density"
       ],
+      "lastFiling": "2026-05-20",
       "milestones": [
         {
           "date": "2026-05-20",
@@ -28167,7 +28275,7 @@
       "status": "Under Construction",
       "statusUpdated": "2026-05-15",
       "stageSource": "city permit records: water meter permit filed since the building permit",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Duplex",
       "units": 8,
       "unitsSource": "permit description",
@@ -28438,6 +28546,7 @@
       "reformRules": [
         "density"
       ],
+      "lastFiling": "2026-10-06",
       "milestones": [
         {
           "date": "2026-05-15",
@@ -28469,7 +28578,7 @@
       "status": "Approved",
       "statusUpdated": "2026-05-14",
       "stageSource": "city permit records: building permit issued",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Duplex",
       "units": 2,
       "unitsSource": "permit description",
@@ -28650,6 +28759,7 @@
         "type",
         "density"
       ],
+      "lastFiling": "2026-05-14",
       "milestones": [
         {
           "date": "2026-05-14",
@@ -28676,7 +28786,7 @@
       "status": "Applied",
       "statusUpdated": "2026-05-14",
       "stageSource": "edited by hand on 2026-12-10",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Apartments",
       "units": 29,
       "unitsSource": "permit description",
@@ -28931,6 +29041,7 @@
       "reformRules": [
         "type"
       ],
+      "lastFiling": "2026-05-14",
       "milestones": [
         {
           "date": "2026-05-14",
@@ -28969,7 +29080,7 @@
       "status": "Under Construction",
       "statusUpdated": "2026-05-13",
       "stageSource": "city plat map: preliminary plat on file; 1 building permit(s) on its lots",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "units": 2,
       "unitsSource": "city plat map (homes on the plat)",
       "stories": null,
@@ -29124,6 +29235,7 @@
       "reformRules": [
         "density"
       ],
+      "lastFiling": "2026-05-13",
       "milestones": [
         {
           "date": "2026-09-09",
@@ -29146,7 +29258,7 @@
       "status": "Stalled",
       "statusUpdated": "2026-05-12",
       "stageSource": "city permit records: no filings since 2024-11-12 (18 months)",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Triplex or fourplex",
       "units": 4,
       "unitsSource": "permit description",
@@ -29363,6 +29475,7 @@
       "wui": "",
       "reformEnabled": false,
       "reformRules": [],
+      "lastFiling": "2025-12-11",
       "milestones": [
         {
           "date": "2024-11-12",
@@ -29384,7 +29497,7 @@
       "status": "Stalled",
       "statusUpdated": "2026-05-12",
       "stageSource": "city permit records: no filings since 2024-11-12 (18 months)",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Duplex",
       "units": 2,
       "unitsSource": "permit description",
@@ -29544,6 +29657,7 @@
       "wui": "",
       "reformEnabled": false,
       "reformRules": [],
+      "lastFiling": "2024-11-12",
       "milestones": [
         {
           "date": "2024-11-12",
@@ -29565,7 +29679,7 @@
       "status": "Complete",
       "statusUpdated": "2026-05-11",
       "stageSource": "city permit records: every building permit is finaled",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Apartments",
       "units": 44,
       "unitsSource": "permit description (B2413340SEPA, from an Accela export)",
@@ -29880,6 +29994,7 @@
       "wui": "interface",
       "reformEnabled": false,
       "reformRules": [],
+      "lastFiling": "2026-05-11",
       "milestones": [
         {
           "date": "2024-01-12",
@@ -29927,7 +30042,7 @@
       "status": "Applied",
       "statusUpdated": "2026-05-11",
       "stageSource": "edited by hand on 2026-12-10",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Apartments",
       "units": 43,
       "unitsSource": "permit description",
@@ -30189,6 +30304,7 @@
       "reformRules": [
         "height"
       ],
+      "lastFiling": "2026-08-14",
       "milestones": [
         {
           "date": "2025-10-02",
@@ -30232,7 +30348,7 @@
       "status": "Pre-Application",
       "statusUpdated": "2026-05-05",
       "stageSource": "city permit records: pre-development meeting held",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Duplex",
       "units": 2,
       "unitsSource": "edited by hand on 2026-11-28",
@@ -30351,6 +30467,7 @@
       "wui": "",
       "reformEnabled": false,
       "reformRules": [],
+      "lastFiling": "2026-05-05",
       "milestones": [
         {
           "date": "2026-05-05",
@@ -30372,7 +30489,7 @@
       "status": "Stalled",
       "statusUpdated": "2026-04-29",
       "stageSource": "city permit records: no filings since 2024-10-29 (18 months)",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Duplex",
       "units": 10,
       "unitsSource": "permit description",
@@ -30547,6 +30664,7 @@
         "type",
         "density"
       ],
+      "lastFiling": "2024-10-29",
       "milestones": [
         {
           "date": "2024-03-25",
@@ -30599,7 +30717,7 @@
       "status": "Complete",
       "statusUpdated": "2026-04-27",
       "stageSource": "city permit records: every building permit is finaled",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Townhomes",
       "units": 2,
       "unitsSource": "permit description",
@@ -30736,6 +30854,7 @@
       "wui": "",
       "reformEnabled": false,
       "reformRules": [],
+      "lastFiling": "2026-04-28",
       "milestones": [
         {
           "date": "2026-04-27",
@@ -30762,7 +30881,7 @@
       "status": "Under Construction",
       "statusUpdated": "2026-04-21",
       "stageSource": "city permit map: B2605737BLDR issued, B2605738BLDR issued",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "units": 2,
       "unitsSource": "city permit map (a new house and an ADU)",
       "stories": null,
@@ -30923,6 +31042,7 @@
       "wui": "",
       "reformEnabled": false,
       "reformRules": [],
+      "lastFiling": "2026-04-21",
       "milestones": [],
       "stageSinceExact": false,
       "people": []
@@ -30938,7 +31058,7 @@
       "status": "Under Construction",
       "statusUpdated": "2026-04-17",
       "stageSource": "city permit records: electrical permit for the new building issued (the building permit isn't on the city's map)",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Apartments",
       "units": 88,
       "unitsSource": "city MFTE contract",
@@ -31358,6 +31478,7 @@
       "wui": "",
       "reformEnabled": false,
       "reformRules": [],
+      "lastFiling": "2026-09-10",
       "milestones": [
         {
           "date": "2026-04-17",
@@ -31384,7 +31505,7 @@
       "status": "Pre-Application",
       "statusUpdated": "2026-04-17",
       "stageSource": "city permit records: pre-development meeting held",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Senior & group living",
       "units": 9,
       "unitsSource": "edited by hand on 2026-12-07",
@@ -31588,6 +31709,7 @@
       "wui": "",
       "reformEnabled": false,
       "reformRules": [],
+      "lastFiling": "2026-04-17",
       "milestones": [
         {
           "date": "2026-04-17",
@@ -31620,7 +31742,7 @@
       "status": "Stalled",
       "statusUpdated": "2026-04-16",
       "stageSource": "city permit records: no filings since 2024-10-16 (18 months)",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Apartments",
       "units": 8,
       "unitsSource": "edited by hand on 2026-12-03",
@@ -31789,6 +31911,7 @@
         "type",
         "density"
       ],
+      "lastFiling": "2024-10-16",
       "milestones": [
         {
           "date": "2024-10-16",
@@ -31810,7 +31933,7 @@
       "status": "Stalled",
       "statusUpdated": "2026-04-16",
       "stageSource": "city permit records: no filings since 2024-10-16 (18 months)",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Triplex or fourplex",
       "units": 4,
       "unitsSource": "permit description",
@@ -31993,6 +32116,7 @@
         "type",
         "density"
       ],
+      "lastFiling": "2024-12-12",
       "milestones": [
         {
           "date": "2024-10-16",
@@ -32014,7 +32138,7 @@
       "status": "Complete",
       "statusUpdated": "2026-04-14",
       "stageSource": "city permit records: every building permit is finaled",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Duplex",
       "units": 2,
       "unitsSource": "permit description",
@@ -32224,6 +32348,7 @@
         "type",
         "density"
       ],
+      "lastFiling": "2026-04-14",
       "milestones": [
         {
           "date": "2025-03-19",
@@ -32255,7 +32380,7 @@
       "status": "Pre-Application",
       "statusUpdated": "2026-04-14",
       "stageSource": "edited by hand on 2026-12-04",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Senior & group living",
       "units": 4,
       "unitsSource": "city monthly permit report (as of 2026-08-01)",
@@ -32441,6 +32566,7 @@
       "wui": "",
       "reformEnabled": false,
       "reformRules": [],
+      "lastFiling": "2026-04-14",
       "milestones": [
         {
           "date": "2026-04-14",
@@ -32462,7 +32588,7 @@
       "status": "Applied",
       "statusUpdated": "2026-04-14",
       "stageSource": "city permit records: MFTE Incentives D26-043INCT (on file); anchored, placed by the anchor's own point",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Apartments",
       "units": 43,
       "unitsSource": "edited by hand on 2026-12-07",
@@ -32692,6 +32818,7 @@
       "wui": "",
       "reformEnabled": false,
       "reformRules": [],
+      "lastFiling": "2026-04-14",
       "milestones": [],
       "stageSinceExact": false,
       "people": []
@@ -32707,7 +32834,7 @@
       "status": "Applied",
       "statusUpdated": "2026-04-13",
       "stageSource": "city plat map: preliminary plat on file; no building permit yet",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "units": 8,
       "unitsSource": "city plat map (homes on the plat)",
       "stories": null,
@@ -32878,7 +33005,7 @@
       "status": "Stalled",
       "statusUpdated": "2026-04-08",
       "stageSource": "city permit records: no filings since 2024-10-08 (18 months)",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Apartments",
       "units": 30,
       "unitsSource": "permit description",
@@ -33066,6 +33193,7 @@
       "wui": "interface",
       "reformEnabled": false,
       "reformRules": [],
+      "lastFiling": "2025-06-18",
       "milestones": [
         {
           "date": "2024-10-08",
@@ -33087,7 +33215,7 @@
       "status": "Complete",
       "statusUpdated": "2026-04-08",
       "stageSource": "city permit records: every building permit is finaled",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Duplex",
       "units": 2,
       "unitsSource": "permit description",
@@ -33321,6 +33449,7 @@
       "reformRules": [
         "type"
       ],
+      "lastFiling": "2026-06-17",
       "milestones": [
         {
           "date": "2025-03-19",
@@ -33362,7 +33491,7 @@
       "status": "Under Construction",
       "statusUpdated": "2026-04-07",
       "stageSource": "city plat map: final plat recorded; 1 building permit(s) on its lots",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "units": 5,
       "unitsSource": "city plat map (homes on the plat, less the house already there), estimated",
       "stories": null,
@@ -33538,6 +33667,7 @@
       "reformRules": [
         "density"
       ],
+      "lastFiling": "2026-04-07",
       "milestones": [
         {
           "date": "0202-12-31",
@@ -33560,7 +33690,7 @@
       "status": "Under Construction",
       "statusUpdated": "2026-04-03",
       "stageSource": "city permit records: 2 of 6 buildings finaled",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Townhomes",
       "units": 10,
       "unitsSource": "city weekly permit report, permit description",
@@ -34036,6 +34166,7 @@
       "reformRules": [
         "type"
       ],
+      "lastFiling": "2026-07-21",
       "milestones": [
         {
           "date": "2023-12-27",
@@ -34142,7 +34273,7 @@
       "status": "Complete",
       "statusUpdated": "2026-04-03",
       "stageSource": "city permit records: every building permit is finaled",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Duplex",
       "units": 2,
       "unitsSource": "permit description",
@@ -34316,6 +34447,7 @@
       "reformRules": [
         "type"
       ],
+      "lastFiling": "2026-04-03",
       "milestones": [
         {
           "date": "2025-06-30",
@@ -34352,7 +34484,7 @@
       "status": "Applied",
       "statusUpdated": "2026-04-02",
       "stageSource": "city permit records: in plan review",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Conversion or addition",
       "units": 10,
       "unitsSource": "city monthly permit report (as of 2026-08-01)",
@@ -34546,6 +34678,7 @@
       "wui": "",
       "reformEnabled": false,
       "reformRules": [],
+      "lastFiling": "2026-04-06",
       "milestones": [
         {
           "date": "2025-05-07",
@@ -34572,7 +34705,7 @@
       "status": "Applied",
       "statusUpdated": "2026-03-31",
       "stageSource": "city plat map: preliminary plat on file; no building permit yet",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "units": 2,
       "unitsSource": "city plat map (homes on the plat)",
       "stories": null,
@@ -34723,7 +34856,7 @@
       "status": "Pre-Application",
       "statusUpdated": "2026-03-27",
       "stageSource": "city permit records: pre-development meeting held",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Conversion or addition",
       "units": 29,
       "unitsSource": "city monthly permit report (as of 2026-08-01)",
@@ -34935,6 +35068,7 @@
       "wui": "",
       "reformEnabled": false,
       "reformRules": [],
+      "lastFiling": "2026-03-27",
       "milestones": [
         {
           "date": "2026-03-27",
@@ -34956,7 +35090,7 @@
       "status": "Complete",
       "statusUpdated": "2026-03-20",
       "stageSource": "city permit records: every building permit is finaled",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Duplex",
       "units": 2,
       "unitsSource": "permit description",
@@ -35140,6 +35274,7 @@
         "type",
         "density"
       ],
+      "lastFiling": "2026-03-20",
       "milestones": [
         {
           "date": "2025-08-02",
@@ -35181,7 +35316,7 @@
       "status": "Stalled",
       "statusUpdated": "2026-03-19",
       "stageSource": "city permit records: no filings since 2024-09-19 (18 months)",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "House + ADU",
       "units": 8,
       "unitsSource": "city monthly permit report (as of 2026-03-01)",
@@ -35345,6 +35480,7 @@
       "wui": "",
       "reformEnabled": false,
       "reformRules": [],
+      "lastFiling": "2024-09-19",
       "milestones": [
         {
           "date": "2024-09-19",
@@ -35366,7 +35502,7 @@
       "status": "Pre-Application",
       "statusUpdated": "2026-03-18",
       "stageSource": "city permit records: pre-development meeting held",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Duplex",
       "units": 2,
       "unitsSource": "permit description",
@@ -35546,6 +35682,7 @@
       "reformRules": [
         "type"
       ],
+      "lastFiling": "2026-03-18",
       "milestones": [
         {
           "date": "2026-03-18",
@@ -35598,7 +35735,7 @@
       "status": "Pre-Application",
       "statusUpdated": "2026-03-17",
       "stageSource": "edited by hand on 2026-12-01",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Townhomes",
       "units": 111,
       "unitsSource": "edited by hand on 2026-12-01",
@@ -35751,6 +35888,7 @@
         "type",
         "density"
       ],
+      "lastFiling": "2026-03-17",
       "milestones": [
         {
           "date": "2026-03-17",
@@ -35772,7 +35910,7 @@
       "status": "Under Construction",
       "statusUpdated": "2026-03-16",
       "stageSource": "city permit records: 4 trade permit(s) issued since the building permit",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Duplex",
       "units": 2,
       "unitsSource": "permit description",
@@ -36024,6 +36162,7 @@
       "wui": "",
       "reformEnabled": false,
       "reformRules": [],
+      "lastFiling": "2026-10-05",
       "milestones": [
         {
           "date": "2024-09-27",
@@ -36060,7 +36199,7 @@
       "status": "Applied",
       "statusUpdated": "2026-03-16",
       "stageSource": "city permit records: in plan review",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Apartments",
       "units": 8,
       "unitsSource": "edited by hand on 2026-11-28",
@@ -36287,6 +36426,7 @@
         "type",
         "density"
       ],
+      "lastFiling": "2026-03-16",
       "milestones": [
         {
           "date": "2025-03-21",
@@ -36324,7 +36464,7 @@
       "status": "Complete",
       "statusUpdated": "2026-03-15",
       "stageSource": "city permit records: every building permit is finaled",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Duplex",
       "units": 2,
       "unitsSource": "permit description",
@@ -36555,6 +36695,7 @@
         "type",
         "density"
       ],
+      "lastFiling": "2026-03-15",
       "milestones": [
         {
           "date": "2025-09-26",
@@ -36596,7 +36737,7 @@
       "status": "Stalled",
       "statusUpdated": "2026-03-13",
       "stageSource": "city permit records: no filings since 2024-09-13 (18 months)",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Triplex or fourplex",
       "units": 9,
       "unitsSource": "city plat map (homes on the plat)",
@@ -36790,6 +36931,7 @@
       "reformRules": [
         "type"
       ],
+      "lastFiling": "2026-07-17",
       "milestones": [
         {
           "date": "2024-01-16",
@@ -36816,7 +36958,7 @@
       "status": "Pre-Application",
       "statusUpdated": "2026-03-12",
       "stageSource": "city permit records: pre-development meeting held",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Apartments",
       "units": 24,
       "unitsSource": "edited by hand on 2026-11-28",
@@ -37011,6 +37153,7 @@
         "type",
         "density"
       ],
+      "lastFiling": "2026-03-12",
       "milestones": [
         {
           "date": "2026-03-12",
@@ -37043,7 +37186,7 @@
       "status": "Complete",
       "statusUpdated": "2026-03-11",
       "stageSource": "city permit records: every building permit is finaled",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Apartments",
       "units": 30,
       "unitsSource": "city monthly permit report (as of 2026-03-01)",
@@ -37341,6 +37484,7 @@
         "type",
         "density"
       ],
+      "lastFiling": "2026-09-30",
       "milestones": [
         {
           "date": "2023-12-27",
@@ -37419,7 +37563,7 @@
       "status": "Stalled",
       "statusUpdated": "2026-03-10",
       "stageSource": "city permit records: no filings since 2024-09-10 (18 months)",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Apartments",
       "units": 12,
       "unitsSource": "city monthly permit report (as of 2026-08-01)",
@@ -37543,6 +37687,7 @@
       "wui": "",
       "reformEnabled": false,
       "reformRules": [],
+      "lastFiling": "2026-06-03",
       "milestones": [
         {
           "date": "2024-09-10",
@@ -37564,7 +37709,7 @@
       "status": "Pre-Application",
       "statusUpdated": "2026-03-01",
       "stageSource": "edited by hand on 2026-12-11",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Apartments",
       "units": 43,
       "unitsSource": "edited by hand on 2026-12-11",
@@ -37694,6 +37839,7 @@
       "reformRules": [
         "height"
       ],
+      "lastFiling": "2025-03-05",
       "milestones": [
         {
           "date": "2025-03-05",
@@ -37715,7 +37861,7 @@
       "status": "Pre-Application",
       "statusUpdated": "2026-02-25",
       "stageSource": "city permit records: pre-development meeting held",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "House + ADU",
       "units": 4,
       "unitsSource": "permit description",
@@ -37866,6 +38012,7 @@
       "wui": "intermix",
       "reformEnabled": false,
       "reformRules": [],
+      "lastFiling": "2026-02-25",
       "milestones": [
         {
           "date": "2026-02-25",
@@ -37887,7 +38034,7 @@
       "status": "Approved",
       "statusUpdated": "2026-02-24",
       "stageSource": "city permit records: plan review approved",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Senior & group living",
       "units": 20,
       "unitsSource": "permit description",
@@ -38025,6 +38172,7 @@
       "wui": "",
       "reformEnabled": false,
       "reformRules": [],
+      "lastFiling": "2026-02-24",
       "milestones": [
         {
           "date": "2024-08-16",
@@ -38051,7 +38199,7 @@
       "status": "Pre-Application",
       "statusUpdated": "2026-02-24",
       "stageSource": "city permit records: pre-development meeting held",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Townhomes",
       "units": 8,
       "unitsSource": "edited by hand on 2026-11-28",
@@ -38283,6 +38431,7 @@
       "wui": "",
       "reformEnabled": false,
       "reformRules": [],
+      "lastFiling": "2026-10-29",
       "milestones": [
         {
           "date": "2025-07-08",
@@ -38346,7 +38495,7 @@
       "status": "Pre-Application",
       "statusUpdated": "2026-02-24",
       "stageSource": "city permit records: pre-development meeting held",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Triplex or fourplex",
       "units": 6,
       "unitsSource": "city monthly permit report (as of 2026-08-01)",
@@ -38508,6 +38657,7 @@
       "wui": "",
       "reformEnabled": false,
       "reformRules": [],
+      "lastFiling": "2026-02-24",
       "milestones": [
         {
           "date": "2026-02-24",
@@ -38529,7 +38679,7 @@
       "status": "Approved",
       "statusUpdated": "2026-02-24",
       "stageSource": "edited by hand on 2026-12-06",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Duplex",
       "units": 1,
       "unitsSource": "edited by hand on 2026-12-06",
@@ -38705,6 +38855,7 @@
       "reformRules": [
         "type"
       ],
+      "lastFiling": "2026-02-24",
       "milestones": [],
       "stageSinceExact": false,
       "people": []
@@ -38720,7 +38871,7 @@
       "status": "Approved",
       "statusUpdated": "2026-02-24",
       "stageSource": "city plat map: final plat recorded; no building permit yet",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "units": 4,
       "unitsSource": "city plat map (homes on the plat)",
       "stories": null,
@@ -38843,6 +38994,7 @@
       },
       "fireHazard": 0,
       "wui": "",
+      "lastFiling": "2026-02-24",
       "milestones": [
         {
           "date": "2026-02-24",
@@ -38864,7 +39016,7 @@
       "status": "Stalled",
       "statusUpdated": "2026-02-23",
       "stageSource": "city permit records: no filings since 2024-08-23 (18 months)",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Apartments",
       "units": 64,
       "unitsSource": "edited by hand on 2026-12-09",
@@ -39059,6 +39211,7 @@
       "wui": "",
       "reformEnabled": false,
       "reformRules": [],
+      "lastFiling": "2025-03-25",
       "milestones": [
         {
           "date": "2024-08-23",
@@ -39080,7 +39233,7 @@
       "status": "Stalled",
       "statusUpdated": "2026-02-12",
       "stageSource": "city permit records: no filings since 2024-08-12 (18 months)",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "House + ADU",
       "units": 2,
       "unitsSource": "permit description",
@@ -39244,6 +39397,7 @@
       "wui": "",
       "reformEnabled": false,
       "reformRules": [],
+      "lastFiling": "2024-08-12",
       "milestones": [
         {
           "date": "2024-08-12",
@@ -39265,7 +39419,7 @@
       "status": "Approved",
       "statusUpdated": "2026-02-12",
       "stageSource": "city permit records: building permit issued",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Apartments",
       "units": 24,
       "unitsSource": "city monthly permit report (as of 2026-08-01)",
@@ -39524,6 +39678,7 @@
         "type",
         "density"
       ],
+      "lastFiling": "2026-10-28",
       "milestones": [
         {
           "date": "2025-09-05",
@@ -39561,7 +39716,7 @@
       "status": "Stalled",
       "statusUpdated": "2026-02-06",
       "stageSource": "city permit records: no filings since 2024-08-06 (18 months)",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Triplex or fourplex",
       "units": 3,
       "unitsSource": "edited by hand on 2026-12-07",
@@ -39747,6 +39902,7 @@
       "wui": "interface",
       "reformEnabled": false,
       "reformRules": [],
+      "lastFiling": "2024-08-06",
       "milestones": [
         {
           "date": "2024-08-06",
@@ -39768,7 +39924,7 @@
       "status": "Complete",
       "statusUpdated": "2026-02-06",
       "stageSource": "city permit records: every building permit is finaled",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Duplex",
       "units": 2,
       "unitsSource": "permit description",
@@ -39967,6 +40123,7 @@
         "type",
         "density"
       ],
+      "lastFiling": "2026-02-05",
       "milestones": [
         {
           "date": "2025-04-29",
@@ -40008,7 +40165,7 @@
       "status": "Under Construction",
       "statusUpdated": "2026-02-02",
       "stageSource": "city permit records: 9 trade permit(s) issued since the building permit",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Townhomes",
       "units": 3,
       "unitsSource": "permit description",
@@ -40323,6 +40480,7 @@
         "type",
         "density"
       ],
+      "lastFiling": "2026-05-14",
       "milestones": [
         {
           "date": "2025-06-26",
@@ -40359,7 +40517,7 @@
       "status": "Stalled",
       "statusUpdated": "2026-01-31",
       "stageSource": "city permit records: no filings since 2024-07-31 (18 months)",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Townhomes",
       "units": 17,
       "unitsSource": "city monthly permit report (as of 2026-08-01)",
@@ -40541,6 +40699,7 @@
         "type",
         "density"
       ],
+      "lastFiling": "2024-07-31",
       "milestones": [
         {
           "date": "2024-07-31",
@@ -40562,7 +40721,7 @@
       "status": "Complete",
       "statusUpdated": "2026-01-28",
       "stageSource": "city permit records: every building permit is finaled",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Duplex",
       "units": 2,
       "unitsSource": "city weekly permit report",
@@ -40751,6 +40910,7 @@
       "wui": "intermix",
       "reformEnabled": false,
       "reformRules": [],
+      "lastFiling": "2026-06-17",
       "milestones": [
         {
           "date": "2025-12-29",
@@ -40792,7 +40952,7 @@
       "status": "Complete",
       "statusUpdated": "2026-01-23",
       "stageSource": "city permit records: every building permit is finaled",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Conversion or addition",
       "units": 2,
       "unitsSource": "permit description",
@@ -41005,6 +41165,7 @@
       "wui": "",
       "reformEnabled": false,
       "reformRules": [],
+      "lastFiling": "2026-05-29",
       "milestones": [
         {
           "date": "2026-01-23",
@@ -41036,7 +41197,7 @@
       "status": "Approved",
       "statusUpdated": "2026-01-23",
       "stageSource": "city permit records: building permit issued",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Apartments",
       "units": 40,
       "unitsSource": "city monthly permit report (as of 2026-05-31)",
@@ -41176,6 +41337,7 @@
       "reformRules": [
         "height"
       ],
+      "lastFiling": "2026-01-23",
       "milestones": [
         {
           "date": "2025-03-05",
@@ -41207,7 +41369,7 @@
       "status": "Pre-Application",
       "statusUpdated": "2026-01-23",
       "stageSource": "city permit records: pre-development meeting held",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Townhomes",
       "units": 19,
       "unitsSource": "permit description",
@@ -41363,6 +41525,7 @@
       "wui": "",
       "reformEnabled": false,
       "reformRules": [],
+      "lastFiling": "2026-01-23",
       "milestones": [
         {
           "date": "2026-01-23",
@@ -41518,6 +41681,7 @@
       },
       "fireHazard": 0,
       "wui": "",
+      "lastFiling": "2024-07-23",
       "milestones": [],
       "stageSinceExact": false,
       "people": []
@@ -41533,7 +41697,7 @@
       "status": "Applied",
       "statusUpdated": "2026-01-21",
       "stageSource": "city permit records: in plan review",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Conversion or addition",
       "units": 40,
       "unitsSource": "city monthly permit report (as of 2026-05-31)",
@@ -41818,6 +41982,7 @@
       "wui": "",
       "reformEnabled": false,
       "reformRules": [],
+      "lastFiling": "2026-11-18",
       "milestones": [
         {
           "date": "2025-04-09",
@@ -41855,7 +42020,7 @@
       "status": "Under Construction",
       "statusUpdated": "2026-01-20",
       "stageSource": "city permit records: 3 of 6 buildings finaled",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Townhomes",
       "units": 24,
       "unitsSource": "city weekly permit report, permit description",
@@ -42162,6 +42327,7 @@
         "type",
         "density"
       ],
+      "lastFiling": "2026-09-11",
       "milestones": [
         {
           "date": "2025-07-18",
@@ -42203,7 +42369,7 @@
       "status": "Under Construction",
       "statusUpdated": "2026-01-20",
       "stageSource": "city plat map: preliminary plat on file; 1 building permit(s) on its lots",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "units": 1,
       "unitsSource": "city permit map (new homes permitted on the plat's lots)",
       "stories": null,
@@ -42333,6 +42499,7 @@
       "wui": "interface",
       "reformEnabled": false,
       "reformRules": [],
+      "lastFiling": "2025-12-30",
       "milestones": [],
       "stageSinceExact": false,
       "people": []
@@ -42348,7 +42515,7 @@
       "status": "Applied",
       "statusUpdated": "2026-01-20",
       "stageSource": "city plat map: preliminary plat on file; no building permit yet",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "units": 2,
       "unitsSource": "city plat map (homes on the plat)",
       "stories": null,
@@ -42490,7 +42657,7 @@
       "status": "Stalled",
       "statusUpdated": "2026-01-19",
       "stageSource": "city permit records: no filings since 2024-07-19 (18 months)",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Townhomes",
       "units": 6,
       "unitsSource": "edited by hand on 2026-12-07",
@@ -42681,6 +42848,7 @@
         "type",
         "density"
       ],
+      "lastFiling": "2024-07-19",
       "milestones": [
         {
           "date": "2024-07-19",
@@ -42702,7 +42870,7 @@
       "status": "Complete",
       "statusUpdated": "2026-01-14",
       "stageSource": "city permit records: every building permit is finaled",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Duplex",
       "units": 4,
       "unitsSource": "permit description",
@@ -42943,6 +43111,7 @@
         "type",
         "density"
       ],
+      "lastFiling": "2026-06-09",
       "milestones": [
         {
           "date": "2025-07-10",
@@ -42979,7 +43148,7 @@
       "status": "Approved",
       "statusUpdated": "2026-01-13",
       "stageSource": "city permit records: building permit issued",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Apartments",
       "units": 29,
       "unitsSource": "edited by hand on 2026-11-28",
@@ -43203,6 +43372,7 @@
       "wui": "interface",
       "reformEnabled": false,
       "reformRules": [],
+      "lastFiling": "2026-01-13",
       "milestones": [
         {
           "date": "2026-01-13",
@@ -43240,7 +43410,7 @@
       "status": "Under Construction",
       "statusUpdated": "2026-01-12",
       "stageSource": "city permit records: 3 trade permit(s) issued since the building permit",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Duplex",
       "units": 2,
       "unitsSource": "permit description",
@@ -43428,6 +43598,7 @@
         "type",
         "density"
       ],
+      "lastFiling": "2026-09-13",
       "milestones": [
         {
           "date": "2025-09-22",
@@ -43459,7 +43630,7 @@
       "status": "Applied",
       "statusUpdated": "2026-01-06",
       "stageSource": "city plat map: preliminary plat on file; no building permit yet",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "units": 1,
       "unitsSource": "city plat map (homes on the plat, less the house already there), estimated",
       "stories": null,
@@ -43596,7 +43767,7 @@
       "status": "Stalled",
       "statusUpdated": "2025-12-17",
       "stageSource": "city permit records: building permits withdrawn or expired",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Conversion or addition",
       "units": 140,
       "unitsSource": "city monthly permit report (as of 2026-03-01)",
@@ -43767,6 +43938,7 @@
       "wui": "interface",
       "reformEnabled": false,
       "reformRules": [],
+      "lastFiling": "2025-06-20",
       "milestones": [],
       "stageSinceExact": false,
       "people": []
@@ -43782,7 +43954,7 @@
       "status": "Under Construction",
       "statusUpdated": "2025-12-15",
       "stageSource": "city plat map: final plat recorded; 4 building permit(s) on its lots",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "units": 5,
       "unitsSource": "city permit map (new homes permitted on the plat's lots)",
       "stories": null,
@@ -43959,6 +44131,7 @@
       "reformRules": [
         "density"
       ],
+      "lastFiling": "2026-01-14",
       "milestones": [
         {
           "date": "2025-12-15",
@@ -43980,7 +44153,7 @@
       "status": "Complete",
       "statusUpdated": "2025-12-12",
       "stageSource": "city plat map: preliminary plat on file; 1 building permit(s) on its lots",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "units": 2,
       "unitsSource": "city permit map (new homes permitted on the plat's lots)",
       "stories": null,
@@ -44106,6 +44279,7 @@
       "wui": "interface",
       "reformEnabled": false,
       "reformRules": [],
+      "lastFiling": "2024-09-26",
       "milestones": [
         {
           "date": "2024-09-26",
@@ -44152,7 +44326,7 @@
       "status": "Complete",
       "statusUpdated": "2025-12-09",
       "stageSource": "city permit records: every building permit is finaled",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Duplex",
       "units": 2,
       "unitsSource": "permit description",
@@ -44381,6 +44555,7 @@
       "reformRules": [
         "type"
       ],
+      "lastFiling": "2026-07-23",
       "milestones": [
         {
           "date": "2025-07-01",
@@ -44448,7 +44623,7 @@
       "status": "Applied",
       "statusUpdated": "2025-11-25",
       "stageSource": "city plat map: preliminary plat on file; no building permit yet",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "units": 7,
       "unitsSource": "city plat map (homes on the plat, less the house already there), estimated",
       "stories": null,
@@ -44692,6 +44867,7 @@
       "wui": "",
       "reformEnabled": false,
       "reformRules": [],
+      "lastFiling": "2026-03-13",
       "milestones": [
         {
           "date": "2023-06-30",
@@ -44749,7 +44925,7 @@
       "status": "Approved",
       "statusUpdated": "2025-11-13",
       "stageSource": "city plat map: final plat recorded; no building permit yet",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "units": 1,
       "unitsSource": "city plat map (homes on the plat, less the house already there), estimated",
       "stories": null,
@@ -44895,6 +45071,7 @@
       },
       "fireHazard": 0,
       "wui": "",
+      "lastFiling": "2025-11-13",
       "milestones": [
         {
           "date": "2025-11-13",
@@ -44916,7 +45093,7 @@
       "status": "Complete",
       "statusUpdated": "2025-11-10",
       "stageSource": "city plat map: preliminary plat on file; 2 building permit(s) on its lots",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "units": 4,
       "unitsSource": "city permit map (new homes permitted on the plat's lots)",
       "stories": null,
@@ -45058,6 +45235,7 @@
       "reformRules": [
         "type"
       ],
+      "lastFiling": "2025-03-05",
       "milestones": [
         {
           "date": "2025-03-05",
@@ -45135,7 +45313,7 @@
       "status": "Stalled",
       "statusUpdated": "2025-11-08",
       "stageSource": "city permit records: no filings since 2024-05-08 (18 months)",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Townhomes",
       "units": 8,
       "unitsSource": "permit description",
@@ -45262,6 +45440,7 @@
       "reformRules": [
         "type"
       ],
+      "lastFiling": "2024-10-31",
       "milestones": [
         {
           "date": "2024-05-08",
@@ -45283,7 +45462,7 @@
       "status": "Stalled",
       "statusUpdated": "2025-11-07",
       "stageSource": "city permit records: no filings since 2024-05-07 (18 months)",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Townhomes",
       "units": 4,
       "unitsSource": "city monthly permit report (as of 2026-03-01)",
@@ -45436,6 +45615,7 @@
         "type",
         "density"
       ],
+      "lastFiling": "2024-05-07",
       "milestones": [
         {
           "date": "2024-05-07",
@@ -45457,7 +45637,7 @@
       "status": "Stalled",
       "statusUpdated": "2025-11-06",
       "stageSource": "city permit records: no filings since 2024-05-06 (18 months)",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Townhomes",
       "units": 16,
       "unitsSource": "edited by hand on 2026-12-04",
@@ -45592,6 +45772,7 @@
       "wui": "",
       "reformEnabled": false,
       "reformRules": [],
+      "lastFiling": "2025-04-29",
       "milestones": [
         {
           "date": "2024-05-06",
@@ -45613,7 +45794,7 @@
       "status": "Complete",
       "statusUpdated": "2025-11-05",
       "stageSource": "edited by hand on 2026-12-05",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "House + ADU",
       "units": 12,
       "unitsSource": "edited by hand on 2026-12-05",
@@ -45876,6 +46057,7 @@
       "wui": "intermix",
       "reformEnabled": false,
       "reformRules": [],
+      "lastFiling": "2025-12-29",
       "milestones": [],
       "stageSinceExact": false,
       "people": []
@@ -45891,7 +46073,7 @@
       "status": "Stalled",
       "statusUpdated": "2025-10-30",
       "stageSource": "city permit records: no filings since 2024-04-30 (18 months)",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Fiveplex or sixplex",
       "units": 6,
       "unitsSource": "permit description",
@@ -46057,6 +46239,7 @@
       "reformRules": [
         "density"
       ],
+      "lastFiling": "2024-04-30",
       "milestones": [
         {
           "date": "2024-04-30",
@@ -46078,7 +46261,7 @@
       "status": "Stalled",
       "statusUpdated": "2025-10-30",
       "stageSource": "city permit records: no filings since 2024-04-30 (18 months)",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Fiveplex or sixplex",
       "units": 6,
       "unitsSource": "permit description",
@@ -46245,6 +46428,7 @@
         "type",
         "density"
       ],
+      "lastFiling": "2024-04-30",
       "milestones": [
         {
           "date": "2024-04-30",
@@ -46266,7 +46450,7 @@
       "status": "Pre-Application",
       "statusUpdated": "2025-10-29",
       "stageSource": "city permit records: pre-development meeting held",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Apartments",
       "units": 16,
       "unitsSource": "edited by hand on 2026-11-28",
@@ -46461,6 +46645,7 @@
       "reformRules": [
         "density"
       ],
+      "lastFiling": "2025-10-29",
       "milestones": [
         {
           "date": "2025-10-29",
@@ -46488,7 +46673,7 @@
       "status": "Under Construction",
       "statusUpdated": "2025-10-27",
       "stageSource": "city plat map: preliminary plat on file; 1 building permit(s) on its lots",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "units": 3,
       "unitsSource": "city plat map (homes on the plat)",
       "stories": null,
@@ -46634,6 +46819,7 @@
       "reformRules": [
         "density"
       ],
+      "lastFiling": "2025-06-16",
       "milestones": [],
       "stageSinceExact": false,
       "homesDone": 1,
@@ -46650,7 +46836,7 @@
       "status": "Applied",
       "statusUpdated": "2025-10-27",
       "stageSource": "city plat map: preliminary plat on file; no building permit yet",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "units": 5,
       "unitsSource": "city plat map (homes on the plat)",
       "stories": null,
@@ -46841,7 +47027,7 @@
       "status": "Stalled",
       "statusUpdated": "2025-10-25",
       "stageSource": "city permit records: no filings since 2024-04-25 (18 months)",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Duplex",
       "units": 2,
       "unitsSource": "permit description",
@@ -47022,6 +47208,7 @@
       "wui": "",
       "reformEnabled": false,
       "reformRules": [],
+      "lastFiling": "2024-04-25",
       "milestones": [
         {
           "date": "2024-04-25",
@@ -47043,7 +47230,7 @@
       "status": "Applied",
       "statusUpdated": "2025-10-21",
       "stageSource": "city plat map: preliminary plat on file; no building permit yet",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "units": 1,
       "unitsSource": "city plat map (homes on the plat, less the house already there), estimated",
       "stories": null,
@@ -47180,7 +47367,7 @@
       "status": "Pre-Application",
       "statusUpdated": "2025-10-14",
       "stageSource": "city permit records: pre-development meeting held",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Fiveplex or sixplex",
       "units": 18,
       "unitsSource": "city monthly permit report (as of 2026-08-01)",
@@ -47348,6 +47535,7 @@
       "reformRules": [
         "density"
       ],
+      "lastFiling": "2025-10-14",
       "milestones": [
         {
           "date": "2025-10-14",
@@ -47369,7 +47557,7 @@
       "status": "Complete",
       "statusUpdated": "2025-10-13",
       "stageSource": "city permit records: every building permit is finaled",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Duplex",
       "units": 2,
       "unitsSource": "city weekly permit report",
@@ -47577,6 +47765,7 @@
         "type",
         "density"
       ],
+      "lastFiling": "2026-11-18",
       "milestones": [
         {
           "date": "2025-10-13",
@@ -47613,7 +47802,7 @@
       "status": "Stalled",
       "statusUpdated": "2025-10-12",
       "stageSource": "city permit records: no filings since 2024-04-12 (18 months)",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Triplex or fourplex",
       "units": 4,
       "unitsSource": "permit description",
@@ -47780,6 +47969,7 @@
         "type",
         "density"
       ],
+      "lastFiling": "2024-04-12",
       "milestones": [
         {
           "date": "2024-04-12",
@@ -47801,7 +47991,7 @@
       "status": "Approved",
       "statusUpdated": "2025-10-08",
       "stageSource": "city permit records: plan review approved",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Townhomes",
       "units": 3,
       "unitsSource": "building permits, added up",
@@ -48036,6 +48226,7 @@
       "wui": "",
       "reformEnabled": false,
       "reformRules": [],
+      "lastFiling": "2025-10-08",
       "milestones": [
         {
           "date": "2024-04-26",
@@ -48093,7 +48284,7 @@
       "status": "Pre-Application",
       "statusUpdated": "2025-10-07",
       "stageSource": "city permit records: pre-development meeting held",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Triplex or fourplex",
       "units": 8,
       "unitsSource": "permit description",
@@ -48255,6 +48446,7 @@
       "wui": "",
       "reformEnabled": false,
       "reformRules": [],
+      "lastFiling": "2025-10-07",
       "milestones": [
         {
           "date": "2025-10-07",
@@ -48276,7 +48468,7 @@
       "status": "Complete",
       "statusUpdated": "2025-10-06",
       "stageSource": "city plat map: final plat recorded; 2 building permit(s) on its lots",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "units": 4,
       "unitsSource": "city permit map (new homes permitted on the plat's lots)",
       "stories": null,
@@ -48425,6 +48617,7 @@
       "reformRules": [
         "type"
       ],
+      "lastFiling": "2025-04-08",
       "milestones": [
         {
           "date": "2025-03-11",
@@ -48507,7 +48700,7 @@
       "status": "Stalled",
       "statusUpdated": "2025-10-05",
       "stageSource": "city permit records: no filings since 2024-04-05 (18 months)",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Townhomes",
       "units": 32,
       "unitsSource": "edited by hand on 2026-12-05",
@@ -48659,6 +48852,7 @@
       "reformRules": [
         "type"
       ],
+      "lastFiling": "2024-07-29",
       "milestones": [
         {
           "date": "2023-04-21",
@@ -48680,7 +48874,7 @@
       "status": "Complete",
       "statusUpdated": "2025-10-02",
       "stageSource": "city permit records: every building permit is finaled",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Duplex",
       "units": 12,
       "unitsSource": "permit description (B24M0064PDEV, from an Accela export)",
@@ -49009,6 +49203,7 @@
       "wui": "interface",
       "reformEnabled": false,
       "reformRules": [],
+      "lastFiling": "2026-06-30",
       "milestones": [
         {
           "date": "2024-05-22",
@@ -49055,7 +49250,7 @@
       "status": "Complete",
       "statusUpdated": "2025-10-01",
       "stageSource": "city permit records: every building permit is finaled",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Duplex",
       "units": 4,
       "unitsSource": "edited by hand on 2026-12-05",
@@ -49349,6 +49544,7 @@
         "type",
         "density"
       ],
+      "lastFiling": "2026-06-23",
       "milestones": [
         {
           "date": "2024-02-01",
@@ -49390,7 +49586,7 @@
       "status": "Complete",
       "statusUpdated": "2025-10-01",
       "stageSource": "city permit map: B2516447BLDR co final",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "units": 2,
       "unitsSource": "city permit map (a new house and an ADU)",
       "stories": null,
@@ -49533,6 +49729,7 @@
       "wui": "",
       "reformEnabled": false,
       "reformRules": [],
+      "lastFiling": "2025-10-01",
       "milestones": [],
       "stageSinceExact": false,
       "people": []
@@ -49548,7 +49745,7 @@
       "status": "Approved",
       "statusUpdated": "2025-09-26",
       "stageSource": "city permit records: building permit issued",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Townhomes",
       "units": 24,
       "unitsSource": "permit description",
@@ -49824,6 +50021,7 @@
       "reformRules": [
         "type"
       ],
+      "lastFiling": "2025-12-02",
       "milestones": [
         {
           "date": "2024-02-29",
@@ -49861,7 +50059,7 @@
       "status": "Under Construction",
       "statusUpdated": "2025-09-25",
       "stageSource": "city permit records: 1 of 3 buildings finaled",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Townhomes",
       "units": 9,
       "unitsSource": "permit description",
@@ -50289,6 +50487,7 @@
         "type",
         "density"
       ],
+      "lastFiling": "2026-12-04",
       "milestones": [
         {
           "date": "2024-09-03",
@@ -50335,7 +50534,7 @@
       "status": "Stalled",
       "statusUpdated": "2025-09-20",
       "stageSource": "city permit records: no filings since 2024-03-20 (18 months)",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Senior & group living",
       "units": 88,
       "unitsSource": "edited by hand on 2026-12-05",
@@ -50499,6 +50698,7 @@
       "reformRules": [
         "density"
       ],
+      "lastFiling": "2024-07-02",
       "milestones": [
         {
           "date": "2024-03-20",
@@ -50562,7 +50762,7 @@
       "status": "Applied",
       "statusUpdated": "2025-09-10",
       "stageSource": "city plat map: preliminary plat on file; no building permit yet",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "units": 2,
       "unitsSource": "city plat map (homes on the plat)",
       "stories": null,
@@ -50718,7 +50918,7 @@
       "status": "Pre-Application",
       "statusUpdated": "2025-09-03",
       "stageSource": "city permit records: pre-development meeting held",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Apartments",
       "units": 36,
       "unitsSource": "edited by hand on 2026-12-07",
@@ -50957,6 +51157,7 @@
       "wui": "",
       "reformEnabled": false,
       "reformRules": [],
+      "lastFiling": "2026-12-11",
       "milestones": [
         {
           "date": "2025-09-03",
@@ -50984,7 +51185,7 @@
       "status": "Pre-Application",
       "statusUpdated": "2025-08-26",
       "stageSource": "city permit records: pre-development meeting held",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Townhomes",
       "units": 4,
       "unitsSource": "edited by hand on 2026-11-27",
@@ -51196,6 +51397,7 @@
       "wui": "interface",
       "reformEnabled": false,
       "reformRules": [],
+      "lastFiling": "2025-08-26",
       "milestones": [
         {
           "date": "2025-08-26",
@@ -51228,7 +51430,7 @@
       "status": "Stalled",
       "statusUpdated": "2025-08-01",
       "stageSource": "city permit records: no filings since 2024-02-01 (18 months)",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Apartments",
       "units": 8,
       "unitsSource": "permit description",
@@ -51377,6 +51579,7 @@
       "wui": "interface",
       "reformEnabled": false,
       "reformRules": [],
+      "lastFiling": "2024-06-06",
       "milestones": [
         {
           "date": "2024-02-01",
@@ -51398,7 +51601,7 @@
       "status": "Applied",
       "statusUpdated": "2025-07-28",
       "stageSource": "city plat map: preliminary plat on file; no building permit yet",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "units": 11,
       "unitsSource": "city plat map (homes on the plat, less the house already there), estimated",
       "stories": null,
@@ -51606,7 +51809,7 @@
       "status": "Pre-Application",
       "statusUpdated": "2025-07-21",
       "stageSource": "city permit records: pre-development meeting held",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Townhomes",
       "units": 6,
       "unitsSource": "city monthly permit report (as of 2026-08-01)",
@@ -51803,6 +52006,7 @@
         "type",
         "density"
       ],
+      "lastFiling": "2026-02-03",
       "milestones": [
         {
           "date": "2025-07-21",
@@ -51824,7 +52028,7 @@
       "status": "Pre-Application",
       "statusUpdated": "2025-07-15",
       "stageSource": "city permit records: pre-development meeting held",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Apartments",
       "units": 14,
       "unitsSource": "edited by hand on 2026-11-28",
@@ -52030,6 +52234,7 @@
       "wui": "",
       "reformEnabled": false,
       "reformRules": [],
+      "lastFiling": "2025-07-15",
       "milestones": [
         {
           "date": "2025-07-15",
@@ -52062,7 +52267,7 @@
       "status": "Under Construction",
       "statusUpdated": "2025-07-14",
       "stageSource": "city permit records: 1 of 2 buildings finaled",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Conversion or addition",
       "units": 5,
       "unitsSource": "city weekly permit report, permit description",
@@ -52374,6 +52579,7 @@
       "wui": "",
       "reformEnabled": false,
       "reformRules": [],
+      "lastFiling": "2026-11-02",
       "milestones": [
         {
           "date": "2024-03-07",
@@ -52425,7 +52631,7 @@
       "status": "Stalled",
       "statusUpdated": "2025-07-12",
       "stageSource": "city permit records: no filings since 2024-01-12 (18 months)",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Apartments",
       "units": 108,
       "unitsSource": "city monthly permit report (as of 2026-05-31)",
@@ -52585,6 +52791,7 @@
       "reformRules": [
         "height"
       ],
+      "lastFiling": "2024-01-12",
       "milestones": [
         {
           "date": "2024-01-12",
@@ -52606,7 +52813,7 @@
       "status": "Stalled",
       "statusUpdated": "2025-07-12",
       "stageSource": "city permit records: no filings since 2024-01-12 (18 months)",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Apartments",
       "units": 32,
       "unitsSource": "permit description (B24M0010PDEV, from an Accela export)",
@@ -52725,6 +52932,7 @@
       "reformRules": [
         "type"
       ],
+      "lastFiling": "2024-01-12",
       "milestones": [
         {
           "date": "2024-01-12",
@@ -52746,7 +52954,7 @@
       "status": "Pre-Application",
       "statusUpdated": "2025-07-09",
       "stageSource": "city permit records: pre-development meeting held",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Fiveplex or sixplex",
       "units": 5,
       "unitsSource": "city monthly permit report (as of 2026-08-01)",
@@ -52871,6 +53079,7 @@
       "reformRules": [
         "type"
       ],
+      "lastFiling": "2026-03-18",
       "milestones": [
         {
           "date": "2025-07-09",
@@ -52892,7 +53101,7 @@
       "status": "Stalled",
       "statusUpdated": "2025-07-03",
       "stageSource": "city permit records: no filings since 2024-01-03 (18 months)",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Apartments",
       "units": 105,
       "unitsSource": "city Parking 2 People contract",
@@ -53099,6 +53308,7 @@
       "wui": "",
       "reformEnabled": false,
       "reformRules": [],
+      "lastFiling": "2024-01-03",
       "milestones": [
         {
           "date": "2024-01-03",
@@ -53120,7 +53330,7 @@
       "status": "Complete",
       "statusUpdated": "2025-07-01",
       "stageSource": "edited by hand on 2026-12-06",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Duplex",
       "units": 4,
       "unitsSource": "edited by hand on 2026-12-06",
@@ -53144,20 +53354,20 @@
         "B2519233ELEC",
         "B2519418ELEC",
         "B2519421ELEC",
-        "B2519574PLMB",
-        "B2519575PLMB",
         "B2519576PLMB",
-        "B2519953MECH",
-        "B2519952MECH",
+        "B2519575PLMB",
+        "B2519574PLMB",
         "B2519954MECH",
-        "B2600004ELEC",
+        "B2519952MECH",
+        "B2519953MECH",
         "B2600005ELEC",
-        "B2607598MECH",
-        "B2607624PLMB",
+        "B2600004ELEC",
         "B2607599MECH",
         "B2607625PLMB",
-        "B2607887ELEC",
-        "B2607885ELEC"
+        "B2607598MECH",
+        "B2607624PLMB",
+        "B2607885ELEC",
+        "B2607887ELEC"
       ],
       "permits": [
         {
@@ -53282,11 +53492,11 @@
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BEL&capID2=00000&capID3=07229&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
-          "id": "B2519574PLMB",
+          "id": "B2519576PLMB",
           "type": "Plumbing Permit",
           "status": "Final",
           "opened": "2025-11-24",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BPL&capID2=00000&capID3=01205&agencyCode=SPOKANE&IsToShowInspection="
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BPL&capID2=00000&capID3=01207&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
           "id": "B2519575PLMB",
@@ -53296,25 +53506,11 @@
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BPL&capID2=00000&capID3=01206&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
-          "id": "B2519576PLMB",
+          "id": "B2519574PLMB",
           "type": "Plumbing Permit",
           "status": "Final",
           "opened": "2025-11-24",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BPL&capID2=00000&capID3=01207&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
-          "id": "B2519953MECH",
-          "type": "Mechanical Permit",
-          "status": "Final",
-          "opened": "2025-12-04",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BME&capID2=00000&capID3=05093&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
-          "id": "B2519952MECH",
-          "type": "Mechanical Permit",
-          "status": "Final",
-          "opened": "2025-12-04",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BME&capID2=00000&capID3=05092&agencyCode=SPOKANE&IsToShowInspection="
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BPL&capID2=00000&capID3=01205&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
           "id": "B2519954MECH",
@@ -53324,11 +53520,18 @@
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BME&capID2=00000&capID3=05094&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
-          "id": "B2600004ELEC",
-          "type": "Electrical ePermit - Remodels",
+          "id": "B2519952MECH",
+          "type": "Mechanical Permit",
           "status": "Final",
-          "opened": "2026-01-02",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BEL&capID2=00000&capID3=00003&agencyCode=SPOKANE&IsToShowInspection="
+          "opened": "2025-12-04",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BME&capID2=00000&capID3=05092&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "B2519953MECH",
+          "type": "Mechanical Permit",
+          "status": "Final",
+          "opened": "2025-12-04",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BME&capID2=00000&capID3=05093&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
           "id": "B2600005ELEC",
@@ -53338,18 +53541,11 @@
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BEL&capID2=00000&capID3=00004&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
-          "id": "B2607598MECH",
-          "type": "Mechanical Permit",
+          "id": "B2600004ELEC",
+          "type": "Electrical ePermit - Remodels",
           "status": "Final",
-          "opened": "2026-05-22",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BME&capID2=00000&capID3=01960&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
-          "id": "B2607624PLMB",
-          "type": "Plumbing Permit",
-          "status": "Issued",
-          "opened": "2026-05-22",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BPL&capID2=00000&capID3=00453&agencyCode=SPOKANE&IsToShowInspection="
+          "opened": "2026-01-02",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BEL&capID2=00000&capID3=00003&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
           "id": "B2607599MECH",
@@ -53366,11 +53562,18 @@
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BPL&capID2=00000&capID3=00454&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
-          "id": "B2607887ELEC",
-          "type": "Electrical Permit",
+          "id": "B2607598MECH",
+          "type": "Mechanical Permit",
           "status": "Final",
-          "opened": "2026-05-28",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BEL&capID2=00000&capID3=02800&agencyCode=SPOKANE&IsToShowInspection="
+          "opened": "2026-05-22",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BME&capID2=00000&capID3=01960&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "B2607624PLMB",
+          "type": "Plumbing Permit",
+          "status": "Issued",
+          "opened": "2026-05-22",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BPL&capID2=00000&capID3=00453&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
           "id": "B2607885ELEC",
@@ -53378,6 +53581,13 @@
           "status": "Final",
           "opened": "2026-05-28",
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BEL&capID2=00000&capID3=02799&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "B2607887ELEC",
+          "type": "Electrical Permit",
+          "status": "Final",
+          "opened": "2026-05-28",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26BEL&capID2=00000&capID3=02800&agencyCode=SPOKANE&IsToShowInspection="
         }
       ],
       "drbFile": "",
@@ -53503,6 +53713,7 @@
       "reformRules": [
         "type"
       ],
+      "lastFiling": "2026-05-28",
       "milestones": [
         {
           "date": "2025-07-01",
@@ -53570,7 +53781,7 @@
       "status": "Under Construction",
       "statusUpdated": "2025-06-27",
       "stageSource": "city permit records: 17 trade permit(s) issued since the building permit",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Triplex or fourplex",
       "units": 24,
       "unitsSource": "edited by hand on 2026-12-07",
@@ -54083,6 +54294,7 @@
         "type",
         "density"
       ],
+      "lastFiling": "2026-04-22",
       "milestones": [
         {
           "date": "2022-09-23",
@@ -54162,7 +54374,7 @@
       "status": "Under Construction",
       "statusUpdated": "2025-06-24",
       "stageSource": "city permit records: 2 trade permit(s) issued since the building permit",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Conversion or addition",
       "units": 8,
       "unitsSource": "edited by hand on 2026-11-28",
@@ -54444,6 +54656,7 @@
       "wui": "interface",
       "reformEnabled": false,
       "reformRules": [],
+      "lastFiling": "2026-01-14",
       "milestones": [
         {
           "date": "2024-07-08",
@@ -54496,7 +54709,7 @@
       "status": "Complete",
       "statusUpdated": "2025-06-10",
       "stageSource": "city plat map: final plat recorded; 5 building permit(s) on its lots",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "units": 5,
       "unitsSource": "city permit map (new homes permitted on the plat's lots)",
       "stories": null,
@@ -54670,6 +54883,7 @@
       "wui": "interface",
       "reformEnabled": false,
       "reformRules": [],
+      "lastFiling": "2024-01-29",
       "milestones": [
         {
           "date": "2023-12-29",
@@ -54752,7 +54966,7 @@
       "status": "Complete",
       "statusUpdated": "2025-05-29",
       "stageSource": "city plat map: preliminary plat on file; 1 building permit(s) on its lots",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "units": 1,
       "unitsSource": "city permit map (new homes permitted on the plat's lots)",
       "stories": null,
@@ -54913,6 +55127,7 @@
       "wui": "",
       "reformEnabled": false,
       "reformRules": [],
+      "lastFiling": "2024-07-19",
       "milestones": [
         {
           "date": "2024-11-07",
@@ -54939,7 +55154,7 @@
       "status": "Under Construction",
       "statusUpdated": "2025-05-19",
       "stageSource": "city permit records: 4 trade permit(s) issued since the building permit",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Duplex",
       "units": 2,
       "unitsSource": "permit description",
@@ -55149,6 +55364,7 @@
         "type",
         "density"
       ],
+      "lastFiling": "2025-08-20",
       "milestones": [
         {
           "date": "2025-02-21",
@@ -55185,7 +55401,7 @@
       "status": "Applied",
       "statusUpdated": "2025-05-12",
       "stageSource": "city plat map: preliminary plat on file; no building permit yet",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "units": 1,
       "unitsSource": "city plat map (homes on the plat, less the house already there), estimated",
       "stories": null,
@@ -55499,6 +55715,7 @@
       },
       "fireHazard": 0,
       "wui": "",
+      "lastFiling": "2023-11-03",
       "milestones": [],
       "stageSinceExact": false,
       "people": []
@@ -55514,7 +55731,7 @@
       "status": "Stalled",
       "statusUpdated": "2025-04-27",
       "stageSource": "city permit records: no filings since 2023-10-27 (18 months)",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Apartments",
       "units": 33,
       "unitsSource": "permit description (B23M0140PDEV, from an Accela export)",
@@ -55692,6 +55909,7 @@
       "wui": "",
       "reformEnabled": false,
       "reformRules": [],
+      "lastFiling": "2023-10-27",
       "milestones": [
         {
           "date": "2023-10-27",
@@ -55713,7 +55931,7 @@
       "status": "Stalled",
       "statusUpdated": "2025-04-27",
       "stageSource": "city permit records: no filings since 2023-10-27 (18 months)",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Apartments",
       "units": 25,
       "unitsSource": "city monthly permit report (as of 2026-03-01)",
@@ -55875,6 +56093,7 @@
       "wui": "",
       "reformEnabled": false,
       "reformRules": [],
+      "lastFiling": "2023-10-27",
       "milestones": [
         {
           "date": "2023-10-27",
@@ -55896,7 +56115,7 @@
       "status": "Complete",
       "statusUpdated": "2025-04-17",
       "stageSource": "city plat map: final plat recorded; 5 building permit(s) on its lots",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "units": 5,
       "unitsSource": "city permit map (new homes permitted on the plat's lots)",
       "stories": null,
@@ -56070,6 +56289,7 @@
       "wui": "intermix",
       "reformEnabled": false,
       "reformRules": [],
+      "lastFiling": "2023-12-28",
       "milestones": [
         {
           "date": "2023-12-21",
@@ -56147,7 +56367,7 @@
       "status": "Complete",
       "statusUpdated": "2025-04-16",
       "stageSource": "edited by hand on 2026-12-13",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "units": 2,
       "unitsSource": "city plat map (homes on the plat)",
       "stories": null,
@@ -56309,6 +56529,7 @@
       "reformRules": [
         "density"
       ],
+      "lastFiling": "2024-02-29",
       "milestones": [
         {
           "date": "2024-12-10",
@@ -56335,7 +56556,7 @@
       "status": "Stalled",
       "statusUpdated": "2025-04-05",
       "stageSource": "city permit records: no filings since 2023-10-05 (18 months)",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Conversion or addition",
       "units": 12,
       "unitsSource": "city monthly permit report (as of 2026-03-01)",
@@ -56501,6 +56722,7 @@
       "wui": "",
       "reformEnabled": false,
       "reformRules": [],
+      "lastFiling": "2023-10-05",
       "milestones": [
         {
           "date": "2023-10-05",
@@ -56522,7 +56744,7 @@
       "status": "Pre-Application",
       "statusUpdated": "2025-04-02",
       "stageSource": "city permit records: pre-development meeting held",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Townhomes",
       "units": 3,
       "unitsSource": "permit description",
@@ -56692,6 +56914,7 @@
       "wui": "",
       "reformEnabled": false,
       "reformRules": [],
+      "lastFiling": "2026-09-23",
       "milestones": [
         {
           "date": "2025-04-02",
@@ -56713,7 +56936,7 @@
       "status": "Complete",
       "statusUpdated": "2025-04-02",
       "stageSource": "city plat map: final plat recorded; 4 building permit(s) on its lots",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "units": 4,
       "unitsSource": "city permit map (new homes permitted on the plat's lots)",
       "stories": null,
@@ -56874,6 +57097,7 @@
       "reformRules": [
         "type"
       ],
+      "lastFiling": "2024-01-29",
       "milestones": [
         {
           "date": "2024-01-08",
@@ -56946,7 +57170,7 @@
       "status": "Stalled",
       "statusUpdated": "2025-03-29",
       "stageSource": "city permit records: no filings since 2023-09-29 (18 months)",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Townhomes",
       "units": 31,
       "unitsSource": "city monthly permit report (as of 2026-03-01)",
@@ -57111,6 +57335,7 @@
         "type",
         "density"
       ],
+      "lastFiling": "2023-09-29",
       "milestones": [
         {
           "date": "2023-09-29",
@@ -57132,7 +57357,7 @@
       "status": "Pre-Application",
       "statusUpdated": "2025-03-21",
       "stageSource": "city permit records: pre-development meeting held",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Cottage housing",
       "units": 8,
       "unitsSource": "edited by hand on 2026-12-07",
@@ -57325,6 +57550,7 @@
       "wui": "",
       "reformEnabled": false,
       "reformRules": [],
+      "lastFiling": "2026-10-01",
       "milestones": [
         {
           "date": "2025-03-21",
@@ -57377,7 +57603,7 @@
       "status": "Under Construction",
       "statusUpdated": "2025-03-20",
       "stageSource": "city plat map: preliminary plat on file; 1 building permit(s) on its lots",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "units": 4,
       "unitsSource": "city plat map (homes on the plat)",
       "stories": null,
@@ -57519,6 +57745,7 @@
       "reformRules": [
         "density"
       ],
+      "lastFiling": "2025-03-20",
       "milestones": [],
       "stageSinceExact": false,
       "people": []
@@ -57534,7 +57761,7 @@
       "status": "Stalled",
       "statusUpdated": "2025-03-08",
       "stageSource": "city permit records: no filings since 2023-09-08 (18 months)",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Triplex or fourplex",
       "units": 4,
       "unitsSource": "permit description (B23M0117PDEV, from an Accela export)",
@@ -57701,6 +57928,7 @@
       "wui": "",
       "reformEnabled": false,
       "reformRules": [],
+      "lastFiling": "2023-09-08",
       "milestones": [
         {
           "date": "2023-09-08",
@@ -57722,7 +57950,7 @@
       "status": "Under Construction",
       "statusUpdated": "2025-02-26",
       "stageSource": "city plat map: preliminary plat on file; 1 building permit(s) on its lots",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "units": 2,
       "unitsSource": "city plat map (homes on the plat, less the house already there), estimated",
       "stories": null,
@@ -57868,6 +58096,7 @@
       "reformRules": [
         "density"
       ],
+      "lastFiling": "2025-02-26",
       "milestones": [
         {
           "date": "2025-10-15",
@@ -57890,7 +58119,7 @@
       "status": "Approved",
       "statusUpdated": "2025-02-07",
       "stageSource": "city plat map: final plat recorded; no building permit yet",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "units": 2,
       "unitsSource": "city plat map (homes on the plat)",
       "stories": null,
@@ -58022,6 +58251,7 @@
       },
       "fireHazard": 0,
       "wui": "intermix",
+      "lastFiling": "2025-02-07",
       "milestones": [
         {
           "date": "2025-02-07",
@@ -58043,7 +58273,7 @@
       "status": "Applied",
       "statusUpdated": "2025-02-06",
       "stageSource": "city permit records: in plan review",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Apartments",
       "units": 64,
       "unitsSource": "city monthly permit report (as of 2026-08-01)",
@@ -58277,6 +58507,7 @@
       "wui": "",
       "reformEnabled": false,
       "reformRules": [],
+      "lastFiling": "2025-03-24",
       "milestones": [
         {
           "date": "2025-02-06",
@@ -58329,7 +58560,7 @@
       "status": "Stalled",
       "statusUpdated": "2025-01-28",
       "stageSource": "city permit records: no filings since 2023-07-28 (18 months)",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Triplex or fourplex",
       "units": 6,
       "unitsSource": "city monthly permit report (as of 2026-03-01)",
@@ -58499,6 +58730,7 @@
         "type",
         "density"
       ],
+      "lastFiling": "2023-07-28",
       "milestones": [
         {
           "date": "2023-07-28",
@@ -58551,7 +58783,7 @@
       "status": "Stalled",
       "statusUpdated": "2025-01-28",
       "stageSource": "city permit records: no filings since 2023-07-28 (18 months)",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Townhomes",
       "units": 3,
       "unitsSource": "city monthly permit report (as of 2026-03-01)",
@@ -58706,6 +58938,7 @@
       "reformRules": [
         "density"
       ],
+      "lastFiling": "2023-07-28",
       "milestones": [
         {
           "date": "2023-07-28",
@@ -58727,7 +58960,7 @@
       "status": "Under Construction",
       "statusUpdated": "2025-01-22",
       "stageSource": "city permit records: 11 of 26 buildings finaled",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Apartments",
       "units": 226,
       "unitsSource": "building permits, added up",
@@ -58823,9 +59056,9 @@
         "B2507854MECH",
         "B2508035PLMB",
         "B2508054MECH",
-        "B2508056MECH",
         "B2508009MECH",
         "B2508055MECH",
+        "B2508056MECH",
         "B2508053MECH",
         "B2510197PLMB",
         "B2510199PLMB",
@@ -58845,12 +59078,12 @@
         "B2515549ELEC",
         "B2516090ELEC",
         "B2517394ELEC",
-        "B2518502PLMB",
         "B2518501PLMB",
+        "B2518502PLMB",
         "B2518580PLMB",
         "B2518582PLMB",
-        "B2518981MECH",
         "B2518979MECH",
+        "B2518981MECH",
         "B2519048MECH",
         "B2519049MECH",
         "B2519149MECH",
@@ -59567,13 +59800,6 @@
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BME&capID2=00000&capID3=01956&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
-          "id": "B2508056MECH",
-          "type": "Mechanical Permit",
-          "status": "Final",
-          "opened": "2025-05-19",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BME&capID2=00000&capID3=01958&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
           "id": "B2508009MECH",
           "type": "Mechanical Permit",
           "status": "Closed",
@@ -59586,6 +59812,13 @@
           "status": "Closed",
           "opened": "2025-05-19",
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BME&capID2=00000&capID3=01957&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "B2508056MECH",
+          "type": "Mechanical Permit",
+          "status": "Final",
+          "opened": "2025-05-19",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BME&capID2=00000&capID3=01958&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
           "id": "B2508053MECH",
@@ -59721,18 +59954,18 @@
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BEL&capID2=00000&capID3=06498&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
-          "id": "B2518502PLMB",
-          "type": "Plumbing Permit",
-          "status": "Final",
-          "opened": "2025-11-05",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BPL&capID2=00000&capID3=01152&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
           "id": "B2518501PLMB",
           "type": "Plumbing Permit",
           "status": "Final",
           "opened": "2025-11-05",
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BPL&capID2=00000&capID3=01151&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "B2518502PLMB",
+          "type": "Plumbing Permit",
+          "status": "Final",
+          "opened": "2025-11-05",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BPL&capID2=00000&capID3=01152&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
           "id": "B2518580PLMB",
@@ -59749,18 +59982,18 @@
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BPL&capID2=00000&capID3=01156&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
-          "id": "B2518981MECH",
-          "type": "Mechanical Permit",
-          "status": "Final",
-          "opened": "2025-11-13",
-          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BME&capID2=00000&capID3=04796&agencyCode=SPOKANE&IsToShowInspection="
-        },
-        {
           "id": "B2518979MECH",
           "type": "Mechanical Permit",
           "status": "Final",
           "opened": "2025-11-13",
           "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BME&capID2=00000&capID3=04795&agencyCode=SPOKANE&IsToShowInspection="
+        },
+        {
+          "id": "B2518981MECH",
+          "type": "Mechanical Permit",
+          "status": "Final",
+          "opened": "2025-11-13",
+          "url": "https://aca.spokanepermits.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=25BME&capID2=00000&capID3=04796&agencyCode=SPOKANE&IsToShowInspection="
         },
         {
           "id": "B2519048MECH",
@@ -60213,6 +60446,7 @@
       "reformRules": [
         "type"
       ],
+      "lastFiling": "2026-11-10",
       "milestones": [
         {
           "date": "2024-04-08",
@@ -60285,7 +60519,7 @@
       "status": "Approved",
       "statusUpdated": "2025-01-15",
       "stageSource": "city permit records: building permit issued",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Apartments",
       "units": 36,
       "unitsSource": "permit description",
@@ -60575,6 +60809,7 @@
       "wui": "",
       "reformEnabled": false,
       "reformRules": [],
+      "lastFiling": "2025-10-23",
       "milestones": [
         {
           "date": "2025-01-15",
@@ -60643,7 +60878,7 @@
       "status": "Stalled",
       "statusUpdated": "2025-01-07",
       "stageSource": "city permit records: no filings since 2023-07-07 (18 months)",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Townhomes",
       "units": 6,
       "unitsSource": "city monthly permit report (as of 2026-03-01)",
@@ -60813,6 +61048,7 @@
         "type",
         "density"
       ],
+      "lastFiling": "2023-07-07",
       "milestones": [
         {
           "date": "2023-07-07",
@@ -60834,7 +61070,7 @@
       "status": "Approved",
       "statusUpdated": "2024-12-13",
       "stageSource": "city permit records: building permit issued",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Triplex or fourplex",
       "units": 4,
       "unitsSource": "permit description",
@@ -61037,6 +61273,7 @@
         "type",
         "density"
       ],
+      "lastFiling": "2024-12-13",
       "milestones": [
         {
           "date": "2023-04-21",
@@ -61068,7 +61305,7 @@
       "status": "Stalled",
       "statusUpdated": "2024-12-02",
       "stageSource": "city permit records: no filings since 2023-06-02 (18 months)",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Conversion or addition",
       "units": 8,
       "unitsSource": "city monthly permit report (as of 2026-03-01)",
@@ -61237,6 +61474,7 @@
       "reformRules": [
         "density"
       ],
+      "lastFiling": "2023-06-02",
       "milestones": [
         {
           "date": "2023-06-02",
@@ -61258,7 +61496,7 @@
       "status": "Stalled",
       "statusUpdated": "2024-11-26",
       "stageSource": "city permit records: no filings since 2023-05-26 (18 months)",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Duplex",
       "units": 6,
       "unitsSource": "city monthly permit report (as of 2026-03-01)",
@@ -61430,6 +61668,7 @@
       "wui": "interface",
       "reformEnabled": false,
       "reformRules": [],
+      "lastFiling": "2023-05-26",
       "milestones": [
         {
           "date": "2023-05-26",
@@ -61451,7 +61690,7 @@
       "status": "Applied",
       "statusUpdated": "2024-11-06",
       "stageSource": "city plat map: preliminary plat on file; no building permit yet",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "units": 1,
       "unitsSource": "city plat map (homes on the plat, less the house already there), estimated",
       "stories": null,
@@ -61604,7 +61843,7 @@
       "status": "Applied",
       "statusUpdated": "2024-11-06",
       "stageSource": "city plat map: preliminary plat on file; no building permit yet",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "units": 1,
       "unitsSource": "city plat map (homes on the plat, less the house already there), estimated",
       "stories": null,
@@ -61806,7 +62045,7 @@
       "status": "Complete",
       "statusUpdated": "2024-10-31",
       "stageSource": "city plat map: final plat recorded; 3 building permit(s) on its lots",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "units": 3,
       "unitsSource": "city permit map (new homes permitted on the plat's lots)",
       "stories": null,
@@ -61963,6 +62202,7 @@
       "reformRules": [
         "type"
       ],
+      "lastFiling": "2023-12-28",
       "milestones": [
         {
           "date": "2023-12-21",
@@ -62009,7 +62249,7 @@
       "status": "Under Construction",
       "statusUpdated": "2024-10-23",
       "stageSource": "city permit records: 6 trade permit(s) issued since the building permit",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Duplex",
       "units": 2,
       "unitsSource": "permit description",
@@ -62259,6 +62499,7 @@
       "reformRules": [
         "type"
       ],
+      "lastFiling": "2026-11-04",
       "milestones": [
         {
           "date": "2024-04-16",
@@ -62290,7 +62531,7 @@
       "status": "Stalled",
       "statusUpdated": "2024-10-21",
       "stageSource": "city permit records: no filings since 2023-04-21 (18 months)",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Triplex or fourplex",
       "units": 4,
       "unitsSource": "permit description (B23M0067PDEV, from an Accela export)",
@@ -62431,6 +62672,7 @@
         "type",
         "density"
       ],
+      "lastFiling": "2023-04-21",
       "milestones": [
         {
           "date": "2023-04-21",
@@ -62452,7 +62694,7 @@
       "status": "Stalled",
       "statusUpdated": "2024-10-21",
       "stageSource": "city permit records: no filings since 2023-04-21 (18 months)",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Apartments",
       "units": 27,
       "unitsSource": "city monthly permit report (as of 2026-03-01)",
@@ -62639,6 +62881,7 @@
       "wui": "",
       "reformEnabled": false,
       "reformRules": [],
+      "lastFiling": "2023-04-21",
       "milestones": [
         {
           "date": "2023-04-21",
@@ -62660,7 +62903,7 @@
       "status": "Stalled",
       "statusUpdated": "2024-10-20",
       "stageSource": "city permit records: no filings since 2023-04-20 (18 months)",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Conversion or addition",
       "units": 90,
       "unitsSource": "edited by hand on 2026-12-01",
@@ -62812,6 +63055,7 @@
       "wui": "",
       "reformEnabled": false,
       "reformRules": [],
+      "lastFiling": "2023-04-20",
       "milestones": [
         {
           "date": "2023-04-20",
@@ -62833,7 +63077,7 @@
       "status": "Pre-Application",
       "statusUpdated": "2024-10-16",
       "stageSource": "city permit records: pre-development meeting held",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Fiveplex or sixplex",
       "units": 6,
       "unitsSource": "permit description",
@@ -63030,6 +63274,7 @@
         "type",
         "density"
       ],
+      "lastFiling": "2026-05-19",
       "milestones": [
         {
           "date": "2024-10-16",
@@ -63077,7 +63322,7 @@
       "status": "Stalled",
       "statusUpdated": "2024-10-14",
       "stageSource": "city permit records: no filings since 2023-04-14 (18 months)",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Fiveplex or sixplex",
       "units": 12,
       "unitsSource": "permit description (B23M0054PDEV, from an Accela export)",
@@ -63244,6 +63489,7 @@
       "wui": "interface",
       "reformEnabled": false,
       "reformRules": [],
+      "lastFiling": "2023-04-14",
       "milestones": [
         {
           "date": "2023-04-14",
@@ -63265,7 +63511,7 @@
       "status": "Stalled",
       "statusUpdated": "2024-10-14",
       "stageSource": "city permit records: no filings since 2023-04-14 (18 months)",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Fiveplex or sixplex",
       "units": 12,
       "unitsSource": "permit description (B23M0056PDEV, from an Accela export)",
@@ -63432,6 +63678,7 @@
       "wui": "",
       "reformEnabled": false,
       "reformRules": [],
+      "lastFiling": "2023-04-14",
       "milestones": [
         {
           "date": "2023-04-14",
@@ -63453,7 +63700,7 @@
       "status": "Pre-Application",
       "statusUpdated": "2024-10-08",
       "stageSource": "city permit records: pre-development meeting held",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Apartments",
       "units": 14,
       "unitsSource": "edited by hand on 2026-12-07",
@@ -63671,6 +63918,7 @@
         "type",
         "density"
       ],
+      "lastFiling": "2026-07-20",
       "milestones": [
         {
           "date": "2024-10-08",
@@ -63723,7 +63971,7 @@
       "status": "Stalled",
       "statusUpdated": "2024-09-30",
       "stageSource": "city permit records: no filings since 2023-03-31 (18 months)",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Townhomes",
       "units": 32,
       "unitsSource": "permit description (B23M0047PDEV, from an Accela export)",
@@ -63893,6 +64141,7 @@
         "type",
         "density"
       ],
+      "lastFiling": "2023-03-31",
       "milestones": [
         {
           "date": "2023-03-31",
@@ -63914,7 +64163,7 @@
       "status": "Stalled",
       "statusUpdated": "2024-09-17",
       "stageSource": "city permit records: no filings since 2023-03-17 (18 months)",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Apartments",
       "units": 78,
       "unitsSource": "edited by hand on 2026-12-05",
@@ -64068,6 +64317,7 @@
       "wui": "interface",
       "reformEnabled": false,
       "reformRules": [],
+      "lastFiling": "2023-03-17",
       "milestones": [
         {
           "date": "2023-03-17",
@@ -64120,7 +64370,7 @@
       "status": "Stalled",
       "statusUpdated": "2024-09-17",
       "stageSource": "city permit records: no filings since 2023-03-17 (18 months)",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Triplex or fourplex",
       "units": 16,
       "unitsSource": "city monthly permit report (as of 2026-03-01)",
@@ -64270,6 +64520,7 @@
         "type",
         "density"
       ],
+      "lastFiling": "2023-03-17",
       "milestones": [
         {
           "date": "2023-03-17",
@@ -64291,7 +64542,7 @@
       "status": "Approved",
       "statusUpdated": "2024-09-06",
       "stageSource": "city permit records: plan review approved",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Apartments",
       "units": 40,
       "unitsSource": "permit description",
@@ -64455,6 +64706,7 @@
         "type",
         "height"
       ],
+      "lastFiling": "2024-09-06",
       "milestones": [
         {
           "date": "2024-02-14",
@@ -64487,7 +64739,7 @@
       "status": "Complete",
       "statusUpdated": "2024-08-23",
       "stageSource": "city plat map: preliminary plat on file; 1 building permit(s) on its lots",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "units": 1,
       "unitsSource": "city permit map (new homes permitted on the plat's lots)",
       "stories": null,
@@ -64655,6 +64907,7 @@
       "wui": "",
       "reformEnabled": false,
       "reformRules": [],
+      "lastFiling": "2024-02-22",
       "milestones": [
         {
           "date": "2024-08-23",
@@ -64676,7 +64929,7 @@
       "status": "Stalled",
       "statusUpdated": "2024-08-17",
       "stageSource": "city permit records: no filings since 2023-02-17 (18 months)",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Apartments",
       "units": 46,
       "unitsSource": "city monthly permit report (as of 2026-03-01)",
@@ -64843,6 +65096,7 @@
       "wui": "",
       "reformEnabled": false,
       "reformRules": [],
+      "lastFiling": "2023-02-17",
       "milestones": [
         {
           "date": "2023-02-17",
@@ -64864,7 +65118,7 @@
       "status": "Under Construction",
       "statusUpdated": "2024-07-30",
       "stageSource": "city plat map: preliminary plat on file; 1 building permit(s) on its lots",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "units": 2,
       "unitsSource": "city plat map (homes on the plat)",
       "stories": null,
@@ -65030,6 +65284,7 @@
       "reformRules": [
         "density"
       ],
+      "lastFiling": "2024-07-30",
       "milestones": [
         {
           "date": "2024-12-19",
@@ -65057,7 +65312,7 @@
       "status": "Applied",
       "statusUpdated": "2024-07-22",
       "stageSource": "city plat map: preliminary plat on file; no building permit yet",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "units": 1,
       "unitsSource": "city plat map (homes on the plat, less the house already there), estimated",
       "stories": null,
@@ -65204,7 +65459,7 @@
       "status": "Applied",
       "statusUpdated": "2024-07-22",
       "stageSource": "city plat map: preliminary plat on file; no building permit yet",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "units": 3,
       "unitsSource": "city plat map (homes on the plat, less the house already there), estimated",
       "stories": null,
@@ -65346,7 +65601,7 @@
       "status": "Stalled",
       "statusUpdated": "2024-07-10",
       "stageSource": "city permit records: no filings since 2023-01-10 (18 months)",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Apartments",
       "units": 85,
       "unitsSource": "city monthly permit report (as of 2026-03-01)",
@@ -65499,6 +65754,7 @@
       "wui": "interface",
       "reformEnabled": false,
       "reformRules": [],
+      "lastFiling": "2023-01-10",
       "milestones": [
         {
           "date": "2023-01-10",
@@ -65520,7 +65776,7 @@
       "status": "Stalled",
       "statusUpdated": "2024-07-06",
       "stageSource": "city permit records: no filings since 2023-01-06 (18 months)",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Conversion or addition",
       "units": 11,
       "unitsSource": "city monthly permit report (as of 2026-03-01)",
@@ -65695,6 +65951,7 @@
       "wui": "",
       "reformEnabled": false,
       "reformRules": [],
+      "lastFiling": "2023-01-06",
       "milestones": [
         {
           "date": "2023-01-06",
@@ -65716,7 +65973,7 @@
       "status": "Under Construction",
       "statusUpdated": "2024-06-16",
       "stageSource": "city plat map: final plat recorded; 1 building permit(s) on its lots",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "units": 3,
       "unitsSource": "city plat map (homes on the plat, less the house already there), estimated",
       "stories": null,
@@ -65882,6 +66139,7 @@
       "reformRules": [
         "density"
       ],
+      "lastFiling": "2024-06-16",
       "milestones": [
         {
           "date": "2019-10-07",
@@ -65903,7 +66161,7 @@
       "status": "Approved",
       "statusUpdated": "2024-05-23",
       "stageSource": "city plat map: final plat recorded; no building permit yet",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "units": 6,
       "unitsSource": "city plat map (homes on the plat)",
       "stories": null,
@@ -66031,6 +66289,7 @@
       },
       "fireHazard": 0,
       "wui": "interface",
+      "lastFiling": "2024-05-23",
       "milestones": [
         {
           "date": "2024-05-23",
@@ -66052,7 +66311,7 @@
       "status": "Pre-Application",
       "statusUpdated": "2024-05-06",
       "stageSource": "city permit records: pre-development meeting held",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Townhomes",
       "units": 10,
       "unitsSource": "city monthly permit report (as of 2026-03-01)",
@@ -66282,6 +66541,7 @@
         "type",
         "density"
       ],
+      "lastFiling": "2026-09-11",
       "milestones": [
         {
           "date": "2024-05-06",
@@ -66303,7 +66563,7 @@
       "status": "Applied",
       "statusUpdated": "2024-05-06",
       "stageSource": "city plat map: preliminary plat on file; no building permit yet",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "units": 14,
       "unitsSource": "city plat map (homes on the plat)",
       "stories": null,
@@ -66505,7 +66765,7 @@
       "status": "Stalled",
       "statusUpdated": "2024-05-04",
       "stageSource": "city permit records: no filings since 2022-11-04 (18 months)",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Apartments",
       "units": 85,
       "unitsSource": "city monthly permit report (as of 2026-03-01)",
@@ -66672,6 +66932,7 @@
       "wui": "",
       "reformEnabled": false,
       "reformRules": [],
+      "lastFiling": "2022-11-04",
       "milestones": [
         {
           "date": "2022-11-04",
@@ -66693,7 +66954,7 @@
       "status": "Applied",
       "statusUpdated": "2024-04-22",
       "stageSource": "city plat map: preliminary plat on file; no building permit yet",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "units": 1,
       "unitsSource": "city plat map (homes on the plat, less the house already there), estimated",
       "stories": null,
@@ -66854,7 +67115,7 @@
       "status": "Complete",
       "statusUpdated": "2024-04-15",
       "stageSource": "city permit records: Commercial Building New B2406223BLDC (Final Inspection Done); anchored, placed by the anchor's own point",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Fiveplex or sixplex",
       "units": 78,
       "unitsSource": "edited by hand on 2026-12-05",
@@ -67147,6 +67408,7 @@
         "type",
         "density"
       ],
+      "lastFiling": "2024-04-15",
       "milestones": [
         {
           "date": "2024-04-15",
@@ -67173,7 +67435,7 @@
       "status": "Approved",
       "statusUpdated": "2024-03-22",
       "stageSource": "city permit records: plan review approved",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Apartments",
       "units": 48,
       "unitsSource": "permit description",
@@ -67351,6 +67613,7 @@
       "wui": "interface",
       "reformEnabled": false,
       "reformRules": [],
+      "lastFiling": "2024-05-02",
       "milestones": [
         {
           "date": "2022-10-28",
@@ -67408,7 +67671,7 @@
       "status": "Pre-Application",
       "statusUpdated": "2024-03-14",
       "stageSource": "city permit records: pre-development meeting held",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Triplex or fourplex",
       "units": 4,
       "unitsSource": "city MFTE contract",
@@ -67789,6 +68052,7 @@
       "wui": "",
       "reformEnabled": false,
       "reformRules": [],
+      "lastFiling": "2026-12-04",
       "milestones": [
         {
           "date": "2024-03-14",
@@ -67815,7 +68079,7 @@
       "status": "Applied",
       "statusUpdated": "2024-02-14",
       "stageSource": "city plat map: preliminary plat on file; no building permit yet",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "units": 2,
       "unitsSource": "city plat map (homes on the plat)",
       "stories": null,
@@ -68023,7 +68287,7 @@
       "status": "Approved",
       "statusUpdated": "2024-02-09",
       "stageSource": "city plat map: final plat recorded; no building permit yet",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "units": 1,
       "unitsSource": "city plat map (homes on the plat, less the house already there), estimated",
       "stories": null,
@@ -68174,6 +68438,7 @@
       },
       "fireHazard": 0,
       "wui": "",
+      "lastFiling": "2024-02-09",
       "milestones": [
         {
           "date": "2024-02-09",
@@ -68195,7 +68460,7 @@
       "status": "Approved",
       "statusUpdated": "2023-12-07",
       "stageSource": "city permit records: building permit issued",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Duplex",
       "units": 2,
       "unitsSource": "permit description",
@@ -68369,6 +68634,7 @@
         "type",
         "density"
       ],
+      "lastFiling": "2024-04-19",
       "milestones": [
         {
           "date": "2023-12-07",
@@ -68395,7 +68661,7 @@
       "status": "Approved",
       "statusUpdated": "2023-11-21",
       "stageSource": "city plat map: final plat recorded; no building permit yet",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "units": 3,
       "unitsSource": "city plat map (homes on the plat)",
       "stories": null,
@@ -68532,6 +68798,7 @@
       },
       "fireHazard": 0,
       "wui": "interface",
+      "lastFiling": "2023-11-21",
       "milestones": [
         {
           "date": "2023-11-21",
@@ -68553,7 +68820,7 @@
       "status": "Approved",
       "statusUpdated": "2023-06-09",
       "stageSource": "city plat map: final plat recorded; no building permit yet",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "units": 2,
       "unitsSource": "city plat map (homes on the plat)",
       "stories": null,
@@ -68690,6 +68957,7 @@
       },
       "fireHazard": 0,
       "wui": "",
+      "lastFiling": "2023-06-09",
       "milestones": [
         {
           "date": "2023-06-09",
@@ -68711,7 +68979,7 @@
       "status": "Approved",
       "statusUpdated": "2023-05-11",
       "stageSource": "city plat map: final plat recorded; no building permit yet",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "units": 1,
       "unitsSource": "city plat map (homes on the plat, less the house already there), estimated",
       "stories": null,
@@ -68858,6 +69126,7 @@
       },
       "fireHazard": 0,
       "wui": "",
+      "lastFiling": "2023-05-11",
       "milestones": [
         {
           "date": "2023-05-11",
@@ -68879,7 +69148,7 @@
       "status": "Approved",
       "statusUpdated": "2023-05-01",
       "stageSource": "city plat map: final plat recorded; no building permit yet",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "units": 1,
       "unitsSource": "city plat map (homes on the plat, less the house already there), estimated",
       "stories": null,
@@ -69016,6 +69285,7 @@
       },
       "fireHazard": 0,
       "wui": "interface",
+      "lastFiling": "2023-05-01",
       "milestones": [
         {
           "date": "2023-05-01",
@@ -69037,7 +69307,7 @@
       "status": "Approved",
       "statusUpdated": "2023-04-04",
       "stageSource": "city plat map: final plat recorded; no building permit yet",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "units": 2,
       "unitsSource": "city plat map (homes on the plat)",
       "stories": null,
@@ -69190,6 +69460,7 @@
       },
       "fireHazard": 0,
       "wui": "",
+      "lastFiling": "2023-04-04",
       "milestones": [
         {
           "date": "2023-04-04",
@@ -69211,7 +69482,7 @@
       "status": "Stalled",
       "statusUpdated": "2023-04-01",
       "stageSource": "city permit records: no filings since 2021-10-01 (18 months)",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "projectType": "Apartments",
       "units": 60,
       "unitsSource": "city monthly permit report (as of 2022-11-15)",
@@ -69356,6 +69627,7 @@
       },
       "fireHazard": 0,
       "wui": "",
+      "lastFiling": "2021-10-01",
       "milestones": [
         {
           "date": "2021-10-01",
@@ -69377,7 +69649,7 @@
       "status": "Approved",
       "statusUpdated": "2023-02-01",
       "stageSource": "city plat map: final plat recorded; no building permit yet",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-21",
       "units": 1,
       "unitsSource": "city plat map (homes on the plat, less the house already there), estimated",
       "stories": null,
@@ -69533,6 +69805,7 @@
       },
       "fireHazard": 0,
       "wui": "",
+      "lastFiling": "2023-02-01",
       "milestones": [
         {
           "date": "2023-02-01",
