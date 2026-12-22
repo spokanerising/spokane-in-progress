@@ -404,6 +404,7 @@ const state = {
   sort: "recent",   // list order; see SORTS
   shade: null,      // the shaded map layer's key (SHADES), or null; see "Map layers"
   lines: new Set(), // outline layer keys (LINES) that are on
+  mine: null,       // "mine" (My list), "changed" (since the last visit) or null; see "My list"
 };
 
 // Fills in each filter's options from the data, ticks them all, and drops
@@ -1482,11 +1483,21 @@ function drawCards(list) {
 let lastMapKey = "";
 
 function render() {
-  const onMap = forMap();
-  const list = sorted(state.inViewOnly ? onMap.filter(inMapView) : onMap);
+  // My list (issue 445) stands in for the filters until one of them is touched.
+  if (state.mine) {
+    if (mineKey === null) mineKey = filterKey();
+    else if (mineKey !== filterKey()) setMine(null, { quiet: true });
+  }
+  const mine = state.mine ? mineRows() : null;
+  const rowsOf = (rows) => rows.map((r) => r.p);
+  const onMap = mine ? rowsOf([...mine.changed, ...mine.same, ...mine.near]) : forMap();
+  const list = mine ? rowsOf([...mine.changed, ...mine.same, ...(mineMore ? mine.near : [])])
+    : sorted(state.inViewOnly ? onMap.filter(inMapView) : onMap);
   state.list = list;
   state.onMap = onMap;
   drawCards(list);
+  dressCards(mine);
+  drawMine(mine);
   drawSpine();
   syncChips();
   syncPickers();
@@ -1496,20 +1507,340 @@ function render() {
   // of dots actually changed (not on every pan with "only in view" on).
   // With a search on, the projects it leaves out (that pass everything
   // else) stay on the map in grey, so you can see where the matches are (#55).
-  const faded = state.query.trim()
+  const shown = mine && new Set(onMap);
+  const faded = mine ? state.projects.filter((p) => !shown.has(p)) : state.query.trim()
     ? state.projects.filter((p) => !searchHit(p, state.query) && matches(p, ["q", "inview"]))
     : [];
-  const key = onMap.map((p) => p.id).join("|") + "~" + faded.map((p) => p.id).join("|");
+  const key = onMap.map((p) => p.id).join("|") + "~" + faded.map((p) => p.id).join("|") + "~" + (mine ? rowsOf(mine.changed).map((p) => p.id).join("|") : "");
   if (map && map.getSource("projects") && key !== lastMapKey) {
     lastMapKey = key;
-    map.getSource("projects").setData(toGeoJson(onMap, faded));
+    map.getSource("projects").setData(toGeoJson(onMap, faded, mine ? new Set(rowsOf(mine.changed)) : null));
     markSelected();
   }
+  drawPlaces();
   drawInView();
   syncHomeDots();
   syncLayersPanel();
   drawMapKey();
   writeUrl();
+}
+
+// ---- My list, and "since you last looked" (issue 445) ----------------------
+//
+// mylist.js keeps the list in this browser and says what changed; this draws
+// it. state.mine is null (all projects), "mine" (My list) or "changed" (every
+// project that changed since the last visit). While it's set, the list and
+// the map show those projects and leave the filters alone; touching a filter
+// or the search goes back to all projects.
+
+const starIcon = () => Share.icon("star");
+let mineKey = null;        // the filters as they were when My list opened
+let mineMore = false;      // "Show 7 more near Home" was pressed
+let mineAdded = null;      // a copied list just added: { text, undo }
+let placeMarkers = [];
+
+const listOn = () => !!window.MyList && MyList.on && state.projects.length > 0;
+const filterKey = () => JSON.stringify([state.query.trim(), state.near, state.who, state.inViewOnly,
+  Object.keys(FILTERS).map((k) => (filterOn(k) ? [...state.sel[k]].sort() : 0))]);
+// "Dec. 12", with the year only when it isn't this one.
+const lookedOn = (t) => { const d = new Date(t); return apDate(d).replace(new RegExp(`, ${new Date().getFullYear()}$`), "").replace(" ", "\u00a0"); };
+const builtIso = () => (state.builtAt ? state.builtAt.toISOString() : "");
+// The first saved place a project is within reach of, or null.
+const placeOf = (p, places) => places.find((x) => Number.isFinite(p.lat) && milesBetween(x, p) <= MyList.MILES) || null;
+
+// The line under a changed project's name.
+function changeHtml(p, was, at, place) {
+  if (!was) return `<b>${place ? `New near ${escapeHtml(place.name)}.` : "New on the map."}</b>`;
+  const bits = MyList.changes(was, p);
+  if (!bits.length) return "";
+  // The latest dated step from the permits, when it came after the last look.
+  const day = new Date(at), from = `${day.getFullYear()}-${String(day.getMonth() + 1).padStart(2, "0")}-${String(day.getDate()).padStart(2, "0")}`;
+  const step = (p.milestones || []).filter((m) => !m.estimated && m.date > from).pop();
+  return bits.map(([b, rest]) => `<b>${escapeHtml(b)}</b>${rest ? ` ${escapeHtml(rest)}` : ""}`).join(" ") +
+    (step ? ` ${escapeHtml(step.label.replace(/[;.].*$/, ""))} ${escapeHtml(lookedOn(isoToTime(step.date) + DAY / 2))}.` : "") +
+    (place ? ` <span class="mlwhy">Near ${escapeHtml(place.name)}.</span>` : "");
+}
+
+// Everything the views need, from one read of the saved list. kind: "all"
+// compares every project with the last visit; "list" only the reader's own.
+function mineData(kind) {
+  const saved = MyList.read();
+  const stars = new Set(saved.stars);
+  const since = MyList.since(kind, saved);
+  // Data no newer than the last look (an old offline copy) can't have news.
+  const fresh = since && !(since.built && builtIso() && builtIso() < since.built);
+  const rows = [];
+  for (const p of state.projects) {
+    const starred = stars.has(p.id);
+    const place = kind === "list" && !starred ? placeOf(p, saved.places) : null;
+    if (kind === "list" && !starred && !place) continue;
+    const was = since && since.p[p.id];
+    const change = fresh && (was || !starred || kind === "all") ? changeHtml(p, was, since.at, place) : "";
+    rows.push({ p, starred, place, change });
+  }
+  return { saved, since, rows, changed: rows.filter((r) => r.change), gone: saved.stars.filter((id) => !projectById(id)) };
+}
+
+// What the list and the map show while state.mine is set.
+function mineRows() {
+  const data = mineData(state.mine === "mine" ? "list" : "all");
+  const byDate = (rows) => sorted(rows.map((r) => r.p)).map((p) => rows.find((r) => r.p === p));
+  const changed = byDate(data.changed);
+  const same = state.mine === "mine" ? byDate(data.rows.filter((r) => !r.change && r.starred)) : [];
+  const near = state.mine === "mine" ? byDate(data.rows.filter((r) => !r.change && !r.starred)) : [];
+  return { ...data, changed, same, near };
+}
+
+function setMine(mode, { quiet = false } = {}) {
+  if (mode && !listOn()) return;
+  state.mine = mode || null;
+  mineKey = null;
+  mineMore = false;
+  if (!mode) mineAdded = null;
+  openPlaceForm(false);
+  if (mode === "mine") {
+    const saved = MyList.read();
+    if (saved.stars.length || saved.places.length) MyList.look("list", mineData("list").rows.map((r) => r.p), builtIso());
+  }
+  if (!quiet) { render(); el.panel.scrollTop = 0; }
+}
+
+// The switch, the "14 projects changed" line, and what's above and below the list.
+function drawMine(mine) {
+  const on = listOn();
+  const box = document.getElementById("mlswitch");
+  box.hidden = !on;
+  if (state.mine) document.body.dataset.mylist = state.mine; else delete document.body.dataset.mylist;
+  const note = document.getElementById("mlnote"), head = document.getElementById("mlhead"), foot = document.getElementById("mlfoot");
+  note.hidden = head.hidden = foot.hidden = true;
+  if (!on) return;
+  box.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.mylist === (state.mine === "mine" ? "mine" : ""))));
+  const news = state.mine === "mine" || MyList.seenToday("list") ? 0 : mineData("list").changed.length;
+  document.getElementById("mlswitch-n").textContent = news ? `${news} changed` : "";
+  document.body.classList.toggle("has-mlnews", news > 0);
+
+  if (!state.mine) {
+    const all = mineData("all");
+    if (all.changed.length) {
+      note.innerHTML = `<b>${plural(all.changed.length, "project", "projects")}</b> changed since you last looked on ${escapeHtml(lookedOn(all.since.at))}. <button type="button" class="mllink" data-ml="changed">Show ${all.changed.length === 1 ? "it" : "them"}</button>`;
+      note.hidden = false;
+    }
+    return;
+  }
+
+  const { saved, since, changed, same, near, gone } = mine;
+  const total = changed.length + same.length + near.length;
+  const text = document.getElementById("mlhead-text");
+  const set = (node, html) => { if (node.innerHTML !== html && node.dataset.html !== html) { node.innerHTML = html; node.dataset.html = html; } };
+  head.hidden = false;
+  if (state.mine === "changed") {
+    set(text, `<p class="mllede"><b>${plural(changed.length, "project", "projects")}</b> changed since you last looked${since ? ` on ${escapeHtml(lookedOn(since.at))}` : ""}.</p>
+      <button type="button" class="mllink" data-ml="all">Show all projects</button>`);
+    return;
+  }
+  const added = mineAdded ? `<p class="mladded" role="status">${escapeHtml(mineAdded.text)} <button type="button" class="mllink" data-ml="undo">Undo</button></p>` : "";
+  const promise = "No account or cookies necessary. Your list lives on your device.";
+  if (!saved.stars.length && !saved.places.length) {
+    set(text, `${added}<div class="mlempty">${starIcon()}<h3>Keep an eye on the projects you care about</h3>
+      <p>Tap the star on any project, or save a place. Next time, you’ll see what changed since you last looked.</p>
+      <button type="button" data-ml="all">Browse all projects</button>
+      <button type="button" data-ml="place">Save a place near me</button>
+      <p>${promise}</p></div>`);
+    return;
+  }
+  const lede = changed.length
+    ? `<b>${changed.length}</b> ${changed.length === 1 ? "project on your list has" : "projects on your list have"} changed since you last looked on ${escapeHtml(lookedOn(since.at))}.`
+    : since ? `Nothing on your list has changed since you last looked on ${escapeHtml(lookedOn(since.at))}.`
+      : `You’re following <b>${plural(total, "project", "projects")}</b>. Next time, you’ll see what changed.`;
+  set(text, `${added}<p class="mllede">${lede}</p>
+    <div class="mlplaces">${saved.places.map((x, i) => `<button type="button" data-place="${i}" aria-haspopup="menu" aria-expanded="false">${escapeHtml(x.name)}, within ½ mile</button>`).join("")}${
+      saved.places.length < MyList.MAX_PLACES ? `<button type="button" class="is-add" data-ml="place">+ Save a place</button>` : ""}</div>`);
+  const names = [...new Set(near.map((r) => r.place.name))];
+  foot.innerHTML = [
+    near.length && !mineMore ? `<p><button type="button" class="mllink" data-ml="more">Show ${near.length} more near ${escapeHtml(names.length === 1 ? names[0] : "your places")}, no change</button></p>` : "",
+    gone.length ? `<p>${plural(gone.length, "project", "projects")} you saved ${gone.length === 1 ? "is" : "are"} no longer on the map. <button type="button" class="mllink" data-ml="gone">Remove</button></p>` : "",
+    `<p><button type="button" class="mllink" data-ml="copy">Copy my list</button> to open it on another device. ${promise}</p>`,
+  ].join("");
+  foot.hidden = false;
+}
+
+// Stars and change lines on the rows drawCards() just drew, and the
+// "Changed" and "No change" headings between them.
+function dressCards(mine) {
+  if (!listOn()) return;
+  const stars = new Set(MyList.read().stars);
+  const info = mine ? new Map([...mine.changed, ...mine.same, ...mine.near].map((r) => [r.p.id, r])) : null;
+  el.cards.querySelectorAll(".card").forEach((card) => {
+    const id = card.dataset.id, on = stars.has(id);
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "mlstar";
+    b.dataset.star = id;
+    b.setAttribute("aria-pressed", String(on));
+    b.setAttribute("aria-label", `Save ${projectById(id).name} to My list`);
+    b.innerHTML = starIcon();
+    card.after(b);
+    const change = info && info.get(id).change;
+    if (change) {
+      card.querySelector(".card__facts")?.remove();
+      card.insertAdjacentHTML("beforeend", `<div class="mlwhat">${change}</div>`);
+    }
+  });
+  if (!mine || state.mine !== "mine" || !mine.changed.length) return;
+  const heading = (text) => `<li class="mlhed"><h3>${text}</h3></li>`;
+  const rows = [...el.cards.children];
+  if (rows[mine.changed.length]) rows[mine.changed.length].insertAdjacentHTML("beforebegin", heading("No change"));
+  rows[0].insertAdjacentHTML("beforebegin", heading("Changed"));
+}
+
+// Saved places on the map, only while My list is showing.
+function drawPlaces() {
+  placeMarkers.forEach((m) => m.remove());
+  placeMarkers = [];
+  if (!map || state.mine !== "mine") return;
+  MyList.read().places.forEach((x) => {
+    const pin = document.createElement("div");
+    pin.innerHTML = `<span class="mlpin">${escapeHtml(x.name)}</span>`;
+    const m = new maplibregl.Marker({ element: pin, anchor: "bottom", offset: [0, -6] }).setLngLat([x.lng, x.lat]).addTo(map);
+    pin.setAttribute("aria-label", `Saved place: ${x.name}`);
+    placeMarkers.push(m);
+  });
+}
+
+function toggleStar(p) {
+  const on = MyList.toggle(p);
+  if (on === null) return Share.toast("This browser couldn’t save that.");
+  haptic();
+  Share.toast(on ? "Saved to My list" : "Removed from My list");
+  syncStars();
+}
+// Stars change in place. A row unstarred in My list stays until the list is
+// next drawn, so a slip of the thumb is one more tap to fix.
+function syncStars() {
+  const stars = new Set(MyList.read().stars);
+  el.cards.querySelectorAll("[data-star]").forEach((b) => b.setAttribute("aria-pressed", String(stars.has(b.dataset.star))));
+  const save = document.querySelector("#detail-tools [data-save-project]");
+  if (save) drawSave(save, stars.has(state.selected));
+}
+function drawSave(b, on) {
+  b.setAttribute("aria-pressed", String(on));
+  b.innerHTML = `${starIcon()}${on ? "Saved" : "Save"}`;
+}
+
+function openPlaceForm(open) {
+  const form = document.getElementById("mlplace");
+  if (form.hidden === !open) return;
+  form.hidden = !open;
+  document.getElementById("mlplace-status").textContent = "";
+  if (open) { form.reset(); document.getElementById("mlplace-address").focus(); }
+}
+function savePlace(point) {
+  const name = document.getElementById("mlplace-name").value.trim() || point.label;
+  const place = { name, lat: point.lat, lng: point.lng };
+  const near = state.projects.filter((p) => Number.isFinite(p.lat) && milesBetween(place, p) <= MyList.MILES);
+  const done = MyList.add({ places: [place] }, near);
+  if (!done || !done.places) {
+    document.getElementById("mlplace-status").textContent = done ? "That place is already on your list." : "This browser couldn’t save that.";
+    return;
+  }
+  openPlaceForm(false);
+  Share.toast(near.length ? `Saved, with ${plural(near.length, "project", "projects")} nearby` : "Saved. No projects are within ½ mile yet.");
+  render();
+  showPlace(place);
+}
+const showPlace = (x) => fitTo(boundsOf([{ geometry: { coordinates: circlePolygon(x, MyList.MILES) } }]));
+
+async function copyList(withPlaces) {
+  const url = MyList.link(withPlaces);
+  if (await Share.copyText(url)) Share.toast(withPlaces ? "Link copied. It includes your saved places." : "Link to your list copied", 4000);
+  else Share.toast(`Copy this link: ${url}`, 8000);
+}
+
+// A copied list opened here joins whatever is already saved, with an Undo.
+function addCopied(copied) {
+  if (!copied || !listOn()) return;
+  const ids = [...new Set(copied.ids.map(resolveId).filter(Boolean))];
+  const near = state.projects.filter((p) => ids.includes(p.id) || placeOf(p, copied.places));
+  const done = MyList.add({ ids, places: copied.places }, near);
+  if (!done) return;
+  const bits = [done.ids ? plural(done.ids, "project", "projects") : "", done.places ? plural(done.places, "place", "places") : ""].filter(Boolean);
+  setMine("mine", { quiet: true });
+  mineAdded = bits.length ? { text: `Added ${bits.join(" and ")} from the link.`, undo: done.undo } : null;
+}
+
+function wireMine() {
+  if (!window.MyList || !MyList.on) return;
+  document.getElementById("mlswitch").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-mylist]");
+    if (!b) return;
+    if (Sheets.phone() && Sheets.at === "peek") setView("list");
+    setMine(b.dataset.mylist);
+  });
+  el.cards.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-star]");
+    if (b) toggleStar(projectById(b.dataset.star));
+  });
+  const act = {
+    changed: () => { setMine("changed"); el.cards.focus({ preventScroll: true }); },   // the button just left
+    all: () => { setMine(null); el.cards.focus({ preventScroll: true }); },
+    more: () => { mineMore = true; render(); },
+    gone: () => { MyList.dropStars(mineData("list").gone); render(); },
+    place: () => openPlaceForm(true),
+    cancel: () => openPlaceForm(false),
+    undo: () => { mineAdded.undo(); mineAdded = null; render(); syncStars(); },
+    copy: (b) => {
+      const { places } = MyList.read();
+      if (!places.length) return copyList(false);
+      Share.menu(b, [
+        { id: "both", label: "Projects and places", note: `Anyone with the link can see where ${places.length === 1 ? `${places[0].name} is` : "your places are"}`, onSelect: () => copyList(true) },
+        { id: "projects", label: "Projects only", onSelect: () => copyList(false) },
+      ], { label: "Copy my list" });
+    },
+    me: () => {
+      const status = document.getElementById("mlplace-status");
+      if (!navigator.geolocation) { status.textContent = "This browser can’t share your location."; return; }
+      status.textContent = "Finding you…";
+      navigator.geolocation.getCurrentPosition(
+        (pos) => savePlace({ lat: pos.coords.latitude, lng: pos.coords.longitude, label: "My location" }),
+        () => { status.textContent = "Couldn’t get your location. Check that location access is allowed for this site."; },
+        { enableHighAccuracy: true, timeout: 10000, maximumAge: 60000 });
+    },
+  };
+  el.panel.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-ml]");
+    if (b) return act[b.dataset.ml](b);
+    const chip = e.target.closest("[data-place]");
+    if (!chip) return;
+    const i = +chip.dataset.place, x = MyList.read().places[i];
+    if (!x) return;
+    Share.menu(chip, [
+      { id: "show", label: "Show on the map", onSelect: () => { if (Sheets.phone()) setView("map"); showPlace(x); } },
+      { id: "remove", label: "Remove", onSelect: () => { MyList.removePlace(i); render(); } },
+    ], { label: x.name });
+  });
+  document.getElementById("mlplace").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const status = document.getElementById("mlplace-status");
+    const text = document.getElementById("mlplace-address").value.trim();
+    if (!text) { status.textContent = "Type an address first."; return; }
+    status.textContent = "Looking that up…";
+    const hit = await geocode(text);
+    if (hit) savePlace(hit);
+    else status.textContent = "Couldn’t find that address. Try adding N, S, E or W.";
+  });
+  // Another tab, or a project page this one comes back from, may have changed the list.
+  const refresh = () => { if (state.mine) render(); else { syncStars(); drawMine(null); } };
+  window.addEventListener("storage", (e) => { if (e.key === MyList.KEY || e.key === null) refresh(); });
+  window.addEventListener("pageshow", (e) => { if (e.persisted) refresh(); });
+  // A copied list pasted into a tab that already has the map open.
+  window.addEventListener("hashchange", () => { const copied = MyList.takeLink(); if (copied) { addCopied(copied); render(); } });
+}
+
+// Once the data is in: ids that moved, then this visit's look at the map.
+function startMine() {
+  if (!listOn()) return;
+  MyList.follow(new Set(state.projects.map((p) => p.id)), resolveId);
+  MyList.look("all", state.projects, builtIso());
 }
 
 // ---- map <-> list highlighting --------------------------------------------
@@ -1552,17 +1883,18 @@ function drawInView() {
     return;
   }
   const bounds = map.getBounds();
-  const inView = state.list.filter((p) => Number.isFinite(p.lng) && bounds.contains([p.lng, p.lat]));
+  const shown = state.mine ? state.onMap : state.list;   // My list folds some rows the map still shows
+  const inView = shown.filter((p) => Number.isFinite(p.lng) && bounds.contains([p.lng, p.lat]));
   const homes = unitsOf(inView);
   countText(box,
-    inView.length === state.list.length
+    inView.length === shown.length
       ? `All ${plural(inView.length, "project", "projects")} in view`
       : `${plural(inView.length, "project", "projects")}${homes ? ` with ${plural(homes, "home", "homes")}` : ""} in view`);
 }
 
 // ---- the map's data: projects as GeoJSON ----------------------------------
 
-function toGeoJson(list, faded = []) {
+function toGeoJson(list, faded = [], changed = null) {
   return {
     type: "FeatureCollection",
     features: list.concat(faded).map((p, i) => ({
@@ -1577,6 +1909,7 @@ function toGeoJson(list, faded = []) {
         stalledFrom: p.status === "Stalled" ? p.stalledFrom || "" : "",
         units: p.units > 0 ? p.units : 0,
         faded: i >= list.length,
+        changed: !!changed && changed.has(p),   // ringed (My list, issue 445)
       },
     })),
   };
@@ -1702,13 +2035,18 @@ function correctionMail(p) {
 function drawDetailTools(p) {
   const box = document.getElementById("detail-tools");
   if (!box) return;
-  box.innerHTML = `
+  box.innerHTML = `${listOn() ? `<button type="button" class="mlsave" data-save-project></button>` : ""}
     <button type="button" class="iconbtn" data-share-project aria-label="Share this project" aria-haspopup="menu" aria-expanded="false">${Share.icon("share")}</button>
     <button type="button" class="iconbtn" data-copy-project aria-label="Copy link to this project">${Share.icon("link")}</button>
     <a class="iconbtn" data-correction href="${escapeHtml(correctionMail(p))}" aria-label="${window.SIPSuggest ? "Suggest an edit" : "Report a correction"}">${Share.icon(window.SIPSuggest ? "pencil" : "mail")}</a>
     <a class="iconbtn" data-print-project href="/p/${encodeURIComponent(p.id)}/?print" target="_blank" rel="noopener" aria-label="Print this project">${Share.icon("print")}</a>`;
   // The editor's pencil, only in a signed-in browser (editor.js).
   if (window.SIPEditor) window.SIPEditor.tools(p, box);
+  const save = box.querySelector("[data-save-project]");
+  if (save) {
+    drawSave(save, MyList.has(p.id));
+    save.addEventListener("click", () => toggleStar(p));
+  }
   box.querySelector("[data-share-project]").addEventListener("click", (e) => Share.share(e.currentTarget, projectShare(p)));
   box.querySelector("[data-copy-project]").addEventListener("click", async () => {
     const url = Share.projectUrl(p.id);
@@ -2283,6 +2621,7 @@ function closeDetail(fromHistory = false) {
 //   &size=20-99,100  &filed=30,90  &since=30  &district=2  &hood=logan,riverside
 //   &transit=quarter  &zone=rmf,cc2  &density=50,100  &desig=historic,oz  &mfte=stia
 //   &near=47.65750,-117.42330,0.5
+//   &list=mine (the reader's own My list, from their browser)
 //   &nearlabel=10 N Post St  &layer=rent-burden  &lines=historic,oz  &sort=homes  &view=list
 // Each filter lists the options that are ticked ("none" if none are).
 // Anything at its default is left out. Opening a project adds a history step
@@ -2309,6 +2648,7 @@ function urlFromState() {
     params.set("near", `${state.near.lat.toFixed(5)},${state.near.lng.toFixed(5)},${state.near.miles}`);
     if (state.near.label) params.set("nearlabel", state.near.label);
   }
+  if (state.mine === "mine") params.set("list", "mine");
   if (state.shade) params.set("layer", state.shade);
   if (state.lines.size) params.set("lines", LINES.filter((l) => state.lines.has(l.key)).map((l) => l.key).join(","));
   if (state.sort !== "recent") params.set("sort", state.sort);
@@ -2417,6 +2757,10 @@ function readUrl() {
 
   state.sort = SORTS[params.get("sort")] ? params.get("sort") : "recent";
   document.getElementById("sort").value = state.sort;
+
+  // My list (issue 445). "Changed" isn't in the address, so Back keeps it.
+  if (params.get("list") === "mine") { if (state.mine !== "mine") setMine("mine", { quiet: true }); }
+  else if (state.mine === "mine") setMine(null, { quiet: true });
 
   // Map layers: ?layer=rent-burden&lines=historic,oz
   state.shade = shadeDef(params.get("layer")) ? params.get("layer") : null;
@@ -4825,6 +5169,14 @@ function startMap() {
         ],
       },
     });
+    // My list (issue 445): a ring around each project that changed.
+    map.addLayer({
+      id: "project-changed",
+      type: "circle",
+      source: "projects",
+      filter: ["get", "changed"],
+      paint: { "circle-radius": radiusExpression(5), "circle-opacity": 0, "circle-stroke-color": BRAND.ink, "circle-stroke-width": 2 },
+    });
     // An invisible ring 8px wider than each dot, so small dots are easy to tap.
     map.addLayer({
       id: "project-hit",
@@ -4836,6 +5188,7 @@ function startMap() {
     wireAreaTips();
     syncLayers();
     lastMapKey = "";
+    if (state.mine) render();   // a list opened before the map was ready
     markSelected();
     drawInView();
     drawNear(false);
@@ -5257,6 +5610,7 @@ function wireSuggest() {
 }
 
 async function start() {
+  const copied = window.MyList && MyList.on ? MyList.takeLink() : null;   // before anything else reads the address
   Memory.restore();
   wireSuggest();
   el.search.addEventListener("input", (e) => {
@@ -5297,6 +5651,7 @@ async function start() {
   wireNear();
   wirePills();
   wireChips();
+  wireMine();
   wireSaveMap();
   wireLayers();
   loadLayerMeta();
@@ -5414,7 +5769,9 @@ async function start() {
     drawLede();
     drawNote();
     drawMapKey();
+    startMine();
     const askedFor = readUrl();
+    addCopied(copied);
     const openId = resolveId(askedFor);
     const known = !!openId;
     // Set before the first render, whose address-bar update would otherwise

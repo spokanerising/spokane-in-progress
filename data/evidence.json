@@ -167,12 +167,12 @@
   "cost.sqft.four": {
    "fits": "the building itself, a sq. ft. of gross floor, at today's prices",
    "geo": "Spokane, with Washington and U.S. checks",
-   "hi": 203.3,
-   "lo": 182.7,
-   "n": 2,
+   "hi": 233.7,
+   "lo": 164.3,
+   "n": 3,
    "notFor": "a bid for any one building; design, fees, sales tax, site work and parking are added separately",
    "observed": "2026-02",
-   "source": "Washington contractors' directory, 2026; Building departments' valuation table, 2026",
+   "source": "Washington contractors' directory, 2026; Greenstone's founder, 2026; Building departments' valuation table, 2026",
    "sources": [
     {
      "id": "contractors",
@@ -182,16 +182,23 @@
      "was": 195
     },
     {
+     "id": "greenstone",
+     "label": "Greenstone's founder, 2026",
+     "tier": "Spokane",
+     "value": 233.7,
+     "was": 225
+    },
+    {
      "id": "icc-bvd",
      "label": "Building departments' valuation table, 2026",
      "tier": "U.S.",
-     "value": 182.7,
-     "was": 175.92
+     "value": 164.3,
+     "was": 158.18
     }
    ],
    "status": "observed",
    "unit": "dollars a sq. ft.",
-   "value": 193,
+   "value": 203,
    "what": "What fourplexes cost to build a sq. ft., before design, fees, sales tax, site work, parking and land"
   },
   "cost.sqft.high": {
@@ -271,12 +278,12 @@
   "cost.sqft.pod": {
    "fits": "the building itself, a sq. ft. of gross floor, at today's prices",
    "geo": "Spokane, with Washington and U.S. checks",
-   "hi": 260.6,
+   "hi": 415.4,
    "lo": 196.0,
-   "n": 2,
+   "n": 3,
    "notFor": "a bid for any one building; design, fees, sales tax, site work and parking are added separately",
    "observed": "2026-02",
-   "source": "Washington contractors' directory, 2026; Building departments' valuation table, 2026",
+   "source": "Washington contractors' directory, 2026; Greenstone's founder, 2026; Building departments' valuation table, 2026",
    "sources": [
     {
      "id": "contractors",
@@ -284,6 +291,13 @@
      "tier": "Spokane",
      "value": 260.6,
      "was": 250
+    },
+    {
+     "id": "greenstone",
+     "label": "Greenstone's founder, 2026",
+     "tier": "Spokane",
+     "value": 415.4,
+     "was": 400
     },
     {
      "id": "icc-bvd",
@@ -295,18 +309,18 @@
    ],
    "status": "observed",
    "unit": "dollars a sq. ft.",
-   "value": 228,
+   "value": 261,
    "what": "What 5-over-1s cost to build a sq. ft., before design, fees, sales tax, site work, parking and land"
   },
   "cost.sqft.town": {
    "fits": "the building itself, a sq. ft. of gross floor, at today's prices",
    "geo": "Spokane, with Washington and U.S. checks",
-   "hi": 203.3,
+   "hi": 207.7,
    "lo": 182.7,
-   "n": 2,
+   "n": 3,
    "notFor": "a bid for any one building; design, fees, sales tax, site work and parking are added separately",
    "observed": "2026-02",
-   "source": "Washington contractors' directory, 2026; Building departments' valuation table, 2026",
+   "source": "Washington contractors' directory, 2026; Greenstone's founder, 2026; Building departments' valuation table, 2026",
    "sources": [
     {
      "id": "contractors",
@@ -314,6 +328,13 @@
      "tier": "Spokane",
      "value": 203.3,
      "was": 195
+    },
+    {
+     "id": "greenstone",
+     "label": "Greenstone's founder, 2026",
+     "tier": "Spokane",
+     "value": 207.7,
+     "was": 200
     },
     {
      "id": "icc-bvd",
@@ -325,18 +346,18 @@
    ],
    "status": "observed",
    "unit": "dollars a sq. ft.",
-   "value": 193,
+   "value": 203,
    "what": "What townhomes cost to build a sq. ft., before design, fees, sales tax, site work, parking and land"
   },
   "cost.sqft.tri": {
    "fits": "the building itself, a sq. ft. of gross floor, at today's prices",
    "geo": "Spokane, with Washington and U.S. checks",
    "hi": 203.3,
-   "lo": 182.7,
-   "n": 2,
+   "lo": 164.3,
+   "n": 3,
    "notFor": "a bid for any one building; design, fees, sales tax, site work and parking are added separately",
    "observed": "2026-02",
-   "source": "Washington contractors' directory, 2026; Building departments' valuation table, 2026",
+   "source": "Washington contractors' directory, 2026; Greenstone's founder, 2026; Building departments' valuation table, 2026",
    "sources": [
     {
      "id": "contractors",
@@ -346,27 +367,34 @@
      "was": 195
     },
     {
+     "id": "greenstone",
+     "label": "Greenstone's founder, 2026",
+     "tier": "Spokane",
+     "value": 181.8,
+     "was": 175
+    },
+    {
      "id": "icc-bvd",
      "label": "Building departments' valuation table, 2026",
      "tier": "U.S.",
-     "value": 182.7,
-     "was": 175.92
+     "value": 164.3,
+     "was": 158.18
     }
    ],
    "status": "observed",
    "unit": "dollars a sq. ft.",
-   "value": 193,
+   "value": 182,
    "what": "What triplexes cost to build a sq. ft., before design, fees, sales tax, site work, parking and land"
   },
   "cost.sqft.walk": {
    "fits": "the building itself, a sq. ft. of gross floor, at today's prices",
    "geo": "Spokane, with Washington and U.S. checks",
-   "hi": 212.7,
+   "hi": 311.6,
    "lo": 172.0,
-   "n": 4,
+   "n": 5,
    "notFor": "a bid for any one building; design, fees, sales tax, site work and parking are added separately",
    "observed": "2026-02",
-   "source": "Washington contractors' directory, 2026; Building departments' valuation table, 2026; Spokane affordable projects, 2025; Spokane walk-ups in the news, 2025\u201326",
+   "source": "Washington contractors' directory, 2026; Greenstone's founder, 2026; Building departments' valuation table, 2026; Spokane affordable projects, 2025; Spokane walk-ups in the news, 2025\u201326",
    "sources": [
     {
      "id": "contractors",
@@ -374,6 +402,13 @@
      "tier": "Spokane",
      "value": 172.0,
      "was": 165
+    },
+    {
+     "id": "greenstone",
+     "label": "Greenstone's founder, 2026",
+     "tier": "Spokane",
+     "value": 311.6,
+     "was": 300
     },
     {
      "id": "icc-bvd",
@@ -393,13 +428,13 @@
      "id": "journal",
      "label": "Spokane walk-ups in the news, 2025\u201326",
      "tier": "Spokane",
-     "value": 187.8,
-     "was": 237.0
+     "value": 186.2,
+     "was": 235.0
     }
    ],
    "status": "observed",
    "unit": "dollars a sq. ft.",
-   "value": 180,
+   "value": 186,
    "what": "What walk-up apartments cost to build a sq. ft., before design, fees, sales tax, site work, parking and land"
   },
   "income": {

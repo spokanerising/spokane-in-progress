@@ -42,7 +42,7 @@ for d in csp.split(";"):
 # Plain links (nothing is sent until a reader clicks), as test_headers.py
 # sorts them; every other host in the scripts is fetched or framed.
 LINKS = {"bsky.app", "cp.spokanecounty.org", "www.esri.com", "www.linkedin.com", "www.reddit.com", "x.com"}
-for f in ["app.js", "stats.js", "share.js", "glossary.js", "install.js", "numbers.js", "about.js", "sw.js", "oops.js", "theme.js", "suggest.js"]:
+for f in ["app.js", "stats.js", "share.js", "glossary.js", "install.js", "numbers.js", "about.js", "sw.js", "oops.js", "theme.js", "suggest.js", "mylist.js"]:
     used |= set(re.findall(r"https://([a-z0-9.-]+)", read(f))) - LINKS
 for f in ["index.html", "about.html", "stats.html", "glossary.html", "404.html", "privacy.html"]:
     used |= set(re.findall(r'<script[^>]+src="https://([a-z0-9.-]+)', read(f)))
@@ -51,10 +51,10 @@ check(not used - named, f"the site uses services the privacy page doesn't name: 
 check(not named - used, f"the privacy page names services the site no longer uses: {sorted(named - used)}")
 
 # ---- what's saved in the browser ---------------------------------------------
-DESCRIBED = {"theme", "basemap", "keycard", "panel", "morefilters", "sip-last", "sip-view", "sip-visits", "sip-a2hs", "sip-visit",
+DESCRIBED = {"theme", "basemap", "keycard", "panel", "morefilters", "sip-last", "sip-view", "sip-visits", "sip-a2hs", "sip-visit", "sip-list", "sip-list-test",
              "sip-editor", "sip-editor-pending", "sip-add"}   # the last three: the editor, Anthony only
 keys = set()
-for f in ["app.js", "stats.js", "share.js", "glossary.js", "install.js", "about.js", "theme.js", "editor.js"]:
+for f in ["app.js", "stats.js", "share.js", "glossary.js", "install.js", "about.js", "theme.js", "editor.js", "mylist.js"]:
     text = read(f)
     keys |= set(re.findall(r'(?:(?:local|session)Storage|store)\.(?:get|set|remove)Item\("([a-z0-9-]+)"', text))
     keys |= set(re.findall(r'\b(?:get|set)\("(sip-[a-z0-9-]+)"', text))   # app.js's Memory helpers
