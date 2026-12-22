@@ -67,6 +67,20 @@
 .sbtn--ink:hover { opacity: .88; }
 .sbtn:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
 /* Readers' two buttons, two-up under the picture, as in the map's panel. */
+/* Seen this site lately? (issue 441) */
+.seen { margin: 0 0 22px; padding: 14px 16px 13px; border: 1px solid var(--rule); background: var(--surface); }
+.seen[hidden] { display: none; }
+.seen__hed { margin: 0 0 10px; font: 600 var(--fs-h3)/1.25 var(--display); color: var(--ink); }
+.seen__row { display: flex; flex-wrap: wrap; gap: 8px; }
+.seen__row button { flex: 1 1 auto; min-height: 44px; padding: 0 10px; border: 1px solid var(--ink-2); border-radius: var(--ctl-radius); background: var(--surface); color: var(--ink); font: 600 var(--fs-ui)/1.2 var(--sans); white-space: nowrap; cursor: pointer; }
+.seen__row button:hover { background: var(--paper-2); }
+.seen__row button[aria-pressed="true"] { border-color: var(--ink); background: var(--ink); color: var(--paper); }
+.seen__row button:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+.seen__row button:disabled { cursor: default; }
+.seen__note { margin: 10px 0 0; color: var(--muted); font-size: var(--fs-sm); }
+.seen__note button { padding: 0; border: 0; background: none; color: var(--link); font: inherit; text-decoration: underline; cursor: pointer; }
+@media print { .seen { display: none; } }
+
 .sacts { display: flex; gap: 10px; margin: 12px 0 4px; }
 .sacts .sbtn { flex: 1; justify-content: center; }
 .sacts:not(:has(.sbtn:not([hidden]))) { display: none; }

@@ -14,6 +14,8 @@ Writes:
                              article's text: the repo is public.
   data/news-matches.json     sure matches: would be included automatically
   data/news-candidates.json  unsure matches: would wait in admin for review
+  data/news-conflicts.json   where a story's home count or stage isn't ours
+                             (news_check.py, issue 442), for /admin/
   data/news-archive.json     how far the archive pass has got
 
 Tiers (see claude/plan-news-auto-issue-15.md):
@@ -49,11 +51,15 @@ import xml.etree.ElementTree as ET
 from datetime import date, timedelta
 from email.utils import parsedate_to_datetime
 
+import edits
+import news_check
+
 SOURCES = os.path.join("data", "news-sources.json")
 INDEX = os.path.join("data", "news-index.json")
 MATCHES = os.path.join("data", "news-matches.json")
 CANDIDATES = os.path.join("data", "news-candidates.json")
 ARCHIVE = os.path.join("data", "news-archive.json")
+CONFLICTS = os.path.join("data", "news-conflicts.json")
 
 UA = "Mozilla/5.0 (compatible; SpokaneInProgress/1.0; +https://projects.spokanerising.com/about)"
 SITE = "projects.spokanerising.com"
@@ -569,6 +575,7 @@ def read_story(web, s, outlet, index, known):
         lead = lead_facts(text)
         rec["lead"] = {"addresses": lead["addresses"], "addressesNoDir": lead["addressesNoDir"],
                        "names": sorted(n for n in known["names"] if n in lead["text"])}
+        rec["claims"] = news_check.claims(text, facts, known["names"])
     low = whole.lower()
     rec["names"] = sorted(n for n in known["names"] if n in low)
     rec["devs"] = sorted(d for d in known["devs"] if d in low)
@@ -695,28 +702,32 @@ def is_lead(story, pk):
 
 
 def image_pass(web, index, matches, sources, known, log):
-    """Matched stories read before share images were kept: open each again,
-    a few a night, for its image and opening (issue 242)."""
+    """Matched stories read before share images were kept, and the last year's
+    read before claims were (issue 442): open each again, a few a night, for
+    its image, opening and claims (issue 242)."""
     by_name = {o["name"]: o for o in sources["outlets"]}
+    recent = (TODAY - timedelta(days=news_check.DAYS)).isoformat()
     todo = sorted({m["url"] for m in matches if index.get(m["url"], {}).get("read") == "ok"
-                   and "image" not in index[m["url"]]}, key=lambda u: index[u].get("date", ""), reverse=True)
+                   and ("image" not in index[m["url"]]
+                        or ("claims" not in index[m["url"]] and index[m["url"]].get("date", "") >= recent))}, key=lambda u: index[u].get("date", ""), reverse=True)
     for url in todo[:IMAGE_OPENS]:
         rec, o = index[url], by_name.get(index[url].get("outlet"), {})
         if o.get("read") is False:
-            rec["image"] = ""
+            rec["image"], rec["claims"] = "", []
             continue
         status, page = web.get(rec.get("link") or url)
         if status != 200:
             continue                   # tried again another night
         rec["image"] = share_image(page, rec.get("link") or url)
         text = article_text(page)
+        rec["claims"] = news_check.claims(text, facts, known["names"])
         if text:
             lead = lead_facts(text)
             rec["lead"] = {"addresses": lead["addresses"], "addressesNoDir": lead["addressesNoDir"],
                            "names": sorted(n for n in known["names"] if n in lead["text"])}
     left = max(0, len(todo) - IMAGE_OPENS)
     if todo:
-        log.append(f"Share images: {min(len(todo), IMAGE_OPENS)} matched stories checked, {left} to go")
+        log.append(f"Share images and claims: {min(len(todo), IMAGE_OPENS)} matched stories checked, {left} to go")
 
 
 def rematch(index, projects, sources, old_candidates):
@@ -810,6 +821,9 @@ def main(argv=None):
         matches, candidates = rematch(index, projects, sources, load(CANDIDATES, []))
     save(MATCHES, matches)
     save(CANDIDATES, candidates)
+    disagree = news_check.conflicts(matches, index, projects, project_keys(projects), edits.kept_over_news(), TODAY)
+    save(CONFLICTS, disagree)
+    log.append(f"Where the news and the site disagree: {len(disagree)}")
     report = summary(matches, candidates, projects, log)
     print(report)
     if os.environ.get("GITHUB_STEP_SUMMARY"):

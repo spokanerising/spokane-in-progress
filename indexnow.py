@@ -43,7 +43,7 @@ AGENT = "SpokaneInProgress-IndexNow/1.0 (+https://projects.spokanerising.com/abo
 FOLDER_PAGE = re.compile(r"^(p|n|d|by)/[^/]+/index\.html$|^projects/index\.html$")
 TOP_PAGES = {"index.html": "/", "stats.html": "/stats", "charts/index.html": "/charts/", "about.html": "/about",
              "glossary.html": "/glossary", "privacy.html": "/privacy",
-             "use-the-data.html": "/use-the-data"}
+             "use-the-data.html": "/use-the-data", "corrections.html": "/corrections"}
 
 
 def url_for(path):
