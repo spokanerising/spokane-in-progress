@@ -1,0 +1,22 @@
+{
+  "project": "city-b24m0048pdev",
+  "permits": [
+    "B2515747BLDC",
+    "B2515748BLDC",
+    "B2515749BLDC",
+    "B2515757BLDC",
+    "B24M0048PDEV"
+  ],
+  "at": "2026-12-22T06:50:00Z",
+  "by": "Claude, for Anthony",
+  "set": {
+    "name": "River Family Haven",
+    "description": "Three new apartment buildings, three and four stories tall, with 72 homes in all and a community building."
+  },
+  "was": {
+    "name": "West Hills Apartment Building",
+    "description": "A new four-story apartment building, with site improvements."
+  },
+  "unset": [],
+  "note": "The project's name in city permits; Anthony asked for the rename Dec. 21, 2026"
+}
