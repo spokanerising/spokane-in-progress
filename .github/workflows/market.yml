@@ -28,7 +28,7 @@ concurrency:
 jobs:
   market:
     runs-on: ubuntu-latest
-    timeout-minutes: 65
+    timeout-minutes: 80
     steps:
       - uses: actions/checkout@v7
         with:
@@ -93,6 +93,13 @@ jobs:
       - name: Market evidence, dated and with a status (issue 336)
         continue-on-error: true   # reads only the files above; a problem keeps the last good file
         run: python3 evidence.py
+      - name: Placeholders that now change which building wins, said on issue 324 (issue 324; about 5 minutes)
+        continue-on-error: true   # a report only; never blocks saving the figures
+        timeout-minutes: 15
+        if: github.event_name != 'schedule' || github.event.schedule == '37 15 20 * *'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 tools/flips.py --check
       - name: Atlas data health, said on issue 324 when a source is stale (issue 324, step 7)
         continue-on-error: true   # a report only; never blocks saving the figures
         if: github.event_name != 'schedule' || github.event.schedule == '37 15 20 * *'

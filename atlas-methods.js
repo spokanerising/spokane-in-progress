@@ -18,7 +18,7 @@
     ["design", "Design rules of thumb", "Floor efficiency, stairs, parking space sizes"],
     ["method", "Model settings", "Ranges for the futures test, demand limits"],
   ];
-  const CLASS = { observed: "o", calibrated: "o", validated: "o", rule: "o", proxy: "p", placeholder: "e" };
+  const CLASS = { observed: "o", calibrated: "o", validated: "o", rule: "o", proxy: "p", setting: "s", backup: "s", placeholder: "e" };
   const get = (u) => fetch(u).then((r) => (r.ok ? r.json() : null)).catch(() => null);
   const FILES = { proforma: "/data/proforma.json", rates: "/data/rates.json", market: "/data/market.json", benefits: "/data/benefits.json",
     uw: "/data/uw-rents.json", sales: "/data/sales.json", buyers: "/data/buyers.json", evidence: "/data/evidence.json" };
@@ -27,19 +27,19 @@
 
   function register(A) {
     const rows = A.rows, by = (k) => rows.filter((r) => r.kind === k);
-    const tally = (rs) => ["o", "p", "e"].map((c) => rs.filter((r) => CLASS[r.status] === c).length);
-    const [o, p, e] = tally(rows);
-    $("am-count").innerHTML = `The estimate for a building uses <b>${n0(rows.length)}</b> numbers. ${n0(o)} are measured, published or set by law; ${n0(p)} are stand-ins drawn from wider or indirect evidence; and <b>${n0(e)}</b> are still placeholders, reasonable figures we chose. Most placeholders are small design details, and a reader can change most numbers in See the math. Each card lists first the numbers that move its answer most.`;
+    const tally = (rs) => ["o", "p", "s", "e"].map((c) => rs.filter((r) => CLASS[r.status] === c).length);
+    const [o, p, s, e] = tally(rows), matter = rows.filter((r) => CLASS[r.status] === "e" && r.flips).length;
+    $("am-count").innerHTML = `The estimate for a building uses <b>${n0(rows.length)}</b> numbers. ${n0(o)} are measured, published or set by law; ${n0(p)} are stand-ins drawn from wider or indirect evidence; ${n0(s)} are settings we chose, or backups used only when a live figure is missing; and <b>${n0(e)}</b> are placeholders, reasonable figures we haven’t found a source for.${A.flips ? ` We moved each placeholder up and down by about ${Math.round(A.flips.step * 100)}% and searched again on ${n0(A.flips.lots)} test lots: <b>${n0(matter)}</b> of them clearly changed which building wins on at least one lot, and we look for sources for those first. A monthly check watches for more. The settings, such as the home sizes and floor counts we try, can change the winner too, but they are our choices, not facts to look up.` : ""} A reader can change most numbers in See the math. Each card lists first the numbers that move its answer most.`;
     $("am-table").querySelector("tbody").innerHTML = KINDS.filter(([k]) => by(k).length).map(([k, label, what]) => {
       const t = tally(by(k)), n = by(k).length;
-      return `<tr><th scope="row">${label}<small>${what}</small></th><td><span class="amethods__bar" role="img" aria-label="${t[0]} measured or set by law, ${t[1]} stand-ins, ${t[2]} placeholders">${t.map((v, i) => `<i class="is-${"ope"[i]}" style="width:${(v / n * 100).toFixed(1)}%"></i>`).join("")}</span></td><td class="amethods__n">${n0(n)}</td></tr>`;
+      return `<tr><th scope="row">${label}<small>${what}</small></th><td><span class="amethods__bar" role="img" aria-label="${t[0]} measured or set by law, ${t[1]} stand-ins, ${t[2]} settings and backups, ${t[3]} placeholders">${t.map((v, i) => `<i class="is-${"opse"[i]}" style="width:${(v / n * 100).toFixed(1)}%"></i>`).join("")}</span></td><td class="amethods__n">${n0(n)}</td></tr>`;
     }).join("");
     if (A.asOf) $("am-asof").textContent = `Register updated ${dayName(A.asOf)}.`;
     $("am-csv").hidden = false;
     $("am-dl").addEventListener("click", () => {
       const q = (v) => `"${String(v == null ? "" : v).replace(/"/g, '""')}"`;
-      const csv = [["number", "what", "units", "kind", "where from", "status", "source", "refresh", "you can change it"]]
-        .concat(rows.map((r) => [r.path, r.what, r.units, r.kind, r.tier, r.status, r.source, r.refresh || "", r.field ? "yes" : r.rule ? `law: ${r.rule}` : "not yet"]))
+      const csv = [["number", "what", "units", "kind", "where from", "status", "source", "refresh", "you can change it", "test lots where moving it changes the winner"]]
+        .concat(rows.map((r) => [r.path, r.what, r.units, r.kind, r.tier, r.status, r.source, r.refresh || "", r.field ? "yes" : r.rule ? `law: ${r.rule}` : "not yet", r.flips]))
         .map((r) => r.map(q).join(",")).join("\n");
       const a = document.createElement("a");
       a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" }));

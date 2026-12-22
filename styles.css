@@ -4712,6 +4712,7 @@ body.is-textediting .textedit__on { outline: 2px solid var(--link) !important; o
 .amethods__bar i { display: block; height: 100%; }
 .amethods .is-o { background: var(--verdict-good); }
 .amethods .is-p { background: var(--ink-2); }
+.amethods .is-s { background: var(--chart); }
 .amethods .is-e { background: var(--rule); }
 .amethods__fine { font-family: var(--sans); font-size: var(--fs-xs); color: var(--muted); }
 .amethods__link { padding: 0; border: 0; background: none; font: inherit; color: var(--link); text-decoration: underline; cursor: pointer; }

@@ -44,7 +44,8 @@ python3 tools/sections.py app.js layers   # sections whose title contains "layer
 ```
 Work loop: `--changed` after each edit; open the PR; the full suite on GitHub is the gate.
 If you add a number to `data/proforma.json`, give it a row in `proforma/assumptions.json` (`tests/test_assumptions.py`
-checks; `python3 tools/sensitivity.py` ranks every number by how much it moves profit).
+checks; `python3 tools/sensitivity.py` ranks every number by how much it moves profit;
+`python3 tools/flips.py --write` finds which of our own figures change the winning building, ~8 min, run it after adding one).
 `python3 tools/replay.py --check` compares today's Atlas picks on 11 frozen lots with the baseline and names changed
 winners; a change to the engine that moves a pick needs `--freeze` and the changed winners listed in the PR.
 If you add a field to `projects.json` that the site reads, refresh the test copy in the same

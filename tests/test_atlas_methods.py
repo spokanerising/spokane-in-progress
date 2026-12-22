@@ -35,8 +35,9 @@ FRESH = json.dumps({"sofr": 0.0418, "sofrOn": today, "t10": 0.0412, "t10On": tod
 OLD = json.dumps({"sofr": 0.0418, "sofrOn": "2026-01-05", "t10": 0.0412, "t10On": "2026-01-05"})
 
 KIND = Counter(r["kind"] for r in A["rows"])
-CLS = {"observed": 0, "calibrated": 0, "validated": 0, "rule": 0, "proxy": 1, "placeholder": 2}
-TAL = [sum(1 for r in A["rows"] if CLS[r["status"]] == i) for i in range(3)]
+CLS = {"observed": 0, "calibrated": 0, "validated": 0, "rule": 0, "proxy": 1, "setting": 2, "backup": 2, "placeholder": 3}
+TAL = [sum(1 for r in A["rows"] if CLS[r["status"]] == i) for i in range(4)]
+MATTER = sum(1 for r in A["rows"] if r["status"] == "placeholder" and r.get("flips"))
 
 # The card links here, in its fine print, and nowhere is it a tab.
 JS = open(os.path.join(REPO, "proforma.js"), encoding="utf-8").read()
@@ -57,7 +58,7 @@ with sync_playwright() as pw:
         pg.wait_for_selector("#am-table tbody tr")
         pg.wait_for_function("document.getElementById('am-fresh').textContent.length > 0")
         txt = pg.text_content("#am-count")
-        check(f"uses {len(A['rows'])} numbers" in txt and f"{TAL[1]} are stand-ins" in txt and f"{TAL[2]} are still placeholders" in txt, f"{width}px: the counts are the register's: {txt}")
+        check(f"uses {len(A['rows'])} numbers" in txt and f"{TAL[1]} are stand-ins" in txt and f"{TAL[2]} are settings we chose" in txt and f"{TAL[3]} are placeholders" in txt and f"{MATTER} of them clearly changed which building wins" in txt, f"{width}px: the counts are the register's: {txt}")
         rows = pg.evaluate("[...document.querySelectorAll('#am-table tbody tr')].map(r => [r.querySelector('th').firstChild.textContent, +r.querySelector('.amethods__n').textContent.replace(/,/g, '')])")
         check(sum(n for _, n in rows) == len(A["rows"]) and sorted(n for _, n in rows) == sorted(KIND.values()), f"{width}px: one row a kind, adding up: {rows}")
         fresh = pg.text_content("#am-fresh")

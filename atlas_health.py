@@ -104,12 +104,13 @@ def check(today, root=HERE):
     return out + hand_checked(today, root)
 
 
-def comment(lines, today):
+def comment(lines, today, title="Atlas data health", by="atlas_health.py",
+            foot="The Atlas keeps using the last good figure and says so on the card. Re-run the refresh that owns each source, or check the source by hand."):
     token, repo = os.environ.get("GITHUB_TOKEN"), os.environ.get("GITHUB_REPOSITORY")
     if not token or not repo or not lines:
         return
-    body = (f"**Atlas data health, {today:%B} {today.day}, {today.year}** (atlas_health.py)\n\n" + "\n".join(f"- {x}" for x in lines) +
-            "\n\nThe Atlas keeps using the last good figure and says so on the card. Re-run the refresh that owns each source, or check the source by hand.")
+    body = (f"**{title}, {today:%B} {today.day}, {today.year}** ({by})\n\n" + "\n".join(f"- {x}" for x in lines) +
+            "\n\n" + foot)
     req = urllib.request.Request(f"https://api.github.com/repos/{repo}/issues/{ISSUE}/comments", data=json.dumps({"body": body}).encode(),
                                  headers={"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json", **UA}, method="POST")
     try:
