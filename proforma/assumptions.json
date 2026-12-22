@@ -1,5 +1,5 @@
 {
- "about": "Every number in data/proforma.json, one row per path (issue 324, step 1). A path like types[*].cost covers that field in every building type; a trailing [] is a list or table, kept together. Each row says what the number is, its units, its kind (cost, market, fee, finance, timing, program, design, method, law), its tier as the card shows it (Spokane, Wash., U.S., est, law) and its status: placeholder (no source yet), proxy (from a wider area), observed (Spokane), calibrated or validated (tested against Spokane's record; see register.json), or rule (set by law, cited). field is the reader's own number in the spreadsheet that changes it (fieldNote: how, when the field is a figure this number only feeds); gap says why a number is read-only (\"Read-only: ...\"); rule cites the law. group links to the register of issue 336's assumptions (register.json). Statuses start from the card's tier labels and are corrected as issue 324's sources arrive. rank and swing come from tools/sensitivity.py --write: how much profit moves, in dollars, when the number moves 20% each way, on the test designs. tests/test_assumptions.py checks that every number has a row.",
+ "about": "Every number in data/proforma.json, one row per path (issue 324, step 1). A path like types[*].cost covers that field in every building type; a trailing [] is a list or table, kept together. Each row says what the number is, its units, its kind (cost, market, fee, finance, timing, program, design, method, law), its tier as the card shows it (Spokane, Wash., U.S., est, law) and its status: placeholder (no source yet), setting (our own choice of what to test or where to draw a line, so there is no source to find), backup (used only when the live figure is missing), proxy (from a wider area), observed (Spokane), calibrated or validated (tested against Spokane's record; see register.json), or rule (set by law, cited). field is the reader's own number in the spreadsheet that changes it (fieldNote: how, when the field is a figure this number only feeds); gap says why a number is read-only (\"Read-only: ...\"); rule cites the law. group links to the register of issue 336's assumptions (register.json). Statuses start from the card's tier labels and are corrected as issue 324's sources arrive. rank and swing come from tools/sensitivity.py --write: how much profit moves, in dollars, when the number moves 20% each way, on the test designs. flips comes from tools/flips.py --write: on how many of its test lots a different building wins when the number moves 20% each way. tests/test_assumptions.py checks that every number has a row.",
  "asOf": "2026-12-14",
  "rows": [
   {
@@ -72,7 +72,7 @@
    "units": "$ a sq. ft. a month",
    "kind": "market",
    "tier": "est",
-   "status": "placeholder",
+   "status": "backup",
    "source": "Citywide placeholder; Zillow rents by ZIP to come",
    "sourceKey": "rent",
    "refresh": "by hand",
@@ -80,7 +80,8 @@
    "group": "A1-4",
    "note": "used only when the UW survey (evidence rent.*) is missing",
    "rank": 72,
-   "swing": 0
+   "swing": 0,
+   "flips": 0
   },
   {
    "path": "salePerSqFt1400",
@@ -103,7 +104,7 @@
    "units": "$ a sq. ft.",
    "kind": "market",
    "tier": "est",
-   "status": "placeholder",
+   "status": "backup",
    "source": "Rough land value per sq ft of lot by zone; county values to come",
    "sourceKey": "land",
    "refresh": "by hand",
@@ -111,7 +112,8 @@
    "group": "F53-56",
    "note": "used only when the county land value is missing",
    "rank": 42,
-   "swing": 71581
+   "swing": 71581,
+   "flips": 0
   },
   {
    "path": "landPerLotSqFt.cc",
@@ -119,7 +121,7 @@
    "units": "$ a sq. ft.",
    "kind": "market",
    "tier": "est",
-   "status": "placeholder",
+   "status": "backup",
    "source": "Rough land value per sq ft of lot by zone; county values to come",
    "sourceKey": "land",
    "refresh": "by hand",
@@ -127,7 +129,8 @@
    "group": "F53-56",
    "note": "used only when the county land value is missing",
    "rank": 16,
-   "swing": 1105820
+   "swing": 1105820,
+   "flips": 0
   },
   {
    "path": "landPerLotSqFt.com",
@@ -135,7 +138,7 @@
    "units": "$ a sq. ft.",
    "kind": "market",
    "tier": "est",
-   "status": "placeholder",
+   "status": "backup",
    "source": "Rough land value per sq ft of lot by zone; county values to come",
    "sourceKey": "land",
    "refresh": "by hand",
@@ -143,7 +146,8 @@
    "group": "F53-56",
    "note": "used only when the county land value is missing",
    "rank": 73,
-   "swing": 0
+   "swing": 0,
+   "flips": 0
   },
   {
    "path": "landPerLotSqFt.dt",
@@ -151,7 +155,7 @@
    "units": "$ a sq. ft.",
    "kind": "market",
    "tier": "est",
-   "status": "placeholder",
+   "status": "backup",
    "source": "Rough land value per sq ft of lot by zone; county values to come",
    "sourceKey": "land",
    "refresh": "by hand",
@@ -159,7 +163,8 @@
    "group": "F53-56",
    "note": "used only when the county land value is missing",
    "rank": 74,
-   "swing": 0
+   "swing": 0,
+   "flips": 0
   },
   {
    "path": "landPerLotSqFt.ind",
@@ -167,7 +172,7 @@
    "units": "$ a sq. ft.",
    "kind": "market",
    "tier": "est",
-   "status": "placeholder",
+   "status": "backup",
    "source": "Rough land value per sq ft of lot by zone; county values to come",
    "sourceKey": "land",
    "refresh": "by hand",
@@ -175,7 +180,8 @@
    "group": "F53-56",
    "note": "used only when the county land value is missing",
    "rank": 75,
-   "swing": 0
+   "swing": 0,
+   "flips": 0
   },
   {
    "path": "trafficFeePerHome.townhouse.Downtown",
@@ -398,7 +404,8 @@
    "rank": 6,
    "swing": 6528632,
    "field": "bedSize0",
-   "fieldNote": "one field a bedroom count: bedSize0 to bedSize3"
+   "fieldNote": "one field a bedroom count: bedSize0 to bedSize3",
+   "flips": 7
   },
   {
    "path": "buyers.share",
@@ -406,7 +413,7 @@
    "units": "share",
    "kind": "method",
    "tier": "est",
-   "status": "placeholder",
+   "status": "setting",
    "source": "Common affordability rule, 30% of income",
    "refresh": "by hand",
    "group": "D33-36",
@@ -416,7 +423,8 @@
    ],
    "rank": 86,
    "swing": 0,
-   "field": "buyShare"
+   "field": "buyShare",
+   "flips": 0
   },
   {
    "path": "buyers.downs[]",
@@ -424,13 +432,14 @@
    "units": "share",
    "kind": "method",
    "tier": "est",
-   "status": "placeholder",
+   "status": "setting",
    "source": "Down payment choices offered",
    "refresh": "by hand",
    "gap": "Read-only: the down payments the Who could buy table compares side by side; the down payment used is a field",
    "group": "D33-36",
    "rank": 87,
-   "swing": 0
+   "swing": 0,
+   "flips": 0
   },
   {
    "path": "buyers.down",
@@ -438,13 +447,14 @@
    "units": "share",
    "kind": "finance",
    "tier": "est",
-   "status": "placeholder",
+   "status": "setting",
    "source": "Typical first-time buyer down payment",
    "refresh": "by hand",
    "group": "D33-36",
    "rank": 88,
    "swing": 0,
-   "field": "buyDown"
+   "field": "buyDown",
+   "flips": 0
   },
   {
    "path": "buyers.insurance",
@@ -458,7 +468,8 @@
    "group": "D33-36",
    "rank": 89,
    "swing": 0,
-   "field": "buyIns"
+   "field": "buyIns",
+   "flips": 0
   },
   {
    "path": "buyers.pmi",
@@ -472,7 +483,8 @@
    "group": "D33-36",
    "rank": 90,
    "swing": 0,
-   "field": "buyPmi"
+   "field": "buyPmi",
+   "flips": 0
   },
   {
    "path": "buyers.closing",
@@ -486,7 +498,8 @@
    "group": "D33-36",
    "rank": 91,
    "swing": 0,
-   "field": "buyClose"
+   "field": "buyClose",
+   "flips": 0
   },
   {
    "path": "buyers.condoDues",
@@ -500,7 +513,8 @@
    "group": "D33-36",
    "rank": 92,
    "swing": 0,
-   "field": "buyDues"
+   "field": "buyDues",
+   "flips": 0
   },
   {
    "path": "buyers.rateSpread",
@@ -508,14 +522,15 @@
    "units": "rate",
    "kind": "finance",
    "tier": "est",
-   "status": "placeholder",
+   "status": "backup",
    "source": "Used only when the Freddie Mac rate is missing",
    "refresh": "by hand",
    "group": "D33-36",
    "rank": 93,
    "swing": 0,
    "field": "buyRate",
-   "fieldNote": "used only when the weekly mortgage survey is missing; the reader types the buyer's rate itself"
+   "fieldNote": "used only when the weekly mortgage survey is missing; the reader types the buyer's rate itself",
+   "flips": 0
   },
   {
    "path": "buyers.radiusMi",
@@ -523,13 +538,14 @@
    "units": "miles, sales",
    "kind": "method",
    "tier": "est",
-   "status": "placeholder",
+   "status": "setting",
    "source": "Model setting",
    "refresh": "by hand",
    "group": "C22-25",
    "rank": 94,
    "swing": 0,
-   "field": "buyMiles"
+   "field": "buyMiles",
+   "flips": 0
   },
   {
    "path": "buyers.minSales",
@@ -537,13 +553,14 @@
    "units": "miles, sales",
    "kind": "method",
    "tier": "est",
-   "status": "placeholder",
+   "status": "setting",
    "source": "Model setting",
    "refresh": "by hand",
    "gap": "Read-only: the fewest sales needed before the card quotes a median. Fewer would be noise",
    "group": "C22-25",
    "rank": 95,
-   "swing": 0
+   "swing": 0,
+   "flips": 0
   },
   {
    "path": "operations.mgmt",
@@ -562,7 +579,8 @@
    "scenario": [
     0.06,
     0.1
-   ]
+   ],
+   "flips": 2
   },
   {
    "path": "operations.repairs",
@@ -581,7 +599,8 @@
    "scenario": [
     500,
     1000
-   ]
+   ],
+   "flips": 0
   },
   {
    "path": "operations.turnRate",
@@ -600,7 +619,8 @@
    "scenario": [
     0.3,
     0.5
-   ]
+   ],
+   "flips": 0
   },
   {
    "path": "operations.turnCost",
@@ -619,7 +639,8 @@
    "scenario": [
     1000,
     2500
-   ]
+   ],
+   "flips": 0
   },
   {
    "path": "operations.ins",
@@ -638,7 +659,8 @@
    "scenario": [
     0.0012,
     0.0035
-   ]
+   ],
+   "flips": 0
   },
   {
    "path": "bedrooms.threeOverTwo",
@@ -671,7 +693,8 @@
    "scenario": [
     600,
     2400
-   ]
+   ],
+   "flips": 0
   },
   {
    "path": "operations.admin",
@@ -690,7 +713,8 @@
    "scenario": [
     1500,
     5000
-   ]
+   ],
+   "flips": 0
   },
   {
    "path": "operations.land",
@@ -709,7 +733,8 @@
    "scenario": [
     0.15,
     0.4
-   ]
+   ],
+   "flips": 0
   },
   {
    "path": "operations.reserve",
@@ -728,7 +753,8 @@
    "scenario": [
     250,
     350
-   ]
+   ],
+   "flips": 0
   },
   {
    "path": "operations.perm.ltv",
@@ -807,7 +833,8 @@
    "field": "bKitchen",
    "group": "E41-45",
    "rank": 26,
-   "swing": 634067
+   "swing": 634067,
+   "flips": 0
   },
   {
    "path": "build.bath",
@@ -822,7 +849,8 @@
    "field": "bBath",
    "group": "E41-45",
    "rank": 31,
-   "swing": 313596
+   "swing": 313596,
+   "flips": 0
   },
   {
    "path": "build.systems",
@@ -838,7 +866,8 @@
    "group": "E41-45",
    "rank": 23,
    "swing": 704623,
-   "note": "Issue 381: what every home needs whatever its size, so small homes aren't priced as cheap floor area; the everything-else rate falls to keep each type's typical design at its cost a sq. ft."
+   "note": "Issue 381: what every home needs whatever its size, so small homes aren't priced as cheap floor area; the everything-else rate falls to keep each type's typical design at its cost a sq. ft.",
+   "flips": 0
   },
   {
    "path": "build.baths[]",
@@ -853,7 +882,8 @@
    "rank": 32,
    "swing": 313596,
    "field": "bath0",
-   "fieldNote": "one field a bedroom count: bath0 to bath3"
+   "fieldNote": "one field a bedroom count: bath0 to bath3",
+   "flips": 0
   },
   {
    "path": "build.floorH",
@@ -867,7 +897,8 @@
    "group": "E46-50",
    "rank": 18,
    "swing": 1009723,
-   "field": "floorH"
+   "field": "floorH",
+   "flips": 0
   },
   {
    "path": "build.stairSqFt",
@@ -881,7 +912,8 @@
    "group": "E46-50",
    "rank": 101,
    "swing": 0,
-   "field": "stairSqFt"
+   "field": "stairSqFt",
+   "flips": 0
   },
   {
    "path": "build.townDepth",
@@ -895,7 +927,8 @@
    "group": "E46-50",
    "rank": 57,
    "swing": 3045,
-   "field": "townDepth"
+   "field": "townDepth",
+   "flips": 0
   },
   {
    "path": "build.townRow",
@@ -909,7 +942,8 @@
    "group": "E46-50",
    "rank": 51,
    "swing": 8424,
-   "field": "townRow"
+   "field": "townRow",
+   "flips": 1
   },
   {
    "path": "build.types.tri.start",
@@ -924,7 +958,8 @@
    "field": "bStart",
    "group": "E41-45",
    "rank": 102,
-   "swing": 0
+   "swing": 0,
+   "flips": 0
   },
   {
    "path": "build.types.tri.bldg",
@@ -939,7 +974,8 @@
    "field": "bBldg",
    "group": "E41-45",
    "rank": 103,
-   "swing": 0
+   "swing": 0,
+   "flips": 0
   },
   {
    "path": "build.types.tri.wall",
@@ -954,7 +990,8 @@
    "field": "bWall",
    "group": "E41-45",
    "rank": 104,
-   "swing": 0
+   "swing": 0,
+   "flips": 0
   },
   {
    "path": "build.types.tri.roof",
@@ -969,7 +1006,8 @@
    "field": "bRoof",
    "group": "E41-45",
    "rank": 105,
-   "swing": 0
+   "swing": 0,
+   "flips": 0
   },
   {
    "path": "build.types.tri.aspect",
@@ -983,7 +1021,8 @@
    "gap": "Read-only: how the model draws each building type (its proportions, stair count, and the typical design its parts are priced on). Changing it would reprice the parts, not this design",
    "group": "E46-50",
    "rank": 106,
-   "swing": 0
+   "swing": 0,
+   "flips": 0
   },
   {
    "path": "build.types.tri.stairs",
@@ -997,7 +1036,8 @@
    "gap": "Read-only: how the model draws each building type (its proportions, stair count, and the typical design its parts are priced on). Changing it would reprice the parts, not this design",
    "group": "E46-50",
    "rank": 107,
-   "swing": 0
+   "swing": 0,
+   "flips": 0
   },
   {
    "path": "build.types.tri.ref[]",
@@ -1005,13 +1045,14 @@
    "units": "homes, sq. ft., floors",
    "kind": "design",
    "tier": "est",
-   "status": "placeholder",
+   "status": "setting",
    "source": "Typical design for each type",
    "refresh": "by hand",
    "gap": "Read-only: how the model draws each building type (its proportions, stair count, and the typical design its parts are priced on). Changing it would reprice the parts, not this design",
    "group": "E41-45",
    "rank": 108,
-   "swing": 0
+   "swing": 0,
+   "flips": 1
   },
   {
    "path": "build.types.four.start",
@@ -1026,7 +1067,8 @@
    "field": "bStart",
    "group": "E41-45",
    "rank": 66,
-   "swing": 4
+   "swing": 4,
+   "flips": 0
   },
   {
    "path": "build.types.four.bldg",
@@ -1041,7 +1083,8 @@
    "field": "bBldg",
    "group": "E41-45",
    "rank": 68,
-   "swing": 2
+   "swing": 2,
+   "flips": 0
   },
   {
    "path": "build.types.four.wall",
@@ -1056,7 +1099,8 @@
    "field": "bWall",
    "group": "E41-45",
    "rank": 67,
-   "swing": 3
+   "swing": 3,
+   "flips": 0
   },
   {
    "path": "build.types.four.roof",
@@ -1071,7 +1115,8 @@
    "field": "bRoof",
    "group": "E41-45",
    "rank": 109,
-   "swing": 0
+   "swing": 0,
+   "flips": 0
   },
   {
    "path": "build.types.four.aspect",
@@ -1085,7 +1130,8 @@
    "gap": "Read-only: how the model draws each building type (its proportions, stair count, and the typical design its parts are priced on). Changing it would reprice the parts, not this design",
    "group": "E46-50",
    "rank": 65,
-   "swing": 9
+   "swing": 9,
+   "flips": 0
   },
   {
    "path": "build.types.four.stairs",
@@ -1099,7 +1145,8 @@
    "gap": "Read-only: how the model draws each building type (its proportions, stair count, and the typical design its parts are priced on). Changing it would reprice the parts, not this design",
    "group": "E46-50",
    "rank": 110,
-   "swing": 0
+   "swing": 0,
+   "flips": 0
   },
   {
    "path": "build.types.four.ref[]",
@@ -1107,13 +1154,14 @@
    "units": "homes, sq. ft., floors",
    "kind": "design",
    "tier": "est",
-   "status": "placeholder",
+   "status": "setting",
    "source": "Typical design for each type",
    "refresh": "by hand",
    "gap": "Read-only: how the model draws each building type (its proportions, stair count, and the typical design its parts are priced on). Changing it would reprice the parts, not this design",
    "group": "E41-45",
    "rank": 41,
-   "swing": 71590
+   "swing": 71590,
+   "flips": 0
   },
   {
    "path": "build.types.town.start",
@@ -1128,7 +1176,8 @@
    "field": "bStart",
    "group": "E41-45",
    "rank": 60,
-   "swing": 1324
+   "swing": 1324,
+   "flips": 0
   },
   {
    "path": "build.types.town.bldg",
@@ -1143,7 +1192,8 @@
    "field": "bBldg",
    "group": "E41-45",
    "rank": 63,
-   "swing": 313
+   "swing": 313,
+   "flips": 0
   },
   {
    "path": "build.types.town.wall",
@@ -1158,7 +1208,8 @@
    "field": "bWall",
    "group": "E41-45",
    "rank": 56,
-   "swing": 3057
+   "swing": 3057,
+   "flips": 0
   },
   {
    "path": "build.types.town.roof",
@@ -1173,7 +1224,8 @@
    "field": "bRoof",
    "group": "E41-45",
    "rank": 111,
-   "swing": 0
+   "swing": 0,
+   "flips": 0
   },
   {
    "path": "build.types.town.aspect",
@@ -1187,7 +1239,8 @@
    "gap": "Read-only: how the model draws each building type (its proportions, stair count, and the typical design its parts are priced on). Changing it would reprice the parts, not this design",
    "group": "E46-50",
    "rank": 112,
-   "swing": 0
+   "swing": 0,
+   "flips": 0
   },
   {
    "path": "build.types.town.stairs",
@@ -1201,7 +1254,8 @@
    "gap": "Read-only: how the model draws each building type (its proportions, stair count, and the typical design its parts are priced on). Changing it would reprice the parts, not this design",
    "group": "E46-50",
    "rank": 113,
-   "swing": 0
+   "swing": 0,
+   "flips": 0
   },
   {
    "path": "build.types.town.ref[]",
@@ -1209,13 +1263,14 @@
    "units": "homes, sq. ft., floors",
    "kind": "design",
    "tier": "est",
-   "status": "placeholder",
+   "status": "setting",
    "source": "Typical design for each type",
    "refresh": "by hand",
    "gap": "Read-only: how the model draws each building type (its proportions, stair count, and the typical design its parts are priced on). Changing it would reprice the parts, not this design",
    "group": "E41-45",
    "rank": 37,
-   "swing": 197562
+   "swing": 197562,
+   "flips": 2
   },
   {
    "path": "build.types.walk.start",
@@ -1230,7 +1285,8 @@
    "field": "bStart",
    "group": "E41-45",
    "rank": 30,
-   "swing": 314919
+   "swing": 314919,
+   "flips": 0
   },
   {
    "path": "build.types.walk.bldg",
@@ -1245,7 +1301,8 @@
    "field": "bBldg",
    "group": "E41-45",
    "rank": 35,
-   "swing": 251551
+   "swing": 251551,
+   "flips": 0
   },
   {
    "path": "build.types.walk.wall",
@@ -1260,7 +1317,8 @@
    "field": "bWall",
    "group": "E41-45",
    "rank": 19,
-   "swing": 1006663
+   "swing": 1006663,
+   "flips": 0
   },
   {
    "path": "build.types.walk.roof",
@@ -1275,7 +1333,8 @@
    "field": "bRoof",
    "group": "E41-45",
    "rank": 34,
-   "swing": 260156
+   "swing": 260156,
+   "flips": 0
   },
   {
    "path": "build.types.walk.aspect",
@@ -1289,7 +1348,8 @@
    "gap": "Read-only: how the model draws each building type (its proportions, stair count, and the typical design its parts are priced on). Changing it would reprice the parts, not this design",
    "group": "E46-50",
    "rank": 36,
-   "swing": 213763
+   "swing": 213763,
+   "flips": 0
   },
   {
    "path": "build.types.walk.stairs",
@@ -1303,7 +1363,8 @@
    "gap": "Read-only: how the model draws each building type (its proportions, stair count, and the typical design its parts are priced on). Changing it would reprice the parts, not this design",
    "group": "E46-50",
    "rank": 114,
-   "swing": 0
+   "swing": 0,
+   "flips": 0
   },
   {
    "path": "build.types.walk.ref[]",
@@ -1311,13 +1372,14 @@
    "units": "homes, sq. ft., floors",
    "kind": "design",
    "tier": "est",
-   "status": "placeholder",
+   "status": "setting",
    "source": "Typical design for each type",
    "refresh": "by hand",
    "gap": "Read-only: how the model draws each building type (its proportions, stair count, and the typical design its parts are priced on). Changing it would reprice the parts, not this design",
    "group": "E41-45",
    "rank": 7,
-   "swing": 6120753
+   "swing": 6120753,
+   "flips": 5
   },
   {
    "path": "build.types.pod.start",
@@ -1332,7 +1394,8 @@
    "field": "bStart",
    "group": "E41-45",
    "rank": 115,
-   "swing": 0
+   "swing": 0,
+   "flips": 0
   },
   {
    "path": "build.types.pod.bldg",
@@ -1347,7 +1410,8 @@
    "field": "bBldg",
    "group": "E41-45",
    "rank": 116,
-   "swing": 0
+   "swing": 0,
+   "flips": 0
   },
   {
    "path": "build.types.pod.wall",
@@ -1362,7 +1426,8 @@
    "field": "bWall",
    "group": "E41-45",
    "rank": 117,
-   "swing": 0
+   "swing": 0,
+   "flips": 0
   },
   {
    "path": "build.types.pod.roof",
@@ -1377,7 +1442,8 @@
    "field": "bRoof",
    "group": "E41-45",
    "rank": 118,
-   "swing": 0
+   "swing": 0,
+   "flips": 0
   },
   {
    "path": "build.types.pod.aspect",
@@ -1391,7 +1457,8 @@
    "gap": "Read-only: how the model draws each building type (its proportions, stair count, and the typical design its parts are priced on). Changing it would reprice the parts, not this design",
    "group": "E46-50",
    "rank": 119,
-   "swing": 0
+   "swing": 0,
+   "flips": 0
   },
   {
    "path": "build.types.pod.stairs",
@@ -1405,7 +1472,8 @@
    "gap": "Read-only: how the model draws each building type (its proportions, stair count, and the typical design its parts are priced on). Changing it would reprice the parts, not this design",
    "group": "E46-50",
    "rank": 120,
-   "swing": 0
+   "swing": 0,
+   "flips": 0
   },
   {
    "path": "build.types.pod.ref[]",
@@ -1413,13 +1481,14 @@
    "units": "homes, sq. ft., floors",
    "kind": "design",
    "tier": "est",
-   "status": "placeholder",
+   "status": "setting",
    "source": "Typical design for each type",
    "refresh": "by hand",
    "gap": "Read-only: how the model draws each building type (its proportions, stair count, and the typical design its parts are priced on). Changing it would reprice the parts, not this design",
    "group": "E41-45",
    "rank": 121,
-   "swing": 0
+   "swing": 0,
+   "flips": 0
   },
   {
    "path": "build.types.mid.start",
@@ -1434,7 +1503,8 @@
    "field": "bStart",
    "group": "E41-45",
    "rank": 122,
-   "swing": 0
+   "swing": 0,
+   "flips": 0
   },
   {
    "path": "build.types.mid.bldg",
@@ -1449,7 +1519,8 @@
    "field": "bBldg",
    "group": "E41-45",
    "rank": 123,
-   "swing": 0
+   "swing": 0,
+   "flips": 0
   },
   {
    "path": "build.types.mid.wall",
@@ -1464,7 +1535,8 @@
    "field": "bWall",
    "group": "E41-45",
    "rank": 124,
-   "swing": 0
+   "swing": 0,
+   "flips": 0
   },
   {
    "path": "build.types.mid.roof",
@@ -1479,7 +1551,8 @@
    "field": "bRoof",
    "group": "E41-45",
    "rank": 125,
-   "swing": 0
+   "swing": 0,
+   "flips": 0
   },
   {
    "path": "build.types.mid.aspect",
@@ -1493,7 +1566,8 @@
    "gap": "Read-only: how the model draws each building type (its proportions, stair count, and the typical design its parts are priced on). Changing it would reprice the parts, not this design",
    "group": "E46-50",
    "rank": 126,
-   "swing": 0
+   "swing": 0,
+   "flips": 0
   },
   {
    "path": "build.types.mid.stairs",
@@ -1507,7 +1581,8 @@
    "gap": "Read-only: how the model draws each building type (its proportions, stair count, and the typical design its parts are priced on). Changing it would reprice the parts, not this design",
    "group": "E46-50",
    "rank": 127,
-   "swing": 0
+   "swing": 0,
+   "flips": 0
   },
   {
    "path": "build.types.mid.ref[]",
@@ -1515,13 +1590,14 @@
    "units": "homes, sq. ft., floors",
    "kind": "design",
    "tier": "est",
-   "status": "placeholder",
+   "status": "setting",
    "source": "Typical design for each type",
    "refresh": "by hand",
    "gap": "Read-only: how the model draws each building type (its proportions, stair count, and the typical design its parts are priced on). Changing it would reprice the parts, not this design",
    "group": "E41-45",
    "rank": 128,
-   "swing": 0
+   "swing": 0,
+   "flips": 0
   },
   {
    "path": "build.types.high.start",
@@ -1536,7 +1612,8 @@
    "field": "bStart",
    "group": "E41-45",
    "rank": 129,
-   "swing": 0
+   "swing": 0,
+   "flips": 0
   },
   {
    "path": "build.types.high.bldg",
@@ -1551,7 +1628,8 @@
    "field": "bBldg",
    "group": "E41-45",
    "rank": 130,
-   "swing": 0
+   "swing": 0,
+   "flips": 0
   },
   {
    "path": "build.types.high.wall",
@@ -1566,7 +1644,8 @@
    "field": "bWall",
    "group": "E41-45",
    "rank": 131,
-   "swing": 0
+   "swing": 0,
+   "flips": 0
   },
   {
    "path": "build.types.high.roof",
@@ -1581,7 +1660,8 @@
    "field": "bRoof",
    "group": "E41-45",
    "rank": 132,
-   "swing": 0
+   "swing": 0,
+   "flips": 0
   },
   {
    "path": "build.types.high.aspect",
@@ -1595,7 +1675,8 @@
    "gap": "Read-only: how the model draws each building type (its proportions, stair count, and the typical design its parts are priced on). Changing it would reprice the parts, not this design",
    "group": "E46-50",
    "rank": 133,
-   "swing": 0
+   "swing": 0,
+   "flips": 0
   },
   {
    "path": "build.types.high.stairs",
@@ -1609,7 +1690,8 @@
    "gap": "Read-only: how the model draws each building type (its proportions, stair count, and the typical design its parts are priced on). Changing it would reprice the parts, not this design",
    "group": "E46-50",
    "rank": 134,
-   "swing": 0
+   "swing": 0,
+   "flips": 0
   },
   {
    "path": "build.types.high.ref[]",
@@ -1617,13 +1699,14 @@
    "units": "homes, sq. ft., floors",
    "kind": "design",
    "tier": "est",
-   "status": "placeholder",
+   "status": "setting",
    "source": "Typical design for each type",
    "refresh": "by hand",
    "gap": "Read-only: how the model draws each building type (its proportions, stair count, and the typical design its parts are priced on). Changing it would reprice the parts, not this design",
    "group": "E41-45",
    "rank": 135,
-   "swing": 0
+   "swing": 0,
+   "flips": 0
   },
   {
    "path": "site.survey",
@@ -1638,7 +1721,8 @@
    "field": "siteSurvey",
    "group": "F53-56",
    "rank": 49,
-   "swing": 20412
+   "swing": 20412,
+   "flips": 0
   },
   {
    "path": "site.surveyHome",
@@ -1653,7 +1737,8 @@
    "field": "siteSurveyHome",
    "group": "F53-56",
    "rank": 47,
-   "swing": 27872
+   "swing": 27872,
+   "flips": 0
   },
   {
    "path": "site.flatFt",
@@ -1661,13 +1746,14 @@
    "units": "ft, share",
    "kind": "method",
    "tier": "est",
-   "status": "placeholder",
+   "status": "setting",
    "source": "Model setting",
    "refresh": "by hand",
    "gap": "Read-only: the slope below which a lot needs no grading. A measuring rule, not a price; the grading price is a field",
    "group": "F53-56",
    "rank": 136,
-   "swing": 0
+   "swing": 0,
+   "flips": 0
   },
   {
    "path": "site.grade",
@@ -1682,7 +1768,8 @@
    "field": "siteGrade",
    "group": "F53-56",
    "rank": 137,
-   "swing": 0
+   "swing": 0,
+   "flips": 0
   },
   {
    "path": "site.steep",
@@ -1690,13 +1777,14 @@
    "units": "ft, share",
    "kind": "method",
    "tier": "est",
-   "status": "placeholder",
+   "status": "setting",
    "source": "Model setting",
    "refresh": "by hand",
    "gap": "Read-only: the slope at which grading is priced as steep. A measuring rule, not a price",
    "group": "F53-56",
    "rank": 138,
-   "swing": 0
+   "swing": 0,
+   "flips": 0
   },
   {
    "path": "site.service",
@@ -1711,7 +1799,8 @@
    "field": "siteService",
    "group": "F57-60",
    "rank": 139,
-   "swing": 0
+   "swing": 0,
+   "flips": 0
   },
   {
    "path": "site.toBuilding",
@@ -1719,13 +1808,14 @@
    "units": "ft, share",
    "kind": "method",
    "tier": "est",
-   "status": "placeholder",
+   "status": "setting",
    "source": "Model setting",
    "refresh": "by hand",
    "gap": "Read-only: the run from the street main to the building. A measuring rule; the price a foot is a field",
    "group": "F53-56",
    "rank": 140,
-   "swing": 0
+   "swing": 0,
+   "flips": 0
   },
   {
    "path": "site.farFt",
@@ -1733,13 +1823,14 @@
    "units": "ft, share",
    "kind": "method",
    "tier": "est",
-   "status": "placeholder",
+   "status": "setting",
    "source": "Model setting",
    "refresh": "by hand",
    "gap": "Read-only: how far a main can be before one must be extended. A measuring rule; the price a foot is a field",
    "group": "F53-56",
    "rank": 141,
-   "swing": 0
+   "swing": 0,
+   "flips": 0
   },
   {
    "path": "site.extend",
@@ -1754,7 +1845,8 @@
    "field": "siteExtend",
    "group": "F57-60",
    "rank": 142,
-   "swing": 0
+   "swing": 0,
+   "flips": 0
   },
   {
    "path": "site.storm",
@@ -1769,7 +1861,8 @@
    "field": "siteStorm",
    "group": "F57-60",
    "rank": 40,
-   "swing": 120836
+   "swing": 120836,
+   "flips": 0
   },
   {
    "path": "site.sidewalk",
@@ -1784,7 +1877,8 @@
    "field": "siteSidewalk",
    "group": "F53-56",
    "rank": 143,
-   "swing": 0
+   "swing": 0,
+   "flips": 0
   },
   {
    "path": "lihtc.price",
@@ -1850,7 +1944,8 @@
    "field": "bondCost",
    "group": "H86-90",
    "rank": 145,
-   "swing": 0
+   "swing": 0,
+   "flips": 0
   },
   {
    "path": "lihtc.months",
@@ -1865,7 +1960,8 @@
    "field": "bondMonths",
    "group": "I91-94",
    "rank": 146,
-   "swing": 0
+   "swing": 0,
+   "flips": 0
   },
   {
    "path": "p2p.share",
@@ -1891,7 +1987,8 @@
    "group": "G76-78",
    "rank": 147,
    "swing": 0,
-   "field": "p2pFees"
+   "field": "p2pFees",
+   "flips": 0
   },
   {
    "path": "p2p.years",
@@ -2196,13 +2293,14 @@
    "units": "homes, sq. ft., floors",
    "kind": "design",
    "tier": "est",
-   "status": "placeholder",
+   "status": "setting",
    "source": "Prototype ranges; the lot’s zoning narrows them",
    "refresh": "by hand",
    "field": "units",
    "note": "set by the sliders within these ranges",
    "rank": 160,
-   "swing": 0
+   "swing": 0,
+   "flips": 0
   },
   {
    "path": "types[*].size[]",
@@ -2210,13 +2308,14 @@
    "units": "homes, sq. ft., floors",
    "kind": "design",
    "tier": "est",
-   "status": "placeholder",
+   "status": "setting",
    "source": "Prototype ranges; the lot’s zoning narrows them",
    "refresh": "by hand",
    "field": "units",
    "note": "set by the sliders within these ranges",
    "rank": 161,
-   "swing": 0
+   "swing": 0,
+   "flips": 6
   },
   {
    "path": "types[*].floors[]",
@@ -2224,13 +2323,14 @@
    "units": "homes, sq. ft., floors",
    "kind": "design",
    "tier": "est",
-   "status": "placeholder",
+   "status": "setting",
    "source": "Prototype ranges; the lot’s zoning narrows them",
    "refresh": "by hand",
    "field": "units",
    "note": "set by the sliders within these ranges",
    "rank": 162,
-   "swing": 0
+   "swing": 0,
+   "flips": 10
   },
   {
    "path": "types[*].eff",
@@ -2249,7 +2349,8 @@
    "rank": 9,
    "swing": 2920085,
    "field": "eff",
-   "fieldNote": "the design's own building type; resets when the type changes"
+   "fieldNote": "the design's own building type; resets when the type changes",
+   "flips": 1
   },
   {
    "path": "types[*].cost",
@@ -2279,7 +2380,8 @@
    "field": "predev",
    "group": "I91-94",
    "rank": 52,
-   "swing": 7589
+   "swing": 7589,
+   "flips": 0
   },
   {
    "path": "types[*].build",
@@ -2494,7 +2596,8 @@
    "field": "parkFee",
    "group": "B21",
    "rank": 171,
-   "swing": 0
+   "swing": 0,
+   "flips": 0
   },
   {
    "path": "parking.sale",
@@ -2509,7 +2612,8 @@
    "field": "parkSale",
    "group": "B21",
    "rank": 172,
-   "swing": 0
+   "swing": 0,
+   "flips": 0
   },
   {
    "path": "parking.sqFt.surface",
@@ -2523,7 +2627,8 @@
    "group": "B17-20",
    "rank": 173,
    "swing": 0,
-   "field": "pkSurface"
+   "field": "pkSurface",
+   "flips": 0
   },
   {
    "path": "parking.sqFt.tuck",
@@ -2537,7 +2642,8 @@
    "group": "B17-20",
    "rank": 174,
    "swing": 0,
-   "field": "pkTuck"
+   "field": "pkTuck",
+   "flips": 0
   },
   {
    "path": "parking.sqFt.under",
@@ -2551,7 +2657,8 @@
    "group": "B17-20",
    "rank": 175,
    "swing": 0,
-   "field": "pkUnder"
+   "field": "pkUnder",
+   "flips": 0
   },
   {
    "path": "parking.sqFt.pad",
@@ -2565,7 +2672,8 @@
    "group": "B17-20",
    "rank": 176,
    "swing": 0,
-   "field": "pkPad"
+   "field": "pkPad",
+   "flips": 0
   },
   {
    "path": "parking.garageSqFt.garage1",
@@ -2579,7 +2687,8 @@
    "group": "B17-20",
    "rank": 177,
    "swing": 0,
-   "field": "pkGarage1"
+   "field": "pkGarage1",
+   "flips": 0
   },
   {
    "path": "parking.garageSqFt.garage2",
@@ -2593,7 +2702,8 @@
    "group": "B17-20",
    "rank": 178,
    "swing": 0,
-   "field": "pkGarage2"
+   "field": "pkGarage2",
+   "flips": 0
   },
   {
    "path": "parking.openShare",
@@ -2601,13 +2711,14 @@
    "units": "share, months",
    "kind": "design",
    "tier": "est",
-   "status": "placeholder",
+   "status": "setting",
    "source": "Prototype setting",
    "refresh": "by hand",
    "group": "B17-20",
    "rank": 179,
    "swing": 0,
-   "field": "pkOpen"
+   "field": "pkOpen",
+   "flips": 0
   },
   {
    "path": "parking.underShare",
@@ -2621,7 +2732,8 @@
    "group": "B17-20",
    "rank": 180,
    "swing": 0,
-   "field": "pkUnderShare"
+   "field": "pkUnderShare",
+   "flips": 0
   },
   {
    "path": "parking.underMonths",
@@ -2635,7 +2747,8 @@
    "group": "B17-20",
    "rank": 181,
    "swing": 0,
-   "field": "pkUnderMonths"
+   "field": "pkUnderMonths",
+   "flips": 0
   },
   {
    "path": "parking.podium",
@@ -2662,7 +2775,8 @@
    "refresh": "by hand",
    "group": "B17-20",
    "swing": 0,
-   "field": "pkTuckAisle"
+   "field": "pkTuckAisle",
+   "flips": 0
   },
   {
    "path": "parking.sqFt.tuckFacing",
@@ -2675,7 +2789,8 @@
    "refresh": "by hand",
    "group": "B17-20",
    "swing": 0,
-   "field": "pkTuckFacing"
+   "field": "pkTuckFacing",
+   "flips": 0
   },
   {
    "path": "parking.sqFt.podium",
@@ -2688,7 +2803,8 @@
    "refresh": "by hand",
    "group": "B17-20",
    "swing": 0,
-   "field": "pkPodium"
+   "field": "pkPodium",
+   "flips": 0
   },
   {
    "path": "parking.tuckDepth",
@@ -2701,7 +2817,8 @@
    "refresh": "by hand",
    "group": "B17-20",
    "swing": 0,
-   "field": "pkTuckDepth"
+   "field": "pkTuckDepth",
+   "flips": 0
   },
   {
    "path": "parking.podiumCore",
@@ -2714,7 +2831,8 @@
    "refresh": "by hand",
    "group": "B17-20",
    "swing": 0,
-   "field": "pkCore"
+   "field": "pkCore",
+   "flips": 0
   },
   {
    "path": "parking.rampSqFt",
@@ -2727,7 +2845,8 @@
    "refresh": "by hand",
    "group": "B17-20",
    "swing": 0,
-   "field": "pkRamp"
+   "field": "pkRamp",
+   "flips": 0
   },
   {
    "path": "parking.rampGround",
@@ -2740,7 +2859,8 @@
    "refresh": "by hand",
    "group": "B17-20",
    "swing": 0,
-   "field": "pkRampGround"
+   "field": "pkRampGround",
+   "flips": 0
   },
   {
    "path": "parking.rampMin",
@@ -2748,12 +2868,13 @@
    "units": "spaces",
    "kind": "design",
    "tier": "est",
-   "status": "placeholder",
+   "status": "setting",
    "source": "Prototype setting: below this a ramp isn't worth it",
    "refresh": "by hand",
    "group": "B17-20",
    "swing": 0,
-   "field": "pkRampMin"
+   "field": "pkRampMin",
+   "flips": 0
   },
   {
    "path": "parking.maxLevels",
@@ -2761,12 +2882,13 @@
    "units": "levels",
    "kind": "design",
    "tier": "est",
-   "status": "placeholder",
+   "status": "setting",
    "source": "Prototype setting",
    "refresh": "by hand",
    "group": "B17-20",
    "swing": 0,
-   "field": "pkLevels"
+   "field": "pkLevels",
+   "flips": 0
   },
   {
    "path": "parking.accessible.share",
@@ -2871,7 +2993,8 @@
    "field": "condoSetup",
    "group": "C26-28",
    "rank": 182,
-   "swing": 0
+   "swing": 0,
+   "flips": 0
   },
   {
    "path": "condo.setupPerHome",
@@ -2886,7 +3009,8 @@
    "field": "condoSetup",
    "group": "C26-28",
    "rank": 183,
-   "swing": 0
+   "swing": 0,
+   "flips": 0
   },
   {
    "path": "condo.enclosureFixed",
@@ -2901,7 +3025,8 @@
    "field": "enclosure",
    "group": "C26-28",
    "rank": 184,
-   "swing": 0
+   "swing": 0,
+   "flips": 0
   },
   {
    "path": "condo.enclosurePerHome",
@@ -2916,7 +3041,8 @@
    "field": "enclosure",
    "group": "C26-28",
    "rank": 185,
-   "swing": 0
+   "swing": 0,
+   "flips": 0
   },
   {
    "path": "demand.bedsWatch",
@@ -2924,13 +3050,14 @@
    "units": "share of renter homes",
    "kind": "market",
    "tier": "est",
-   "status": "placeholder",
+   "status": "setting",
    "source": "Demand check limit: a chosen placeholder, until Spokane’s record of what filled and how fast measures it (issue 336)",
    "sourceKey": "demand",
    "refresh": "by hand",
    "field": "dmBedsWatch",
    "rank": 186,
-   "swing": 0
+   "swing": 0,
+   "flips": 0
   },
   {
    "path": "demand.bedsMiss",
@@ -2938,13 +3065,14 @@
    "units": "share of renter homes",
    "kind": "market",
    "tier": "est",
-   "status": "placeholder",
+   "status": "setting",
    "source": "Demand check limit: a chosen placeholder, until Spokane’s record of what filled and how fast measures it (issue 336)",
    "sourceKey": "demand",
    "refresh": "by hand",
    "field": "dmBedsMiss",
    "rank": 187,
-   "swing": 0
+   "swing": 0,
+   "flips": 0
   },
   {
    "path": "demand.pipelineWatch",
@@ -2952,13 +3080,14 @@
    "units": "share of households",
    "kind": "market",
    "tier": "est",
-   "status": "placeholder",
+   "status": "setting",
    "source": "Demand check limit: a chosen placeholder, until Spokane’s record of what filled and how fast measures it (issue 336)",
    "sourceKey": "demand",
    "refresh": "by hand",
    "field": "dmPipeWatch",
    "rank": 188,
-   "swing": 0
+   "swing": 0,
+   "flips": 0
   },
   {
    "path": "demand.pipelineMiss",
@@ -2966,13 +3095,14 @@
    "units": "share of households",
    "kind": "market",
    "tier": "est",
-   "status": "placeholder",
+   "status": "setting",
    "source": "Demand check limit: a chosen placeholder, until Spokane’s record of what filled and how fast measures it (issue 336)",
    "sourceKey": "demand",
    "refresh": "by hand",
    "field": "dmPipeMiss",
    "rank": 189,
-   "swing": 0
+   "swing": 0,
+   "flips": 0
   },
   {
    "path": "demand.parkMissCars",
@@ -2980,11 +3110,12 @@
    "units": "cars a home",
    "kind": "market",
    "tier": "est",
-   "status": "placeholder",
+   "status": "setting",
    "source": "Demand check limit: a chosen placeholder, until Spokane’s record of what filled and how fast measures it (issue 336)",
    "sourceKey": "demand",
    "refresh": "by hand",
-   "field": "dmCars"
+   "field": "dmCars",
+   "flips": 0
   },
   {
    "path": "demand.parkMissCover",
@@ -2992,11 +3123,12 @@
    "units": "share of cars",
    "kind": "market",
    "tier": "est",
-   "status": "placeholder",
+   "status": "setting",
    "source": "Demand check limit: a chosen placeholder, until Spokane’s record of what filled and how fast measures it (issue 336)",
    "sourceKey": "demand",
    "refresh": "by hand",
-   "field": "dmCover"
+   "field": "dmCover",
+   "flips": 0
   },
   {
    "path": "demand.parkPlan",
@@ -3132,13 +3264,14 @@
    "units": "share of today's cost",
    "kind": "method",
    "tier": "est",
-   "status": "placeholder",
+   "status": "setting",
    "source": "Illustrative range: chosen limits. Where Spokane’s record measures a driver (construction time, rents and prices, loan rates: evidence range.*, performance.py), the measured range is used instead and this is the fallback (issue 336)",
    "sourceKey": "range",
    "refresh": "by hand",
    "field": "rgCostLo",
    "rank": 190,
-   "swing": 0
+   "swing": 0,
+   "flips": 0
   },
   {
    "path": "uncertainty.ranges.price[]",
@@ -3146,13 +3279,14 @@
    "units": "share of today's figure",
    "kind": "method",
    "tier": "est",
-   "status": "placeholder",
+   "status": "setting",
    "source": "Illustrative range: chosen limits. Where Spokane’s record measures a driver (construction time, rents and prices, loan rates: evidence range.*, performance.py), the measured range is used instead and this is the fallback (issue 336)",
    "sourceKey": "range",
    "refresh": "by hand",
    "field": "rgPriceLo",
    "rank": 191,
-   "swing": 0
+   "swing": 0,
+   "flips": 0
   },
   {
    "path": "uncertainty.ranges.build[]",
@@ -3160,13 +3294,14 @@
    "units": "months",
    "kind": "method",
    "tier": "est",
-   "status": "placeholder",
+   "status": "setting",
    "source": "Illustrative range: chosen limits. Where Spokane’s record measures a driver (construction time, rents and prices, loan rates: evidence range.*, performance.py), the measured range is used instead and this is the fallback (issue 336)",
    "sourceKey": "range",
    "refresh": "by hand",
    "field": "rgBuildLo",
    "rank": 192,
-   "swing": 0
+   "swing": 0,
+   "flips": 0
   },
   {
    "path": "uncertainty.ranges.lease[]",
@@ -3174,13 +3309,14 @@
    "units": "months",
    "kind": "method",
    "tier": "est",
-   "status": "placeholder",
+   "status": "setting",
    "source": "Illustrative range: chosen limits. Where Spokane’s record measures a driver (construction time, rents and prices, loan rates: evidence range.*, performance.py), the measured range is used instead and this is the fallback (issue 336)",
    "sourceKey": "range",
    "refresh": "by hand",
    "field": "rgLeaseLo",
    "rank": 193,
-   "swing": 0
+   "swing": 0,
+   "flips": 0
   },
   {
    "path": "uncertainty.ranges.rate[]",
@@ -3188,13 +3324,14 @@
    "units": "points",
    "kind": "method",
    "tier": "est",
-   "status": "placeholder",
+   "status": "setting",
    "source": "Illustrative range: chosen limits. Where Spokane’s record measures a driver (construction time, rents and prices, loan rates: evidence range.*, performance.py), the measured range is used instead and this is the fallback (issue 336)",
    "sourceKey": "range",
    "refresh": "by hand",
    "field": "rgRateLo",
    "rank": 194,
-   "swing": 0
+   "swing": 0,
+   "flips": 0
   },
   {
    "path": "uncertainty.ranges.cap[]",
@@ -3202,13 +3339,14 @@
    "units": "points",
    "kind": "method",
    "tier": "est",
-   "status": "placeholder",
+   "status": "setting",
    "source": "Illustrative range: chosen limits. Where Spokane’s record measures a driver (construction time, rents and prices, loan rates: evidence range.*, performance.py), the measured range is used instead and this is the fallback (issue 336)",
    "sourceKey": "range",
    "refresh": "by hand",
    "field": "rgCapLo",
    "rank": 195,
-   "swing": 0
+   "swing": 0,
+   "flips": 0
   },
   {
    "path": "uncertainty.capPerRatePoint",
@@ -3216,13 +3354,14 @@
    "units": "points per point",
    "kind": "method",
    "tier": "est",
-   "status": "placeholder",
+   "status": "setting",
    "source": "Illustrative range: chosen limits. Where Spokane’s record measures a driver (construction time, rents and prices, loan rates: evidence range.*, performance.py), the measured range is used instead and this is the fallback (issue 336)",
    "sourceKey": "range",
    "refresh": "by hand",
    "field": "rgCapFollow",
    "rank": 196,
-   "swing": 0
+   "swing": 0,
+   "flips": 0
   },
   {
    "path": "stress.cost",
@@ -3230,13 +3369,14 @@
    "units": "share, months",
    "kind": "method",
    "tier": "est",
-   "status": "placeholder",
+   "status": "setting",
    "source": "Stress test setting",
    "refresh": "by hand",
    "group": "I99-100",
    "rank": 197,
    "swing": 0,
-   "field": "stCost"
+   "field": "stCost",
+   "flips": 0
   },
   {
    "path": "stress.price",
@@ -3244,13 +3384,14 @@
    "units": "share, months",
    "kind": "method",
    "tier": "est",
-   "status": "placeholder",
+   "status": "setting",
    "source": "Stress test setting",
    "refresh": "by hand",
    "group": "I99-100",
    "rank": 198,
    "swing": 0,
-   "field": "stPrice"
+   "field": "stPrice",
+   "flips": 0
   },
   {
    "path": "stress.months",
@@ -3258,13 +3399,14 @@
    "units": "share, months",
    "kind": "method",
    "tier": "est",
-   "status": "placeholder",
+   "status": "setting",
    "source": "Stress test setting",
    "refresh": "by hand",
    "group": "I99-100",
    "rank": 199,
    "swing": 0,
-   "field": "stMonths"
+   "field": "stMonths",
+   "flips": 0
   },
   {
    "path": "stress.near",
@@ -3272,13 +3414,14 @@
    "units": "share, months",
    "kind": "method",
    "tier": "est",
-   "status": "placeholder",
+   "status": "setting",
    "source": "Stress test setting",
    "refresh": "by hand",
    "group": "I99-100",
    "rank": 200,
    "swing": 0,
-   "field": "stNear"
+   "field": "stNear",
+   "flips": 0
   },
   {
    "path": "assess.marketBand",
@@ -3286,13 +3429,14 @@
    "units": "share",
    "kind": "method",
    "tier": "est",
-   "status": "placeholder",
+   "status": "setting",
    "source": "Five-assessment setting (issue 336)",
    "refresh": "by hand",
    "gap": "Read-only: a grading rule for the five assessments, not an input to profit",
    "group": "H86-90",
    "rank": 201,
-   "swing": 0
+   "swing": 0,
+   "flips": 0
   },
   {
    "path": "assess.marketFar",
@@ -3300,13 +3444,14 @@
    "units": "share",
    "kind": "method",
    "tier": "est",
-   "status": "placeholder",
+   "status": "setting",
    "source": "Five-assessment setting (issue 336)",
    "refresh": "by hand",
    "gap": "Read-only: a grading rule for the five assessments, not an input to profit",
    "group": "H86-90",
    "rank": 202,
-   "swing": 0
+   "swing": 0,
+   "flips": 0
   },
   {
    "path": "assess.depthShare",
@@ -3314,13 +3459,14 @@
    "units": "share",
    "kind": "method",
    "tier": "est",
-   "status": "placeholder",
+   "status": "setting",
    "source": "Five-assessment setting (issue 336)",
    "refresh": "by hand",
    "gap": "Read-only: a grading rule for the five assessments, not an input to profit",
    "group": "H86-90",
    "rank": 203,
-   "swing": 0
+   "swing": 0,
+   "flips": 0
   },
   {
    "path": "assess.gapShare",
@@ -3328,13 +3474,14 @@
    "units": "share",
    "kind": "method",
    "tier": "est",
-   "status": "placeholder",
+   "status": "setting",
    "source": "Five-assessment setting (issue 336)",
    "refresh": "by hand",
    "gap": "Read-only: a grading rule for the five assessments, not an input to profit",
    "group": "H86-90",
    "rank": 204,
-   "swing": 0
+   "swing": 0,
+   "flips": 0
   },
   {
    "path": "taxes.sales[*].rate",
@@ -3401,7 +3548,8 @@
    "group": "G76-78",
    "rank": 59,
    "swing": 2581,
-   "field": "mfteFees"
+   "field": "mfteFees",
+   "flips": 0
   },
   {
    "path": "improved.priceGrowth",
@@ -3523,7 +3671,8 @@
    "field": "reloc",
    "group": "F61-64",
    "rank": 212,
-   "swing": 0
+   "swing": 0,
+   "flips": 0
   },
   {
    "path": "improved.oldRent",
@@ -3609,7 +3758,8 @@
    "refresh": "by hand",
    "field": "retailTi",
    "rank": 218,
-   "swing": 0
+   "swing": 0,
+   "flips": 0
   },
   {
    "path": "retail.months",
@@ -3623,7 +3773,8 @@
    "refresh": "by hand",
    "field": "retailMonths",
    "rank": 219,
-   "swing": 0
+   "swing": 0,
+   "flips": 0
   },
   {
    "path": "retail.eff",
@@ -3640,7 +3791,8 @@
    ],
    "rank": 220,
    "swing": 0,
-   "field": "retailEff"
+   "field": "retailEff",
+   "flips": 0
   },
   {
    "path": "retail.groundPremium",
@@ -3653,7 +3805,8 @@
    "refresh": "by hand",
    "rank": 221,
    "swing": 0,
-   "field": "retailPremium"
+   "field": "retailPremium",
+   "flips": 0
   },
   {
    "path": "retail.capPremium",
@@ -3666,7 +3819,8 @@
    "refresh": "by hand",
    "rank": 222,
    "swing": 0,
-   "field": "retailCap"
+   "field": "retailCap",
+   "flips": 0
   },
   {
    "path": "plat.fees",
@@ -3711,7 +3865,8 @@
    "field": "platMonths",
    "group": "I91-94",
    "rank": 64,
-   "swing": 147
+   "swing": 147,
+   "flips": 0
   },
   {
    "path": "rentLimits.years[*].mfte80[]",
@@ -3888,7 +4043,8 @@
    "what": "Added cost a sq. ft. with 5 or more homes on a lot of fourplexes (commercial lending)",
    "units": "share of the type's cost a sq. ft.",
    "note": "lot test, Dec 15: on walk-ups too, 15-40% swapped rentals for townhomes; fourplexes only, no change to the pick",
-   "field": "densStep"
+   "field": "densStep",
+   "flips": 0
   },
   {
    "kind": "law",
@@ -3910,7 +4066,8 @@
    "path": "build.density.floors.each",
    "what": "Added cost for each floor of a wood walk-up above the third",
    "units": "share of the type's cost a sq. ft.",
-   "field": "densFloor"
+   "field": "densFloor",
+   "flips": 0
   },
   {
    "kind": "design",
@@ -3921,7 +4078,12 @@
    "path": "build.density.floors.from",
    "what": "Floors a wood walk-up rises before each floor costs more",
    "units": "floors",
-   "field": "densFrom"
+   "field": "densFrom",
+   "range": [
+    0.6666666666666666,
+    1.3333333333333333
+   ],
+   "flips": 2
   }
  ],
  "live": [
@@ -3987,5 +4149,11 @@
     "margin": 0.0720069051911247
    }
   ]
+ },
+ "flips": {
+  "asOf": "2026-12-22",
+  "step": 0.2,
+  "lead": 0.01,
+  "lots": 11
  }
 }

@@ -48,7 +48,8 @@ check(not set(have) - paths, "rows for numbers no longer in data/proforma.json: 
 
 KINDS = {"cost", "market", "fee", "finance", "timing", "program", "design", "method", "law"}
 TIERS = {"Spokane", "Wash.", "U.S.", "est", "law"}
-STATUS = {"placeholder", "proxy", "observed", "calibrated", "validated", "rule"}
+OURS = {"placeholder", "setting", "backup"}   # our own figures: the card calls them est
+STATUS = OURS | {"proxy", "observed", "calibrated", "validated", "rule"}
 GROUPS = {r["items"] for r in REG["rows"]}
 block = JS[JS.index("const FIELDS = ["):JS.index("const isPct")]
 FIELDS = set(re.findall(r'\["(\w+)", "', block))
@@ -58,8 +59,8 @@ for r in rows:
     check(r.get("what") and r.get("units") and r.get("source"), f"{p}: what it is, its units, and a source")
     check(r.get("kind") in KINDS and r.get("tier") in TIERS and r.get("status") in STATUS, f"{p}: kind, tier and status from the lists ({r.get('kind')}, {r.get('tier')}, {r.get('status')})")
     check((r["kind"] == "law") == (r["tier"] == "law"), f"{p}: laws, and only laws, have the tier law")
-    check(r["status"] != "placeholder" or r["tier"] == "est", f"{p}: a placeholder is labeled est on the card")
-    check(r["tier"] != "est" or r["status"] == "placeholder", f"{p}: a number the card calls est is a placeholder here")
+    check(r["status"] not in OURS or r["tier"] == "est", f"{p}: our own figure is labeled est on the card")
+    check(r["tier"] != "est" or r["status"] in OURS, f"{p}: a number the card calls est is ours here")
     check(sum(k in r for k in ("field", "rule", "gap")) == 1, f"{p}: one of field (the reader can change it), rule (law), or gap (why not yet)")
     if "field" in r:
         check(r["field"] in FIELDS or r["field"] == "units", f"{p}: field {r['field']} is in Your numbers")
@@ -94,6 +95,11 @@ check(len(gaps) <= MOST_GAPS, f"{len(gaps)} numbers a reader can't change, up fr
 for k in EV["items"]:
     if k.startswith("assume."):
         check(k[7:] in D, f"evidence {k} copies a block data/proforma.json no longer has")
+
+# Issue 324, part 2: every figure of ours has been tried on the test lots (tools/flips.py --write), and nothing else.
+for r in rows:
+    check(("flips" in r) == (r["tier"] == "est") and 0 <= r.get("flips", 0) <= A["flips"]["lots"], f"{r['path']}: run python3 tools/flips.py --write")
+    check(r["kind"] != "method" or r["status"] != "placeholder", f"{r['path']}: a model setting is a setting")
 
 # Ranks from tools/sensitivity.py, if written, are 1..n without gaps.
 ranks = sorted([r["rank"] for r in rows if "rank" in r] + [r["rank"] for r in A.get("live", [])])
