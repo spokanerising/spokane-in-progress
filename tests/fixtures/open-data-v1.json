@@ -1,0 +1,1033 @@
+{
+ "definitions": {
+  "byStage": {
+   "properties": {
+    "applied": {
+     "additionalProperties": false,
+     "properties": {
+      "adus": {
+       "type": "integer"
+      },
+      "homes": {
+       "type": "integer"
+      },
+      "houses": {
+       "type": "integer"
+      },
+      "projectHomes": {
+       "type": "integer"
+      },
+      "projects": {
+       "type": "integer"
+      }
+     },
+     "required": [
+      "projects",
+      "projectHomes",
+      "houses",
+      "adus",
+      "homes"
+     ],
+     "type": "object"
+    },
+    "approved": {
+     "additionalProperties": false,
+     "properties": {
+      "adus": {
+       "type": "integer"
+      },
+      "homes": {
+       "type": "integer"
+      },
+      "houses": {
+       "type": "integer"
+      },
+      "projectHomes": {
+       "type": "integer"
+      },
+      "projects": {
+       "type": "integer"
+      }
+     },
+     "required": [
+      "projects",
+      "projectHomes",
+      "houses",
+      "adus",
+      "homes"
+     ],
+     "type": "object"
+    },
+    "complete": {
+     "additionalProperties": false,
+     "properties": {
+      "adus": {
+       "type": "integer"
+      },
+      "homes": {
+       "type": "integer"
+      },
+      "houses": {
+       "type": "integer"
+      },
+      "projectHomes": {
+       "type": "integer"
+      },
+      "projects": {
+       "type": "integer"
+      }
+     },
+     "required": [
+      "projects",
+      "projectHomes",
+      "houses",
+      "adus",
+      "homes"
+     ],
+     "type": "object"
+    },
+    "construction": {
+     "additionalProperties": false,
+     "properties": {
+      "adus": {
+       "type": "integer"
+      },
+      "homes": {
+       "type": "integer"
+      },
+      "houses": {
+       "type": "integer"
+      },
+      "projectHomes": {
+       "type": "integer"
+      },
+      "projects": {
+       "type": "integer"
+      }
+     },
+     "required": [
+      "projects",
+      "projectHomes",
+      "houses",
+      "adus",
+      "homes"
+     ],
+     "type": "object"
+    },
+    "exploring": {
+     "additionalProperties": false,
+     "properties": {
+      "adus": {
+       "type": "integer"
+      },
+      "homes": {
+       "type": "integer"
+      },
+      "houses": {
+       "type": "integer"
+      },
+      "projectHomes": {
+       "type": "integer"
+      },
+      "projects": {
+       "type": "integer"
+      }
+     },
+     "required": [
+      "projects",
+      "projectHomes",
+      "houses",
+      "adus",
+      "homes"
+     ],
+     "type": "object"
+    },
+    "stalled-applied": {
+     "additionalProperties": false,
+     "properties": {
+      "adus": {
+       "type": "integer"
+      },
+      "homes": {
+       "type": "integer"
+      },
+      "houses": {
+       "type": "integer"
+      },
+      "projectHomes": {
+       "type": "integer"
+      },
+      "projects": {
+       "type": "integer"
+      }
+     },
+     "required": [
+      "projects",
+      "projectHomes",
+      "houses",
+      "adus",
+      "homes"
+     ],
+     "type": "object"
+    },
+    "stalled-exploring": {
+     "additionalProperties": false,
+     "properties": {
+      "adus": {
+       "type": "integer"
+      },
+      "homes": {
+       "type": "integer"
+      },
+      "houses": {
+       "type": "integer"
+      },
+      "projectHomes": {
+       "type": "integer"
+      },
+      "projects": {
+       "type": "integer"
+      }
+     },
+     "required": [
+      "projects",
+      "projectHomes",
+      "houses",
+      "adus",
+      "homes"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "exploring",
+    "applied",
+    "approved",
+    "construction",
+    "complete",
+    "stalled-exploring",
+    "stalled-applied"
+   ],
+   "type": "object"
+  },
+  "counts": {
+   "additionalProperties": false,
+   "properties": {
+    "adus": {
+     "type": "integer"
+    },
+    "homes": {
+     "type": "integer"
+    },
+    "houses": {
+     "type": "integer"
+    },
+    "projectHomes": {
+     "type": "integer"
+    },
+    "projects": {
+     "type": "integer"
+    }
+   },
+   "required": [
+    "projects",
+    "projectHomes",
+    "houses",
+    "adus",
+    "homes"
+   ],
+   "type": "object"
+  },
+  "groups": {
+   "properties": {
+    "complete": {
+     "additionalProperties": false,
+     "properties": {
+      "adus": {
+       "type": "integer"
+      },
+      "homes": {
+       "type": "integer"
+      },
+      "houses": {
+       "type": "integer"
+      },
+      "projectHomes": {
+       "type": "integer"
+      },
+      "projects": {
+       "type": "integer"
+      }
+     },
+     "required": [
+      "projects",
+      "projectHomes",
+      "houses",
+      "adus",
+      "homes"
+     ],
+     "type": "object"
+    },
+    "exploring": {
+     "additionalProperties": false,
+     "properties": {
+      "adus": {
+       "type": "integer"
+      },
+      "homes": {
+       "type": "integer"
+      },
+      "houses": {
+       "type": "integer"
+      },
+      "projectHomes": {
+       "type": "integer"
+      },
+      "projects": {
+       "type": "integer"
+      }
+     },
+     "required": [
+      "projects",
+      "projectHomes",
+      "houses",
+      "adus",
+      "homes"
+     ],
+     "type": "object"
+    },
+    "pipeline": {
+     "additionalProperties": false,
+     "properties": {
+      "adus": {
+       "type": "integer"
+      },
+      "homes": {
+       "type": "integer"
+      },
+      "houses": {
+       "type": "integer"
+      },
+      "projectHomes": {
+       "type": "integer"
+      },
+      "projects": {
+       "type": "integer"
+      }
+     },
+     "required": [
+      "projects",
+      "projectHomes",
+      "houses",
+      "adus",
+      "homes"
+     ],
+     "type": "object"
+    },
+    "stalledApplied": {
+     "additionalProperties": false,
+     "properties": {
+      "adus": {
+       "type": "integer"
+      },
+      "homes": {
+       "type": "integer"
+      },
+      "houses": {
+       "type": "integer"
+      },
+      "projectHomes": {
+       "type": "integer"
+      },
+      "projects": {
+       "type": "integer"
+      }
+     },
+     "required": [
+      "projects",
+      "projectHomes",
+      "houses",
+      "adus",
+      "homes"
+     ],
+     "type": "object"
+    },
+    "stalledExploring": {
+     "additionalProperties": false,
+     "properties": {
+      "adus": {
+       "type": "integer"
+      },
+      "homes": {
+       "type": "integer"
+      },
+      "houses": {
+       "type": "integer"
+      },
+      "projectHomes": {
+       "type": "integer"
+      },
+      "projects": {
+       "type": "integer"
+      }
+     },
+     "required": [
+      "projects",
+      "projectHomes",
+      "houses",
+      "adus",
+      "homes"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "exploring",
+    "pipeline",
+    "complete",
+    "stalledExploring",
+    "stalledApplied"
+   ],
+   "type": "object"
+  },
+  "home": {
+   "additionalProperties": false,
+   "properties": {
+    "address": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "councilDistrict": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "filed": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "id": {
+     "type": "string"
+    },
+    "kind": {
+     "type": "string"
+    },
+    "lat": {
+     "type": "number"
+    },
+    "lng": {
+     "type": "number"
+    },
+    "neighborhoodCouncil": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "permitUrl": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "stage": {
+     "additionalProperties": false,
+     "properties": {
+      "code": {
+       "enum": [
+        "exploring",
+        "applied",
+        "approved",
+        "construction",
+        "complete",
+        "stalled-exploring",
+        "stalled-applied"
+       ],
+       "type": "string"
+      },
+      "label": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "code",
+      "label"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "id",
+    "kind",
+    "stage",
+    "address",
+    "lat",
+    "lng",
+    "filed",
+    "neighborhoodCouncil",
+    "councilDistrict",
+    "permitUrl"
+   ],
+   "type": "object"
+  },
+  "project": {
+   "additionalProperties": false,
+   "properties": {
+    "address": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "buildingType": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "councilDistrict": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "firstFiled": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "id": {
+     "type": "string"
+    },
+    "lastActivity": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "lat": {
+     "type": "number"
+    },
+    "lng": {
+     "type": "number"
+    },
+    "middleHousing": {
+     "type": "boolean"
+    },
+    "name": {
+     "type": "string"
+    },
+    "neighborhoodCouncil": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "parcel": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "revision": {
+     "type": "string"
+    },
+    "stage": {
+     "additionalProperties": false,
+     "properties": {
+      "code": {
+       "enum": [
+        "exploring",
+        "applied",
+        "approved",
+        "construction",
+        "complete",
+        "stalled-exploring",
+        "stalled-applied"
+       ],
+       "type": "string"
+      },
+      "label": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "code",
+      "label"
+     ],
+     "type": "object"
+    },
+    "stageSince": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "stageSinceEstimated": {
+     "type": "boolean"
+    },
+    "stories": {
+     "type": [
+      "integer",
+      "null"
+     ]
+    },
+    "units": {
+     "type": [
+      "integer",
+      "null"
+     ]
+    },
+    "unitsEstimated": {
+     "type": "boolean"
+    },
+    "url": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "id",
+    "name",
+    "address",
+    "url",
+    "stage",
+    "stageSince",
+    "stageSinceEstimated",
+    "units",
+    "unitsEstimated",
+    "buildingType",
+    "middleHousing",
+    "stories",
+    "neighborhoodCouncil",
+    "councilDistrict",
+    "lat",
+    "lng",
+    "parcel",
+    "firstFiled",
+    "lastActivity",
+    "revision"
+   ],
+   "type": "object"
+  },
+  "projectDetail": {
+   "additionalProperties": false,
+   "properties": {
+    "address": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "buildingType": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "cityDescription": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "councilDistrict": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "description": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "descriptionTidiedByAI": {
+     "type": "boolean"
+    },
+    "firstFiled": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "homesPerAcre": {
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "id": {
+     "type": "string"
+    },
+    "incentives": {
+     "items": {
+      "additionalProperties": false,
+      "properties": {
+       "date": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "program": {
+        "type": "string"
+       },
+       "source": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "status": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "term": {
+        "type": [
+         "integer",
+         "null"
+        ]
+       },
+       "units": {
+        "type": [
+         "integer",
+         "null"
+        ]
+       }
+      },
+      "required": [
+       "program",
+       "term",
+       "status",
+       "date",
+       "units",
+       "source"
+      ],
+      "type": "object"
+     },
+     "type": "array"
+    },
+    "lastActivity": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "lat": {
+     "type": "number"
+    },
+    "lng": {
+     "type": "number"
+    },
+    "lotAcres": {
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "middleHousing": {
+     "type": "boolean"
+    },
+    "milesToFrequentTransit": {
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "milestones": {
+     "items": {
+      "additionalProperties": false,
+      "properties": {
+       "date": {
+        "type": "string"
+       },
+       "estimated": {
+        "type": "boolean"
+       },
+       "label": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "date",
+       "label",
+       "estimated"
+      ],
+      "type": "object"
+     },
+     "type": "array"
+    },
+    "name": {
+     "type": "string"
+    },
+    "neighborhoodCouncil": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "parcel": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "people": {
+     "items": {
+      "additionalProperties": false,
+      "properties": {
+       "name": {
+        "type": "string"
+       },
+       "role": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "role",
+       "name"
+      ],
+      "type": "object"
+     },
+     "type": "array"
+    },
+    "permits": {
+     "items": {
+      "additionalProperties": false,
+      "properties": {
+       "filed": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "number": {
+        "type": "string"
+       },
+       "status": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "type": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "url": {
+        "type": [
+         "string",
+         "null"
+        ]
+       }
+      },
+      "required": [
+       "number",
+       "type",
+       "status",
+       "filed",
+       "url"
+      ],
+      "type": "object"
+     },
+     "type": "array"
+    },
+    "revision": {
+     "type": "string"
+    },
+    "sources": {
+     "type": "array"
+    },
+    "stage": {
+     "additionalProperties": false,
+     "properties": {
+      "code": {
+       "enum": [
+        "exploring",
+        "applied",
+        "approved",
+        "construction",
+        "complete",
+        "stalled-exploring",
+        "stalled-applied"
+       ],
+       "type": "string"
+      },
+      "label": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "code",
+      "label"
+     ],
+     "type": "object"
+    },
+    "stageSince": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "stageSinceEstimated": {
+     "type": "boolean"
+    },
+    "stories": {
+     "type": [
+      "integer",
+      "null"
+     ]
+    },
+    "units": {
+     "type": [
+      "integer",
+      "null"
+     ]
+    },
+    "unitsEstimated": {
+     "type": "boolean"
+    },
+    "url": {
+     "type": "string"
+    },
+    "zoning": {
+     "type": [
+      "string",
+      "null"
+     ]
+    }
+   },
+   "required": [
+    "id",
+    "name",
+    "address",
+    "url",
+    "stage",
+    "stageSince",
+    "stageSinceEstimated",
+    "units",
+    "unitsEstimated",
+    "buildingType",
+    "middleHousing",
+    "stories",
+    "neighborhoodCouncil",
+    "councilDistrict",
+    "lat",
+    "lng",
+    "parcel",
+    "firstFiled",
+    "lastActivity",
+    "revision",
+    "description",
+    "descriptionTidiedByAI",
+    "cityDescription",
+    "zoning",
+    "lotAcres",
+    "homesPerAcre",
+    "milesToFrequentTransit",
+    "people",
+    "permits",
+    "milestones",
+    "incentives",
+    "sources"
+   ],
+   "type": "object"
+  }
+ },
+ "files": {
+  "areas.json": {
+   "areas": "array",
+   "count": "integer",
+   "schemaVersion": "string",
+   "snapshot": "string"
+  },
+  "changelog.json": {
+   "policy": "string",
+   "schemaVersion": "string",
+   "versions": "array"
+  },
+  "homes.json": {
+   "count": "integer",
+   "homes": "array",
+   "schemaVersion": "string",
+   "snapshot": "string"
+  },
+  "ids.json": {
+   "current": "array",
+   "moved": "object",
+   "retired": "object",
+   "schemaVersion": "string",
+   "snapshot": "string"
+  },
+  "manifest.json": {
+   "csv": "string",
+   "docs": "string",
+   "files": "object",
+   "generated": "string",
+   "license": "object",
+   "projectDetail": "string",
+   "refresh": "string",
+   "schemaVersion": "string",
+   "snapshot": "string",
+   "sourceFreshness": "object"
+  },
+  "projects.json": {
+   "count": "integer",
+   "projects": "array",
+   "schemaVersion": "string",
+   "snapshot": "string"
+  },
+  "projects/{id}.json": {
+   "project": "object",
+   "schemaVersion": "string",
+   "snapshot": "string"
+  },
+  "schema.json": {
+   "$schema": "string",
+   "conventions": "object",
+   "definitions": "object",
+   "title": "string",
+   "version": "string"
+  },
+  "summary.json": {
+   "byStage": "object",
+   "groups": "object",
+   "note": "string",
+   "schemaVersion": "string",
+   "snapshot": "string",
+   "stageLabels": "object",
+   "stages": "array",
+   "unknownUnits": "integer"
+  }
+ },
+ "groups": {
+  "complete": [
+   "complete"
+  ],
+  "exploring": [
+   "exploring"
+  ],
+  "pipeline": [
+   "applied",
+   "approved",
+   "construction"
+  ],
+  "stalledApplied": [
+   "stalled-applied"
+  ],
+  "stalledExploring": [
+   "stalled-exploring"
+  ]
+ }
+}

@@ -522,20 +522,21 @@ def validate(files, totals=None):
     if totals:
         city = files["summary.json"]["byStage"]
         want = totals.get("city") or {}
-        for name in branding.STAGE_NAMES:
+        def match(ours, theirs, name, where=""):
             codes = list(STALLED_CODES.values()) if name == "Stalled" else [STAGE_CODES.get(name)]
-            got = {k: sum(city[c][k] for c in codes if c) for k in ("projects", "projectHomes", "houses", "adus", "homes")}
-            have = {k: (want.get(name) or {}).get(k, 0) for k in got}
+            got = {k: sum(ours[c][k] for c in codes if c) for k in COUNT}
+            have = {k: (theirs.get(name) or {}).get(k, 0) for k in COUNT}
             if got != have:
-                errors.append(f"{name}: open data {got} but the site {have}")
+                errors.append(f"{where}{name}: open data {got} but the site {have}")
+
+        for name in branding.STAGE_NAMES:
+            match(city, want, name)
         areas = {a["id"]: a["byStage"] for a in files["areas.json"]["areas"]}
         for kind, prefix in (("hoods", "n/"), ("districts", "d/")):
             for name, bucket in (totals.get(kind) or {}).items():
                 aid = prefix + (slug(name) if kind == "hoods" else str(name))
-                homes = sum(v.get("homes", 0) for v in bucket.values())
-                got = sum(v["homes"] for v in (areas.get(aid) or _blank()).values())
-                if got != homes:
-                    errors.append(f"{aid}: open data {got} homes but the site {homes}")
+                for stage_name in branding.STAGE_NAMES:
+                    match(areas.get(aid) or _blank(), bucket, stage_name, f"{aid} ")
     return errors
 
 
