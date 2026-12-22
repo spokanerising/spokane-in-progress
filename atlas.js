@@ -618,7 +618,13 @@
     if (!m) return "";
     if (m.busy || m.key !== comboKey()) return `<p class="cmb__busy" role="status">Working out the money…</p>`;   // other lots or figures: comboMoney() starts again
     const r = m.r, w = r && r.whole, a = r && r.apart;
-    if (!w || !w.design || !a) return "";
+    if (!w || !a) return "";
+    // Lots nothing fits on by itself: Separately buys them too, so both ways pay for the same lots.
+    const nameOf = (id) => esc(lotName(byId.get(id))), list = (xs) => (xs.length > 2 ? `${xs.slice(0, -1).join(", ")}, and ${xs[xs.length - 1]}` : xs.join(" and "));
+    const idle = r.parts.map((x, i) => ({ x, id: combo.ids[i] })).filter((q) => !q.x.design), idleCost = idle.reduce((t, q) => t + q.x.cost, 0);
+    const idleSay = idle.length ? `No design fits ${list(idle.map((q) => nameOf(q.id)))} ${idle.length > 1 ? "on their own" : "by itself"}. ` : "";
+    if (!w.design) return `<h3 class="cmb__h">Does it pencil?</h3>
+      <p class="cmb__why">${idle.length === r.parts.length ? "No design fits these lots, one by one or joined" : `${idleSay}No design fits the joined site`}, so there is no money to compare.</p>`;
     const pass = (x) => (x.status === "passes" ? "Yes" : x.status === "conditional" ? "If approved" : "No");
     const row = (k, x, y, c) => `<tr><th scope="row">${k}</th><td>${x}</td><td><strong>${y}</strong></td><td class="cmb__d">${c}</td></tr>`;
     const per0 = a.cost / a.homes, per1 = w.cost / w.homes, pc = Math.round((per1 / per0 - 1) * 100);
@@ -644,18 +650,20 @@
     return `<h3 class="cmb__h">Does it pencil?</h3>
       <table class="cmb__mt"><thead><tr><th></th><th scope="col">Separately</th><th scope="col">Together</th><th scope="col">Change</th></tr></thead><tbody>
         ${row("Homes", n0(a.homes), n0(w.homes), w.homes === a.homes ? "Same" : `${w.homes > a.homes ? "+" : "−"}${Math.abs(w.homes - a.homes)}`)}
-        ${row("Cost per home", usd(Math.round(per0 / 1000) * 1000), usd(Math.round(per1 / 1000) * 1000), pc ? `${pc > 0 ? "+" : "−"}${Math.abs(pc)}%` : "Same")}
+        ${a.homes ? row("Cost per home", usd(Math.round(per0 / 1000) * 1000), usd(Math.round(per1 / 1000) * 1000), pc ? `${pc > 0 ? "+" : "−"}${Math.abs(pc)}%` : "Same") : ""}
         ${need0 && needOf(w) ? (same ? row(w.tenure === "rent" ? "Rent needed, a month" : "Price needed, each", bare(need0), bare(needOf(w)), needC) : row("Rent or price needed", need0, needOf(w), needC)) : ""}
         ${row("Profit", usd(Math.round(a.profit / 1000) * 1000), usd(Math.round(w.profit / 1000) * 1000), signUsd(gain))}
         ${row("Pencils", passes0, pass(w), "")}
       </tbody></table>
       <p class="cmb__why">${verdict}</p>
-      <p class="cmb__how">Together: ${esc(cap(w.name))}. Separately: ${r.parts.map((x, i) => (x.design ? `${esc(lotName(byId.get(combo.ids[i])))}, ${esc(x.name)}` : "")).filter(Boolean).join("; ")}.</p>
+      ${idle.length ? `<p class="cmb__why cmb__idle">${idleSay}Separately still counts about <strong>${usd(k1(idleCost))}</strong> to buy ${idle.length > 1 ? "them" : "it"}, with nothing built, so both ways pay for the same lots.</p>` : ""}
+      ${r.split.length ? `<p class="cmb__why cmb__split">The line for ${list(r.split.map((k) => ({ mfte: "the property tax exemption", qct: "the tax credit bonus", tif: "traffic fees" }[k])))} runs between these lots. Together goes by the middle of the joined site; the city may see it differently.</p>` : ""}
+      <p class="cmb__how">Together: ${esc(cap(w.name))}. Separately: ${r.parts.map((x, i) => `${nameOf(combo.ids[i])}, ${x.design ? esc(x.name) : "nothing built"}`).join("; ")}.</p>
       <div class="cmb__in">
         <label>Price for all ${combo.ids.length} lots <span>$<input type="text" inputmode="numeric" data-cmb-in="price" value="${priceSet ? n0(combo.price) : ""}" placeholder="${n0(r.land)}" aria-describedby="cmb-in-note"></span></label>
         <label>Cost to join them <span>$<input type="text" inputmode="numeric" data-cmb-in="join" value="${joinSet ? n0(combo.join) : ""}" placeholder="0" aria-describedby="cmb-in-note"></span></label>
       </div>
-      <p class="atlas__fine" id="cmb-in-note">Each lot is priced as its own card prices it, ${usd(r.land)} for all ${combo.ids.length}${priceSet ? `; together uses your ${usd(combo.price)}` : ""}${joinSet ? `, plus ${usd(combo.join)} to join them` : ""}. Owners often ask more for lots a builder needs to join: enter a price to test that. The cost to join is the survey and the city’s fees for a boundary line adjustment.</p>`;
+      <p class="atlas__fine" id="cmb-in-note">${r.shared.map((g) => `The county records the same ${usd(g.price)} sale in ${g.year} on ${list(g.ids.map(nameOf))}, so it counts once, split between them. `).join("")}${r.guess.length ? `The county gives no land value for ${list(r.guess.map(nameOf))}, so the price there is an estimate from lot size and zone. ` : ""}${r.shared.reduce((t, g) => t + g.ids.length, 0) === r.parts.length ? "That comes to" : `Each ${r.shared.length ? "other " : ""}lot is priced as its own card prices it,`} ${usd(r.land)} for all ${combo.ids.length}${priceSet ? `; together uses your ${usd(combo.price)}` : ""}${joinSet ? `, plus ${usd(combo.join)} to join them` : ""}. Owners often ask more for lots a builder needs to join: enter a price to test that. The cost to join is the survey and the city’s fees for a boundary line adjustment.</p>`;
   }
 
   // ---- search ------------------------------------------------------------------------
