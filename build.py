@@ -27,10 +27,12 @@ import urllib.request
 
 import net
 from datetime import date, datetime, timedelta, timezone
+from zoneinfo import ZoneInfo
 
 import city_records as cr
 import review_queue
 import candidates
+import corrections
 import branding
 import describe_ai
 import display_tidy
@@ -656,6 +658,25 @@ def source_dates():
                 out[key] = value
         except (OSError, ValueError):
             pass
+    # For About's "How current each source is" (issue 444): the plat map's last
+    # read, the newest Accela export, finish date and county read, and the
+    # last day a news story was looked at.
+    def newest(path, days):
+        try:
+            with open(os.path.join("data", path), encoding="utf-8") as handle:
+                found = [d for d in days(json.load(handle)) if re.match(r"\d{4}-\d{2}-\d{2}", d or "")]
+            return max(found, default="")
+        except (OSError, ValueError, AttributeError, TypeError, IndexError):
+            return ""
+    for key, path, days in (
+            ("plats", "plats.json", lambda x: [x.get("fetchedAt")]),
+            ("portal", "accela-exports.json", lambda x: [f.get("asOf") for f in x["files"].values()]),
+            ("finishDates", "final-dates.json", lambda x: [v[0] for v in x.values()]),
+            ("county", "parcel-facts.json", lambda x: [v.get("checked") for v in x.values()]),
+            ("news", "news-index.json", lambda x: [v.get("firstSeen") for v in x.values()])):
+        value = newest(path, days)
+        if value:
+            out[key] = value
     return out
 
 
@@ -1593,6 +1614,13 @@ def main():
         return notes
     soft("City documents", city_docs)
 
+    # A refresh in the evening runs on the next day's date in UTC: "Last
+    # checked" is Spokane's day (issue 440).
+    here = datetime.now(ZoneInfo("America/Los_Angeles")).date().isoformat()
+    for p in projects:
+        if (p.get("lastVerified") or "") > here:
+            p["lastVerified"] = here
+
     projects.sort(key=lambda p: p.get("statusUpdated") or "", reverse=True)
 
     # Every project's id must be unique: it's the project's link (?p=, and
@@ -1681,6 +1709,7 @@ def main():
     # What changed on each project since the last build (see changes.py),
     # read by the pages below.
     soft("What changed", changes.update, projects)
+    soft("Corrections", corrections.build, edit_history, projects)
     # The Latest page's feed (latest.py, issue 242): data/latest.json and
     # data/latest.xml (RSS); held-back updates become build notes for /admin/.
     soft("Latest feed", latest.run, projects)

@@ -84,6 +84,12 @@
   const OLD = " Older than usual: the latest refresh may have failed.";
   // A model setting's source, from the register (proforma/assumptions.json), once the spreadsheet has loaded it.
   const regSrc = (k) => { const r = REG && REG.rows.find((x) => x.field === k); return r ? [r.tier, r.source] : null; };
+  // What Spokane's new townhomes sold for (evidence.py, issue 324), beside the townhome price it doesn't set yet.
+  const townSold = () => {
+    const s = SNAP.ev && SNAP.ev["sale.sqft.town"], c = SNAP.ev && SNAP.ev["check.townSale"];
+    if (st.type !== "town" || !s || s.status !== "observed") return "";
+    return ` For comparison, ${n0(s.n)} new townhomes in ${n0(s.projects)} Spokane developments sold for a middle price of $${n0(s.value)} a sq. ft. (half between $${n0(s.lo)} and $${n0(s.hi)}), from the county’s parcel pages${c && c.status === "observed" ? `; our figure is typically ${pct(c.absError)} off those sales` : ""}.`;
+  };
   const tag = (k) => {
     const t = typeOf(st.type), P = lot.P, MARKET = SNAP.market, RENTS = SNAP.rents, pv = SNAP.prov;
     const s = k === "cost" ? ((u) => u.id ? ["Spokane", `The middle of ${u.n} public sources, moved to today’s prices: ${u.sources.map((x) => `${x.label}, $${n0(x.value)}`).join("; ")}. Before design, fees, sales tax, site work, parking and land`] : ["Wash.", t.costSrc])(E.sqftCost(st.type, ctx())) : k === "land" && P.landValue ? ["Spokane", "County assessed land value for this lot; sale prices often run higher"]
@@ -91,7 +97,7 @@
       : k === "tif" ? ["Spokane", `${D.sources.tif[1]}: ${lot.tif}${lot.tifMapped ? "" : " (estimated from the lot’s location; the city’s map decides)"}`]
       : k === "rent" && SNAP.uw ? ["Spokane", `The average of the homes by bedroom above: Spokane County apartment rents from the University of Washington’s survey (${quarterName(SNAP.uw.quarter)})${E.zipRent(ctx(), 1) ? `, adjusted for ZIP code ${lot.zip} by bedrooms with HUD’s Small Area Fair Market Rents (${D.rentZip.year})` : zipRatio("rent") ? `, adjusted for ZIP code ${lot.zip} with Zillow’s typical rents` : ""}.${pv.uw.stale ? OLD : ""}`]
       : k === "rent" && zipRatio("rent") ? ((z) => ["Spokane", `A placeholder level for new apartments, adjusted for ZIP code ${lot.zip}: Zillow’s typical rent there is $${n0(z.here)}, against $${n0(z.city)} citywide (${monthName(MARKET.month.rent)}).${pv.market.stale ? OLD : ""}`])(zipRatio("rent"))
-      : k === "sale" && zipRatio(saleKey()) ? ((z) => ["Spokane", `A placeholder level for new homes, adjusted for ZIP code ${lot.zip}: Zillow’s typical ${saleKey() === "condo" ? "condo" : "home"} value there is ${usd(z.here)}, against ${usd(z.city)} citywide${MARKET.newHome ? `. New homes in the Spokane area sold for a median ${usd(MARKET.newHome.price)} in ${monthName(MARKET.newHome.month)}` : ""}.${pv.market.stale ? OLD : ""}`])(zipRatio(saleKey()))
+      : k === "sale" && zipRatio(saleKey()) ? ((z) => ["Spokane", `Our price level for new homes, adjusted for ZIP code ${lot.zip}: Zillow’s typical ${saleKey() === "condo" ? "condo" : "home"} value there is ${usd(z.here)}, against ${usd(z.city)} citywide${MARKET.newHome ? `. New homes in the Spokane area sold for a median ${usd(MARKET.newHome.price)} in ${monthName(MARKET.newHome.month)}` : ""}.${townSold()}${pv.market.stale ? OLD : ""}`])(zipRatio(saleKey()))
       : (k === "rate" || k === "perm") && D.rates.live ? ["U.S.", `${k === "rate" ? `SOFR (New York Fed), ${pct(D.rates.sofr, 2)}, plus ${D.rates.constructionSpread * 100} points` : `10-year Treasury, ${pct(D.rates.t10, 2)}, plus ${D.rates.permSpread * 100} points`}; updated weekly, as of ${dayName(D.rates.asOf)}.${pv.rates.stale ? OLD : ""}`]
       : (k === "rate" || k === "perm") ? ["est", `This week’s rates didn’t load, so this uses ${k === "rate" ? "SOFR" : "the 10-year Treasury"} as of ${dayName(D.rates.asOf)}`]
       : k === "time" && E.buildMonths(st.type, ctx()).kind === "observed" ? ((b) => { const it = SNAP.ev[b.id], g = b.id.endsWith("small") ? "2 to 4" : "5 or more";

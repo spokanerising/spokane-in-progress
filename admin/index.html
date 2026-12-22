@@ -77,6 +77,15 @@
         </table>
       </section>
 
+      <section class="admin__group" data-group="newsays" id="newsays-group" hidden>
+        <h2 class="admin__grouphead"><button type="button" aria-expanded="true">The news says otherwise <span class="admin__n"></span></button>
+          <span class="admin__gnote">A story from the last year gives a different home count, or says work has started or finished. Open it, then pick one.</span></h2>
+        <table class="admin__table admin__table--says">
+          <thead><tr><th scope="col">Project</th><th scope="col">Story</th><th scope="col">Which is right?</th></tr></thead>
+          <tbody id="newsays-rows"></tbody>
+        </table>
+      </section>
+
       <section class="admin__group" data-group="news" id="news-group" hidden>
         <h2 class="admin__grouphead"><button type="button" aria-expanded="true">News to review <span class="admin__n"></span></button>
           <span class="admin__gnote">Stories that might be about a project, but not surely enough to publish on their own (issue 15).
@@ -288,9 +297,9 @@
 
   // ---- Counts, filter chips and the tabs' lines ----------------------------------------------
   // Needs you holds one group per kind of decision, in this order.
-  const ORDER = ["units", "part", "likely", "sepa", "news", "reports", "contract", "sure", "desc", "file", "check", "pin", "count", "orphan", "fix", "hand"];
+  const ORDER = ["units", "part", "likely", "sepa", "newsays", "news", "reports", "contract", "sure", "desc", "file", "check", "pin", "count", "orphan", "fix", "hand"];
   const SHORT = { desc: "AI descriptions", units: "Unit updates", part: "Part of a project", file: "Part of your file", sure: "Would publish", likely: "Ready",
-    sepa: "Checklist differences", news: "News to review", reports: "Missing reports", contract: "From a contract", orphan: "Points nowhere", check: "Is it housing?", pin: "No pin", count: "No home count",
+    sepa: "Checklist differences", newsays: "News differs", news: "News to review", reports: "Missing reports", contract: "From a contract", orphan: "Points nowhere", check: "Is it housing?", pin: "No pin", count: "No home count",
     fix: "Fix the file", hand: "Needs a hand" };
   const counts = { due: null, errors: null, notes: null, stale: 0 };
   let filter = "all", loaded = false;
@@ -835,6 +844,43 @@
           });
       });
       if (new URLSearchParams(location.search).get("f") === "news") filter = "news";
+    }
+  } catch {}
+  tally();
+
+  // ---- The news says otherwise (issue 442): a story's home count or stage isn't ours -----------
+  const saysRows = $("newsays-rows");
+  try {
+    const key = (r) => `w:${r.project}:${r.field}:${r.says}`;
+    const found = (await get("/data/news-conflicts.json")).filter((r) => byId[r.project]);
+    forget("w:", new Set(found.map(key)));
+    // Settled since the list was made (an edit, or the city caught up): gone.
+    const rows = found.filter((r) => done[key(r)] || byId[r.project][r.field] === r.ours);
+    const label = (r, v) => (r.field === "status" ? (window.Stages ? Stages.label(v) : v) : `${Number(v).toLocaleString()} homes`);
+    if (rows.length) {
+      $("newsays-group").hidden = false;
+      saysRows.innerHTML = rows.map((r, i) => {
+        const was = done[key(r)];
+        return `<tr><td><a href="/p/${encodeURIComponent(r.project)}/">${esc(byId[r.project].name)}</a></td>
+          <td>${link(r.link || r.url, esc(r.headline || r.url))}<small>${esc([r.outlet, isDate(r.date) ? `${nice(r.date)}, ${r.date.slice(0, 4)}` : ""].filter(Boolean).join(" · "))}</small></td>
+          <td><div class="admin__row admin__diff${was ? " is-done" : ""}">Story: ${esc(label(r, r.says))}. Site: ${esc(label(r, r.ours))}.
+            <span class="admin__act">${was ? `<span class="admin__state">${esc(was)}</span>`
+              : `<button type="button" class="btn" data-says="${i}"${off}>Use the story’s</button>
+                 <button type="button" class="btn" data-ours="${i}"${off}>Keep ours</button>`}</span></div></td></tr>`;
+      }).join("");
+      saysRows.addEventListener("click", (e) => {
+        const b = e.target.closest("[data-says], [data-ours]");
+        if (!b || b.disabled) return;
+        const use = "says" in b.dataset, r = rows[Number(use ? b.dataset.says : b.dataset.ours)], p = byId[r.project];
+        const slug = String(r.says).toLowerCase().replace(/[^a-z0-9]+/g, "-");
+        later(b.closest(".admin__diff"), key(r), use ? "Using the story’s" : "Keeping ours",
+          use ? `${label(r, r.says)} after the next build` : `Kept ${label(r, r.ours)}`,
+          (k) => post("/api/edit", use
+            ? { project: r.project, name: p.name, permits: p.permitNumbers || [], set: { [r.field]: r.says }, was: { [r.field]: r.ours },
+                note: `From a news story: ${r.link || r.url}`.slice(0, 300) }
+            : { project: `news-keep-${r.project}--${r.field}--${slug}`, name: `Keep ${p.name} at ${label(r, r.ours)} over a news story`,
+                set: { hidden: true }, note: `Kept over ${r.link || r.url}`.slice(0, 300) }, k));
+      });
     }
   } catch {}
   tally();

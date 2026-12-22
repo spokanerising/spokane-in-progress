@@ -103,13 +103,13 @@
    "evidence": [
     "sale.house",
     "sale.small",
-    "sale.condo"
+    "sale.condo", "sale.sqft.town"
    ],
    "prs": [
     345,
     358
    ],
-   "gap": "Validated for houses only: the nearby median of older houses predicted the last 12 months of house sales with a typical error of 15.8%, bias -1.6%, and 49% inside the predicted middle half (3,801 sales; trained on the 12 months before). No attached/townhouse flag, no size or age; condos too few to test.",
+   "gap": "Validated for houses only: the nearby median of older houses predicted the last 12 months of house sales with a typical error of 15.8%, bias -1.6%, and 49% inside the predicted middle half (3,801 sales; trained on the 12 months before). New townhomes now have sizes from the county's parcel pages (home_sizes.py, issue 324), but 12 developments are too few to change the price formula; proforma/scoring.json asks for 30. Condos too few to test.",
    "checks": [
     "check.sales"
    ]

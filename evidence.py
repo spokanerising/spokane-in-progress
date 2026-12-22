@@ -8,7 +8,7 @@ stand behind it, what it may and may not stand for, and its status:
   unsupported  no responsible figure exists; the card asks what it would take instead
 
 It reads only files the refreshes already saved (uw-rents.json, sales.json, buyers.json, market.json,
-forecast.json, performance.json, proforma.json), so it runs anywhere with no network:
+forecast.json, performance.json, home-sizes.json, proforma.json), so it runs anywhere with no network:
 
   python3 evidence.py            -> data/evidence.json
 
@@ -135,12 +135,56 @@ def sales(sl):
             what, "observed" if len(p) >= 5 else "unsupported", sl.get("source"), sl.get("to"), unit="dollars", n=len(p),
             geo="City of Spokane and its edge", span=[sl.get("from"), sl.get("to")],
             **({"value": int(round(quart(p, 0.5), -3)), "lo": int(round(quart(p, 0.25), -3)), "hi": int(round(quart(p, 0.75), -3))} if len(p) >= 5 else {"why": "fewer than five sales"}),
-            notFor="price per sq. ft. (county records carry no size or year built)")
+            notFor="price per sq. ft. (the county's sales records carry no size; sale.sqft.town has it for new townhomes)")
     out["sale.new"] = item(
         "Sales with a prior permit on the same parcel", "unsupported", sl.get("source"), sl.get("to"),
         n=sum(bool(r[5]) for r in rows) if parcel_permits(sl) else None, audit=sl.get("audit"),
         why="a permit does not establish completion" if parcel_permits(sl) else "permit matches may include adjacent lots",
         notFor="a new-home premium or per-home price across different property types")
+    return out
+
+
+TOWN_DEVS = 10       # developments before a middle price means anything
+TOWN_TEST = 30       # developments before a test may change the price formula (proforma/scoring.json, sales)
+
+
+def town_sales(hs, mk, D):
+    """New townhomes' real sale prices a sq. ft. (home_sizes.py), one vote a development, and how close the Atlas's
+    price formula (engine.js defaults(): salePerSqFt1400, the size curve, Zillow's ZIP ratio) comes to them."""
+    rows = (hs or {}).get("townhomes") or []
+    devs = {}
+    for r in rows:
+        devs.setdefault(r["dev"], []).append(r)
+    what, src = "New townhomes sold, price a sq. ft. of living area", (hs or {}).get("source")
+    test = "The Atlas's townhome price against real sales"
+    if len(devs) < TOWN_DEVS:
+        why = f"fewer than {TOWN_DEVS} developments" if hs else "no county parcel pages read yet"
+        return {"sale.sqft.town": item(what, "unsupported", src, None, n=len(rows), projects=len(devs), why=why),
+                "check.townSale": item(test, "unsupported", src, None, n=len(rows), projects=len(devs), why=why)}
+    last = max(r["date"] for r in rows)
+    per = [quart([r["price"] / r["sqft"] for r in g], 0.5) for g in devs.values()]
+    size = [quart([r["sqft"] for r in g], 0.5) for g in devs.values()]
+    out = {"sale.sqft.town": item(
+        what, "observed", src, last, value=round(quart(per, 0.5)), lo=round(quart(per, 0.25)), hi=round(quart(per, 0.75)),
+        unit="dollars a sq. ft.", n=len(rows), projects=len(devs), sqft=round(quart(size, 0.5)), geo="City of Spokane",
+        span=[min(r["date"] for r in rows), last], fits=f"attached homes on their own lots built since {hs['builtSince']}, first sale after completion, at the price paid then",
+        notFor="any one ZIP code or a condo: the developments are few, and prices aren't moved to today")}
+    city, zips = ((mk or {}).get("city") or {}).get("value"), (mk or {}).get("zip") or {}
+    base = D.get("salePerSqFt1400")
+    errs = []
+    for g in devs.values():
+        e = [base * (1400 / r["sqft"]) ** 0.2 * r["sqft"] * min(1.5, max(0.7, zips[r["zip"]]["value"] / city)) / r["price"] - 1
+             for r in g if base and city and (zips.get(r["zip"]) or {}).get("value")]
+        if e:
+            errs.append(quart(e, 0.5))
+    if len(errs) < TOWN_DEVS:
+        out["check.townSale"] = item(test, "unsupported", src, last, projects=len(errs), why="no Zillow figure for enough of these ZIP codes")
+        return out
+    out["check.townSale"] = item(
+        test, "observed", src, last, absError=round(quart([abs(x) for x in errs], 0.5), 3), bias=round(quart(errs, 0.5), 3), n=len(rows), projects=len(errs),
+        need=TOWN_TEST, enough=len(errs) >= TOWN_TEST, unit="share of the price paid", geo="City of Spokane",
+        fits="how far the formula misses in the middle development; above zero bias is too high",
+        notFor="changing the formula before there are enough developments; today's ZIP ratios stand in for those at each sale")
     return out
 
 
@@ -483,7 +527,7 @@ def scenarios(D):
     """The pro forma's own placeholder blocks: listed so nothing passes for evidence. Each is a 'scenario'."""
     blocks = {"operations": "Operating costs line by line", "build": "Construction by part", "site": "Site prep prices",
               "parking": "Parking costs and fee", "defaults": "Pace, vacancy before the survey, cap rate, margin target",
-              "rentPerSqFt750": "Legacy rent per sq. ft. (used only without the survey)", "salePerSqFt1400": "Sale price per sq. ft. for new homes"}
+              "rentPerSqFt750": "Legacy rent per sq. ft. (used only without the survey)"}
     return {f"assume.{k}": item(v, "scenario", "Spokane in Progress placeholder (data/proforma.json)", D.get("asOf"),
                                 why="no free, unattended Spokane source yet; labeled Estimate on the card") for k, v in blocks.items() if k in D}
 
@@ -493,7 +537,7 @@ def build(today=None, files=None):
     f = dict(proforma=os.path.join("data", "proforma.json"), uw=os.path.join("data", "uw-rents.json"), market=os.path.join("data", "market.json"),
              sales=os.path.join("data", "sales.json"), buyers=os.path.join("data", "buyers.json"), forecast=os.path.join("data", "forecast.json"), history=os.path.join("data", "sales-history.json"),
              performance=os.path.join("data", "performance.json"), costs=os.path.join("data", "costs.json"),
-             ce=os.path.join("proforma", "cost-evidence.json"))
+             ce=os.path.join("proforma", "cost-evidence.json"), sizes=os.path.join("data", "home-sizes.json"))
     f.update(files or {})
     D = read(f["proforma"]) or {}
     items = {}
@@ -501,6 +545,7 @@ def build(today=None, files=None):
     items.update(location(read(f["market"])))
     items.update(sales(read(f["sales"])))
     items.update(new_vs_nearby(read(f["sales"])))
+    items.update(town_sales(read(f["sizes"]), read(f["market"]), D))
     items.update(timing(read(f["forecast"])))
     items.update(validate(read(f["history"])))
     items.update(odds(read(f["performance"])))

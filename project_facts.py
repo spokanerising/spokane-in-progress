@@ -27,6 +27,7 @@ import html
 import json
 import os
 import re
+from datetime import date
 from urllib.parse import quote
 
 import branding
@@ -1016,7 +1017,34 @@ def homes_done(p):
     return f"{n:,} of {units:,}", " homes finished" + (f", in {done[0]:,} of {done[1]:,} buildings" if done else "")
 
 
-def stage_track(p):
+QUIET_MONTHS = 6
+SMALL = "zero one two three four five six seven eight nine".split()
+
+
+def quiet_months(p, today=""):
+    """Whole months since the city last filed anything here (issue 440), once
+    it's been QUIET_MONTHS or more on a project that isn't finished; else 0.
+    app.js says the same (quietMonths())."""
+    last = p.get("lastFiling")
+    if not last or p.get("status") == "Complete":
+        return 0
+    y, m, d = map(int, last.split("-"))
+    ty, tm, td = map(int, (today or date.today().isoformat())[:10].split("-"))
+    n = (ty - y) * 12 + tm - m - (td < d)
+    return n if n >= QUIET_MONTHS else 0
+
+
+def filing_line(p, today=""):
+    """"Last city filing March 17, 2026. Quiet for nine months." A stalled
+    project's stage already says it's quiet, so it gets only the date."""
+    if not p.get("lastFiling") or p.get("status") == "Complete":
+        return ""
+    n = 0 if p.get("status") == "Stalled" else quiet_months(p, today)
+    quiet = f" <b>Quiet for {SMALL[n] if n < 10 else n} months.</b>" if n else ""
+    return f'<p class="track__fresh">Last city filing {e(ap_date(p["lastFiling"]))}.{quiet}</p>'
+
+
+def stage_track(p, today=""):
     # A stalled project shows how far it got, in its gray (issue 194).
     i = stage_index(p.get("stalledFrom") if p.get("status") == "Stalled" and p.get("stalledFrom") else p.get("status"))
     part = homes_done(p)
@@ -1030,7 +1058,8 @@ def stage_track(p):
     since = stage_since(p)
     return (f'<div class="track" style="--stage:{project_css(p)}" role="img" aria-label="Stage: {e(aria)}">{spans}</div>'
             f'<p class="track__label"><b>{gloss(GLOSS_STAGE.get(p.get("status")), e(branding.project_stage_label(p)))}</b>{since}{mark}</p>'
-            + (f'<p class="track__done"><b>{part[0]}</b>{part[1]}</p>' if part else ""))
+            + (f'<p class="track__done"><b>{part[0]}</b>{part[1]}</p>' if part else "")
+            + filing_line(p, today))
 
 
 # ---------------------------------------------------------------------------
@@ -1165,7 +1194,7 @@ def body(p, links, meta=None, built_at="", today="", extra=None):
         "kicker": kicker,
         "numbers": key_numbers(p, (extra or {}).get("rankKey")),
         "incentives": incentive_tags(p),
-        "track": stage_track(p),
+        "track": stage_track(p, today),
         "doc": doc,
         "description": description_html(p),
     }

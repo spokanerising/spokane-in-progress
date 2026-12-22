@@ -15,6 +15,8 @@
 //   _inbox/s/<id>.json          waiting for review
 //   _inbox/p/<id>-<n>.jpg       its photos (n = 1 to 3)
 //   _inbox/d/<day>/<id>.json    published or rejected (the "Done today" list)
+//   _inbox/seen/<project>.json  which waiting card holds the project's "Seen this
+//                               site lately?" answers, or what you last settled
 //   _inbox/.rate/<day>/<hash>   how many a visitor sent today (a hash, never the address)
 // sweep() (below) clears yesterday's done list and counts, and anything older
 // than 90 days, as the Privacy page promises.
@@ -30,6 +32,11 @@ export const MAX_WAITING = 300;    // the inbox is full past this
 export const MAX_PHOTOS = 3;
 export const MAX_PHOTO_BYTES = 3 * 1024 * 1024;
 export const FIELDS = ["status", "units", "stories", "developer", "architect"];
+// "Seen this site lately?" (issue 441): each answer as a stage.
+export const SEEN = { nothing: "", construction: "Under Construction", open: "Complete" };
+export const SEEN_PER_DAY = 25;    // answers per visitor per day
+const SETTLED_DAYS = 60;           // an answer you've dealt with stays quiet this long
+const STATUSES = ["Pre-Application", "Applied", "Approved", "Under Construction", "Complete", "Stalled"];
 const ORIGINS = /^https:\/\/(projects\.spokanerising\.com|[a-z0-9-]+\.spokane-in-progress\.pages\.dev)$/;
 const ID = /^[A-Za-z0-9._-]{1,120}$/;
 const EMAIL = /^[^\s@<>]{1,100}@[^\s@<>]{1,100}\.[^\s@<>]{2,30}$/;
@@ -104,6 +111,46 @@ function changesFrom(raw) {
   return out;
 }
 
+const load = async (bucket, key) => {
+  const o = await bucket.get(key);
+  if (!o) return null;
+  try { return JSON.parse(await o.text()); } catch { return null; }
+};
+const save = (bucket, key, data) => bucket.put(key, JSON.stringify(data), { httpMetadata: { contentType: "application/json" } });
+const newId = (now) => {
+  const rand = crypto.getRandomValues(new Uint8Array(4)).reduce((s, b) => s + b.toString(16).padStart(2, "0"), "");
+  return `${now.toISOString().replace(/\.\d+Z$/, "Z").replace(/[-:]/g, "")}-${rand}`;
+};
+
+// What an answer would change the stage to; "" when the site already says so.
+// "Nothing yet" only disagrees with a project shown as under construction.
+export function seenStage(answer, status) {
+  const to = answer === "nothing" ? (status === "Under Construction" ? "Approved" : "") : SEEN[answer];
+  return to === status ? "" : to;
+}
+
+// One answer: added to the project's waiting card, or starts one. An answer
+// that agrees with the site, or repeats one settled lately, needs nobody.
+async function keepSeen(bucket, { project, name, answer, status }, now) {
+  const key = `_inbox/seen/${project}.json`, at = now.toISOString().replace(/\.\d+Z$/, "Z");
+  const mark = await load(bucket, key), to = seenStage(answer, status);
+  const card = mark && mark.id ? await load(bucket, `_inbox/s/${mark.id}.json`) : null;
+  if (card) {
+    card.seen[answer] = (card.seen[answer] || 0) + 1;
+    card.last = at;
+    // The card suggests what most readers said, of the answers that change something.
+    const top = Object.keys(card.seen).filter((k) => seenStage(k, status)).sort((a, b) => card.seen[b] - card.seen[a])[0];
+    if (top) card.changes = { status: { from: status, to: seenStage(top, status) } };
+    return save(bucket, `_inbox/s/${card.id}.json`, card);
+  }
+  if (!to) return null;
+  if (mark && mark.settled === to && now - new Date(mark.at) < SETTLED_DAYS * 86400000) return null;
+  const id = newId(now);
+  await save(bucket, `_inbox/s/${id}.json`, { id, at, last: at, project, name, seen: { [answer]: 1 }, changes: { status: { from: status, to } },
+    note: "", source: "", credit: "", email: "", photos: [] });
+  return save(bucket, key, { id });
+}
+
 export async function onRequestPost({ request, env, waitUntil }) {
   if (!ORIGINS.test(request.headers.get("origin") || "")) return json({ error: "Send this from the site." }, 403);
   if (!env.MEDIA || !env.TURNSTILE_SECRET) return json({ error: "Suggestions aren't switched on yet." }, 503);
@@ -115,6 +162,8 @@ export async function onRequestPost({ request, env, waitUntil }) {
 
   const project = text(form.get("project"), 120);
   if (!ID.test(project)) return json({ error: "Unknown project." }, 400);
+  const answer = text(form.get("seen"), 20), status = text(form.get("status"), 40);
+  if (answer && (!Object.hasOwn(SEEN, answer) || !STATUSES.includes(status))) return json({ error: "That answer couldn't be read." }, 400);
   const changes = changesFrom(form.get("changes"));
   if (!changes) return json({ error: "Homes and stories should be whole numbers." }, 400);
   const note = text(form.get("note"), 2000), source = text(form.get("source"), 500);
@@ -125,7 +174,7 @@ export async function onRequestPost({ request, env, waitUntil }) {
   if (files.length && form.get("permission") !== "yes") {
     return json({ error: "Tick the box to say you took the photos and may share them." }, 400);
   }
-  if (!Object.keys(changes).length && !note && !files.length) return json({ error: "Nothing to send yet." }, 400);
+  if (!answer && !Object.keys(changes).length && !note && !files.length) return json({ error: "Nothing to send yet." }, 400);
   const photos = [];
   for (const f of files) {
     if (f.size > MAX_PHOTO_BYTES) return json({ error: "A photo is too big." }, 413);
@@ -140,16 +189,28 @@ export async function onRequestPost({ request, env, waitUntil }) {
     return json({ error: "The spam check didn't pass. Reload the page and try again." }, 403);
   }
   const now = new Date(), today = day(now);
-  const rateKey = `_inbox/.rate/${today}/${await sha(`${today}|${ip}|${env.TURNSTILE_SECRET}`)}`;
+  const visitor = await sha(`${today}|${ip}|${env.TURNSTILE_SECRET}`);
+  const rateKey = `_inbox/.rate/${today}/${visitor}${answer ? "-seen" : ""}`;
   const seen = await env.MEDIA.get(rateKey);
   const count = seen ? Number(await seen.text()) || 0 : 0;
-  if (count >= PER_DAY) return json({ error: "That's a lot for one day. Try again tomorrow." }, 429);
+  if (count >= (answer ? SEEN_PER_DAY : PER_DAY)) return json({ error: "That's a lot for one day. Try again tomorrow." }, 429);
   const waiting = await env.MEDIA.list({ prefix: "_inbox/s/", limit: MAX_WAITING });
   if (waiting.objects.length >= MAX_WAITING) return json({ error: "The inbox is full right now. Try again in a few days." }, 503);
 
-  const at = now.toISOString().replace(/\.\d+Z$/, "Z");
-  const rand = crypto.getRandomValues(new Uint8Array(4)).reduce((s, b) => s + b.toString(16).padStart(2, "0"), "");
-  const id = `${at.replace(/[-:]/g, "")}-${rand}`;
+  if (answer) {
+    // One answer a day per visitor for each project; a second tap changes nothing.
+    const once = `_inbox/.rate/${today}/${visitor}-${project}`;
+    if (!(await env.MEDIA.head(once))) {
+      await env.MEDIA.put(once, "1");
+      await env.MEDIA.put(rateKey, String(count + 1));
+      await keepSeen(env.MEDIA, { project, name: text(form.get("name"), 200), answer, status }, now);
+    }
+    const tidy = sweep(env.MEDIA, now);
+    if (waitUntil) waitUntil(tidy); else await tidy;
+    return json({ ok: true });
+  }
+
+  const at = now.toISOString().replace(/\.\d+Z$/, "Z"), id = newId(now);
   for (let i = 0; i < photos.length; i++) {
     await env.MEDIA.put(`_inbox/p/${id}-${i + 1}.jpg`, photos[i], { httpMetadata: { contentType: "image/jpeg" } });
   }
@@ -191,6 +252,11 @@ export async function sweep(bucket, now = new Date()) {
     await all("_inbox/s/", async (key) => {
       const m = key.match(/^_inbox\/s\/((\d{8}T\d{6})Z-[0-9a-f]+)\.json$/);
       if (m && m[2] < cutoff) { gone.push(key); await photosOf(m[1]); }
+    });
+    await all("_inbox/seen/", async (key) => {
+      const mark = await load(bucket, key) || {};
+      const when = (mark.id || (mark.at || "").replace(/[-:]/g, "")).slice(0, 15);
+      if (when < cutoff) gone.push(key);
     });
     for (const prefix of ["_inbox/.rate/", "_inbox/.swept/"]) {
       await all(prefix, async (key) => {

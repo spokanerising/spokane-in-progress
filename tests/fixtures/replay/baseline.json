@@ -1873,7 +1873,9 @@
    "range.price.sale",
    "range.rate"
   ],
-  "registerNotInEvidence": [],
+  "registerNotInEvidence": [
+   "sale.sqft.town"
+  ],
   "registerNotRead": [
    "assume.build",
    "assume.defaults",
@@ -1889,6 +1891,7 @@
    "sale.new",
    "sale.newVsNearby",
    "sale.small",
+   "sale.sqft.town",
    "time.review.large",
    "time.review.small"
   ],

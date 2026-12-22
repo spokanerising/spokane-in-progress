@@ -16,9 +16,9 @@
                               income (Census ACS 1-year, B19001, with margins), and
                               median gross rent for all homes vs. homes built since 2020 (B25111).
 
-Source: Spokane County Assessor, OpenData/Property sales layers (one per year). The
-county's records carry no home size or year built, so there is no price per square
-foot and a permit does not establish completion. Runs monthly on GitHub
+Source: Spokane County Assessor, OpenData/Property sales layers (one per year). These
+layers carry no home size or year built (home_sizes.py reads those from the county's parcel
+pages), so there is no price per square foot and a permit does not establish completion. Runs monthly on GitHub
 (market.yml). A source that fails keeps the last good file.
 """
 import csv

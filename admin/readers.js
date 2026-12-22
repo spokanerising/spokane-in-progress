@@ -24,6 +24,13 @@
     return days === 1 ? "yesterday" : `${days} days ago`;
   }
 
+  // "2 readers tapped “Under construction.” 1 tapped “Nothing yet.”" (issue 441)
+  const SAID = { nothing: "Nothing yet", construction: "Under construction", open: "Open" };
+  const tally = (seen) => Object.keys(SAID).filter((k) => seen[k]).sort((a, b) => seen[b] - seen[a])
+    .map((k, i) => `${i ? seen[k] : plural(seen[k], "reader", "readers")} tapped “${SAID[k]}.”`).join(" ");
+  const AP_MONTHS = ["Jan.", "Feb.", "March", "April", "May", "June", "July", "Aug.", "Sept.", "Oct.", "Nov.", "Dec."];
+  const apDate = (v) => { const [y, m, d] = v.split("-").map(Number); return `${AP_MONTHS[m - 1]} ${d}, ${y}`; };
+
   let waiting = [], done = [], projects = new Map();
 
   async function api(body) {
@@ -55,8 +62,11 @@
 
   function card(s) {
     const changes = Object.keys(s.changes || {}).length, photos = (s.photos || []).length;
-    const who = `${esc(s.credit || "A reader")} · ${esc(ago(s.at))}${s.email ? " · can reply by email" : ""}`;
-    const quote = s.note || s.source ? `<blockquote class="quote">${s.note ? esc(s.note) : ""}<small>${s.source
+    const readers = Object.values(s.seen || {}).reduce((n, x) => n + x, 0);
+    const who = s.seen ? `${plural(readers, "reader", "readers")} · last one ${esc(ago(s.last || s.at))}` : `${esc(s.credit || "A reader")} · ${esc(ago(s.at))}${s.email ? " · can reply by email" : ""}`;
+    const filed = (projects.get(s.project) || {}).lastFiling;
+    const quote = s.seen ? `<blockquote class="quote">${esc(tally(s.seen))}${filed ? `<small>Last city filing ${esc(apDate(filed))}.</small>` : ""}</blockquote>`
+      : s.note || s.source ? `<blockquote class="quote">${s.note ? esc(s.note) : ""}<small>${s.source
       ? `Source: ${/^https?:\/\//i.test(s.source) ? `<a href="${esc(s.source)}" target="_blank" rel="noopener">${esc(s.source.replace(/^https?:\/\//, "").slice(0, 60))}</a>` : esc(s.source)}`
       : "No source given."}</small></blockquote>` : "";
     const mail = s.email ? `<a href="mailto:${esc(s.email)}?subject=${encodeURIComponent(`Your suggestion for ${s.name || "Spokane in Progress"}`)}">Reply by email</a>` : "";
@@ -68,7 +78,7 @@
     return `<article class="card" data-id="${esc(s.id)}">
       <div class="card__head"><h3><a href="/p/${encodeURIComponent(s.project)}/" target="_blank" rel="noopener">${esc(s.name || s.project)}</a></h3><span class="card__who">${who}</span></div>
       <div class="card__body">
-        ${changes ? `<p class="card__lbl">${changes === 1 ? "Suggested change" : "Suggested changes"}</p>${changeRows(s)}` : ""}
+        ${changes ? `<p class="card__lbl">${s.seen ? "Seen on site" : changes === 1 ? "Suggested change" : "Suggested changes"}</p>${changeRows(s)}` : ""}
         ${quote ? `${changes ? "" : '<p class="card__lbl">Note</p>'}${quote}` : ""}
         ${photos ? `<p class="card__lbl">${photos === 1 ? "Photo" : `${photos} photos`}</p>${photoTiles(s)}` : ""}
       </div>

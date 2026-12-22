@@ -48,7 +48,7 @@ shutil.copy(os.path.join(HERE, "fixtures", "uw-rents.json"), os.path.join(site, 
 for f in ("sales.json", "buyers.json"):   # sales.py: county sales nearby, the mortgage rate, and incomes (issue 336, step 3)
     shutil.copy(os.path.join(HERE, "fixtures", f), os.path.join(site, "data", f))
 import evidence  # noqa: E402  evidence.py: every market figure with its status, built from the same fixtures (issue 336)
-json.dump(evidence.build(None, {k: os.path.join(HERE, "fixtures", f) for k, f in (("uw", "uw-rents.json"), ("sales", "sales.json"), ("buyers", "buyers.json"), ("forecast", "forecast.json"))} | {"performance": os.path.join(HERE, "fixtures", "no-performance.json")}),   # untuned: not the live backtest
+json.dump(evidence.build(None, {k: os.path.join(HERE, "fixtures", f) for k, f in (("uw", "uw-rents.json"), ("sales", "sales.json"), ("buyers", "buyers.json"), ("forecast", "forecast.json"), ("sizes", "home-sizes.json"))} | {"performance": os.path.join(HERE, "fixtures", "no-performance.json")}),   # untuned: not the live backtest
           open(os.path.join(site, "data", "evidence.json"), "w"))
 # performance.py's submarkets: homes coming and households by ZIP (issue 329, 5b; made up).
 json.dump({"submarkets": {"99203": {"pipelineHomes": 60, "renters": 2160, "households": 8842}}}, open(os.path.join(site, "data", "performance.json"), "w"))
