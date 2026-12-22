@@ -2691,6 +2691,17 @@
   "reason": null,
   "source": "New 3 story townhouses with 3 dwelling units. New 3 story townhouses with 4 dwelling units."
  },
+ "b7c3c16d5d8589e517dc": {
+  "at": "2026-12-22",
+  "model": "@cf/google/gemma-4-26b-a4b-it",
+  "name": null,
+  "output": "Two new three-story buildings with site improvements for 41 residential, assembly, and storage uses in one, and 47 residential, assembly, and storage uses in the other.",
+  "projectName": "HIFUMI-EN - Apartment -Building #2",
+  "prompt": "3",
+  "raw": "NAME: HIFUMI-EN - Apartment -Bldg #2\nTEXT: Two new three-story buildings with site improvements for 41 residential, assembly, and storage uses in one, and 47 residential, assembly, and storage uses in the other.",
+  "reason": null,
+  "source": "HIFUMI-EN - Apartment -Bldg #2 New 3 story building with associated site improvements. Residential(41), Assembly, and Storage. HIFUMI-EN - Apartment - Bldg #1 New 3 story building with associated site improvements. Residential (47), Assembly, and Storage."
+ },
  "b7f201907def5451700b": {
   "at": "2026-12-05",
   "model": "@cf/google/gemma-4-26b-a4b-it",

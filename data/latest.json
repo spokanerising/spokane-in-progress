@@ -103,6 +103,22 @@
    "context": "The map and its totals now use the new number.",
    "date": "2026-12-21",
    "detected": true,
+   "from": 2,
+   "homes": 1,
+   "id": "homes:plat-schroeder:2026-12-21",
+   "kind": "homes",
+   "name": "3595 W Princeton Ave",
+   "neighborhood": "Audubon/Downriver",
+   "project": "plat-schroeder",
+   "source": "city",
+   "stage": "Complete",
+   "text": "The city’s records now show one home for 3595 W Princeton Ave in Audubon/Downriver, down from two.",
+   "to": 1
+  },
+  {
+   "context": "The map and its totals now use the new number.",
+   "date": "2026-12-21",
+   "detected": true,
    "from": 1,
    "homes": 2,
    "id": "homes:plat-minnehaha-park-homes:2026-12-21",
@@ -162,6 +178,20 @@
    "stage": "Under Construction",
    "text": "The city’s records now show 226 homes for Vistas Apartments at Beacon Hill in Hillyard, up from 195.",
    "to": 226
+  },
+  {
+   "context": "Finished 8 months after its first permit was filed.",
+   "date": "2026-12-21",
+   "detected": true,
+   "homes": 1,
+   "id": "finished:plat-schroeder:2026-12-21",
+   "kind": "finished",
+   "name": "3595 W Princeton Ave",
+   "neighborhood": "Audubon/Downriver",
+   "project": "plat-schroeder",
+   "source": "city",
+   "stage": "Complete",
+   "text": "Construction finished on 3595 W Princeton Ave, one home in Audubon/Downriver."
   },
   {
    "date": "2026-12-19",
@@ -1844,7 +1874,7 @@
    "names": [
     "NODO Normandie",
     "Peyton Building Conversion",
-    "West Hills Apartment Building",
+    "River Family Haven",
     "Cancer Can't Lodge",
     "Riverpoint Multifamily",
     "Hatch Gardens",
@@ -3830,8 +3860,8 @@
    "stalledFrom": "Pre-Application"
   },
   "city-b24m0048pdev": {
-   "homes": 32,
-   "name": "West Hills Apartment Building",
+   "homes": 72,
+   "name": "River Family Haven",
    "neighborhood": "West Hills",
    "stage": "Under Construction"
   },
@@ -3891,7 +3921,7 @@
    "stage": "Under Construction"
   },
   "city-b2512924bldc": {
-   "homes": 47,
+   "homes": 94,
    "name": "Hatch Gardens",
    "neighborhood": "East Central",
    "stage": "Under Construction"
@@ -4650,7 +4680,7 @@
   "covered": 2,
   "days": 28,
   "filed": 0,
-  "finished": 62,
+  "finished": 63,
   "from": "2026-11-24",
   "permitted": 339,
   "proposals": 2,
@@ -4707,7 +4737,7 @@
     "month": "2026-12"
    }
   ],
-  "finished": 2,
+  "finished": 3,
   "from": "2026-12-15",
   "permitted": 325,
   "proposals": 0,

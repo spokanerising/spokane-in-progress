@@ -1,5 +1,12 @@
 [
  {
+  "id": "city-b2402088bldc",
+  "name": "HIFUMI-EN - Apartment -Building #2",
+  "ai": "Two new three-story buildings with site improvements for 41 residential, assembly, and storage uses in one, and 47 residential, assembly, and storage uses in the other.",
+  "city": "HIFUMI-EN - Apartment -Bldg #2 New 3 story building with associated site improvements. Residential(41), Assembly, and Storage. HIFUMI-EN - Apartment - Bldg #1 New 3 story building with associated site improvements. Residential (47), Assembly, and Storage.",
+  "since": "2026-12-22"
+ },
+ {
   "id": "city-b25m0025pdev",
   "name": "Byers Townhome Development",
   "ai": "Construction of two fourplex apartment buildings, a carport, and eight cottage style homes.",
@@ -697,20 +704,6 @@
   "name": "Hamilton Triplex",
   "ai": "A new three-story triplex with site improvements.",
   "city": "Hamilton Triplex New 3 story triplex with site improvements.",
-  "since": "2026-12-05"
- },
- {
-  "id": "city-b2512924bldc",
-  "name": "Hatch Gardens",
-  "ai": "A new four-story multifamily apartment building with 47 homes and a fire suppression system.",
-  "city": "New 4 story 47 unit multifamily apartment building with a fire suppression system.",
-  "since": "2026-12-05"
- },
- {
-  "id": "city-b21m0114pdev",
-  "name": "Hifumi-en Housing",
-  "ai": "Demolition of an existing building and construction of a new two-story, 100% affordable residential building with 60 one-bedroom homes, residential-related spaces, and exterior spaces.",
-  "city": "Pre-Development Conference - DEMOLITION OF EXISTING BUILDING; CONSTRUCTION OF NEW 2-STORY, 100% AFFORDABLE HOUSING RESIDENTIAL BUILDING WITH 60 1-BEDROOM LIVING UNITS, RESIDENTIAL-RELATED SPACES (LEASING/OFFICE, COMMON AREAS, UTILITY ROOMS, LAUNDRY), AND EXTERIOR SPACES (OPEN COURTYARD, PARKING STALLS/DRIVE AISLES, PEDESTRIAN WALKWAYS, LANDSCAPING).",
   "since": "2026-12-05"
  },
  {

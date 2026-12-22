@@ -161,6 +161,12 @@
 "units": 236
 }
 ],
+"city-b2402088bldc": [
+{
+"first": "",
+"units": 88
+}
+],
 "city-b2402843bldc": [
 {
 "first": "",
@@ -183,12 +189,22 @@
 {
 "first": "",
 "units": 12
+},
+{
+"first": "2026-12-22",
+"units": 48
 }
 ],
 "city-b2404395bldc": [
 {
 "first": "",
 "units": 30
+}
+],
+"city-b2404675bldr": [
+{
+"first": "",
+"units": 4
 }
 ],
 "city-b2404761bldc": [
@@ -337,6 +353,10 @@
 {
 "first": "",
 "units": 32
+},
+{
+"first": "2026-12-22",
+"units": 72
 }
 ],
 "city-b24m0052pdev": [
@@ -599,6 +619,10 @@
 {
 "first": "",
 "units": 47
+},
+{
+"first": "2026-12-22",
+"units": 94
 }
 ],
 "city-b2512951bldr": [

@@ -74,6 +74,21 @@
   {
    "date": "2026-12-21",
    "detected": true,
+   "from": 2,
+   "homes": 1,
+   "id": "homes:plat-schroeder:2026-12-21",
+   "kind": "homes",
+   "name": "3595 W Princeton Ave",
+   "neighborhood": "Audubon/Downriver",
+   "project": "plat-schroeder",
+   "source": "city",
+   "stage": "Complete",
+   "text": "The city’s records now show one home for 3595 W Princeton Ave in Audubon/Downriver, down from two.",
+   "to": 1
+  },
+  {
+   "date": "2026-12-21",
+   "detected": true,
    "from": 1,
    "homes": 2,
    "id": "homes:plat-minnehaha-park-homes:2026-12-21",
@@ -130,6 +145,19 @@
    "stage": "Under Construction",
    "text": "The city’s records now show 226 homes for Vistas Apartments at Beacon Hill in Hillyard, up from 195.",
    "to": 226
+  },
+  {
+   "date": "2026-12-21",
+   "detected": true,
+   "homes": 1,
+   "id": "finished:plat-schroeder:2026-12-21",
+   "kind": "finished",
+   "name": "3595 W Princeton Ave",
+   "neighborhood": "Audubon/Downriver",
+   "project": "plat-schroeder",
+   "source": "city",
+   "stage": "Complete",
+   "text": "Construction finished on 3595 W Princeton Ave, one home in Audubon/Downriver."
   },
   {
    "date": "2026-12-19",
@@ -1362,14 +1390,22 @@
     "value": 88
    }
   },
-  "plat-schroeder": {
-   "status": {
-    "seen": "2026-12-21",
-    "value": "Complete"
-   },
+  "city-b2404320bldc": {
    "units": {
     "seen": "2026-12-21",
-    "value": 1
+    "value": 48
+   }
+  },
+  "city-b24m0048pdev": {
+   "units": {
+    "seen": "2026-12-21",
+    "value": 72
+   }
+  },
+  "city-b2512924bldc": {
+   "units": {
+    "seen": "2026-12-21",
+    "value": 94
    }
   }
  },
@@ -1609,6 +1645,18 @@
    "status": "Under Construction",
    "units": 236
   },
+  "city-b2402088bldc": {
+   "docs": [],
+   "permits": {
+    "B2402086BLDC": "CO Final",
+    "B2402088BLDC": "CO Final",
+    "B2402095BLDC": "CO Final",
+    "B2402105BLDC": "CO Final"
+   },
+   "stalledFrom": "",
+   "status": "Complete",
+   "units": 88
+  },
   "city-b2402843bldc": {
    "docs": [],
    "permits": {
@@ -1665,6 +1713,23 @@
    "stalledFrom": "",
    "status": "Complete",
    "units": 30
+  },
+  "city-b2404675bldr": {
+   "docs": [],
+   "permits": {
+    "B2404675BLDR": "CO Final",
+    "B2404691BLDR": "CO Final",
+    "B2404694BLDR": "CO Final",
+    "B2404696BLDR": "CO Final",
+    "B2404704BLDR": "CO Final",
+    "B2404705BLDR": "CO Final",
+    "B2404706BLDR": "CO Final",
+    "B2404707BLDR": "CO Final",
+    "B2605910BLDR": "Final Inspection Done"
+   },
+   "stalledFrom": "",
+   "status": "Complete",
+   "units": 8
   },
   "city-b2404761bldc": {
    "docs": [
@@ -3934,8 +3999,8 @@
     "B2604291BLDR": "Final Inspection Done"
    },
    "stalledFrom": "",
-   "status": "Applied",
-   "units": 2
+   "status": "Complete",
+   "units": 1
   },
   "plat-sherfey-30th-avenue": {
    "docs": [],

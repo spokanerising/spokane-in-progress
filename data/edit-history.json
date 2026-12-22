@@ -1243,6 +1243,22 @@
    },
    "unset": [],
    "note": "Issue 247 finding 7: tidied city wording, approved by Anthony"
+  },
+  {
+   "at": "2026-12-22T06:58:00Z",
+   "file": "2026/12/20261222T065800Z-city-b2404320bldc-a1c048.json",
+   "set": {
+    "name": "Five Mile Apartments",
+    "units": 48,
+    "description": "Four new three-story apartment buildings with 12 homes each, replacing a single-family house."
+   },
+   "was": {
+    "name": "7601 Development-6 Fourplexes",
+    "units": 24,
+    "description": "A short plat at 7650 N A St, replacing an existing building, with a fourplex on each new lot."
+   },
+   "unset": [],
+   "note": "Approved by Anthony Dec. 21, 2026: city permits and the SEPA review say four 12-unit buildings"
   }
  ],
  "city-b2606433bldr": [
@@ -1361,6 +1377,20 @@
    },
    "unset": [],
    "note": "Issue 247 finding 7: tidied city wording, approved by Anthony"
+  },
+  {
+   "at": "2026-12-22T06:50:00Z",
+   "file": "2026/12/20261222T065000Z-city-b24m0048pdev-a1c072.json",
+   "set": {
+    "name": "River Family Haven",
+    "description": "Three new apartment buildings, three and four stories tall, with 72 homes in all and a community building."
+   },
+   "was": {
+    "name": "West Hills Apartment Building",
+    "description": "A new four-story apartment building, with site improvements."
+   },
+   "unset": [],
+   "note": "The project's name in city permits; Anthony asked for the rename Dec. 21, 2026"
   }
  ],
  "city-b2605678bldr": [
@@ -1480,7 +1510,7 @@
    "note": "Included news link: Four-story complex eyed in U District"
   }
  ],
- "city-b21m0114pdev": [
+ "city-b2402088bldc": [
   {
    "at": "2026-12-01T08:08:36Z",
    "file": "2026/12/20261201T080836Z-city-b21m0114pdev-migrated.json",
@@ -2490,7 +2520,7 @@
    "note": "Issue 247 finding 7: tidied city wording, approved by Anthony"
   }
  ],
- "city-b23m0067pdev": [
+ "city-b2404675bldr": [
   {
    "at": "2026-12-05T19:40:44Z",
    "file": "2026/12/20261205T194044Z-city-b23m0067pdev-migrated.json",
@@ -3215,6 +3245,20 @@
    "was": {},
    "unset": [],
    "note": "Added from the permit list (finished building permits at the project's address)"
+  }
+ ],
+ "city-b2512924bldc": [
+  {
+   "at": "2026-12-22T06:50:10Z",
+   "file": "2026/12/20261222T065010Z-city-b2512924bldc-a1c094.json",
+   "set": {
+    "description": "Two new four-story apartment buildings with 47 homes each, and a clubhouse."
+   },
+   "was": {
+    "description": "A new four-story multifamily apartment building with 47 homes and a fire suppression system."
+   },
+   "unset": [],
+   "note": "The old description covered one of the two buildings"
   }
  ]
 }

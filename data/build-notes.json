@@ -1,11 +1,15 @@
 {
- "builtAt": "2026-12-22T05:29:44.450919+00:00",
+ "builtAt": "2026-12-22T07:04:22.942933+00:00",
  "projects": {
   "city-b24m0016pdev": [
    "Barro Multi-Family: you set the stage to Pre-Application; the city's permit records show Complete, so it's shown as Complete."
   ],
   "city-b2404320bldc": [
-   "7601 Development-6 Fourplexes: you set the stage to Pre-Application; the city's permit records show Under Construction, so it's shown as Under Construction."
+   "Five Mile Apartments: you set the stage to Pre-Application; the city's permit records show Under Construction, so it's shown as Under Construction."
+  ],
+  "city-b2404675bldr": [
+   "Life on 30th Townhomes: New Attached Townhouse 1 of 4: you set the stage to Pre-Application; the city's permit records show Complete, so it's shown as Complete.",
+   "Life on 30th Townhomes: New Attached Townhouse 1 of 4: homes changed from 4 to 8, the total on its 8 building permits."
   ],
   "city-b24m0064pdev": [
    "Upriver Multi-Family: you set the stage to Pre-Application; the city's permit records show Complete, so it's shown as Complete."
@@ -52,14 +56,6 @@
    "Habitat for Humanity Riverton: homes changed from 4 to 6, the total on its 3 building permits.",
    "Habitat for Humanity Riverton: moved from Pre-Application to Approved by the permits you added (building permit issued)."
   ],
-  "city-b21m0114pdev": [
-   "Hifumi-en Housing: homes changed from 60 to 88, the total on its 2 building permits.",
-   "Hifumi-en Housing: moved from Pre-Application to Complete by the permits you added (every building permit is finaled)."
-  ],
-  "city-b23m0067pdev": [
-   "30th & Ray Apartments: homes changed from 4 to 8, the total on its 8 building permits.",
-   "30th & Ray Apartments: moved from Pre-Application to Complete by the permits you added (every building permit is finaled)."
-  ],
   "city-b23m0040pdev": [
    "Kodiak Vanetta Apartments: homes changed from 16 to 8, the total on its 4 building permits.",
    "Kodiak Vanetta Apartments: moved from Pre-Application to Complete by the permits you added (every building permit is finaled)."
@@ -86,9 +82,12 @@
   "Anchor B2606311BLDC: the city's record is Withdrawn, so it's left off.",
   "Anchor B2600350BLDC: joined The Crest at Riverview Apartments (same address (1777 E Upriver Dr)).",
   "Anchor B22M0105PDEV: joined 5M Apartments Bldg A (same parcel (26252.0064)).",
+  "Anchor B21M0114PDEV: joined HIFUMI-EN - Apartment -Bldg #2 (same address (926 E 8th Ave)).",
   "Anchor B23M0068PDEV: joined Clark 53rd (same address (3227 E 53rd Ave)).",
-  "SEPA checklists: the city's SEPA page didn't load (ValueError); using the copy from 2026-12-22.",
-  "City documents: the Hearing Examiner page (ValueError), the Design Review Board page (ValueError), the land-use project list (ValueError) didn't load; using the copy from 2026-12-22.",
+  "Anchor B23M0067PDEV: joined Life on 30th Townhomes: New Attached Townhouse 1 of 4 (same address (3201 E 30th Ave & 3203 E 30th Ave and 2 more)).",
+  "HIFUMI-EN - Apartment -Bldg #2: you set the stage to Pre-Application; the city's permit records show Complete, so it's shown as Complete.",
+  "Now part of HIFUMI-EN - Apartment -Building #2: Hifumi-en Housing (\"city-b21m0114pdev\"). Its page redirects.",
+  "Now part of Life on 30th Townhomes: New Attached Townhouse 1 of 4: 30th & Ray Apartments (\"city-b23m0067pdev\"). Its page redirects.",
   "2026-03",
   "2026-04",
   "2026-05",

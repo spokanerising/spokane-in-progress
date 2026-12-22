@@ -37,6 +37,10 @@
 /p/B26M0119PDEV/* /p/city-b26m0119pdev/ 301
 /p/B26M0123PDEV /p/city-b26m0123pdev/ 301
 /p/B26M0123PDEV/* /p/city-b26m0123pdev/ 301
+/p/city-b21m0114pdev /p/city-b2402088bldc/ 301
+/p/city-b21m0114pdev/* /p/city-b2402088bldc/ 301
+/p/city-b23m0067pdev /p/city-b2404675bldr/ 301
+/p/city-b23m0067pdev/* /p/city-b2404675bldr/ 301
 /p/city-b2513640bldc /p/city-b25m0032pdev/ 301
 /p/city-b2513640bldc/* /p/city-b25m0032pdev/ 301
 /p/city-b25m0086pdev /p/city-b25m0025pdev/ 301
@@ -55,8 +59,8 @@
 /p/hand-25th-avenue-apartments/* /p/city-b24m0128pdev/ 301
 /p/hand-28th-ave-multi-family-duplex-4-plex /p/city-b23m0106pdev/ 301
 /p/hand-28th-ave-multi-family-duplex-4-plex/* /p/city-b23m0106pdev/ 301
-/p/hand-30th-ray-apartments /p/city-b23m0067pdev/ 301
-/p/hand-30th-ray-apartments/* /p/city-b23m0067pdev/ 301
+/p/hand-30th-ray-apartments /p/city-b2404675bldr/ 301
+/p/hand-30th-ray-apartments/* /p/city-b2404675bldr/ 301
 /p/hand-636-642-s-pittsburg-st /p/city-b2603667bldr/ 301
 /p/hand-636-642-s-pittsburg-st/* /p/city-b2603667bldr/ 301
 /p/hand-6th-bishop-apartments /p/city-b23m0010pdev/ 301
@@ -77,8 +81,8 @@
 /p/hand-desmet-student-housing/* /p/city-b26m0042pdev/ 301
 /p/hand-garnet-4-plex /p/city-b2618265bldc/ 301
 /p/hand-garnet-4-plex/* /p/city-b2618265bldc/ 301
-/p/hand-hifumi-en-housing /p/city-b21m0114pdev/ 301
-/p/hand-hifumi-en-housing/* /p/city-b21m0114pdev/ 301
+/p/hand-hifumi-en-housing /p/city-b2402088bldc/ 301
+/p/hand-hifumi-en-housing/* /p/city-b2402088bldc/ 301
 /p/hand-howard-street-apartments /p/city-b22m0123pdev/ 301
 /p/hand-howard-street-apartments/* /p/city-b22m0123pdev/ 301
 /p/hand-kodiak-illinois-apartments /p/city-b23m0039pdev/ 301

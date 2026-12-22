@@ -594,6 +594,36 @@
     "Building permit filed (B2400946BLDC)"
    ]
   ],
+  "city-b2402088bldc": [
+   [
+    "2026-12-21",
+    "Added to the map"
+   ],
+   [
+    "2024-02-07",
+    "Building permit filed (B2402088BLDC)"
+   ],
+   [
+    "2024-02-07",
+    "Building permit filed (B2402095BLDC)"
+   ],
+   [
+    "2024-02-07",
+    "Building permit filed (B2402086BLDC)"
+   ],
+   [
+    "2024-02-07",
+    "Building permit filed (B2402105BLDC)"
+   ],
+   [
+    "2023-12-11",
+    "Environmental review (SEPA) filed (B2321579SEPA)"
+   ],
+   [
+    "2021-10-01",
+    "Pre-development conference filed (B21M0114PDEV)"
+   ]
+  ],
   "city-b2402843bldc": [
    [
     "2026-12-05",
@@ -620,8 +650,8 @@
   ],
   "city-b2404320bldc": [
    [
-    "2026-12-05",
-    "Homes revised from 12 to 24"
+    "2026-12-21",
+    "Homes revised from 12 to 48"
    ],
    [
     "2026-11-28",
@@ -668,6 +698,52 @@
    [
     "2023-12-27",
     "Pre-development conference filed (B23M0155PDEV)"
+   ]
+  ],
+  "city-b2404675bldr": [
+   [
+    "2026-12-21",
+    "Added to the map"
+   ],
+   [
+    "2026-04-23",
+    "Building permit filed (B2605910BLDR)"
+   ],
+   [
+    "2024-03-21",
+    "Building permit filed (B2404675BLDR)"
+   ],
+   [
+    "2024-03-21",
+    "Building permit filed (B2404691BLDR)"
+   ],
+   [
+    "2024-03-21",
+    "Building permit filed (B2404694BLDR)"
+   ],
+   [
+    "2024-03-21",
+    "Building permit filed (B2404696BLDR)"
+   ],
+   [
+    "2024-03-21",
+    "Building permit filed (B2404704BLDR)"
+   ],
+   [
+    "2024-03-21",
+    "Building permit filed (B2404705BLDR)"
+   ],
+   [
+    "2024-03-21",
+    "Building permit filed (B2404706BLDR)"
+   ],
+   [
+    "2024-03-21",
+    "Building permit filed (B2404707BLDR)"
+   ],
+   [
+    "2023-04-21",
+    "Pre-development conference filed (B23M0067PDEV)"
    ]
   ],
   "city-b2404761bldc": [
@@ -1203,6 +1279,10 @@
    ]
   ],
   "city-b24m0048pdev": [
+   [
+    "2026-12-21",
+    "Homes revised from 32 to 72"
+   ],
    [
     "2026-11-30",
     "Added to the map"
@@ -1928,8 +2008,8 @@
   ],
   "city-b2512924bldc": [
    [
-    "2026-11-30",
-    "Homes revised from 97 to 47"
+    "2026-12-21",
+    "Homes revised from 97 to 94"
    ],
    [
     "2026-07-28",
@@ -5555,6 +5635,18 @@
    "status": "Under Construction",
    "units": 236
   },
+  "city-b2402088bldc": {
+   "permits": {
+    "B21M0114PDEV": "Final",
+    "B2321579SEPA": "Closed",
+    "B2402086BLDC": "CO Final",
+    "B2402088BLDC": "CO Final",
+    "B2402095BLDC": "CO Final",
+    "B2402105BLDC": "CO Final"
+   },
+   "status": "Complete",
+   "units": 88
+  },
   "city-b2402843bldc": {
    "permits": {
     "B2402843BLDC": "Expired"
@@ -5590,7 +5682,7 @@
     "B2417772DEMO": "Final"
    },
    "status": "Under Construction",
-   "units": 24
+   "units": 48
   },
   "city-b2404395bldc": {
    "permits": {
@@ -5601,6 +5693,22 @@
    },
    "status": "Complete",
    "units": 30
+  },
+  "city-b2404675bldr": {
+   "permits": {
+    "B23M0067PDEV": "Final",
+    "B2404675BLDR": "CO Final",
+    "B2404691BLDR": "CO Final",
+    "B2404694BLDR": "CO Final",
+    "B2404696BLDR": "CO Final",
+    "B2404704BLDR": "CO Final",
+    "B2404705BLDR": "CO Final",
+    "B2404706BLDR": "CO Final",
+    "B2404707BLDR": "CO Final",
+    "B2605910BLDR": "Final Inspection Done"
+   },
+   "status": "Complete",
+   "units": 8
   },
   "city-b2404761bldc": {
    "permits": {
@@ -5875,7 +5983,7 @@
     "B25M0029PDEV": "Final"
    },
    "status": "Under Construction",
-   "units": 32
+   "units": 72
   },
   "city-b24m0052pdev": {
    "permits": {
@@ -6278,7 +6386,7 @@
     "B2611598DEMO": "Issued"
    },
    "status": "Under Construction",
-   "units": 47
+   "units": 94
   },
   "city-b2512951bldr": {
    "permits": {
