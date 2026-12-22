@@ -339,8 +339,9 @@
   // Rent and vacancy for each bedroom count. Two numbers, kept apart (issue 336): the market benchmark, from evidence
   // only, and the rent the model uses, which is the reader's own (ov.rentBy) where they set one. The benchmark is the
   // UW survey's Spokane County figure for one- and two-bedrooms, adjusted once for the ZIP code; studios and
-  // three-bedrooms, which the survey doesn't cover, are scaled from the nearest survey figure by HUD's Fair Market Rent
-  // ratio between the two. Without the survey file, the old placeholder rent per sq. ft. at each size.
+  // three-bedrooms, which the survey doesn't cover, are scaled from the nearest survey figure: studios by HUD's Fair
+  // Market Rent ratio, three-bedrooms by what newer Spokane buildings ask (data
+  // bedrooms.threeOverTwo; issue 381). Without the survey file, the old placeholder rent per sq. ft. at each size.
   // Sizes: each group's homes are the design's own (the reference sizes scaled so the groups add up to units x size,
   // the floor area the cost and fit use). The benchmark is NOT scaled up or down with size: it stays the rent of the
   // home the evidence describes (ref sq. ft.), and `far` flags a home well off that size, so a gap shows as a gap.
@@ -408,7 +409,7 @@
     }
     const uw = freshSurvey(ctx.snap), g = uw && uw.groups[b], base = uw && uw.groups[near], fmr = D.rentLimits && D.rentLimits.fmr;
     if (g && Number.isFinite(g.vacancy)) return { rent: g.rent, vac: g.vacancy, ref: g.sqft || S[b], kind: "uw", id: `rent.${b}`, from: null, survey: g };
-    if (base && Number.isFinite(base.vacancy) && fmr) return { rent: base.rent * fmr[b] / fmr[near], vac: base.vacancy, ref: S[b], kind: "proxy", id: `rent.${b}`, from: near, survey: null };
+    if (base && Number.isFinite(base.vacancy) && fmr) return { rent: base.rent * ((b === 3 && (D.bedrooms || {}).threeOverTwo) || fmr[b] / fmr[near]), vac: base.vacancy, ref: S[b], kind: "proxy", id: `rent.${b}`, from: near, survey: null };
     return { rent: D.rentPerSqFt750 * Math.pow(750 / S[b], 0.35) * S[b], vac: base ? base.vacancy : D.defaults.vac, ref: S[b], kind: "est", id: "assume.rentPerSqFt750", from: null, survey: null };
   }
   // ACS B25111 mixes products and utilities. Only the legacy card assumes this premium.
@@ -540,7 +541,7 @@
       vac: d.vac, opex: u <= 6 ? d.opexSmall : d.opexLarge, tax: (levyOf(ctx) || {}).rate ?? d.tax, sellCost: d.sellCost,
       ...(D.operations ? ((O, U) => ({ opMgmt: O.mgmt, opWsg: U ? 12 * U.wsg[beds(sc.size)] : O.wsg, opRepairs: O.repairs, opTurnRate: O.turnRate, opTurnCost: O.turnCost, opIns: O.ins,
         opElecFixed: O.elecFixed, opElecHome: U ? 12 * U.elec[sc.floors >= 3 ? "apt" : "low"][beds(sc.size)] : O.elecHome, opStorm: O.storm || 0,
-        opAdmin: O.admin, opLand: O.land, opReserve: O.reserve, opScale: 1, wsgBy: "owner", elecBy: U ? "tenant" : "owner",
+        opAdmin: O.admin, opLand: O.land, opReserve: O.reserve, opScale: 1, wsgBy: O.wsgBy || "owner", elecBy: U ? "tenant" : "owner",
         permLtv: O.perm.ltv, permDscr: O.perm.dscr, permClose: O.perm.closing, permYears: O.perm.years }))(D.operations, D.utilities) : {}),
       ...(D.build && D.build.types[sc.type] ? ((B, P) => ({ bStart: P.start, bBldg: P.bldg, bKitchen: B.kitchen, bBath: B.bath, ...(B.systems != null ? { bSystems: B.systems } : {}), bWall: P.wall, bRoof: P.roof,
         bRest: restPerSqFt(D, sc.type, base) }))(D.build, D.build.types[sc.type]) : {}),

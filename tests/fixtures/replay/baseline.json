@@ -4,10 +4,10 @@
   {
    "alternative": {
     "beds": [
+     2,
+     14,
      0,
-     5,
-     3,
-     4
+     0
     ],
     "checks": {
      "financing": "fail",
@@ -17,7 +17,7 @@
      "return": "fail"
     },
     "cond": null,
-    "cost": 4668573,
+    "cost": 4852310,
     "evidence": {
      "benchmark": "proxy",
      "cost": {
@@ -31,6 +31,15 @@
      },
      "rents": [
       {
+       "beds": 0,
+       "id": "rent.0",
+       "kind": "proxy",
+       "market": 1350,
+       "newRatio": 1.193,
+       "zip": 1.0154,
+       "zipBy": "safmr"
+      },
+      {
        "beds": 1,
        "id": "rent.1",
        "kind": "uw",
@@ -38,51 +47,28 @@
        "newRatio": 1.193,
        "zip": 1.0226,
        "zipBy": "safmr"
-      },
-      {
-       "beds": 2,
-       "id": "rent.2",
-       "kind": "uw",
-       "market": 1690,
-       "newRatio": 1.193,
-       "zip": 1.0189,
-       "zipBy": "safmr"
-      },
-      {
-       "beds": 3,
-       "id": "rent.3",
-       "kind": "proxy",
-       "market": 2315,
-       "newRatio": 1.193,
-       "zip": 1.0201,
-       "zipBy": "safmr"
       }
      ]
     },
     "floors": 4,
     "land": 810000,
-    "margin": -0.4386,
+    "margin": -0.3725,
     "maxLand": 0,
-    "mix": [
-     0,
-     5,
-     3,
-     4
-    ],
-    "parking": "surface",
-    "profit": -2047543,
+    "mix": null,
+    "parking": "tuck",
+    "profit": -1807383,
     "prog": "mfte12",
-    "rentMonth": 21480,
+    "rentMonth": 22720,
     "salePerHome": null,
-    "size": 880,
-    "stalls": 6,
-    "stallsWanted": 6,
+    "size": 650,
+    "stalls": 8,
+    "stallsWanted": 8,
     "target": 0.15,
     "tenure": "rent",
     "type": "walk",
-    "units": 12,
-    "vacancy": 0.0572,
-    "value": 2621030
+    "units": 16,
+    "vacancy": 0.0707,
+    "value": 3044927
    },
    "alternativeKind": "another type or tenure",
    "excluded": [
@@ -151,8 +137,8 @@
    },
    "left": {
     "cond": 42,
-    "priced": 132,
-    "short": 27
+    "priced": 133,
+    "short": 29
    },
    "observed": true,
    "role": "single-family zone infill",
@@ -178,7 +164,7 @@
     "zone": "R1"
    },
    "synthetic": false,
-   "tested": 200,
+   "tested": 203,
    "unpriced": {
     "cond": "condo",
     "margin": -0.0467,
@@ -189,10 +175,10 @@
   {
    "alternative": {
     "beds": [
-     1,
-     5,
      2,
-     7
+     18,
+     0,
+     0
     ],
     "checks": {
      "financing": "fail",
@@ -202,7 +188,7 @@
      "return": "fail"
     },
     "cond": null,
-    "cost": 4882540,
+    "cost": 4975791,
     "evidence": {
      "benchmark": "proxy",
      "cost": {
@@ -232,51 +218,28 @@
        "newRatio": 1.193,
        "zip": 0.9304,
        "zipBy": "safmr"
-      },
-      {
-       "beds": 2,
-       "id": "rent.2",
-       "kind": "uw",
-       "market": 1535,
-       "newRatio": 1.193,
-       "zip": 0.9275,
-       "zipBy": "safmr"
-      },
-      {
-       "beds": 3,
-       "id": "rent.3",
-       "kind": "proxy",
-       "market": 2110,
-       "newRatio": 1.193,
-       "zip": 0.9291,
-       "zipBy": "safmr"
       }
      ]
     },
     "floors": 4,
     "land": 269000,
-    "margin": -0.3381,
+    "margin": -0.2988,
     "maxLand": 0,
-    "mix": [
-     1,
-     5,
-     2,
-     7
-    ],
+    "mix": null,
     "parking": "tuck",
-    "profit": -1650629,
+    "profit": -1486599,
     "prog": "mfte12",
-    "rentMonth": 25570,
+    "rentMonth": 25860,
     "salePerHome": null,
-    "size": 920,
-    "stalls": 8,
-    "stallsWanted": 8,
+    "size": 650,
+    "stalls": 10,
+    "stallsWanted": 10,
     "target": 0.15,
     "tenure": "rent",
     "type": "walk",
-    "units": 15,
-    "vacancy": 0.0568,
-    "value": 3231911
+    "units": 20,
+    "vacancy": 0.0706,
+    "value": 3489192
    },
    "alternativeKind": "another type or tenure",
    "excluded": [
@@ -345,12 +308,18 @@
    },
    "left": {
     "cond": 47,
-    "priced": 184,
-    "short": 38
+    "priced": 186,
+    "short": 41
    },
    "observed": true,
    "role": "multifamily zone infill",
-   "setAside": null,
+   "setAside": {
+    "margin": -0.2856,
+    "tenure": "rent",
+    "type": "walk",
+    "units": 22,
+    "why": "misses local demand (E.demand)"
+   },
    "site": {
     "fam": "res",
     "lotSqFt": 7088,
@@ -366,7 +335,7 @@
     "zone": "RMF"
    },
    "synthetic": false,
-   "tested": 269,
+   "tested": 274,
    "unpriced": {
     "cond": "condo",
     "margin": -0.0706,
@@ -376,104 +345,6 @@
   },
   {
    "alternative": {
-    "beds": [
-     0,
-     3,
-     2,
-     4
-    ],
-    "checks": {
-     "financing": "fail",
-     "fit": "pass",
-     "market": "fail",
-     "resilience": "fail",
-     "return": "fail"
-    },
-    "cond": null,
-    "cost": 3134677,
-    "evidence": {
-     "benchmark": "proxy",
-     "cost": {
-      "id": "cost.sqft.walk",
-      "perSqFt": 180
-     },
-     "months": {
-      "id": "time.build.large",
-      "kind": "observed",
-      "value": 16.7
-     },
-     "rents": [
-      {
-       "beds": 1,
-       "id": "rent.1",
-       "kind": "uw",
-       "market": 1430,
-       "newRatio": 1.193,
-       "zip": 1.0226,
-       "zipBy": "safmr"
-      },
-      {
-       "beds": 2,
-       "id": "rent.2",
-       "kind": "uw",
-       "market": 1690,
-       "newRatio": 1.193,
-       "zip": 1.0189,
-       "zipBy": "safmr"
-      },
-      {
-       "beds": 3,
-       "id": "rent.3",
-       "kind": "proxy",
-       "market": 2315,
-       "newRatio": 1.193,
-       "zip": 1.0201,
-       "zipBy": "safmr"
-      }
-     ]
-    },
-    "floors": 4,
-    "land": 75000,
-    "margin": -0.3229,
-    "maxLand": 0,
-    "mix": [
-     0,
-     3,
-     2,
-     4
-    ],
-    "parking": "tuck",
-    "profit": -1012121,
-    "prog": "mfte8",
-    "rentMonth": 16930,
-    "salePerHome": null,
-    "size": 930,
-    "stalls": 5,
-    "stallsWanted": 5,
-    "target": 0.15,
-    "tenure": "rent",
-    "type": "walk",
-    "units": 9,
-    "vacancy": 0.0567,
-    "value": 2122555
-   },
-   "alternativeKind": "another type or tenure",
-   "excluded": [
-    {
-     "type": "pod",
-     "why": "zoning allows 4 floors; it needs 5"
-    },
-    {
-     "type": "mid",
-     "why": "zoning allows 4 floors; it needs 7"
-    },
-    {
-     "type": "high",
-     "why": "downtown only"
-    }
-   ],
-   "key": "6027 N MONROE ST",
-   "leading": {
     "beds": [
      0,
      0,
@@ -522,14 +393,104 @@
     "vacancy": null,
     "value": 0
    },
+   "alternativeKind": "another type or tenure",
+   "excluded": [
+    {
+     "type": "pod",
+     "why": "zoning allows 4 floors; it needs 5"
+    },
+    {
+     "type": "mid",
+     "why": "zoning allows 4 floors; it needs 7"
+    },
+    {
+     "type": "high",
+     "why": "downtown only"
+    }
+   ],
+   "key": "6027 N MONROE ST",
+   "leading": {
+    "beds": [
+     1,
+     9,
+     0,
+     0
+    ],
+    "checks": {
+     "financing": "fail",
+     "fit": "pass",
+     "market": "fail",
+     "resilience": "fail",
+     "return": "fail"
+    },
+    "cond": null,
+    "cost": 2593028,
+    "evidence": {
+     "benchmark": "proxy",
+     "cost": {
+      "id": "cost.sqft.walk",
+      "perSqFt": 180
+     },
+     "months": {
+      "id": "time.build.large",
+      "kind": "observed",
+      "value": 16.7
+     },
+     "rents": [
+      {
+       "beds": 0,
+       "id": "rent.0",
+       "kind": "proxy",
+       "market": 1350,
+       "newRatio": 1.193,
+       "zip": 1.0154,
+       "zipBy": "safmr"
+      },
+      {
+       "beds": 1,
+       "id": "rent.1",
+       "kind": "uw",
+       "market": 1430,
+       "newRatio": 1.193,
+       "zip": 1.0226,
+       "zipBy": "safmr"
+      }
+     ]
+    },
+    "floors": 3,
+    "land": 75000,
+    "margin": -0.2627,
+    "maxLand": 0,
+    "mix": null,
+    "parking": "tuck",
+    "profit": -681246,
+    "prog": "mfte12",
+    "rentMonth": 14220,
+    "salePerHome": null,
+    "size": 650,
+    "stalls": 5,
+    "stallsWanted": 5,
+    "target": 0.15,
+    "tenure": "rent",
+    "type": "walk",
+    "units": 10,
+    "vacancy": 0.0715,
+    "value": 1911782
+   },
    "left": {
     "cond": 38,
-    "priced": 135,
-    "short": 30
+    "priced": 143,
+    "short": 43
    },
    "observed": true,
    "role": "constrained infill (4,644 sq. ft.)",
-   "setAside": null,
+   "setAside": {
+    "margin": -0.2455,
+    "tenure": "rent",
+    "type": "walk",
+    "units": 11,
+    "why": "misses local demand (E.demand)"
+   },
    "site": {
     "fam": "res",
     "lotSqFt": 4644,
@@ -542,7 +503,7 @@
     "zone": "R1"
    },
    "synthetic": false,
-   "tested": 202,
+   "tested": 223,
    "unpriced": {
     "cond": "condo",
     "margin": -0.1291,
@@ -553,10 +514,10 @@
   {
    "alternative": {
     "beds": [
-     2,
-     19,
-     16,
-     7
+     6,
+     47,
+     0,
+     0
     ],
     "checks": {
      "financing": "fail",
@@ -566,7 +527,7 @@
      "return": "fail"
     },
     "cond": null,
-    "cost": 11676097,
+    "cost": 11800491,
     "evidence": {
      "benchmark": "proxy",
      "cost": {
@@ -596,51 +557,28 @@
        "newRatio": 1.193,
        "zip": 1.0226,
        "zipBy": "safmr"
-      },
-      {
-       "beds": 2,
-       "id": "rent.2",
-       "kind": "uw",
-       "market": 1700,
-       "newRatio": 1.193,
-       "zip": 1.0255,
-       "zipBy": "safmr"
-      },
-      {
-       "beds": 3,
-       "id": "rent.3",
-       "kind": "proxy",
-       "market": 2325,
-       "newRatio": 1.193,
-       "zip": 1.0249,
-       "zipBy": "safmr"
       }
      ]
     },
     "floors": 3,
     "land": 1092000,
-    "margin": -0.1876,
+    "margin": -0.1136,
     "maxLand": 0,
-    "mix": [
-     2,
-     19,
-     16,
-     7
-    ],
+    "mix": null,
     "parking": "tuck",
-    "profit": -2190180,
+    "profit": -1340460,
     "prog": "mfte12",
-    "rentMonth": 73375,
+    "rentMonth": 75400,
     "salePerHome": null,
-    "size": 830,
-    "stalls": 22,
-    "stallsWanted": 22,
+    "size": 650,
+    "stalls": 27,
+    "stallsWanted": 27,
     "target": 0.15,
     "tenure": "rent",
     "type": "walk",
-    "units": 44,
-    "vacancy": 0.0563,
-    "value": 9485917
+    "units": 53,
+    "vacancy": 0.0703,
+    "value": 10460031
    },
    "alternativeKind": "another type or tenure",
    "excluded": [
@@ -808,7 +746,7 @@
      "return": "fail"
     },
     "cond": null,
-    "cost": 21798011,
+    "cost": 21797688,
     "evidence": {
      "benchmark": "proxy",
      "cost": {
@@ -852,7 +790,7 @@
        "beds": 3,
        "id": "rent.3",
        "kind": "proxy",
-       "market": 2110,
+       "market": 1770,
        "newRatio": 1.193,
        "zip": 0.9291,
        "zipBy": "safmr"
@@ -861,7 +799,7 @@
     },
     "floors": 4,
     "land": 2781000,
-    "margin": -0.3266,
+    "margin": -0.2395,
     "maxLand": 0,
     "mix": [
      24,
@@ -870,9 +808,9 @@
      5
     ],
     "parking": "tuck",
-    "profit": -7118507,
+    "profit": -5220744,
     "prog": "mfte12",
-    "rentMonth": 118385,
+    "rentMonth": 116685,
     "salePerHome": null,
     "size": 730,
     "stalls": 42,
@@ -881,8 +819,8 @@
     "tenure": "rent",
     "type": "walk",
     "units": 84,
-    "vacancy": 0.0579,
-    "value": 14679504
+    "vacancy": 0.058,
+    "value": 16576944
    },
    "left": {
     "cond": 131,
@@ -892,7 +830,7 @@
    "observed": true,
    "role": "larger podium (CB-70)",
    "setAside": {
-    "margin": -0.288,
+    "margin": -0.1935,
     "tenure": "rent",
     "type": "walk",
     "units": 130,
@@ -924,10 +862,10 @@
   {
    "alternative": {
     "beds": [
+     3,
+     25,
      0,
-     0,
-     13,
-     7
+     0
     ],
     "checks": {
      "financing": "fail",
@@ -937,7 +875,7 @@
      "return": "fail"
     },
     "cond": null,
-    "cost": 6075688,
+    "cost": 6056791,
     "evidence": {
      "benchmark": "proxy",
      "cost": {
@@ -951,44 +889,44 @@
      },
      "rents": [
       {
-       "beds": 2,
-       "id": "rent.2",
-       "kind": "uw",
-       "market": 1450,
+       "beds": 0,
+       "id": "rent.0",
+       "kind": "proxy",
+       "market": 1170,
        "newRatio": 1.193,
-       "zip": 0.8752,
+       "zip": 0.8794,
        "zipBy": "safmr"
       },
       {
-       "beds": 3,
-       "id": "rent.3",
-       "kind": "proxy",
-       "market": 1990,
+       "beds": 1,
+       "id": "rent.1",
+       "kind": "uw",
+       "market": 1220,
        "newRatio": 1.193,
-       "zip": 0.8764,
+       "zip": 0.8718,
        "zipBy": "safmr"
       }
      ]
     },
     "floors": 3,
     "land": 12000,
-    "margin": -0.3203,
+    "margin": -0.2369,
     "maxLand": 0,
     "mix": null,
     "parking": "tuck",
-    "profit": -1946100,
+    "profit": -1434916,
     "prog": "mfte12",
-    "rentMonth": 32780,
+    "rentMonth": 34010,
     "salePerHome": null,
-    "size": 1000,
-    "stalls": 10,
-    "stallsWanted": 10,
+    "size": 650,
+    "stalls": 14,
+    "stallsWanted": 14,
     "target": 0.15,
     "tenure": "rent",
     "type": "walk",
-    "units": 20,
-    "vacancy": 0.0553,
-    "value": 4129588
+    "units": 28,
+    "vacancy": 0.07,
+    "value": 4621875
    },
    "alternativeKind": "another type or tenure",
    "excluded": [
@@ -1086,10 +1024,10 @@
   {
    "alternative": {
     "beds": [
-     2,
-     7,
-     18,
-     9
+     4,
+     33,
+     0,
+     0
     ],
     "checks": {
      "financing": "fail",
@@ -1099,7 +1037,7 @@
      "return": "fail"
     },
     "cond": null,
-    "cost": 10476857,
+    "cost": 8327969,
     "evidence": {
      "benchmark": "proxy",
      "cost": {
@@ -1129,51 +1067,28 @@
        "newRatio": 1.193,
        "zip": 0.8718,
        "zipBy": "safmr"
-      },
-      {
-       "beds": 2,
-       "id": "rent.2",
-       "kind": "uw",
-       "market": 1450,
-       "newRatio": 1.193,
-       "zip": 0.8752,
-       "zipBy": "safmr"
-      },
-      {
-       "beds": 3,
-       "id": "rent.3",
-       "kind": "proxy",
-       "market": 1990,
-       "newRatio": 1.193,
-       "zip": 0.8764,
-       "zipBy": "safmr"
       }
      ]
     },
-    "floors": 4,
+    "floors": 3,
     "land": 370000,
-    "margin": -0.34,
+    "margin": -0.2717,
     "maxLand": 0,
-    "mix": [
-     2,
-     7,
-     18,
-     9
-    ],
+    "mix": null,
     "parking": "surface",
-    "profit": -3561693,
+    "profit": -2262668,
     "prog": "mfte12",
-    "rentMonth": 54890,
+    "rentMonth": 44940,
     "salePerHome": null,
-    "size": 900,
-    "stalls": 18,
-    "stallsWanted": 18,
+    "size": 650,
+    "stalls": 19,
+    "stallsWanted": 19,
     "target": 0.15,
     "tenure": "rent",
     "type": "walk",
-    "units": 36,
-    "vacancy": 0.0551,
-    "value": 6915164
+    "units": 37,
+    "vacancy": 0.072,
+    "value": 6065301
    },
    "alternativeKind": "another type or tenure",
    "excluded": [
@@ -1274,10 +1189,10 @@
   {
    "alternative": {
     "beds": [
-     1,
      2,
-     4,
-     4
+     14,
+     0,
+     0
     ],
     "checks": {
      "financing": "fail",
@@ -1287,7 +1202,7 @@
      "return": "fail"
     },
     "cond": null,
-    "cost": 3718423,
+    "cost": 3934256,
     "evidence": {
      "benchmark": "proxy",
      "cost": {
@@ -1317,51 +1232,28 @@
        "newRatio": 1.193,
        "zip": 0.9304,
        "zipBy": "safmr"
-      },
-      {
-       "beds": 2,
-       "id": "rent.2",
-       "kind": "uw",
-       "market": 1535,
-       "newRatio": 1.193,
-       "zip": 0.9275,
-       "zipBy": "safmr"
-      },
-      {
-       "beds": 3,
-       "id": "rent.3",
-       "kind": "proxy",
-       "market": 2110,
-       "newRatio": 1.193,
-       "zip": 0.9291,
-       "zipBy": "safmr"
       }
      ]
     },
     "floors": 3,
     "land": 341000,
-    "margin": -0.3812,
+    "margin": -0.3252,
     "maxLand": 0,
-    "mix": [
-     1,
-     2,
-     4,
-     4
-    ],
+    "mix": null,
     "parking": "surface",
-    "profit": -1417285,
+    "profit": -1279303,
     "prog": "mfte12",
-    "rentMonth": 18410,
+    "rentMonth": 20660,
     "salePerHome": null,
-    "size": 920,
-    "stalls": 6,
-    "stallsWanted": 6,
+    "size": 650,
+    "stalls": 0,
+    "stallsWanted": 0,
     "target": 0.15,
     "tenure": "rent",
     "type": "walk",
-    "units": 11,
-    "vacancy": 0.0549,
-    "value": 2301138
+    "units": 16,
+    "vacancy": 0.0739,
+    "value": 2654953
    },
    "alternativeKind": "another type or tenure",
    "excluded": [
@@ -1430,8 +1322,8 @@
    },
    "left": {
     "cond": 44,
-    "priced": 181,
-    "short": 34
+    "priced": 183,
+    "short": 37
    },
    "observed": true,
    "role": "fourplex lot",
@@ -1451,7 +1343,7 @@
     "zone": "R1"
    },
    "synthetic": false,
-   "tested": 259,
+   "tested": 264,
    "unpriced": {
     "cond": "condo",
     "margin": -0.1026,
@@ -1540,7 +1432,7 @@
      "return": "fail"
     },
     "cond": null,
-    "cost": 42540994,
+    "cost": 42540533,
     "evidence": {
      "benchmark": "proxy",
      "cost": {
@@ -1584,7 +1476,7 @@
        "beds": 3,
        "id": "rent.3",
        "kind": "proxy",
-       "market": 2110,
+       "market": 1770,
        "newRatio": 1.193,
        "zip": 0.9291,
        "zipBy": "safmr"
@@ -1593,7 +1485,7 @@
     },
     "floors": 3,
     "land": 8074000,
-    "margin": -0.3367,
+    "margin": -0.3104,
     "maxLand": 0,
     "mix": [
      8,
@@ -1602,9 +1494,9 @@
      45
     ],
     "parking": "tuck",
-    "profit": -14322117,
+    "profit": -13206179,
     "prog": "mfte12",
-    "rentMonth": 221245,
+    "rentMonth": 205945,
     "salePerHome": null,
     "size": 920,
     "stalls": 67,
@@ -1613,8 +1505,8 @@
     "tenure": "rent",
     "type": "walk",
     "units": 133,
-    "vacancy": 0.0545,
-    "value": 28218877
+    "vacancy": 0.0547,
+    "value": 29334354
    },
    "left": {
     "cond": 82,
@@ -1624,10 +1516,10 @@
    "observed": true,
    "role": "817 S Perry: the 72,000 sq. ft. South Perry lot",
    "setAside": {
-    "margin": -0.2932,
+    "margin": -0.2525,
     "tenure": "rent",
     "type": "walk",
-    "units": 185,
+    "units": 250,
     "why": "misses local demand (E.demand)"
    },
    "site": {
@@ -1656,10 +1548,10 @@
   {
    "alternative": {
     "beds": [
+     3,
+     25,
      0,
-     0,
-     13,
-     7
+     0
     ],
     "checks": {
      "financing": "fail",
@@ -1669,7 +1561,7 @@
      "return": "fail"
     },
     "cond": null,
-    "cost": 5966176,
+    "cost": 5954971,
     "evidence": {
      "benchmark": "proxy",
      "cost": {
@@ -1683,44 +1575,44 @@
      },
      "rents": [
       {
-       "beds": 2,
-       "id": "rent.2",
-       "kind": "uw",
-       "market": 1450,
+       "beds": 0,
+       "id": "rent.0",
+       "kind": "proxy",
+       "market": 1170,
        "newRatio": 1.193,
-       "zip": 0.8752,
+       "zip": 0.8794,
        "zipBy": "safmr"
       },
       {
-       "beds": 3,
-       "id": "rent.3",
-       "kind": "proxy",
-       "market": 1990,
+       "beds": 1,
+       "id": "rent.1",
+       "kind": "uw",
+       "market": 1220,
        "newRatio": 1.193,
-       "zip": 0.8764,
+       "zip": 0.8718,
        "zipBy": "safmr"
       }
      ]
     },
     "floors": 3,
     "land": 144000,
-    "margin": -0.3096,
+    "margin": -0.2257,
     "maxLand": 0,
     "mix": null,
     "parking": "tuck",
-    "profit": -1847384,
+    "profit": -1343894,
     "prog": "mfte12",
-    "rentMonth": 32780,
+    "rentMonth": 34010,
     "salePerHome": null,
-    "size": 1000,
-    "stalls": 10,
-    "stallsWanted": 10,
+    "size": 650,
+    "stalls": 14,
+    "stallsWanted": 14,
     "target": 0.15,
     "tenure": "rent",
     "type": "walk",
-    "units": 20,
-    "vacancy": 0.0553,
-    "value": 4118791
+    "units": 28,
+    "vacancy": 0.07,
+    "value": 4611078
    },
    "alternativeKind": "another type or tenure",
    "excluded": [
@@ -1924,7 +1816,7 @@
    },
    "rent.3": {
     "status": "proxy",
-    "value": 1903.13
+    "value": 1597.35
    },
    "rent.new": {
     "status": "observed",
@@ -2060,7 +1952,7 @@
     "stale": false
    }
   },
-  "engineSha": "43829d0a9dab46af",
+  "engineSha": "656db33356a8e96f",
   "frozenAt": {
    "commit": "ba7a09a",
    "frozen": "2026-12-17",
@@ -2126,11 +2018,11 @@
   "inputSha": {
    "benefits": "f1257aabc1d7ecb0",
    "buyers": "07dbc77af5a88504",
-   "evidence": "4286ef6e2a003e5e",
+   "evidence": "7fe25460b7164c4f",
    "market": "ebf936fb9c434633",
    "mfte": "efe4cdd2c1e8bc2d",
    "performance": "2dd8c74eed541985",
-   "proforma": "2904d520b7bf8773",
+   "proforma": "b30544ce7b38f7a4",
    "qct": "af2ff28a12501793",
    "rates": "127a3a00de9f586a",
    "sales": "3b8a4d931ea2d287",

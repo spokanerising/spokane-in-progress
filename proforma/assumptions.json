@@ -628,7 +628,7 @@
    "kind": "cost",
    "tier": "est",
    "status": "placeholder",
-   "source": "A scenario, not a Spokane source: 0.25% to 0.5% of rebuilding cost. Across the U.S., apartment insurance averaged $68 a home a month in 2024, in 2023 dollars (Federal Reserve, from loan records)",
+   "source": "A scenario from Spokane-area sale brochures, 2024–25: nine buildings paid $249 to $587 a home a year, $290 in the middle; the one built since 2020 paid $290 (proforma/new-rentals.json). 0.2% of rebuilding cost is about $300 to $450 for a new walk-up home",
    "sourceKey": "opIns",
    "refresh": "by hand",
    "field": "opIns",
@@ -636,9 +636,23 @@
    "rank": 33,
    "swing": 281236,
    "scenario": [
-    0.0025,
-    0.005
+    0.0012,
+    0.0035
    ]
+  },
+  {
+   "path": "bedrooms.threeOverTwo",
+   "what": "A three-bedroom's rent over a two-bedroom's",
+   "units": "times",
+   "kind": "market",
+   "tier": "Spokane",
+   "status": "proxy",
+   "source": "Newer Spokane-area apartments that list both, Dec. 21, 2026: a three-bedroom asks 1.15 times a two-bedroom, the middle of nine buildings (proforma/new-rentals.json)",
+   "sourceKey": "rent3",
+   "refresh": "by hand",
+   "group": "A1-4",
+   "field": "rentHome",
+   "fieldNote": "it sets the three-bedroom rent, which the reader can type"
   },
   {
    "path": "operations.elecFixed",

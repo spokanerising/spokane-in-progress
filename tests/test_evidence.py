@@ -21,12 +21,26 @@ check(E["version"] == 1 and E["built"] == "2026-12-14", "versioned and dated")
 check(ev.check(E, reg) == [], ev.check(E, reg))
 check(all(v["status"] in ev.STATUSES for v in I.values()), "every item has a status")
 
-# Rents: one- and two-beds measured; studios and three-beds carried over by HUD's ratio, and say so.
+# Rents: one- and two-beds measured; studios carried over by HUD's ratio, three-beds by newer buildings' asking rents.
 UW = json.load(open(F["uw"])); U = UW["history"][UW["latest"]]["groups"]
-fmr = ev.fmr_on(json.load(open(os.path.join(REPO, "data", "proforma.json"))))
+PD = json.load(open(os.path.join(REPO, "data", "proforma.json")))
+fmr, three = ev.fmr_on(PD), PD["bedrooms"]["threeOverTwo"]
 check(I["rent.1"]["status"] == "observed" and I["rent.1"]["value"] == U["1br"]["rent"] and I["rent.1"]["n"] == U["1br"]["units"], "one-beds: the survey's own figure and count")
 check("new construction" in I["rent.2"]["notFor"] and I["rent.2"]["expires"], "the survey says what it can't stand for, and when it goes stale")
-check(I["rent.3"]["status"] == "proxy" and I["rent.3"]["n"] == 0 and abs(I["rent.3"]["value"] - U["2br"]["rent"] * fmr[3] / fmr[2]) < 0.01, "three-beds: a proxy, measured by no one")
+check(I["rent.3"]["status"] == "proxy" and I["rent.3"]["n"] == 0 and abs(I["rent.3"]["value"] - U["2br"]["rent"] * three) < 0.01, "three-beds: a proxy, measured by no one")
+check(abs(I["rent.0"]["value"] - U["1br"]["rent"] * fmr[0] / fmr[1]) < 0.01, "studios: still HUD's ratio")
+old = ev.rents(UW, dict(PD, bedrooms={k: v for k, v in PD["bedrooms"].items() if k != "threeOverTwo"}))["rent.3"]
+check(abs(old["value"] - U["2br"]["rent"] * fmr[3] / fmr[2]) < 0.01, "three-beds without the listings: HUD's ratio stands in")
+
+# The income check (issue 381): the three numbers in proforma.json rest on proforma/new-rentals.json.
+NR = json.load(open(os.path.join(REPO, "proforma", "new-rentals.json")))
+med = lambda xs: sorted(xs)[len(xs) // 2]
+both = [r["rent"]["3"] / r["rent"]["2"] for r in NR["rentals"] if "2" in r["rent"] and "3" in r["rent"]]
+check(len(both) == 9 and round(med(both), 2) == three, f"three-bed over two-bed: the middle of {len(both)} buildings")
+said = [r["wsg"] for r in NR["rentals"] if r["wsg"]]
+check(said.count("tenant") == 6 and len(said) == 7 and len(NR["flatFees"]["fees"]) == 34 and PD["operations"]["wsgBy"] == "tenant", "tenants pay water, sewer and garbage in six of the seven newer buildings that say, and in most of a local manager's")
+paid = [r["year"] / r["homes"] for r in NR["insurance"]]
+check(len(paid) == 9 and round(med(paid)) == 290 and all(r["url"].startswith("https://") for r in NR["rentals"] + NR["insurance"]), "insurance: nine buildings, $290 a home in the middle, each with its source")
 mk = {"zip": {"99202": {"rent": 1507}}, "city": {"rent": 1562}, "month": {"rent": "2026-10"}, "source": "Zillow"}
 check("county" in ev.location(mk)["rent.zip"]["warning"], "without Zillow's county index the ZIP adjustment flags it")
 z = ev.location(dict(mk, county={"rent": 1600, "month": "2026-10"}))["rent.zip"]

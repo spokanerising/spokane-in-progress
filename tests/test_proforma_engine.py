@@ -393,14 +393,14 @@ check(noLayers.mfte === null && !noLayers.qct && noLayers.zip === null, "no laye
   // Rent plus utilities: an affordable home rents for the limit less what its tenant pays; the owner pays the same figure when it pays.
   const snap = at("2026-12-14"), site = { P: { id: "x", fam: "cc", floors: 5, footprintSqFt: 12000, floorAreaSqFt: 60000, lotSqFt: 14000, landValue: 900000 }, B: null, mfte: null, qct: false, tif: "South", tifMapped: true, zip: null };
   const ctx = { snap, site }, S = (o) => E.settle(Object.assign({ type: "walk", tenure: "rent", prog: "mfte12", size: 720, units: 40, floors: 4, ov: { rentHome: 3000 } }, o), ctx);
-  const Ux = snap.D.utilities, ten = E.evaluate(S({}), ctx), own = E.evaluate(S({ ov: { rentHome: 3000, elecBy: "owner" } }), ctx);
-  check(ten.a.elecBy === "tenant" && ten.a.wsgBy === "owner", "by default tenants pay their own electricity; the owner pays water, sewer and garbage");
+  const Ux = snap.D.utilities, ten = E.evaluate(S({}), ctx), own = E.evaluate(S({ ov: { rentHome: 3000, elecBy: "owner", wsgBy: "owner" } }), ctx);
   const lo = S({ type: "four", floors: 2, units: 4 });
+  check(ten.a.elecBy === "tenant" && ten.a.wsgBy === "tenant" && E.evaluate(lo, ctx).a.wsgBy === "tenant", "by default tenants pay their utilities, whatever the building");
   check(ten.a.opElecHome === 12 * Ux.elec.apt[E.beds(ten.a.size || 720)] && ten.a.opWsg === 12 * Ux.wsg[1] && E.evaluate(lo, ctx).a.opElecHome === 12 * Ux.elec[lo.floors >= 3 ? "apt" : "low"][E.beds(lo.size)],
     `the allowances by bedroom and building height (${ten.a.opElecHome}, ${ten.a.opWsg}, ${E.evaluate(lo, ctx).a.opElecHome} for ${lo.floors} floors of ${lo.size} sq. ft.)`);
-  check(close(E.tenantUtil(ten.a), Ux.elec.apt[1], 1e-9) && E.tenantUtil(own.a) === 0, `a one-bedroom's tenant pays $${Ux.elec.apt[1]} a month; nothing when the owner pays`);
+  check(close(E.tenantUtil(ten.a), Ux.elec.apt[1] + Ux.wsg[1], 1e-9) && E.tenantUtil(own.a) === 0, `a one-bedroom's tenant pays $${Ux.elec.apt[1] + Ux.wsg[1]} a month; nothing when the owner pays`);
   const ua = (m) => m.rentAvg, aff = 0.3, lim = snap.D.rentLimits.mfte80[1];
-  check(close(ua(own) - ua(ten), aff * Ux.elec.apt[1], 1e-6) && close(ua(own), 3000 * (1 - aff) + lim * aff, 1e-6), "the set-aside homes' rent drops by the allowance; market homes' doesn't");
+  check(close(ua(own) - ua(ten), aff * (Ux.elec.apt[1] + Ux.wsg[1]), 1e-6) && close(ua(own), 3000 * (1 - aff) + lim * aff, 1e-6), "the set-aside homes' rent drops by the allowance; market homes' doesn't");
   check(own.ops.total > ten.ops.total, "the owner who pays electricity carries it as a cost");
   const st = ten.ops.lines.find((l) => l[0] === "storm")[1];
   check(st > 0 && close(st, RAW.operations.storm * ten.ops.paved / 43560 * (ten.a.opScale ?? 1), 1e-9), `stormwater on ${Math.round(ten.ops.paved)} sq. ft. of roof and paving: $${Math.round(st)} a year`);
@@ -489,8 +489,8 @@ check(noLayers.mfte === null && !noLayers.qct && noLayers.zip === null, "no laye
   }
   const g = E.groups(sc, ctx), z = E.zipRatio("rent", ctx).ratio, U = UW.history[UW.latest].groups;
   check(g[1].src === "uw" && g[1].rent === Math.round(U["1br"].rent * z / 5) * 5 && g[2].vac === U["2br"].vacancy, "UW rents, adjusted once for the ZIP code, with their own vacancy");
-  const F = snap.D.rentLimits.fmr;
-  check(g[3].src === "proxy" && g[3].rent === Math.round(U["2br"].rent * F[3] / F[2] * z / 5) * 5 && g[0].from === 1, "three-beds and studios scaled by HUD's ratios, and labeled");
+  const F = snap.D.rentLimits.fmr, three = snap.D.bedrooms.threeOverTwo || F[3] / F[2];
+  check(g[3].src === "proxy" && g[3].rent === Math.round(U["2br"].rent * three * z / 5) * 5 && g[0].from === 1, "three-beds scaled by newer buildings' ratio, studios by HUD's, and labeled");
   // The issue's test: eight homes at $1,200 with 5% vacancy plus four at $1,600 with 10% vacancy bring $14,880 a month.
   const R = E.mixRent([{ count: 8, rent: 1200, vac: 0.05 }, { count: 4, rent: 1600, vac: 0.1 }]);
   check(R.net === 14880 && R.gross === 16000 && close(12 * R.rentHome * (1 - R.vac), 14880, 1e-3), `$14,880 a month (${R.net}; ${R.rentHome} at ${R.vac})`);
@@ -714,7 +714,7 @@ check(noLayers.mfte === null && !noLayers.qct && noLayers.zip === null, "no laye
   const L = G.lots.b2418, site = Object.assign({ P: L.P }, L.lot, { ll: [-117.3881, 47.6466] });
   const ctx = { snap: E.snapshot({ proforma: RAW, market: L.market, uw: UW }, "2026-12-14"), site };
   const W = (units, ov) => E.settle({ type: "walk", tenure: "rent", prog: "market", size: 760, units, floors: 3, ov: ov || {}, park: { per: null, count: null, where: "surface" } }, ctx);
-  const w = W(14), m = E.evaluate(w, ctx), o = m.ops, O = RAW.operations;
+  const w = W(14, { wsgBy: "owner" }), m = E.evaluate(w, ctx), o = m.ops, O = RAW.operations;
   check(o && o.lines.length >= 8 && close(o.lines.reduce((s, l) => s + l[1], 0), o.total, 1e-6), `running costs: the lines add up ($${Math.round(o && o.total)})`);
   const line = (mm, id) => (mm.ops.lines.find((l) => l[0] === id) || [id, 0])[1];
   check(close(line(m, "wsg"), m.a.opWsg * m.units, 1e-9) && close(line(m, "repairs"), O.repairs * m.units, 1e-9) && close(o.reserve, O.reserve * m.units, 1e-9), "water, repairs and reserves are per home");
@@ -725,9 +725,9 @@ check(noLayers.mfte === null && !noLayers.qct && noLayers.zip === null, "no laye
   const flat = E.evaluate(W(14, { opex: 5000 }), ctx);
   check(flat.ops.lines.length === 1 && close(flat.ops.total, 5000 * flat.units, 1e-9), "your own flat cost per home still works");
   const goal = m.a.margin, mx = E.maxRunCosts(w, ctx, goal);
-  check(mx === null ? E.evaluate(W(14, { opScale: 0 }), ctx).margin < goal : mx.scale >= 0, "the most it can spend on running costs: an answer, or none when even free running misses");
+  check(mx === null ? E.evaluate(W(14, { wsgBy: "owner", opScale: 0 }), ctx).margin < goal : mx.scale >= 0, "the most it can spend on running costs: an answer, or none when even free running misses");
   const easy = E.maxRunCosts(w, ctx, -0.5);
-  check(easy && Math.abs(E.evaluate(W(14, { opScale: easy.scale }), ctx).margin + 0.5) < 1e-3, `at the most it can spend, profit meets the goal (scale ${easy && easy.scale.toFixed(3)})`);
+  check(easy && Math.abs(E.evaluate(W(14, { wsgBy: "owner", opScale: easy.scale }), ctx).margin + 0.5) < 1e-3, `at the most it can spend, profit meets the goal (scale ${easy && easy.scale.toFixed(3)})`);
   // The issue's lender test: $120,000 net income, 1.25 coverage, an 8% constant, a $2 million value at 70% -> $1.2 million; a $1.35 million balance leaves $150,000 before fees.
   const most = Math.min(2e6 * 0.7, 120000 / (1.25 * 0.08));
   check(most === 1.2e6 && 1.35e6 - most === 150000, "the lender test: the rent limit binds at $1.2 million");

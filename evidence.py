@@ -61,7 +61,8 @@ def fmr_on(D, today=None):
 
 
 def rents(uw, D):
-    """Rent and vacancy by bedroom: UW for one- and two-bedrooms; studios and three-beds carried over by HUD's ratio."""
+    """Rent and vacancy by bedroom: UW for one- and two-bedrooms; studios carried over by HUD's ratio, three-beds by
+    what newer Spokane buildings ask for one over a two-bed (bedrooms.threeOverTwo), or HUD's ratio without it."""
     out = {}
     q = uw and uw.get("history", {}).get(uw.get("latest"))
     g = q and q.get("groups") or {}
@@ -78,16 +79,19 @@ def rents(uw, D):
             value=r["rent"], unit="dollars a month", sqft=r["sqft"], vacancy=r["vacancy"], n=r["units"], geo="Spokane County",
             url=q.get("url"), expires=q.get("staleAfter"), quarters=len(hist), fits=scope,
             notFor="new construction: the survey leaves out buildings under two years old, so a new-building premium is unmeasured")
+    three = (D.get("bedrooms") or {}).get("threeOverTwo")
     for b, near in ((0, 1), (3, 2)):
         base = out.get(f"rent.{near}")
         if not (base and base.get("value") and fmr):
             out[f"rent.{b}"] = item(f"Rent, {BEDS[b]} homes", "unsupported", None, None, why="no survey figure to carry over")
             continue
+        own = three if b == 3 else None
         out[f"rent.{b}"] = item(
             f"Rent, {BEDS[b]} apartments, carried over from {BEDS[near]}", "proxy",
-            "UW survey figure scaled by HUD Fair Market Rents, Spokane metro", base["observed"],
-            value=round(base["value"] * fmr[b] / fmr[near], 2), unit="dollars a month", sqft=(D.get("bedrooms") or {}).get("sizes", [450, 675, 925, 1150])[b],
-            vacancy=base["vacancy"], n=0, geo="Spokane County", basis=f"rent.{near} x FMR {fmr[b]} / {fmr[near]}", expires=base.get("expires"),
+            "UW survey figure scaled by what newer Spokane-area buildings ask (proforma/new-rentals.json)" if own
+            else "UW survey figure scaled by HUD Fair Market Rents, Spokane metro", base["observed"],
+            value=round(base["value"] * (own or fmr[b] / fmr[near]), 2), unit="dollars a month", sqft=(D.get("bedrooms") or {}).get("sizes", [450, 675, 925, 1150])[b],
+            vacancy=base["vacancy"], n=0, geo="Spokane County", basis=f"rent.{near} x {own}" if own else f"rent.{near} x FMR {fmr[b]} / {fmr[near]}", expires=base.get("expires"),
             fits=scope, notFor="any Spokane survey of this bedroom count: there is none, so this is a ratio, not a rent anyone measured")
     return out
 

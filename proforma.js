@@ -169,7 +169,7 @@
       <p class="pf__vk">${title ? `${title} · ` : ""}${word} <span>${sub}</span></p>
       ${title ? `<h3 class="pf__ansh">${esc(describe(asOpt(sc, m)).head)}: ${esc(describe(asOpt(sc, m)).rest)}</h3>` : ""}
       <div class="pf__figs"><div><b>${pct(m.margin, 1)}</b><span>profit on cost (${m.profit >= 0 ? usd(m.profit) : `a loss of ${usd(-m.profit)}`})</span></div>
-        <div><b>${m.maxLand > 0 ? usd(m.maxLand) : "Nothing"}</b><span>the most it could pay for ${landWord()}${m.maxLand > 0 ? `; we put it at ${usd(m.land)}` : `, even if it were free`}</span></div></div>
+        <div><b>${m.maxLand > 0 ? usd(m.maxLand) : "Nothing"}</b><span>the most it could pay for ${landWord()}${m.maxLand > 0 ? `; we put it at ${usd(m.land)}` : `, even free`}</span></div></div>
       ${rangeHtml(m, s)}
       ${m.gap ? `<p class="pf__note2">It would take about <b>${usd(m.gap)}</b> of public money, such as state Housing Trust Fund or city loans, to break even. Most 4% tax-credit deals need some.</p>` : ""}
       ${extra || ""}
@@ -740,7 +740,7 @@
       + (nb !== 1 && nev ? `, +${Math.round((nb - 1) * 100)}% for a new building (Spokane homes built since 2020 rent for $${n0(nev.newRent)}, all homes $${n0(nev.allRent)}; Census ${nev.observed})` : "");
     const src = (g) => {
       const [nm, cls, txt] = g.src === "uw" ? ["Spokane", "local", `Spokane County apartments average <b>$${n0(g.survey.rent)}</b> (${n0(g.survey.sqft)} sq. ft., ${n0(g.survey.units)} homes, ${quarterName(uw.quarter)}, UW)${zipOf(g)}${SNAP.prov.uw.stale ? "." + OLD : ""}`]
-        : g.src === "proxy" ? ["Estimate", "est", `No Spokane survey of ${g.beds ? "three-bedroom" : "studio"} rents: the ${g.from}-bedroom figure scaled by HUD’s Fair Market Rents ($${n0(F[g.beds])} vs. $${n0(F[g.from])})${zipOf(g)}`]
+        : g.src === "proxy" ? ["Estimate", "est", `No Spokane survey of ${g.beds ? "three-bedroom" : "studio"} rents: the ${g.from}-bedroom figure ${g.beds === 3 && (D.bedrooms || {}).threeOverTwo ? `times ${D.bedrooms.threeOverTwo}, what newer Spokane-area buildings ask for a third bedroom` : `scaled by HUD’s Fair Market Rents ($${n0(F[g.beds])} vs. $${n0(F[g.from])})`}${zipOf(g)}`]
         : g.src === "mine" ? ["Yours", "mine", `Your number. The market benchmark is $${n0(g.market)} (${g.kind === "uw" ? "UW survey" : "estimate"}). <button type="button" class="pf__link" data-rentby-reset="${g.beds}">Undo</button>`]
         : ["Placeholder", "est", "A placeholder level for new apartments"];
       const far = g.far ? ` The evidence describes homes of about ${n0(Math.round(g.ref / 10) * 10)} sq. ft.; these are ${n0(Math.round(g.size / 10) * 10)}. The rent isn’t scaled for size, so any premium a ${g.far} home earns is part of the gap.` : "";
@@ -1459,7 +1459,7 @@
     const most = flat ? null : E.maxRunCosts(st, ctx(), a.margin);
     return `<div class="ops"><p class="by__lab">Operating costs</p>
       <p class="by__say">Operating costs for ${n0(n)} ${n === 1 ? "home" : "homes"} come to about <strong>${usdH(o.total)} a year</strong>, ${usd(o.total / n)} a home, before property tax.</p>
-      ${flat ? "" : sw("wsg", "Water, sewer, and garbage") + sw("elec", "Electricity in each home")}
+      ${flat ? "" : sw("wsg", "Water, sewer, and garbage") + (a.wsgBy === "tenant" && !("wsgBy" in st.ov) ? tag("wsgBy") : "") + sw("elec", "Electricity in each home")}
       <p class="by__lab">One year, ${n0(n)} ${n === 1 ? "home" : "homes"}</p>
       <table class="by__kv"><tbody>${rows}
         <tr class="is-tot"><td>Operating costs</td><td>${usdH(o.total)}</td></tr>
@@ -2084,7 +2084,7 @@
       if (x.dataset.pmode === "count" && st.park.count == null) park({ count: k.want, per: null });
       if (x.dataset.pmode === "per" && st.park.count != null) park({ per: st.units ? Math.round(st.park.count / st.units * 100) / 100 : 0, count: null });
     }));
-    body.querySelectorAll("[data-util]").forEach((x) => x.addEventListener("click", () => { const k = `${x.dataset.util}By`; if (x.dataset.who === "owner") delete st.ov[k]; else st.ov[k] = "tenant"; draw(); }));
+    body.querySelectorAll("[data-util]").forEach((x) => x.addEventListener("click", () => { const k = `${x.dataset.util}By`; delete st.ov[k]; if (E.defaults(st, ctx())[k] !== x.dataset.who) st.ov[k] = x.dataset.who; draw(); }));
     body.querySelectorAll(".bp__more").forEach((x) => x.addEventListener("toggle", () => { if (x.dataset.open === "site") SITE_OPEN = x.open; else PARTS = x.open; }));
     body.querySelectorAll("[data-bdown]").forEach((x) => x.addEventListener("click", () => { BDOWN = Number(x.dataset.bdown); draw(); }));
     body.querySelectorAll("[data-ppaid]").forEach((x) => x.addEventListener("click", () => { if (x.dataset.ppaid === "1") { if (st.ov.parkFee === 0) delete st.ov.parkFee; if (!(E.assumptions(st, ctx()).parkFee > 0)) st.ov.parkFee = D.parking.fee || 60; } else st.ov.parkFee = 0; draw(); }));

@@ -692,13 +692,16 @@ with sync_playwright() as pw:
         o = m0["ops"]
         txt = pg.text_content("#card .pf")
         check(abs(sum(v for _, v in o["lines"]) - o["total"]) < 1e-6 and f"${round(o['total'] / 100) * 100:,}" in txt and "One year," in txt, f"{width}px: the lines add up to the total shown: {round(o['total'])} {o['lines']} {txt[txt.find('One year'):txt.find('One year') + 200]}")
-        wsg = dict(o["lines"])["wsg"]
-        pg.click("[data-util=wsg][data-who=tenant]")
-        m1 = pg.evaluate("ProForma._state().model()")
-        check(abs(m0["ops"]["total"] - m1["ops"]["total"] - wsg) < 1e-6 and m1["margin"] > m0["margin"] and m1["a"]["rentHome"] == m0["a"]["rentHome"], f"{width}px: tenants pay water, sewer, and garbage: that line goes, rent stays")
+        check(m0["a"]["wsgBy"] == "tenant" and dict(o["lines"])["wsg"] == 0 and "wsgBy" not in pg.evaluate("ProForma._state().st.ov"), f"{width}px: tenants pay water, sewer, and garbage by default")
+        m1, r, shown = m0, m0["refi"], txt
         pg.click("[data-util=wsg][data-who=owner]")
-        check("wsgBy" not in pg.evaluate("ProForma._state().st.ov"), f"{width}px: owner pays is the default")
-        r = m0["refi"]
+        m0 = pg.evaluate("ProForma._state().model()")
+        wsg = dict(m0["ops"]["lines"])["wsg"]
+        check(wsg > 0 and pg.evaluate("ProForma._state().st.ov.wsgBy") == "owner", f"{width}px: the owner can pay them instead")
+        check(abs(m0["ops"]["total"] - m1["ops"]["total"] - wsg) < 1e-6 and m1["margin"] > m0["margin"] and m1["a"]["rentHome"] == m0["a"]["rentHome"], f"{width}px: tenants pay water, sewer, and garbage: that line goes, rent stays")
+        pg.click("[data-util=wsg][data-who=tenant]")
+        check("wsgBy" not in pg.evaluate("ProForma._state().st.ov"), f"{width}px: back to the default, nothing of the reader's is kept")
+        txt = shown
         check(r and abs(r["amount"] - min(r["byValue"], r["byRent"])) < 1 and abs(r["gap"] - max(0, r["balance"] + r["closing"] - r["amount"])) < 1
               and f"${round(r['gap'] / 1000) * 1000:,}" in txt, f"{width}px: the payoff gap, shown: {r and round(r['gap'])}")
         pg.click(".pf__acts [data-tab-go=a]")

@@ -1,0 +1,201 @@
+{
+ "_about": "What newer Spokane-area apartments charge and what Spokane-area apartment buildings pay for insurance, read by hand from listings and sale brochures on Dec 21, 2026 (issue 381, the income check). Three numbers in data/proforma.json rest on it: bedrooms.threeOverTwo (the median three-bed over two-bed rent, buildings that list both), operations.wsgBy (tenants pay water, sewer and garbage) and operations.ins. rent: lowest asking rent by bedrooms, before utilities. wsg: who pays water, sewer and garbage; null where the listing doesn't say. built: null where the source doesn't give a year (the listings page is of recently built apartments). flatFees: one local manager's Spokane-area apartments, duplex to large building, of any age: the flat monthly fee tenants pay on top of rent for water, sewer and garbage, one figure a listing (utility fee for a few). insurance: dollars a year, as the seller's brochure states. Asking rents, not signed leases; a small sample, so refresh by hand once a year.",
+ "checked": "2026-12-21",
+ "staleAfter": "2027-12-31",
+ "rentals": [
+  {
+   "name": "Signal Point",
+   "area": "Liberty Lake",
+   "built": 2025,
+   "rent": {"1": 1461, "2": 1675, "3": 1929},
+   "wsg": "tenant",
+   "url": "https://www.homes.com/property/signal-point-liberty-lake-wa/d4hc2xz3lvn6d/",
+   "homes": 240
+  },
+  {
+   "name": "Ironside",
+   "area": "Spokane",
+   "built": 2024,
+   "rent": {"0": 1281, "1": 1357, "2": 1847},
+   "wsg": "tenant",
+   "url": "https://www.homes.com/property/ironside-spokane-wa/00fdhp5n1n2s2/"
+  },
+  {
+   "name": "North Hill Millennium",
+   "area": "Spokane",
+   "built": 2024,
+   "rent": {"0": 1290, "1": 1590, "2": 1990},
+   "wsg": "tenant",
+   "url": "https://www.apartments.com/millennium-north-hill-spokane-wa/j3csph7/",
+   "homes": 60
+  },
+  {
+   "name": "The Copper Apartments",
+   "area": "Spokane",
+   "built": 2025,
+   "rent": {"1": 1395, "2": 1650},
+   "wsg": "tenant",
+   "url": "https://www.zillow.com/apartments/spokane-wa/the-copper-apartments/CrY7n9/"
+  },
+  {
+   "name": "The Millennium",
+   "area": "Spokane",
+   "built": 2019,
+   "rent": {"2": 1990},
+   "wsg": "tenant",
+   "url": "https://www.homes.com/property/the-millennium-apartments-spokane-wa/l0s1lwmeh9cjn/"
+  },
+  {
+   "name": "The Academy",
+   "area": "Spokane",
+   "built": null,
+   "rent": {},
+   "wsg": "tenant",
+   "url": "https://www.greystar.com/properties/spokane-wa/the-academy/floorplans"
+  },
+  {
+   "name": "Element 13",
+   "area": "Spokane area",
+   "built": null,
+   "rent": {"1": 1350, "2": 1550},
+   "wsg": "owner",
+   "url": "https://www.liveelement13.com/"
+  },
+  {
+   "name": "Gray Ridge",
+   "area": "Spokane Valley",
+   "built": 2023,
+   "rent": {"2": 1695, "3": 1895},
+   "wsg": null,
+   "url": "https://cbaimage.commercialmls.com/content/upload/photos/pdf/FS/668c3611dcace60b4cbc2406_gray_ridge_apartments_offering_memorandum_1_.pdf",
+   "homes": 19
+  },
+  {
+   "name": "McKinnon Place",
+   "area": "Spokane Valley",
+   "built": null,
+   "rent": {"2": 1650, "3": 1950},
+   "wsg": null,
+   "url": "https://cbaimage.commercialmls.com/content/upload/photos/pdf/FS/675085183899af3ea3a8c6d1_mckinnon_place_apartments_spokane_valley_wa_official.pdf",
+   "homes": 24
+  },
+  {
+   "name": "The Vistas at Beacon Hill",
+   "area": "Spokane",
+   "built": null,
+   "rent": {"2": 1895, "3": 2295},
+   "wsg": null,
+   "url": "https://www.apartments.com/spokane-wa/recent-build/"
+  },
+  {
+   "name": "Timberline Residences",
+   "area": "Spokane area",
+   "built": null,
+   "rent": {"2": 2200, "3": 2450},
+   "wsg": null,
+   "url": "https://www.apartments.com/spokane-wa/recent-build/"
+  },
+  {
+   "name": "Orchard Vista",
+   "area": "Spokane area",
+   "built": null,
+   "rent": {"1": 1165, "2": 1277, "3": 1617},
+   "wsg": null,
+   "url": "https://www.apartments.com/spokane-wa/recent-build/"
+  },
+  {
+   "name": "Mirabeau Place",
+   "area": "Spokane area",
+   "built": null,
+   "rent": {"2": 1160, "3": 1331},
+   "wsg": null,
+   "url": "https://www.apartments.com/spokane-wa/recent-build/"
+  },
+  {
+   "name": "The Flats at McKinnon",
+   "area": "Spokane area",
+   "built": null,
+   "rent": {"2": 1370, "3": 1670},
+   "wsg": null,
+   "url": "https://www.apartments.com/spokane-wa/recent-build/"
+  },
+  {
+   "name": "Keystone Villas",
+   "area": "Spokane area",
+   "built": null,
+   "rent": {"2": 2350, "3": 2450},
+   "wsg": null,
+   "url": "https://www.apartments.com/spokane-wa/recent-build/"
+  }
+ ],
+ "flatFees": {
+  "fees": [100, 75, 75, 100, 85, 75, 75, 75, 75, 60, 75, 85, 85, 75, 95, 85, 75, 75, 75, 75, 100, 100, 100, 75, 75, 95, 85, 60, 99, 75, 75, 75, 85, 100],
+  "included": 3,
+  "url": "https://guenther.appfolio.com/listings/listings"
+ },
+ "insurance": [
+  {
+   "name": "Union Apartments",
+   "homes": 8,
+   "built": 1912,
+   "year": 2719,
+   "url": "https://cbaimage.commercialmls.com/content/upload/photos/pdf/FS/68911c4ee3645368a8dc5b13_union_apartments_offering_memorandum.pdf"
+  },
+  {
+   "name": "Hogan Apartments",
+   "homes": 6,
+   "built": 1978,
+   "year": 1667,
+   "url": "https://cbaimage.commercialmls.com/content/upload/photos/pdf/FS/68911c82d844823cd9130859_hogan_apartments_offering_memorandum.pdf"
+  },
+  {
+   "name": "Gray Ridge",
+   "homes": 19,
+   "built": 2023,
+   "year": 5507,
+   "url": "https://cbaimage.commercialmls.com/content/upload/photos/pdf/FS/668c3611dcace60b4cbc2406_gray_ridge_apartments_offering_memorandum_1_.pdf"
+  },
+  {
+   "name": "The Elm",
+   "homes": 21,
+   "built": 1907,
+   "year": 5657,
+   "url": "https://cbaimage.commercialmls.com/content/upload/photos/pdf/FS/685973d2880ff53f8c36e80b_spokane_21_unit_om_the_elm.pdf"
+  },
+  {
+   "name": "205 S Elizabeth Rd",
+   "homes": 5,
+   "built": 1951,
+   "year": 1528,
+   "url": "https://cbaimage.commercialmls.com/content/upload/photos/pdf/FS/68a4c737f5b5b676a39667cc_spokane_apartment_portfolio.pdf"
+  },
+  {
+   "name": "805 W Alice Ave",
+   "homes": 5,
+   "built": 1961,
+   "year": 1513,
+   "url": "https://cbaimage.commercialmls.com/content/upload/photos/pdf/FS/68a4c737f5b5b676a39667cc_spokane_apartment_portfolio.pdf"
+  },
+  {
+   "name": "620 E Euclid Ave",
+   "homes": 4,
+   "built": 1955,
+   "year": 994,
+   "url": "https://cbaimage.commercialmls.com/content/upload/photos/pdf/FS/68a4c737f5b5b676a39667cc_spokane_apartment_portfolio.pdf"
+  },
+  {
+   "name": "Parc Sprague",
+   "homes": 56,
+   "built": 1979,
+   "year": 14796,
+   "url": "https://cbaimage.commercialmls.com/content/upload/photos/pdf/FS/65c6983612c6fa757e679cae_parc_sprague_apartments_om_rs.pdf"
+  },
+  {
+   "name": "Standard Street Oasis",
+   "homes": 20,
+   "built": 1971,
+   "year": 11739,
+   "url": "https://cbaimage.commercialmls.com/content/upload/photos/pdf/FS/67ff1e6c47a539010a06cea0_standard_street_oasis_apartments_offering_memorandum.pdf"
+  }
+ ]
+}

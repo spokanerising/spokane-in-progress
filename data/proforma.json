@@ -76,9 +76,11 @@
    250863
   ]
  ],
- "bedrooms": {"_about": "Usual size of a new apartment by bedrooms (studio, 1, 2, 3), in sq. ft., for the bedroom mix (issue 336). One- and two-bedroom sizes are close to the UW survey's Spokane averages (684 and 975 sq. ft.).", "sizes": [450, 675, 925, 1150]},
+ "bedrooms": {"_about": "Usual size of a new apartment by bedrooms (studio, 1, 2, 3), in sq. ft., for the bedroom mix (issue 336). One- and two-bedroom sizes are close to the UW survey's Spokane averages (684 and 975 sq. ft.). threeOverTwo: a three-bedroom's rent over a two-bedroom's, from newer Spokane-area listings (issue 381), since the UW survey doesn't cover three-bedrooms.", "threeOverTwo": 1.15,
+  "sizes": [450, 675, 925, 1150]},
  "buyers": {"_about": "Who could buy (issue 336, step 3): a buyer's monthly cost at a price, and the income that takes at 30% of income. Illustrative cases, not loan eligibility. Rate from data/buyers.json (Freddie Mac weekly survey); without it, the 10-year Treasury plus rateSpread, labeled an estimate. Insurance, mortgage insurance (under 20% down), closing costs, and condo dues are placeholders.", "share": 0.3, "downs": [0.05, 0.1, 0.2], "down": 0.1, "insurance": 120, "pmi": 0.005, "closing": 0.03, "condoDues": 300, "rateSpread": 0.017, "radiusMi": 0.5, "minSales": 5},
- "operations": {"_about": "Operating costs line by line (issue 336, step 4; sources, issue 324, step 6). A year unless noted. Water, sewer and garbage, and electricity in each home, come from the housing authority's utility allowances (see utilities) when the owner pays them. Stormwater: the City of Spokane's 2026 charge per acre of roof and paving, which the owner always pays. Management is a share of rent collected; insurance a share of what the building would cost to rebuild; landscaping and snow by the lot's open area. Reserves for replacements are set aside after net operating income, as lenders count them. The rest have no free Spokane source: each is a scenario with a range (proforma/assumptions.json). perm: a typical permanent loan when the building is full: the smaller of a share of value (ltv) and what the net income covers (dscr times the payments, 30 years at the long-term rate).", "mgmt": 0.08, "repairs": 650, "turnRate": 0.4, "turnCost": 1500, "ins": 0.0035, "storm": 1343.01, "elecFixed": 1200, "admin": 2500, "land": 0.25, "reserve": 300, "perm": {"ltv": 0.75, "dscr": 1.25, "years": 30, "closing": 0.01}},
+ "operations": {"_about": "Operating costs line by line (issue 336, step 4; sources, issue 324, step 6). A year unless noted. Water, sewer and garbage, and electricity in each home, come from the housing authority's utility allowances (see utilities) when the owner pays them. Stormwater: the City of Spokane's 2026 charge per acre of roof and paving, which the owner always pays. Management is a share of rent collected; insurance a share of what the building would cost to rebuild; landscaping and snow by the lot's open area. Reserves for replacements are set aside after net operating income, as lenders count them. The rest have no free Spokane source: each is a scenario with a range (proforma/assumptions.json). perm: a typical permanent loan when the building is full: the smaller of a share of value (ltv) and what the net income covers (dscr times the payments, 30 years at the long-term rate). wsgBy: who pays water, sewer and garbage; tenants, on top of rent, as most Spokane apartments bill it (issue 381).", "mgmt": 0.08, "repairs": 650, "turnRate": 0.4, "turnCost": 1500, "ins": 0.002,
+  "wsgBy": "tenant", "storm": 1343.01, "elecFixed": 1200, "admin": 2500, "land": 0.25, "reserve": 300, "perm": {"ltv": 0.75, "dscr": 1.25, "years": 30, "closing": 0.01}},
  "build": {"_about": "Construction cost by part (issue 336, step 5), in place of one price a sq. ft. The parts left over (everything else) are set so each type's typical design, ref [homes, sq. ft. each, floors], adds up to its cost a sq. ft. above; moving that cost scales every part. All placeholders until a local cost book arrives.", "kitchen": 18000, "bath": 14000, "systems": 20000, "baths": [1, 1, 2, 2], "floorH": 10, "stairSqFt": 200, "townDepth": 40, "townRow": 6,
   "types": {"tri": {"start": 30000, "bldg": 15000, "wall": 55, "roof": 45, "aspect": 1.5, "stairs": 1, "ref": [3, 1000, 2]},
     "four": {"start": 30000, "bldg": 15000, "wall": 55, "roof": 45, "aspect": 1.5, "stairs": 1, "ref": [4, 950, 2]},
@@ -357,7 +359,18 @@
   "opMgmt": ["est", "A scenario, not a Spokane source: managers usually charge 6% to 10% of rent collected"],
   "opRepairs": ["est", "A scenario, not a Spokane source: $500 to $1,000 a home a year is the usual range for a new building"],
   "opTurn": ["est", "A scenario, not a Spokane source: 30% to 50% of homes turn over a year, at $1,000 to $2,500 each"],
-  "opIns": ["est", "A scenario, not a Spokane source: 0.25% to 0.5% of rebuilding cost. Across the U.S., apartment insurance averaged $68 a home a month in 2024, in 2023 dollars (Federal Reserve, from loan records)"],
+  "opIns": [
+   "est",
+   "A scenario from Spokane-area sale brochures, 2024–25: nine buildings paid $249 to $587 a home a year, $290 in the middle; the one built since 2020 paid $290 (proforma/new-rentals.json). 0.2% of rebuilding cost is about $300 to $450 for a new walk-up home"
+  ],
+  "wsgBy": [
+   "Spokane",
+   "Spokane-area listings read Dec. 21, 2026: tenants pay water, sewer and garbage on top of rent in six of the seven newer buildings that say, and in 34 of 37 apartments one local manager lists, small buildings included, usually for a flat $75 a month (proforma/new-rentals.json)"
+  ],
+  "rent3": [
+   "Spokane",
+   "Newer Spokane-area apartments that list both, Dec. 21, 2026: a three-bedroom asks 1.15 times a two-bedroom, the middle of nine buildings (proforma/new-rentals.json)"
+  ],
   "opElecFixed": ["est", "A scenario, not a Spokane source: $600 to $2,400 a year for halls and outside lights"],
   "opAdmin": ["est", "A scenario, not a Spokane source: $1,500 to $5,000 a year"],
   "opLand": ["est", "A scenario, not a Spokane source: $0.15 to $0.40 a sq. ft. of open land a year"],
