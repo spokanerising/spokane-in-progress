@@ -290,6 +290,21 @@ with sync_playwright() as pw:
     check(nq.evaluate("document.documentElement.scrollWidth") <= 390, "no-JS phone: nothing wider than the screen")
     nojs.close()
 
+    # A long neighborhood name in the key numbers doesn't push the page, and the tab bar, sideways (issue 430).
+    long_name = pages.F.key_numbers({"units": 24, "stories": 3}, (3, False, 10, "Emerson/Garfield"))
+    for width in (320, 390):
+        phone = b.new_context(viewport={"width": width, "height": 844}, is_mobile=True, has_touch=True)
+        ph = phone.new_page(); wire(ph, site)
+        ph.goto(f"{SITE}/p/{target['id']}/")
+        ph.evaluate("html => { document.querySelector('.pstats').outerHTML = html; }", long_name)
+        check(ph.locator(".pstat").count() == 3, "three key numbers")
+        check(ph.evaluate("document.documentElement.scrollWidth") <= width, f"{width}: a long neighborhood name fits the phone")
+        bar = ph.locator(".tabbar").bounding_box()
+        check(bar["x"] >= 0 and bar["x"] + bar["width"] <= width, f"{width}: the tab bar fits the phone {bar}")
+        tops = ph.evaluate("[...document.querySelectorAll('.pstat')].map(x => Math.round(x.getBoundingClientRect().top))")
+        check(len(set(tops)) == 1, f"{width}: the key numbers stay on one row {tops}")
+        phone.close()
+
     # The panel's rank (app.js projectRank) matches the page's (pages.rank_of).
     pg.goto(f"{SITE}/"); pg.wait_for_function("typeof state !== 'undefined' && state.projects.length")
     js = pg.evaluate("state.projects.map(p => [p.id, projectRank(p)])")
