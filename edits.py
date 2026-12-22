@@ -541,6 +541,24 @@ SEPA_KEEP = "sepa-keep-"
 NEWS_KEEP = "news-keep-"
 
 
+# Edits for "correction-<key>" hide a line on the Corrections page (issue 443).
+CORRECTION = "correction-"
+
+
+def hidden_corrections(edits_dir=EDITS_DIR):
+    """Keys of the corrections you've hidden."""
+    found, _ = load(edits_dir)
+    out = set()
+    for edit in found:
+        if edit["project"].startswith(CORRECTION):
+            key = edit["project"][len(CORRECTION):]
+            if edit.get("set", {}).get("hidden") is True:
+                out.add(key)
+            if "hidden" in edit.get("unset", []):
+                out.discard(key)
+    return out
+
+
 def kept_over_news(edits_dir=EDITS_DIR):
     """{(project id, field, what the story said, as a slug)} kept on /admin/."""
     found, _ = load(edits_dir)
@@ -610,7 +628,7 @@ def apply(projects, normalise_stage, stage_rank, edits_dir=EDITS_DIR, hidden_out
                 skips.pop(key, None)
     dropped = {k.upper() for k in skips}
     for edit in found:
-        if edit["project"].startswith((REPORT, SEPA_KEEP, NEWS_KEEP, CANDIDATE)):
+        if edit["project"].startswith((REPORT, SEPA_KEEP, NEWS_KEEP, CORRECTION, CANDIDATE)):
             continue
         project, problem = find(edit, by_id, projects)
         if problem:

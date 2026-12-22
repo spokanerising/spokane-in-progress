@@ -242,6 +242,55 @@
     mail.addEventListener("click", (ev) => { ev.preventDefault(); open(p, false); });
   }
 
+  // "Seen this site lately?" (issue 441): one tap sends an answer to /suggest,
+  // which gathers a project's answers on one card in /admin/. The spam check
+  // loads on the tap, not before.
+  function seen(box) {
+    if (!box) return;
+    const note = box.querySelector(".seen__note"), all = [...box.querySelectorAll("[data-say]")];
+    const press = (b) => all.forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+    const check = () => new Promise((done, fail) => {
+      const go = () => window.turnstile.render(box.querySelector(".seen__check"), {
+        sitekey: SITE_KEY, appearance: "interaction-only", action: "seen", callback: done, "error-callback": () => fail(new Error()),
+      });
+      if (window.turnstile) return go();
+      const s = document.createElement("script");
+      s.src = TURNSTILE;
+      s.async = true;
+      s.onload = go;
+      s.onerror = () => fail(new Error());
+      document.head.appendChild(s);
+    });
+    let pass = null;
+    all.forEach((b) => b.addEventListener("click", async () => {
+      press(b);
+      all.forEach((x) => { x.disabled = true; });
+      note.textContent = "Sending…";
+      try {
+        pass = pass || check();
+        const t = await pass.catch(() => { throw new Error("The spam check didn’t load. Try again in a minute."); });
+        const body = new FormData();
+        body.append("project", page.id);
+        body.append("name", page.name);
+        body.append("seen", b.dataset.say);
+        body.append("status", page.status);
+        body.append("cf-turnstile-response", t);
+        const res = await fetch("/suggest", { method: "POST", body });
+        const reply = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(reply.error || "That didn’t send. Try again in a minute.");
+        note.innerHTML = 'Thanks. Anthony checks answers before anything changes. <button type="button">Add a photo</button>';
+        note.querySelector("button").addEventListener("click", () => open(page, true));
+      } catch (e) {
+        note.textContent = e.message;
+        press(null);
+        all.forEach((x) => { x.disabled = false; });
+        pass = null;
+        box.querySelector(".seen__check").replaceChildren();   // a fresh check next time
+      }
+    }));
+    box.hidden = false;
+  }
+
   // For the map's panel (app.js), with a project from projects.json.
   window.SIPSuggest = Object.freeze({ open: (p, pickPhoto) => open(infoFor(p), pickPhoto), adopt: (box, p) => adopt(box, infoFor(p)) });
 
@@ -257,5 +306,6 @@
     add.addEventListener("click", () => open(page, true));
   });
   adopt(document, page);
+  seen(document.querySelector("[data-seen]"));
   if (location.hash === "#suggest") open(page, false);
 })();

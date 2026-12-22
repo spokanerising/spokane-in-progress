@@ -152,6 +152,37 @@ await bucket.put("_inbox/s/20260101T000000Z-0000aaaa.json", "{}");
 await bucket.put("_inbox/p/20260101T000000Z-0000aaaa-1.jpg", "x");
 await sg.sweep(bucket, new Date("2026-06-01T12:00:00Z"));
 check(!store.has("_inbox/s/20260101T000000Z-0000aaaa.json") && !store.has("_inbox/p/20260101T000000Z-0000aaaa-1.jpg"), "waiting over 90 days: deleted");
+
+// Seen this site lately? (issue 441)
+store.clear(); github = [];
+let ipn = 10;
+const tap = (seen, status = "Pre-Application", ip = `203.0.113.${ipn++}`) => {
+  const form = new FormData();
+  for (const [k, v] of Object.entries({ project: "city-b9", name: "Stirling Heights", seen, status, "cf-turnstile-response": "tok" })) form.append(k, v);
+  return sg.onRequestPost({ request: new Request(SITE + "/suggest", { method: "POST", headers: { origin: SITE, "cf-connecting-ip": ip }, body: form }), env });
+};
+const cards = async () => (await call("GET")).body.waiting;
+check((await tap("maybe")).status === 400 && (await tap("open", "Nonsense")).status === 400, "only the three answers, on a real stage");
+check((await tap("nothing")).status === 200 && (await cards()).length === 0, "an answer that agrees with the site makes no card");
+await tap("construction"); await tap("construction", "Pre-Application", "203.0.113.200"); await tap("open", "Pre-Application", "203.0.113.200");
+await tap("nothing");
+let c = await cards();
+check(c.length === 1 && c[0].seen.construction === 2 && c[0].seen.nothing === 1 && !c[0].seen.open, "one card per project; one answer a day per visitor " + JSON.stringify(c));
+check(c[0].changes.status.from === "Pre-Application" && c[0].changes.status.to === "Under Construction", "suggests what most said");
+check(!JSON.stringify([...store.keys()]).includes("203.0.113"), "no addresses kept");
+await call("POST", { action: "reject", id: c[0].id });
+await tap("construction");
+check((await cards()).length === 0, "a rejected answer doesn't come straight back");
+await call("POST", { action: "undo", id: c[0].id });
+await tap("construction");
+c = await cards();
+check(c.length === 1 && c[0].seen.construction === 3, "after Undo, answers join the same card");
+r = await call("POST", { action: "publish", id: c[0].id, set: { status: "Under Construction" }, was: { status: "Pre-Application" } });
+const said = JSON.parse(Buffer.from(github.at(-1).body.content, "base64").toString());
+check(r.status === 200 && said.set.status === "Under Construction" && said.note === "From readers who've seen the site: 3 said under construction, 1 said nothing yet.", "published as an edit " + JSON.stringify(said));
+check(sg.seenStage("nothing", "Under Construction") === "Approved" && sg.seenStage("nothing", "Stalled") === "", "nothing yet only disagrees with under construction");
+await sg.sweep(bucket, new Date(Date.now() + 100 * 86400000));
+check(![...store.keys()].some((k) => k.startsWith("_inbox/seen/")), "its marks are swept too");
 console.log(`${ok} checks passed`);
 """
 
@@ -282,6 +313,27 @@ with sync_playwright() as pw:
     check(pg.locator("#pfull .pfoot__fix a").inner_text() == "Suggest an edit", "Full details' foot link opens the form too")
     wide = pg.evaluate("Math.max(...[...document.querySelectorAll('.pacts *')].map(e => e.getBoundingClientRect().right))")
     check(wide <= 390, f"the buttons fit a phone ({wide})")
+
+    # Seen this site lately? (issue 441): only on quiet projects; one tap sends it.
+    data = json.load(open(os.path.join(site, "projects.json")))
+    a, c = [p for p in data["projects"] if p["status"] == "Pre-Application"][:2]
+    today = data["builtAt"][:10]
+    a["lastFiling"], c["lastFiling"] = f"{int(today[:4]) - 1}{today[4:8]}01", today
+    json.dump(data, open(os.path.join(site, "projects.json"), "w"))
+    pages.write_all(data["projects"], site, SITE, data.get("totals"))
+    pg.goto(f"{SITE}/p/{c['id']}/")
+    check(pg.locator("[data-seen]").count() == 0, "not asked on a project the city filed on lately")
+    pg.goto(f"{SITE}/p/{a['id']}/")
+    check(pg.locator("[data-seen]").is_visible() and "Quiet for 1" in pg.inner_text(".track__fresh"), "asked on a quiet one, under how long it's been quiet")
+    check(pg.locator("script[src*=turnstile]").count() == 0, "the spam check waits for a tap")
+    n = len(sent)
+    pg.locator("[data-seen]").screenshot(path=os.path.join(REPO, "tests", ".shots", "seen-phone.png"))
+    pg.click("[data-say=construction]")
+    pg.wait_for_function("document.querySelector('.seen__note').textContent.startsWith('Thanks')")
+    check(len(sent) == n + 1 and b'name="seen"' in sent[-1] and b"construction" in sent[-1] and b"Pre-Application" in sent[-1], "the answer sent, once")
+    check(pg.get_attribute("[data-say=construction]", "aria-pressed") == "true" and pg.locator("[data-say=open]").is_disabled(), "it stays picked")
+    wide = pg.evaluate("Math.max(...[...document.querySelectorAll('.seen *')].map(e => e.getBoundingClientRect().right))")
+    check(wide <= 390, f"it fits a phone ({wide})")
 
     # /admin/'s From readers tab.
     admin = b.new_context(viewport={"width": 1280, "height": 900}).new_page()

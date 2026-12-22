@@ -43,6 +43,7 @@ PAGES = [("/", "typeof map !== 'undefined' && map && map.loaded() && state.list 
          ("/about.html", "document.querySelector('main h1, main h2')"),
          ("/glossary.html", "document.querySelectorAll('main dt, main h2, main h3').length > 5"),
          ("/privacy.html", "document.querySelector('main h1')"),
+         ("/corrections.html", "document.querySelectorAll('#corr li').length > 5"),
          ("/use-the-data.html", "document.querySelectorAll('.ud-snip textarea')[0].value.includes('/embed/counter/')"),
          (f"/p/{pid}/", "document.querySelector('main h1')"),
          ("/no-such-page", "document.querySelector('main h1, h1')"),

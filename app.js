@@ -1890,6 +1890,17 @@ function homesDone(p) {
     ` homes finished${p.buildingsDone ? `, in ${n(p.buildingsDone[0])} of ${n(p.buildingsDone[1])} buildings` : ""}`];
 }
 
+// "Last city filing March 17, 2026. Quiet for nine months." (issue 440), as
+// project_facts.py's filing_line() writes it on the project's page.
+const SMALL = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"];
+function filingLine(p) {
+  if (!p.lastFiling || p.status === "Complete") return "";
+  const [y, m, d] = p.lastFiling.split("-").map(Number), now = new Date();
+  const n = (now.getFullYear() - y) * 12 + now.getMonth() + 1 - m - (now.getDate() < d ? 1 : 0);
+  const quiet = n >= 6 && p.status !== "Stalled" ? ` <b>Quiet for ${n < 10 ? SMALL[n] : n} months.</b>` : "";
+  return `<p class="track__fresh">Last city filing ${escapeHtml(apDate(p.lastFiling))}.${quiet}</p>`;
+}
+
 function projectPage(project, stage, color) {
   const part = homesDone(project);
   // The lean panel (issue 164): a one-screen look. Everything else is in
@@ -1910,7 +1921,7 @@ function projectPage(project, stage, color) {
       stageInferred(project) || (project.statusUpdated && !project.stageSinceExact)
         ? ` ${est(stageInferred(project) ? EST_TITLE : "This date comes from permit records, not from a build that saw the change happen.")}`
         : ""
-    }</p>${part ? `<p class="track__done"><b>${part[0]}</b>${part[1]}</p>` : ""}
+    }</p>${part ? `<p class="track__done"><b>${part[0]}</b>${part[1]}</p>` : ""}${filingLine(project)}
 
     ${pictureBox(project)}
     ${window.SIPSuggest ? `<div class="pacts">
