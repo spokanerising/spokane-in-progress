@@ -1,0 +1,17 @@
+{
+  "project": "city-b21m0114pdev",
+  "permits": [
+    "B21M0114PDEV"
+  ],
+  "at": "2026-12-22T05:13:48Z",
+  "by": "spokanerising@gmail.com",
+  "set": {
+    "addPermits": [
+      "B2402088BLDC",
+      "B2402095BLDC"
+    ]
+  },
+  "was": {},
+  "unset": [],
+  "note": "Added from the permit list (finished building permits at the project's address, finish date from SRTC)"
+}
