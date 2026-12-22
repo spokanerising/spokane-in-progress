@@ -2,7 +2,7 @@
  "version": 1,
  "sources": {
   "gfc": {
-   "status": "ok",
+   "status": "failed",
    "checked": "2026-12-22",
    "asOf": "2026-12-14",
    "sha256": "43e70aa4f545d57649ed18b7e38d6f6d7ad61d511eaddc664abfd3319ad93373",
@@ -51,7 +51,8 @@
       "6\"": 337208
      }
     }
-   }
+   },
+   "note": "no 'Water GFC Rates' table"
   },
   "salesTax": {
    "status": "ok",
@@ -170,15 +171,9 @@
   "tif": {
    "checked": "2026-12-22",
    "doc": "appendix-a-2026-impact-fee-rate-schedules-effective-2026-01-01.pdf",
-   "seen": [
-    "appendix-a-2023-impact-fee-rate-schedules-effective-2023-03-14-2023-03-20.pdf",
-    "appendix-a-2024-impact-fee-rate-schedules-effective-1-1-24.pdf",
-    "appendix-a-2024-impact-fee-rate-schedules-effective-6-12-24.pdf",
-    "appendix-a-2025-impact-fee-rate-schedules-effective-2025-01-01.pdf",
-    "appendix-a-2026-impact-fee-rate-schedules-effective-2026-01-01.pdf"
-   ],
-   "sha256": "b8858df1e971a00d9bdda19e04fa184a43157c31cc99a142d7a999dbe9e2a5cf",
-   "status": "ok"
+   "seen": [],
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "status": "failed"
   }
  },
  "changes": [
@@ -213,6 +208,8 @@
  ],
  "checked": "2026-12-22",
  "flags": [
-  "Building permit fee schedule: couldn't see the city's list of schedules; the 2026 figures stand."
+  "Water and sewer connection charges: couldn't read the source (no 'Water GFC Rates' table). Kept the last good figures from 2026-12-14.",
+  "Building permit fee schedule: couldn't see the city's list of schedules; the 2026 figures stand.",
+  "Transportation impact fees: couldn't see the city's list of schedules; the 2026 figures stand."
  ]
 }
