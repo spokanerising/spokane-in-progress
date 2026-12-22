@@ -135,13 +135,20 @@
    "what": "Holdout test: last 12 months of house sales, predicted from the 12 months before"
   },
   "check.townSale": {
-   "n": 0,
-   "observed": null,
-   "projects": 0,
-   "source": null,
-   "status": "unsupported",
-   "what": "The Atlas's townhome price against real sales",
-   "why": "no county parcel pages read yet"
+   "absError": 0.265,
+   "bias": -0.169,
+   "enough": false,
+   "fits": "how far the formula misses in the middle development; above zero bias is too high",
+   "geo": "City of Spokane",
+   "n": 31,
+   "need": 30,
+   "notFor": "changing the formula before there are enough developments; today's ZIP ratios stand in for those at each sale",
+   "observed": "2026-10-07",
+   "projects": 12,
+   "source": "Spokane County Assessor, parcel pages (SCOUT)",
+   "status": "observed",
+   "unit": "share of the price paid",
+   "what": "The Atlas's townhome price against real sales"
   },
   "cost.labor": {
    "geo": "Spokane-Spokane Valley, with Seattle and the U.S.",
@@ -783,13 +790,24 @@
    "what": "Two to four homes, whole property sold"
   },
   "sale.sqft.town": {
-   "n": 0,
-   "observed": null,
-   "projects": 0,
-   "source": null,
-   "status": "unsupported",
-   "what": "New townhomes sold, price a sq. ft. of living area",
-   "why": "no county parcel pages read yet"
+   "fits": "attached homes on their own lots built since 2018, first sale after completion, at the price paid then",
+   "geo": "City of Spokane",
+   "hi": 415,
+   "lo": 251,
+   "n": 31,
+   "notFor": "any one ZIP code or a condo: the developments are few, and prices aren't moved to today",
+   "observed": "2026-10-07",
+   "projects": 12,
+   "source": "Spokane County Assessor, parcel pages (SCOUT)",
+   "span": [
+    "2021-01-20",
+    "2026-10-07"
+   ],
+   "sqft": 1587,
+   "status": "observed",
+   "unit": "dollars a sq. ft.",
+   "value": 293,
+   "what": "New townhomes sold, price a sq. ft. of living area"
   },
   "time.build.large": {
    "census": 21.2,
