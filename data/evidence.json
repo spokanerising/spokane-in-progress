@@ -103,7 +103,7 @@
    },
    "status": "observed",
    "unit": "chance a project that went ahead outscores one that stalled",
-   "value": 0.388,
+   "value": 0.383,
    "went": {
     "medianMargin": -0.448,
     "n": 25,

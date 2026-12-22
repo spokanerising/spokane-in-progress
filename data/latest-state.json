@@ -134,6 +134,36 @@
   {
    "date": "2026-12-21",
    "detected": true,
+   "from": 47,
+   "homes": 94,
+   "id": "homes:city-b2512924bldc:2026-12-21",
+   "kind": "homes",
+   "name": "Hatch Gardens",
+   "neighborhood": "East Central",
+   "project": "city-b2512924bldc",
+   "source": "city",
+   "stage": "Under Construction",
+   "text": "The city’s records now show 94 homes for Hatch Gardens in East Central, up from 47.",
+   "to": 94
+  },
+  {
+   "date": "2026-12-21",
+   "detected": true,
+   "from": 32,
+   "homes": 72,
+   "id": "homes:city-b24m0048pdev:2026-12-21",
+   "kind": "homes",
+   "name": "River Family Haven",
+   "neighborhood": "West Hills",
+   "project": "city-b24m0048pdev",
+   "source": "city",
+   "stage": "Under Construction",
+   "text": "The city’s records now show 72 homes for River Family Haven in West Hills, up from 32.",
+   "to": 72
+  },
+  {
+   "date": "2026-12-21",
+   "detected": true,
    "from": 195,
    "homes": 226,
    "id": "homes:city-b2405741bldc:2026-12-21",
@@ -145,6 +175,21 @@
    "stage": "Under Construction",
    "text": "The city’s records now show 226 homes for Vistas Apartments at Beacon Hill in Hillyard, up from 195.",
    "to": 226
+  },
+  {
+   "date": "2026-12-21",
+   "detected": true,
+   "from": 24,
+   "homes": 48,
+   "id": "homes:city-b2404320bldc:2026-12-21",
+   "kind": "homes",
+   "name": "Five Mile Apartments",
+   "neighborhood": "Five Mile Prairie",
+   "project": "city-b2404320bldc",
+   "source": "city",
+   "stage": "Under Construction",
+   "text": "The city’s records now show 48 homes for Five Mile Apartments in Five Mile Prairie, up from 24.",
+   "to": 48
   },
   {
    "date": "2026-12-21",
@@ -1389,24 +1434,6 @@
     "seen": "2026-12-21",
     "value": 88
    }
-  },
-  "city-b2404320bldc": {
-   "units": {
-    "seen": "2026-12-21",
-    "value": 48
-   }
-  },
-  "city-b24m0048pdev": {
-   "units": {
-    "seen": "2026-12-21",
-    "value": 72
-   }
-  },
-  "city-b2512924bldc": {
-   "units": {
-    "seen": "2026-12-21",
-    "value": 94
-   }
   }
  },
  "since": "2026-12-06",
@@ -1700,7 +1727,7 @@
    },
    "stalledFrom": "",
    "status": "Under Construction",
-   "units": 24
+   "units": 48
   },
   "city-b2404395bldc": {
    "docs": [
@@ -1998,7 +2025,7 @@
    },
    "stalledFrom": "",
    "status": "Under Construction",
-   "units": 32
+   "units": 72
   },
   "city-b24m0052pdev": {
    "docs": [],
@@ -2420,7 +2447,7 @@
    },
    "stalledFrom": "",
    "status": "Under Construction",
-   "units": 47
+   "units": 94
   },
   "city-b2512951bldr": {
    "docs": [],

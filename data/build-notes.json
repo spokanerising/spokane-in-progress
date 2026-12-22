@@ -1,8 +1,11 @@
 {
- "builtAt": "2026-12-22T07:04:22.942933+00:00",
+ "builtAt": "2026-12-22T07:08:39.001815+00:00",
  "projects": {
   "city-b24m0016pdev": [
    "Barro Multi-Family: you set the stage to Pre-Application; the city's permit records show Complete, so it's shown as Complete."
+  ],
+  "city-b2402088bldc": [
+   "HIFUMI-EN - Apartment -Building #2: you set the stage to Pre-Application; the city's permit records show Complete, so it's shown as Complete."
   ],
   "city-b2404320bldc": [
    "Five Mile Apartments: you set the stage to Pre-Application; the city's permit records show Under Construction, so it's shown as Under Construction."
@@ -82,12 +85,9 @@
   "Anchor B2606311BLDC: the city's record is Withdrawn, so it's left off.",
   "Anchor B2600350BLDC: joined The Crest at Riverview Apartments (same address (1777 E Upriver Dr)).",
   "Anchor B22M0105PDEV: joined 5M Apartments Bldg A (same parcel (26252.0064)).",
-  "Anchor B21M0114PDEV: joined HIFUMI-EN - Apartment -Bldg #2 (same address (926 E 8th Ave)).",
+  "Anchor B21M0114PDEV: joined HIFUMI-EN - Apartment -Building #2 (same address (926 E 8th Ave)).",
   "Anchor B23M0068PDEV: joined Clark 53rd (same address (3227 E 53rd Ave)).",
   "Anchor B23M0067PDEV: joined Life on 30th Townhomes: New Attached Townhouse 1 of 4 (same address (3201 E 30th Ave & 3203 E 30th Ave and 2 more)).",
-  "HIFUMI-EN - Apartment -Bldg #2: you set the stage to Pre-Application; the city's permit records show Complete, so it's shown as Complete.",
-  "Now part of HIFUMI-EN - Apartment -Building #2: Hifumi-en Housing (\"city-b21m0114pdev\"). Its page redirects.",
-  "Now part of Life on 30th Townhomes: New Attached Townhouse 1 of 4: 30th & Ray Apartments (\"city-b23m0067pdev\"). Its page redirects.",
   "2026-03",
   "2026-04",
   "2026-05",

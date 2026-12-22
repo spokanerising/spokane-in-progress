@@ -2,7 +2,7 @@
 
 What the Latest page (issue 242) would show for the last 30 days. Nothing on the site reads this yet.
 
-Watching since 2026-12-06. 83 posts.
+Watching since 2026-12-06. 86 posts.
 
 - 2026-12-21 (noticed) · issued · Two building permits issued for Minnehaha Park Homes, two homes in Minnehaha.
 - 2026-12-21 (noticed) · issued · Nine building permits issued for Kodiak Lacey Townhomes, 11 homes in Hillyard.
@@ -13,7 +13,10 @@ Watching since 2026-12-06. 83 posts.
 - 2026-12-21 (noticed) · homes · The city’s records now show two homes for Minnehaha Park Homes in Minnehaha, up from one.
 - 2026-12-21 (noticed) · homes · The city’s records now show six homes for Habitat for Humanity Riverton in Chief Garry Park, up from four.
 - 2026-12-21 (noticed) · homes · The city’s records now show three homes for 324 E 10th Ave Townhomes in East Central, up from two.
+- 2026-12-21 (noticed) · homes · The city’s records now show 94 homes for Hatch Gardens in East Central, up from 47.
+- 2026-12-21 (noticed) · homes · The city’s records now show 72 homes for River Family Haven in West Hills, up from 32.
 - 2026-12-21 (noticed) · homes · The city’s records now show 226 homes for Vistas Apartments at Beacon Hill in Hillyard, up from 195.
+- 2026-12-21 (noticed) · homes · The city’s records now show 48 homes for Five Mile Apartments in Five Mile Prairie, up from 24.
 - 2026-12-21 (noticed) · finished · Construction finished on 3595 W Princeton Ave, one home in Audubon/Downriver.
 - 2026-12-19 (noticed) · stalled · Hogan St Townhomes, six homes in Lincoln Heights, has stalled: no city filings in 18 months.
 - 2026-12-17 (noticed) · stalled · Courtland Cottages, four homes in North Hill, has stalled: no city filings in 18 months.

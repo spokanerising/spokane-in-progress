@@ -214,7 +214,7 @@
     }
    }
   },
-  "outscores": 0.388,
+  "outscores": 0.383,
   "permits": {
    "checks": {
     "financing": {
@@ -3413,8 +3413,8 @@
     "filed": "2024-02-21",
     "group": "stalled",
     "id": "city-b2402843bldc",
-    "margin": -0.47,
-    "tuned": -0.142,
+    "margin": -0.434,
+    "tuned": -0.089,
     "type": "walk",
     "units": 18,
     "verdict": "below"
