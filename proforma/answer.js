@@ -154,6 +154,7 @@
   // fits, no reader numbers, E.search then the pick) and so does the joined site. Every property is priced once, on the
   // same assumptions both ways: the joined site pays the sum of what each lot's card pays for it (land, or the house and
   // the cost of clearing it), unless the reader names a price for all of them, plus an optional cost to join the lots.
+  // Both ways buy the same lots: where no design fits a lot by itself, Separately still pays for it and leaves it as it is.
   const START = { per: null, count: null, where: "surface" };
   function opening(p, snap, layers, ov, policy) {
     const site = E.site(p, layers, snap), ctx = { snap, site };
@@ -169,10 +170,36 @@
     return { status: a.status, label: a.label, design: brief(sc), homes: m.units, cost: Math.round(m.tdc), profit: Math.round(m.profit),
       margin: a.margin, target: a.target, need: s.value != null ? s.value : null, tenure: sc.tenure, name: describe(brief(sc), o.ctx.snap), answer: a };
   }
+  // One sale can cover several lots, and the county records its full price on each. Picked lots with the same price and
+  // year count as one sale, shared out by what each would be worth without it (so never less than that in total).
+  function oneSale(lots, snap, layers) {
+    const groups = new Map(), shared = [], out = lots.slice();
+    lots.forEach((p, i) => {
+      if (!((p.bldgSqFt || 0) >= 200 && p.salePrice && p.saleYear)) return;
+      const k = p.salePrice + "|" + p.saleYear;
+      groups.set(k, (groups.get(k) || []).concat(i));
+    });
+    groups.forEach((g) => {
+      if (g.length < 2) return;
+      const alone = g.map((i) => { const p = Object.assign({}, lots[i], { salePrice: null }); return E.propertyPrice({ snap, site: E.site(p, layers, snap) }); });
+      const all = alone.reduce((t, v) => t + v, 0), price = lots[g[0]].salePrice;
+      g.forEach((i, n) => { out[i] = Object.assign({}, lots[i], { salePrice: price * (all ? alone[n] / all : 1 / g.length) }); });
+      shared.push({ ids: g.map((i) => String(lots[i].id)), price, year: lots[g[0]].saleYear });
+    });
+    return { lots: out, shared };
+  }
+  // What buying and clearing a lot costs, as its card prices it: the same whichever building type is asked about.
+  const buying = (o) => E.defaults(o.sc0 || E.pickType({ ov: {}, park: Object.assign({}, START) }, o.ctx.snap.D.types[0].id, o.ctx), o.ctx);
   // lots: tile parcels (with ringLL); whole: atlas-combine.js's joined site; opts: { fam, price, join, policy }.
   function joined(lots, whole, snap, layers, opts) {
     opts = opts || {};
-    const parts = lots.map((p) => { const o = opening(p, snap, layers, {}, opts.policy); const d = o.sc0 ? E.defaults(o.sc0, o.ctx) : null; return { o, d, r: money(o) }; });
+    const sale = oneSale(lots, snap, layers);
+    lots = sale.lots;
+    const parts = lots.map((p) => {
+      const o = opening(p, snap, layers, {}, opts.policy), d = buying(o), r = money(o);
+      if (!r.design) Object.assign(r, { homes: 0, cost: Math.round(d.land * (1 + (d.closeRate || 0))), profit: -Math.round(d.land * (1 + (d.closeRate || 0))) });
+      return { o, d, r };
+    });
     const sum = (f) => lots.reduce((t, p) => t + (f(p) || 0), 0), area = sum((p) => p.lotSqFt) || 1;
     const built = lots.filter((p) => (p.bldgSqFt || 0) >= 200);
     const P = { id: "joined", fam: opts.fam || lots[0].fam, ringLL: whole.ringLL, limitFt: whole.limitFt, floors: whole.floors, footprintSqFt: whole.footprintSqFt,
@@ -184,17 +211,19 @@
     if (built.length) Object.assign(P, { bldgSqFt: built.reduce((t, p) => t + p.bldgSqFt, 0), bldgHomes: built.reduce((t, p) => t + (p.bldgHomes == null ? 1 : p.bldgHomes), 0),
       built: Math.min(...built.map((p) => p.built || 9999)) < 9999 ? Math.min(...built.map((p) => p.built || 9999)) : null, coverToday: sum((p) => (p.coverToday || 0) * (p.lotSqFt || 0)) / area });
     // What the lots cost one by one, as their own cards price them, carried over whole.
-    const D0 = parts.map((x) => x.d).filter(Boolean), add = (k) => D0.reduce((t, d) => t + (d[k] || 0), 0);
+    const D0 = parts.map((x) => x.d), add = (k) => D0.reduce((t, d) => t + (d[k] || 0), 0);
     const land = add("land"), closing = D0.reduce((t, d) => t + (d.land || 0) * (d.closeRate || 0), 0);
     const price = opts.price > 0 ? opts.price : land;
     const ov = { land: price, closeRate: land ? closing / land : 0, demo: add("demo"), abate: add("abate"), reloc: add("reloc") };
     if (opts.join > 0) ov.consolidate = opts.join;
     const whole1 = money(opening(P, snap, layers, ov, opts.policy));
-    const ok = parts.filter((x) => x.r.design);
+    const total = (k) => parts.reduce((t, x) => t + x.r[k], 0);
     return {
-      parts: parts.map((x) => x.r), whole: whole1, land, price, join: opts.join > 0 ? opts.join : 0,
-      apart: ok.length ? { homes: ok.reduce((t, x) => t + x.r.homes, 0), cost: ok.reduce((t, x) => t + x.r.cost, 0), profit: ok.reduce((t, x) => t + x.r.profit, 0),
-        passes: ok.filter((x) => x.r.status === "passes").length, of: lots.length } : null,
+      parts: parts.map((x) => x.r), whole: whole1, land, price, join: opts.join > 0 ? opts.join : 0, shared: sale.shared,
+      // What the reader should know: lines the lots straddle (the joined site goes by its middle), and lots the county gives no value.
+      split: ["mfte", "qct", "tif"].filter((k) => new Set(parts.map((x) => x.o.ctx.site[k])).size > 1),
+      guess: lots.filter((p) => !p.landValue).map((p) => String(p.id)),
+      apart: { homes: total("homes"), cost: total("cost"), profit: total("profit"), passes: parts.filter((x) => x.r.status === "passes").length, of: lots.length },
     };
   }
 
