@@ -114,6 +114,12 @@
                placeholder="Search projects, streets, developers" autocomplete="off" enterkeyhint="search">
         <div class="suggest" id="search-suggest" role="listbox" aria-label="Suggestions" hidden></div>
       </div>
+      <!-- My list (issue 445): app.js shows these when the browser can keep a list. -->
+      <div class="mlswitch" id="mlswitch" role="group" aria-label="Which projects to show" hidden>
+        <button type="button" data-mylist="" aria-pressed="true">All projects</button>
+        <button type="button" data-mylist="mine" aria-pressed="false"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-star"></use></svg>My list<small id="mlswitch-n"></small></button>
+      </div>
+      <p class="mlnote" id="mlnote" hidden></p>
       <div class="chips" id="status-chips" role="group" aria-label="Filter by stage"></div>
 
       <!-- On phones every filter sits behind the "Filters" button; on wide
@@ -175,6 +181,21 @@
         <button type="button" class="iconbtn" id="share-view" aria-label="Share this view" aria-haspopup="menu" aria-expanded="false"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-share"></use></svg></button>
       </span>
     </div>
+    <div class="mlhead" id="mlhead" hidden>
+      <div id="mlhead-text" aria-live="polite"></div>
+      <form class="near mlplace" id="mlplace" novalidate hidden>
+        <label class="picker__head" for="mlplace-address">Address or intersection</label>
+        <input type="search" id="mlplace-address" class="picker__search" placeholder="e.g. 10 N Post St" autocomplete="off">
+        <label class="picker__head" for="mlplace-name">Name (optional)</label>
+        <input type="text" id="mlplace-name" class="picker__search" placeholder="e.g. Home" maxlength="40" autocomplete="off">
+        <div class="mlplace__row">
+          <button type="submit" class="button">Save place</button>
+          <button type="button" class="mllink" data-ml="me">Use my location</button>
+          <button type="button" class="mllink" data-ml="cancel">Cancel</button>
+        </div>
+        <p class="near__status" id="mlplace-status" aria-live="polite"></p>
+      </form>
+    </div>
     <!-- Grey placeholder rows until projects.json arrives; drawCards() replaces them. -->
     <ol class="cards" id="cards" aria-busy="true" tabindex="-1">
       <li class="skel" aria-hidden="true"><span></span><span style="width:72%"></span><span></span><span></span></li>
@@ -187,6 +208,7 @@
       <li class="skel" aria-hidden="true"><span></span><span style="width:69%"></span><span></span><span></span></li>
     </ol>
     <p class="empty" id="empty" hidden>Nothing matches those filters. Remove one of them above, or clear them all.</p>
+    <div class="mlfoot" id="mlfoot" hidden></div>
 
 <footer class="colophon">
   <p><strong>Spokane in Progress</strong> is produced by Anthony Gill, writer of Spokane Rising. It is an independent project, not affiliated with, endorsed by, or speaking for the City of Spokane. Information is from public records and may be incomplete, out of date, or wrong. Check with the City of Spokane before relying on it. Text and data are free to reuse under <a href="/about#h-reuse">CC BY 4.0</a>.</p>
@@ -311,6 +333,7 @@
 <script src="numbers.js"></script>
 <script src="freshness.js"></script>
 <script src="share.js"></script>
+<script src="/mylist.js"></script>
 <script src="glossary.js"></script>
 <script src="/suggest.js"></script>
 <script src="app.js"></script>
