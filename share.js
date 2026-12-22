@@ -571,4 +571,16 @@
     b.setAttribute("aria-expanded", String(open));
     box.hidden = !open;
   });
+
+  // ---- news pictures that don't load ---------------------------------------------
+  //
+  // A story's picture lives on the news site. If it fails, the date tile
+  // written beside it (project_facts.py) takes its place. Works on project
+  // pages and in the map's panel; image errors don't bubble, hence "true".
+  const newsTile = (img) => {
+    const tile = img.nextElementSibling;
+    if (tile && tile.classList.contains("pnews__tile")) { tile.hidden = false; img.remove(); }
+  };
+  document.addEventListener("error", (e) => { if (e.target.matches && e.target.matches(".pnews__art img")) newsTile(e.target); }, true);
+  document.querySelectorAll(".pnews__art img").forEach((img) => { if (img.complete && img.src && !img.naturalWidth) newsTile(img); });
 })();

@@ -30,6 +30,8 @@ check(line() == '<p class="track__fresh">Last city filing March 17, 2026. <b>Qui
 check("Quiet" not in line(lastFiling="2026-06-23") and "six months" in line(lastFiling="2026-06-22"), "from six whole months")
 check("Quiet for 12 months" in line(lastFiling="2025-12-22"), "numerals from 10")
 check("Quiet" not in line(status="Stalled") and line(status="Complete") == "" and line(lastFiling="") == "", "stalled: the date only; complete or unknown: nothing")
+check(line(lastFiling="2026-12-01", statusUpdated="2026-12-01") == "", "not said twice when the stage began that day")
+check("Quiet for nine months" in line(statusUpdated="2026-03-17"), "...unless it has gone quiet since")
 check(pages.content_key("a" + line()) == pages.content_key("a" + line().replace("nine", "ten")), "a month going by isn't a change to the page")
 
 # ---- corrections

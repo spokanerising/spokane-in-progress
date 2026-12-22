@@ -1,0 +1,18 @@
+{
+  "project": "city-b24m0021pdev",
+  "permits": [
+    "B2415968BLDC",
+    "B2415969BLDC",
+    "B24M0021PDEV"
+  ],
+  "at": "2026-12-22T06:58:08Z",
+  "by": "Claude, for Anthony",
+  "set": {
+    "description": "Two new four-story apartment buildings with 20 homes each."
+  },
+  "was": {
+    "description": "A new four-story apartment building with 20 homes."
+  },
+  "unset": [],
+  "note": "Permits B2415968BLDC and B2415969BLDC, 20 units each."
+}

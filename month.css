@@ -1,6 +1,6 @@
 /* This month in housing (issue 60): /month/ and each month's page, written by
    month.py. The same rules draw the newsletter's pictures (.mcard, .mshare). */
-.page--month .spage__cols--one { grid-template-columns: minmax(0, 760px); justify-content: center; }
+.page--month .spage__wrap { padding-top: clamp(28px, 4vw, 48px); }
 .mnav { display: flex; justify-content: space-between; gap: 12px; margin: 34px 0 0; padding-top: 12px; border-top: 1px solid var(--ink); font-size: var(--fs-ui); font-weight: 600; }
 .mnav a { display: inline-flex; align-items: center; min-height: 28px; color: var(--ink-2); text-decoration: none; }
 .mnav a:hover { color: var(--ink); text-decoration: underline; }

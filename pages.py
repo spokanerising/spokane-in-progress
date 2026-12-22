@@ -240,7 +240,7 @@ def page(*, origin, path, title, description, heading, kicker="", main="", aside
     data_tag = (f'<script type="application/json" id="page-data">{json.dumps(data, separators=(",", ":")).replace("</", "<\\/")}</script>\n'
                 if data else "")
     nav = "".join(f'<a href="{h}"{" aria-current=\"page\"" if current == h else ""}>{label}</a>'
-                  for label, h in [("Map", "/"), ("Latest", "/latest"), ("Atlas", "/atlas"), ("Projects", "/projects/"), ("Stats", "/stats"), ("About", "/about")])
+                  for label, h in [("Map", "/"), ("Latest", "/latest"), ("Atlas", "/atlas"), ("Stats", "/stats"), ("About", "/about"), ("Glossary", "/glossary")])
     return f"""<!doctype html>
 <html lang="en">
 <head>

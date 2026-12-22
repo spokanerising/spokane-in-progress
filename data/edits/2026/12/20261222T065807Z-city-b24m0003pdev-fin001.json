@@ -1,0 +1,16 @@
+{
+  "project": "city-b24m0003pdev",
+  "permits": [
+    "B24M0003PDEV"
+  ],
+  "at": "2026-12-22T06:58:07Z",
+  "by": "Claude, for Anthony",
+  "set": {
+    "description": "A new five-story apartment building over a one-story parking garage, with residential common areas."
+  },
+  "was": {
+    "description": "A new five-story apartment building over a one-story parking garage, with 85 homes and residential common areas."
+  },
+  "unset": [],
+  "note": "The 85 homes came from the January 2024 meeting; the city contract covers 105."
+}
