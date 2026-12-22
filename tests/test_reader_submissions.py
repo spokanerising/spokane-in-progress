@@ -414,6 +414,9 @@ with sync_playwright() as pw:
     import build
     check([build.stated_stories(t) for t in ("A new two-story fourplex.", "A three-story and a 4 story building.", "A four-story building with a five-story parking garage.",
           "Replacing a one-story house.", "Fourplex.", None)] == [2, 4, 4, None, None, None], "stories read from descriptions")
+    trio = [{"id": i, "description": "A new two-story fourplex.", "stories": s, "fields": []} for i, s in (("a", None), ("b", 3), ("c", None))]
+    build.fill_stories(trio, {"c": [{"set": {"stories": None}}]})
+    check([p["stories"] for p in trio] == [2, 3, None] and trio[0]["fields"][0]["value"] == "2", "fills blanks only, never one you cleared")
 
     # /admin/'s From readers tab.
     admin = b.new_context(viewport={"width": 1280, "height": 900}).new_page()
