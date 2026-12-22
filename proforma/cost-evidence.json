@@ -130,7 +130,7 @@
     }
   },
   "sqft": {
-    "_about": "What a building costs a sq. ft. by type, before design, fees, sales tax, site work, parking and land (issue 381 follow-up, Dec 16, 2026: Anthony chose real costs with no cut). evidence.py moves each figure from its own month to today at the escalation rate above, takes the middle figure of each source, then the median across sources for each type, and publishes it as cost.sqft.<type>; the pick and the card start from it. basis: building = construction alone; allin = total development cost, cut to construction with share.construction above; project = all but land, cut to construction with toBuilding (design and fees 20%, Spokane sales tax 9.1%). Rows name the types they stand for.",
+    "_about": "What a building costs a sq. ft. by type, before design, fees, sales tax, site work, parking and land (issue 381 follow-up, Dec 16, 2026: Anthony chose real costs with no cut). evidence.py moves each figure from its own month to today at the escalation rate above, takes the middle figure of each source, then the median across sources for each type, and publishes it as cost.sqft.<type>; the pick and the card start from it. basis: building = construction alone; allin = total development cost, cut to construction with share.construction above; project = all but land, cut to construction with toBuilding (design and fees 20%, Spokane sales tax 9.1%). Rows name the types they stand for. Permit values are left out: the city sets them at the contract price or the valuation table below, whichever is greater, so they repeat it. checks: costs from elsewhere in the region, never an input.",
     "toBuilding": 0.76,
     "sources": [
       {
@@ -150,6 +150,25 @@
           "pod": 250,
           "mid": 280,
           "high": 430
+        },
+        "url": "https://www.washingtoncontractors.org/commercial/multi-family-housing-wa/"
+      },
+      {
+        "id": "greenstone",
+        "basis": "building",
+        "tier": "Spokane",
+        "observed": "2026-02",
+        "staleAfter": "2027-08-31",
+        "label": "Greenstone's founder, 2026",
+        "what": "What a Spokane developer calls typical local hard costs: $175 a sq. ft. for buildings of three or fewer homes under the residential code, $225 for townhomes and small buildings of four or more, $300 for apartments up to four floors with surface parking, $400 with structured parking. Townhomes take the middle of $175 and $225, since he gives both. He cites no source, and wrote to argue for smaller buildings",
+        "source": "Jim Frank, Greenstone, comments on the city's growth plan (Feb. 14 and 17, 2026)",
+        "url": "https://spokane2046.com/records/txt-16-jim-frank-greenstone.html",
+        "types": {
+          "tri": 175,
+          "four": 225,
+          "town": 200,
+          "walk": 300,
+          "pod": 400
         }
       },
       {
@@ -159,12 +178,12 @@
         "observed": "2026-02",
         "staleAfter": "2027-03-31",
         "label": "Building departments' valuation table, 2026",
-        "what": "International Code Council building valuation data, 2026 table: national average cost a sq. ft. by use and construction type, the table building departments use to value permits. One- and two-family wood (R-3, VB) for triplexes, fourplexes and townhomes; apartments in wood (R-2, VA) for walk-ups, wood over concrete (R-2, IIIA) for 5-over-1s, noncombustible (R-2, IIA) for mid-rises, fire-resistive (R-2, IA) for high-rises",
+        "what": "International Code Council building valuation data, 2026 table: national average cost a sq. ft. by use and construction type, the table building departments use to value permits. One- and two-family wood (R-3, VB) for townhomes; the lightest apartments in wood (R-2, VB) for triplexes and fourplexes, which the code counts as apartments; apartments in wood (R-2, VA) for walk-ups, wood over concrete (R-2, IIIA) for 5-over-1s, noncombustible (R-2, IIA) for mid-rises, fire-resistive (R-2, IA) for high-rises",
         "source": "International Code Council, Building Valuation Data, 2026 table (as adopted by Hermiston, Ore., April 1, 2026)",
         "url": "https://www.hermiston.gov/sites/default/files/fileattachments/community_development/page/2531/valuationdatatable2026.pdf",
         "types": {
-          "tri": 175.92,
-          "four": 175.92,
+          "tri": 158.18,
+          "four": 158.18,
           "town": 175.92,
           "walk": 165.63,
           "pod": 188.69,
@@ -197,12 +216,14 @@
         "observed": "2026-01",
         "staleAfter": "2027-06-30",
         "label": "Spokane walk-ups in the news, 2025–26",
-        "what": "Two three-floor apartment buildings: 42 homes in Spokane Valley, $8.5 million for about 36,000 sq. ft. (July 2025, $236); 12 homes at Kendall Yards, $4 million for two buildings on 5,600 sq. ft. of footprint, three floors each (May 2026, about $238); cut to construction alone",
-        "source": "Spokane Journal of Business, July 3, 2025 and May 21, 2026",
+        "what": "Four apartment buildings of three or four floors: 42 homes in Spokane Valley, $8.5 million for about 36,000 sq. ft. (July 2025, $236); 12 homes at Kendall Yards, $4 million for two buildings on 5,600 sq. ft. of footprint, three floors each (May 2026, about $238); 78 homes at Preserve on Park, Spokane Valley, $11 million for 74,000 sq. ft. (April 2026, $149); 43 homes at 2002 N. Monroe, $7.5 million for about 32,000 sq. ft. (Nov. 2026, $234); the middle one, cut to construction alone",
+        "source": "Spokane Journal of Business, July 3, 2025, April 9 and May 21, 2026; Spokesman-Review, Nov. 8, 2026",
         "url": "https://www.spokanejournal.com/articles/17292-42-unit-apartment-building-underway-in-spokane-valley",
         "values": [
           236,
-          238
+          238,
+          149,
+          234
         ],
         "types": [
           "walk"
@@ -226,6 +247,86 @@
           "high"
         ]
       }
-    ]
+    ],
+    "checks": {
+      "_about": "Costs from elsewhere in the region, read Dec. 21, 2026 to test the figures above. Never an input: each leaves out what it covers or where. local moves a figure to Spokane by the Army Corps of Engineers' area cost factors (Aug. 18, 2026: Spokane 1.08, Tacoma 1.12, Bremerton 1.22; https://usace.contentdm.oclc.org/digital/api/collection/p16021coll8/id/4932/download); Seattle has no factor of its own.",
+      "rows": [
+        {
+          "types": [
+            "town"
+          ],
+          "low": 224,
+          "high": 224,
+          "local": 0.885,
+          "observed": "2023-09",
+          "tier": "Wash.",
+          "what": "Kitsap County, four townhomes with garages: $1.75 million over 7,800 sq. ft.; whether design and fees are in it isn't said",
+          "url": "https://www.kitsap.gov/dcd/PEP%20Documents/Appendix%20B%20-%20Multifamily%20Tax%20Exemption%20(MFTE)%20Program%20Evaluation%20Labeled.pdf"
+        },
+        {
+          "types": [
+            "town"
+          ],
+          "low": 182,
+          "high": 206,
+          "local": 1,
+          "observed": "2026-10",
+          "tier": "Spokane",
+          "what": "Ben Burr Townhomes, 11 homes: the developer's $6 million in all over 22,100 sq. ft., cut to construction as a total cost or as a cost without land",
+          "url": "https://www.spokesman.com/stories/2026/oct/15/the-dirt-project-seeks-to-build-11-townhomes-near-/"
+        },
+        {
+          "types": [
+            "walk"
+          ],
+          "low": 200,
+          "high": 275,
+          "local": null,
+          "observed": "2025-12",
+          "tier": "Wash.",
+          "what": "Wood-frame buildings of one to five floors, from developer interviews for the state legislature; no place given",
+          "url": "https://leg.wa.gov/media/q4ypx0bj/tod-phase-ii-final-reports.pdf"
+        },
+        {
+          "types": [
+            "pod"
+          ],
+          "low": 225,
+          "high": 285,
+          "local": null,
+          "observed": "2025-12",
+          "tier": "Wash.",
+          "what": "Wood over a concrete podium, six to eight floors, from the same interviews",
+          "url": "https://leg.wa.gov/media/q4ypx0bj/tod-phase-ii-final-reports.pdf"
+        },
+        {
+          "types": [
+            "high"
+          ],
+          "low": 300,
+          "high": 400,
+          "local": null,
+          "observed": "2025-12",
+          "tier": "Wash.",
+          "what": "Steel or concrete, nine floors or more, from the same interviews",
+          "url": "https://leg.wa.gov/media/q4ypx0bj/tod-phase-ii-final-reports.pdf"
+        },
+        {
+          "types": [
+            "walk",
+            "pod",
+            "mid",
+            "high"
+          ],
+          "low": 295,
+          "high": 505,
+          "local": null,
+          "observed": "2026-09",
+          "tier": "Wash.",
+          "what": "Seattle apartments of every height, hard cost",
+          "url": "https://www.rlb.com/wp-content/uploads/sites/4/2026/09/Q3-2026-QCR.pdf"
+        }
+      ]
+    }
   }
 }

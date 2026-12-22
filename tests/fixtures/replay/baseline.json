@@ -17,12 +17,12 @@
      "return": "fail"
     },
     "cond": null,
-    "cost": 4852310,
+    "cost": 4964318,
     "evidence": {
      "benchmark": "proxy",
      "cost": {
       "id": "cost.sqft.walk",
-      "perSqFt": 180
+      "perSqFt": 186
      },
      "months": {
       "id": "time.build.large",
@@ -52,11 +52,11 @@
     },
     "floors": 4,
     "land": 810000,
-    "margin": -0.3725,
+    "margin": -0.3872,
     "maxLand": 0,
     "mix": null,
     "parking": "tuck",
-    "profit": -1807383,
+    "profit": -1921971,
     "prog": "mfte12",
     "rentMonth": 22720,
     "salePerHome": null,
@@ -68,7 +68,7 @@
     "type": "walk",
     "units": 16,
     "vacancy": 0.0707,
-    "value": 3044927
+    "value": 3042348
    },
    "alternativeKind": "another type or tenure",
    "excluded": [
@@ -101,12 +101,12 @@
      "return": "fail"
     },
     "cond": null,
-    "cost": 2944893,
+    "cost": 3037515,
     "evidence": {
      "benchmark": null,
      "cost": {
       "id": "cost.sqft.town",
-      "perSqFt": 193
+      "perSqFt": 203
      },
      "months": {
       "id": "time.build.small",
@@ -117,11 +117,11 @@
     },
     "floors": 3,
     "land": 810000,
-    "margin": -0.1901,
-    "maxLand": 8785,
+    "margin": -0.2148,
+    "maxLand": 0,
     "mix": null,
     "parking": "pad",
-    "profit": -559833,
+    "profit": -652455,
     "prog": "market",
     "rentMonth": null,
     "salePerHome": 477012,
@@ -143,7 +143,7 @@
    "observed": true,
    "role": "single-family zone infill",
    "setAside": {
-    "margin": -0.1094,
+    "margin": -0.1408,
     "tenure": "sell",
     "type": "town",
     "units": 5,
@@ -167,13 +167,78 @@
    "tested": 203,
    "unpriced": {
     "cond": "condo",
-    "margin": -0.0467,
+    "margin": -0.0797,
     "tenure": "sell",
     "type": "town"
    }
   },
   {
    "alternative": {
+    "beds": [
+     0,
+     0,
+     0,
+     5
+    ],
+    "checks": {
+     "financing": "pass",
+     "fit": "pass",
+     "market": "fail",
+     "resilience": "fail",
+     "return": "fail"
+    },
+    "cond": null,
+    "cost": 2726749,
+    "evidence": {
+     "benchmark": null,
+     "cost": {
+      "id": "cost.sqft.town",
+      "perSqFt": 203
+     },
+     "months": {
+      "id": "time.build.small",
+      "kind": "observed",
+      "value": 10.9
+     },
+     "rents": []
+    },
+    "floors": 3,
+    "land": 269000,
+    "margin": -0.3199,
+    "maxLand": 0,
+    "mix": null,
+    "parking": "pad",
+    "profit": -872224,
+    "prog": "market",
+    "rentMonth": null,
+    "salePerHome": 370905,
+    "size": 1800,
+    "stalls": 5,
+    "stallsWanted": 5,
+    "target": 0.15,
+    "tenure": "sell",
+    "type": "town",
+    "units": 5,
+    "vacancy": null,
+    "value": 0
+   },
+   "alternativeKind": "another type or tenure",
+   "excluded": [
+    {
+     "type": "pod",
+     "why": "zoning allows 4 floors; it needs 5"
+    },
+    {
+     "type": "mid",
+     "why": "zoning allows 4 floors; it needs 7"
+    },
+    {
+     "type": "high",
+     "why": "downtown only"
+    }
+   ],
+   "key": "223 E MISSION AVE",
+   "leading": {
     "beds": [
      2,
      18,
@@ -188,12 +253,12 @@
      "return": "fail"
     },
     "cond": null,
-    "cost": 4975791,
+    "cost": 5116072,
     "evidence": {
      "benchmark": "proxy",
      "cost": {
       "id": "cost.sqft.walk",
-      "perSqFt": 180
+      "perSqFt": 186
      },
      "months": {
       "id": "time.build.large",
@@ -223,11 +288,11 @@
     },
     "floors": 4,
     "land": 269000,
-    "margin": -0.2988,
+    "margin": -0.3186,
     "maxLand": 0,
     "mix": null,
     "parking": "tuck",
-    "profit": -1486599,
+    "profit": -1630104,
     "prog": "mfte12",
     "rentMonth": 25860,
     "salePerHome": null,
@@ -239,72 +304,7 @@
     "type": "walk",
     "units": 20,
     "vacancy": 0.0706,
-    "value": 3489192
-   },
-   "alternativeKind": "another type or tenure",
-   "excluded": [
-    {
-     "type": "pod",
-     "why": "zoning allows 4 floors; it needs 5"
-    },
-    {
-     "type": "mid",
-     "why": "zoning allows 4 floors; it needs 7"
-    },
-    {
-     "type": "high",
-     "why": "downtown only"
-    }
-   ],
-   "key": "223 E MISSION AVE",
-   "leading": {
-    "beds": [
-     0,
-     0,
-     0,
-     5
-    ],
-    "checks": {
-     "financing": "pass",
-     "fit": "pass",
-     "market": "fail",
-     "resilience": "fail",
-     "return": "fail"
-    },
-    "cond": null,
-    "cost": 2607095,
-    "evidence": {
-     "benchmark": null,
-     "cost": {
-      "id": "cost.sqft.town",
-      "perSqFt": 193
-     },
-     "months": {
-      "id": "time.build.small",
-      "kind": "observed",
-      "value": 10.9
-     },
-     "rents": []
-    },
-    "floors": 3,
-    "land": 269000,
-    "margin": -0.2887,
-    "maxLand": 0,
-    "mix": null,
-    "parking": "pad",
-    "profit": -752570,
-    "prog": "market",
-    "rentMonth": null,
-    "salePerHome": 370905,
-    "size": 1800,
-    "stalls": 5,
-    "stallsWanted": 5,
-    "target": 0.15,
-    "tenure": "sell",
-    "type": "town",
-    "units": 5,
-    "vacancy": null,
-    "value": 0
+    "value": 3485968
    },
    "left": {
     "cond": 47,
@@ -314,7 +314,7 @@
    "observed": true,
    "role": "multifamily zone infill",
    "setAside": {
-    "margin": -0.2856,
+    "margin": -0.3069,
     "tenure": "rent",
     "type": "walk",
     "units": 22,
@@ -338,7 +338,7 @@
    "tested": 274,
    "unpriced": {
     "cond": "condo",
-    "margin": -0.0706,
+    "margin": -0.1104,
     "tenure": "sell",
     "type": "town"
    }
@@ -359,12 +359,12 @@
      "return": "fail"
     },
     "cond": null,
-    "cost": 1581956,
+    "cost": 1653762,
     "evidence": {
      "benchmark": null,
      "cost": {
       "id": "cost.sqft.town",
-      "perSqFt": 193
+      "perSqFt": 203
      },
      "months": {
       "id": "time.build.small",
@@ -375,11 +375,11 @@
     },
     "floors": 3,
     "land": 75000,
-    "margin": -0.2859,
+    "margin": -0.3169,
     "maxLand": 0,
     "mix": null,
     "parking": "pad",
-    "profit": -452339,
+    "profit": -524145,
     "prog": "market",
     "rentMonth": null,
     "salePerHome": 376539,
@@ -424,12 +424,12 @@
      "return": "fail"
     },
     "cond": null,
-    "cost": 2593028,
+    "cost": 2656717,
     "evidence": {
      "benchmark": "proxy",
      "cost": {
       "id": "cost.sqft.walk",
-      "perSqFt": 180
+      "perSqFt": 186
      },
      "months": {
       "id": "time.build.large",
@@ -459,11 +459,11 @@
     },
     "floors": 3,
     "land": 75000,
-    "margin": -0.2627,
+    "margin": -0.2809,
     "maxLand": 0,
     "mix": null,
     "parking": "tuck",
-    "profit": -681246,
+    "profit": -746400,
     "prog": "mfte12",
     "rentMonth": 14220,
     "salePerHome": null,
@@ -475,17 +475,17 @@
     "type": "walk",
     "units": 10,
     "vacancy": 0.0715,
-    "value": 1911782
+    "value": 1910317
    },
    "left": {
     "cond": 38,
-    "priced": 143,
-    "short": 43
+    "priced": 139,
+    "short": 36
    },
    "observed": true,
    "role": "constrained infill (4,644 sq. ft.)",
    "setAside": {
-    "margin": -0.2455,
+    "margin": -0.2652,
     "tenure": "rent",
     "type": "walk",
     "units": 11,
@@ -503,10 +503,10 @@
     "zone": "R1"
    },
    "synthetic": false,
-   "tested": 223,
+   "tested": 212,
    "unpriced": {
     "cond": "condo",
-    "margin": -0.1291,
+    "margin": -0.0772,
     "tenure": "sell",
     "type": "tri"
    }
@@ -527,12 +527,12 @@
      "return": "fail"
     },
     "cond": null,
-    "cost": 11800491,
+    "cost": 12142681,
     "evidence": {
      "benchmark": "proxy",
      "cost": {
       "id": "cost.sqft.walk",
-      "perSqFt": 180
+      "perSqFt": 186
      },
      "months": {
       "id": "time.build.large",
@@ -562,11 +562,11 @@
     },
     "floors": 3,
     "land": 1092000,
-    "margin": -0.1136,
+    "margin": -0.1392,
     "maxLand": 0,
     "mix": null,
     "parking": "tuck",
-    "profit": -1340460,
+    "profit": -1690424,
     "prog": "mfte12",
     "rentMonth": 75400,
     "salePerHome": null,
@@ -578,7 +578,7 @@
     "type": "walk",
     "units": 53,
     "vacancy": 0.0703,
-    "value": 10460031
+    "value": 10452257
    },
    "alternativeKind": "another type or tenure",
    "excluded": [
@@ -607,12 +607,12 @@
      "return": "fail"
     },
     "cond": null,
-    "cost": 7943717,
+    "cost": 8282969,
     "evidence": {
      "benchmark": null,
      "cost": {
       "id": "cost.sqft.town",
-      "perSqFt": 193
+      "perSqFt": 203
      },
      "months": {
       "id": "time.build.small",
@@ -623,11 +623,11 @@
     },
     "floors": 3,
     "land": 1092000,
-    "margin": 0.0085,
-    "maxLand": 200591,
+    "margin": -0.0328,
+    "maxLand": 0,
     "mix": null,
     "parking": "pad",
-    "profit": 67831,
+    "profit": -271421,
     "prog": "market",
     "rentMonth": null,
     "salePerHome": 445086,
@@ -649,7 +649,7 @@
    "observed": true,
    "role": "commercial corridor",
    "setAside": {
-    "margin": 0.0754,
+    "margin": 0.0264,
     "tenure": "sell",
     "type": "town",
     "units": 18,
@@ -682,19 +682,19 @@
      25
     ],
     "checks": {
-     "financing": "pass",
+     "financing": "condition",
      "fit": "pass",
      "market": "fail",
      "resilience": "fail",
      "return": "fail"
     },
     "cond": null,
-    "cost": 14320798,
+    "cost": 14937388,
     "evidence": {
      "benchmark": null,
      "cost": {
       "id": "cost.sqft.town",
-      "perSqFt": 193
+      "perSqFt": 203
      },
      "months": {
       "id": "time.build.small",
@@ -705,11 +705,11 @@
     },
     "floors": 3,
     "land": 2781000,
-    "margin": -0.3378,
+    "margin": -0.3651,
     "maxLand": 0,
     "mix": null,
     "parking": "pad",
-    "profit": -4836898,
+    "profit": -5453488,
     "prog": "market",
     "rentMonth": null,
     "salePerHome": 379356,
@@ -746,12 +746,12 @@
      "return": "fail"
     },
     "cond": null,
-    "cost": 21797688,
+    "cost": 22470693,
     "evidence": {
      "benchmark": "proxy",
      "cost": {
       "id": "cost.sqft.walk",
-      "perSqFt": 180
+      "perSqFt": 186
      },
      "months": {
       "id": "time.build.large",
@@ -799,7 +799,7 @@
     },
     "floors": 4,
     "land": 2781000,
-    "margin": -0.2395,
+    "margin": -0.263,
     "maxLand": 0,
     "mix": [
      24,
@@ -808,7 +808,7 @@
      5
     ],
     "parking": "tuck",
-    "profit": -5220744,
+    "profit": -5908955,
     "prog": "mfte12",
     "rentMonth": 116685,
     "salePerHome": null,
@@ -820,7 +820,7 @@
     "type": "walk",
     "units": 84,
     "vacancy": 0.058,
-    "value": 16576944
+    "value": 16561738
    },
    "left": {
     "cond": 131,
@@ -830,10 +830,10 @@
    "observed": true,
    "role": "larger podium (CB-70)",
    "setAside": {
-    "margin": -0.1935,
+    "margin": -0.2211,
     "tenure": "rent",
     "type": "walk",
-    "units": 130,
+    "units": 97,
     "why": "misses local demand (E.demand)"
    },
    "site": {
@@ -854,7 +854,7 @@
    "tested": 434,
    "unpriced": {
     "cond": "condo",
-    "margin": -0.0062,
+    "margin": -0.04,
     "tenure": "sell",
     "type": "walk"
    }
@@ -875,12 +875,12 @@
      "return": "fail"
     },
     "cond": null,
-    "cost": 6056791,
+    "cost": 6235278,
     "evidence": {
      "benchmark": "proxy",
      "cost": {
       "id": "cost.sqft.walk",
-      "perSqFt": 180
+      "perSqFt": 186
      },
      "months": {
       "id": "time.build.large",
@@ -910,11 +910,11 @@
     },
     "floors": 3,
     "land": 12000,
-    "margin": -0.2369,
+    "margin": -0.2594,
     "maxLand": 0,
     "mix": null,
     "parking": "tuck",
-    "profit": -1434916,
+    "profit": -1617507,
     "prog": "mfte12",
     "rentMonth": 34010,
     "salePerHome": null,
@@ -926,7 +926,7 @@
     "type": "walk",
     "units": 28,
     "vacancy": 0.07,
-    "value": 4621875
+    "value": 4617772
    },
    "alternativeKind": "another type or tenure",
    "excluded": [
@@ -959,12 +959,12 @@
      "return": "fail"
     },
     "cond": null,
-    "cost": 4295262,
+    "cost": 4511416,
     "evidence": {
      "benchmark": null,
      "cost": {
       "id": "cost.sqft.town",
-      "perSqFt": 193
+      "perSqFt": 203
      },
      "months": {
       "id": "time.build.small",
@@ -975,11 +975,11 @@
     },
     "floors": 3,
     "land": 12000,
-    "margin": -0.1854,
+    "margin": -0.2245,
     "maxLand": 0,
     "mix": null,
     "parking": "pad",
-    "profit": -796548,
+    "profit": -1012702,
     "prog": "market",
     "rentMonth": null,
     "salePerHome": 388746,
@@ -1016,7 +1016,7 @@
    "tested": 307,
    "unpriced": {
     "cond": "condo",
-    "margin": 0.1697,
+    "margin": 0.1148,
     "tenure": "sell",
     "type": "town"
    }
@@ -1037,12 +1037,12 @@
      "return": "fail"
     },
     "cond": null,
-    "cost": 8327969,
+    "cost": 8565616,
     "evidence": {
      "benchmark": "proxy",
      "cost": {
       "id": "cost.sqft.walk",
-      "perSqFt": 180
+      "perSqFt": 186
      },
      "months": {
       "id": "time.build.large",
@@ -1072,11 +1072,11 @@
     },
     "floors": 3,
     "land": 370000,
-    "margin": -0.2717,
+    "margin": -0.2925,
     "maxLand": 0,
     "mix": null,
     "parking": "surface",
-    "profit": -2262668,
+    "profit": -2505737,
     "prog": "mfte12",
     "rentMonth": 44940,
     "salePerHome": null,
@@ -1088,7 +1088,7 @@
     "type": "walk",
     "units": 37,
     "vacancy": 0.072,
-    "value": 6065301
+    "value": 6059879
    },
    "alternativeKind": "another type or tenure",
    "excluded": [
@@ -1121,12 +1121,12 @@
      "return": "fail"
     },
     "cond": null,
-    "cost": 7115909,
+    "cost": 7454763,
     "evidence": {
      "benchmark": null,
      "cost": {
       "id": "cost.sqft.town",
-      "perSqFt": 193
+      "perSqFt": 203
      },
      "months": {
       "id": "time.build.small",
@@ -1137,11 +1137,11 @@
     },
     "floors": 3,
     "land": 370000,
-    "margin": -0.2278,
+    "margin": -0.2629,
     "maxLand": 0,
     "mix": null,
     "parking": "pad",
-    "profit": -1620881,
+    "profit": -1959735,
     "prog": "market",
     "rentMonth": null,
     "salePerHome": 392502,
@@ -1181,7 +1181,7 @@
    "tested": 302,
    "unpriced": {
     "cond": "condo",
-    "margin": 0.1174,
+    "margin": 0.0674,
     "tenure": "sell",
     "type": "town"
    }
@@ -1202,12 +1202,12 @@
      "return": "fail"
     },
     "cond": null,
-    "cost": 3934256,
+    "cost": 4036198,
     "evidence": {
      "benchmark": "proxy",
      "cost": {
       "id": "cost.sqft.walk",
-      "perSqFt": 180
+      "perSqFt": 186
      },
      "months": {
       "id": "time.build.large",
@@ -1237,11 +1237,11 @@
     },
     "floors": 3,
     "land": 341000,
-    "margin": -0.3252,
+    "margin": -0.3428,
     "maxLand": 0,
     "mix": null,
     "parking": "surface",
-    "profit": -1279303,
+    "profit": -1383590,
     "prog": "mfte12",
     "rentMonth": 20660,
     "salePerHome": null,
@@ -1253,7 +1253,7 @@
     "type": "walk",
     "units": 16,
     "vacancy": 0.0739,
-    "value": 2654953
+    "value": 2652609
    },
    "alternativeKind": "another type or tenure",
    "excluded": [
@@ -1286,12 +1286,12 @@
      "return": "fail"
     },
     "cond": null,
-    "cost": 2692256,
+    "cost": 2811910,
     "evidence": {
      "benchmark": null,
      "cost": {
       "id": "cost.sqft.town",
-      "perSqFt": 193
+      "perSqFt": 203
      },
      "months": {
       "id": "time.build.small",
@@ -1302,11 +1302,11 @@
     },
     "floors": 3,
     "land": 341000,
-    "margin": -0.3129,
+    "margin": -0.3421,
     "maxLand": 0,
     "mix": null,
     "parking": "pad",
-    "profit": -842426,
+    "profit": -962080,
     "prog": "market",
     "rentMonth": null,
     "salePerHome": 369966,
@@ -1346,7 +1346,7 @@
    "tested": 264,
    "unpriced": {
     "cond": "condo",
-    "margin": -0.1026,
+    "margin": -0.1399,
     "tenure": "sell",
     "type": "town"
    }
@@ -1367,12 +1367,12 @@
      "return": "fail"
     },
     "cond": null,
-    "cost": 27860026,
+    "cost": 28885318,
     "evidence": {
      "benchmark": null,
      "cost": {
       "id": "cost.sqft.town",
-      "perSqFt": 193
+      "perSqFt": 203
      },
      "months": {
       "id": "time.build.small",
@@ -1383,11 +1383,11 @@
     },
     "floors": 3,
     "land": 8074000,
-    "margin": -0.4688,
+    "margin": -0.4877,
     "maxLand": 0,
     "mix": null,
     "parking": "pad",
-    "profit": -13061386,
+    "profit": -14086678,
     "prog": "market",
     "rentMonth": null,
     "salePerHome": 369966,
@@ -1432,12 +1432,12 @@
      "return": "fail"
     },
     "cond": null,
-    "cost": 42540533,
+    "cost": 43782190,
     "evidence": {
      "benchmark": "proxy",
      "cost": {
       "id": "cost.sqft.walk",
-      "perSqFt": 180
+      "perSqFt": 186
      },
      "months": {
       "id": "time.build.large",
@@ -1485,7 +1485,7 @@
     },
     "floors": 3,
     "land": 8074000,
-    "margin": -0.3104,
+    "margin": -0.3306,
     "maxLand": 0,
     "mix": [
      8,
@@ -1494,7 +1494,7 @@
      45
     ],
     "parking": "tuck",
-    "profit": -13206179,
+    "profit": -14475421,
     "prog": "mfte12",
     "rentMonth": 205945,
     "salePerHome": null,
@@ -1506,7 +1506,7 @@
     "type": "walk",
     "units": 133,
     "vacancy": 0.0547,
-    "value": 29334354
+    "value": 29306769
    },
    "left": {
     "cond": 82,
@@ -1516,7 +1516,7 @@
    "observed": true,
    "role": "817 S Perry: the 72,000 sq. ft. South Perry lot",
    "setAside": {
-    "margin": -0.2525,
+    "margin": -0.2754,
     "tenure": "rent",
     "type": "walk",
     "units": 250,
@@ -1540,7 +1540,7 @@
    "tested": 310,
    "unpriced": {
     "cond": "condo",
-    "margin": -0.0268,
+    "margin": -0.0572,
     "tenure": "sell",
     "type": "walk"
    }
@@ -1561,12 +1561,12 @@
      "return": "fail"
     },
     "cond": null,
-    "cost": 5954971,
+    "cost": 6133445,
     "evidence": {
      "benchmark": "proxy",
      "cost": {
       "id": "cost.sqft.walk",
-      "perSqFt": 180
+      "perSqFt": 186
      },
      "months": {
       "id": "time.build.large",
@@ -1596,11 +1596,11 @@
     },
     "floors": 3,
     "land": 144000,
-    "margin": -0.2257,
+    "margin": -0.2489,
     "maxLand": 0,
     "mix": null,
     "parking": "tuck",
-    "profit": -1343894,
+    "profit": -1526471,
     "prog": "mfte12",
     "rentMonth": 34010,
     "salePerHome": null,
@@ -1612,7 +1612,7 @@
     "type": "walk",
     "units": 28,
     "vacancy": 0.07,
-    "value": 4611078
+    "value": 4606975
    },
    "alternativeKind": "another type or tenure",
    "excluded": [
@@ -1645,12 +1645,12 @@
      "return": "fail"
     },
     "cond": null,
-    "cost": 4557941,
+    "cost": 4799162,
     "evidence": {
      "benchmark": null,
      "cost": {
       "id": "cost.sqft.town",
-      "perSqFt": 193
+      "perSqFt": 203
      },
      "months": {
       "id": "time.build.small",
@@ -1661,11 +1661,11 @@
     },
     "floors": 3,
     "land": 144000,
-    "margin": -0.1471,
+    "margin": -0.19,
     "maxLand": 0,
     "mix": null,
     "parking": "pad",
-    "profit": -670481,
+    "profit": -911702,
     "prog": "market",
     "rentMonth": null,
     "salePerHome": 388746,
@@ -1702,7 +1702,7 @@
    "tested": 315,
    "unpriced": {
     "cond": "condo",
-    "margin": 0.2267,
+    "margin": 0.1662,
     "tenure": "sell",
     "type": "town"
    }
@@ -1760,7 +1760,7 @@
   "engineRead": {
    "cost.sqft.four": {
     "status": "observed",
-    "value": 193
+    "value": 203
    },
    "cost.sqft.mid": {
     "status": "observed",
@@ -1768,19 +1768,19 @@
    },
    "cost.sqft.pod": {
     "status": "observed",
-    "value": 228
+    "value": 261
    },
    "cost.sqft.town": {
     "status": "observed",
-    "value": 193
+    "value": 203
    },
    "cost.sqft.tri": {
     "status": "observed",
-    "value": 193
+    "value": 182
    },
    "cost.sqft.walk": {
     "status": "observed",
-    "value": 180
+    "value": 186
    },
    "range.build.large": {
     "status": "observed",
@@ -2018,7 +2018,7 @@
   "inputSha": {
    "benefits": "f1257aabc1d7ecb0",
    "buyers": "07dbc77af5a88504",
-   "evidence": "7fe25460b7164c4f",
+   "evidence": "330b8e49628f0e47",
    "market": "ebf936fb9c434633",
    "mfte": "efe4cdd2c1e8bc2d",
    "performance": "2dd8c74eed541985",
