@@ -1,5 +1,5 @@
 {
- "builtAt": "2026-12-22T04:45:32.633640+00:00",
+ "builtAt": "2026-12-22T05:07:26.696846+00:00",
  "projects": {
   "city-b24m0016pdev": [
    "Barro Multi-Family: you set the stage to Pre-Application; the city's permit records show Complete, so it's shown as Complete."
@@ -64,6 +64,17 @@
   "Anchor B2606311BLDC: the city's record is Withdrawn, so it's left off.",
   "Anchor B2600350BLDC: joined The Crest at Riverview Apartments (same address (1777 E Upriver Dr)).",
   "Anchor B22M0105PDEV: joined 5M Apartments Bldg A (same parcel (26252.0064)).",
-  "Anchor B23M0068PDEV: joined Clark 53rd (same address (3227 E 53rd Ave))."
+  "Anchor B23M0068PDEV: joined Clark 53rd (same address (3227 E 53rd Ave)).",
+  "SEPA checklists: the city's SEPA page didn't load (ValueError); using the copy from 2026-12-22.",
+  "City documents: the Hearing Examiner page (ValueError), the Design Review Board page (ValueError), the land-use project list (ValueError) didn't load; using the copy from 2026-12-22.",
+  "2026-03",
+  "2026-04",
+  "2026-05",
+  "2026-06",
+  "2026-07",
+  "2026-08",
+  "2026-09",
+  "2026-10",
+  "2026-11"
  ]
 }
