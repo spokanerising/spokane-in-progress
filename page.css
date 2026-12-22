@@ -67,19 +67,39 @@
 .sbtn--ink:hover { opacity: .88; }
 .sbtn:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
 /* Readers' two buttons, two-up under the picture, as in the map's panel. */
-/* Seen this site lately? (issue 441) */
-.seen { margin: 0 0 22px; padding: 14px 16px 13px; border: 1px solid var(--rule); background: var(--surface); }
-.seen[hidden] { display: none; }
-.seen__hed { margin: 0 0 10px; font: 600 var(--fs-h3)/1.25 var(--display); color: var(--ink); }
-.seen__row { display: flex; flex-wrap: wrap; gap: 8px; }
-.seen__row button { flex: 1 1 auto; min-height: 44px; padding: 0 10px; border: 1px solid var(--ink-2); border-radius: var(--ctl-radius); background: var(--surface); color: var(--ink); font: 600 var(--fs-ui)/1.2 var(--sans); white-space: nowrap; cursor: pointer; }
-.seen__row button:hover { background: var(--paper-2); }
-.seen__row button[aria-pressed="true"] { border-color: var(--ink); background: var(--ink); color: var(--paper); }
-.seen__row button:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
-.seen__row button:disabled { cursor: default; }
-.seen__note { margin: 10px 0 0; color: var(--muted); font-size: var(--fs-sm); }
-.seen__note button { padding: 0; border: 0; background: none; color: var(--link); font: inherit; text-decoration: underline; cursor: pointer; }
-@media print { .seen { display: none; } }
+/* Quick checks (issue 452): a question for the reader, not part of the page's
+   record, so it's the one filled block of color here, shaped like speech. */
+.qc { position: relative; margin: 26px 0 32px; padding: 16px 18px 6px; border-radius: 14px; background: var(--accent); color: var(--paper); font-family: var(--sans); }
+.qc[hidden] { display: none; }
+.qc::after { content: ""; position: absolute; left: 30px; bottom: -13px; border: solid transparent; border-width: 14px 18px 0 0; border-top-color: var(--accent); }
+.qc__top { display: flex; justify-content: space-between; gap: 12px; margin: 0; font: 600 var(--fs-sm)/1.3 var(--sans); }
+.qc__top span { font-weight: 500; white-space: nowrap; }
+.qc__q { margin: 8px 0 2px; font: 700 var(--fs-h2)/1.2 var(--sans); letter-spacing: -.01em; color: inherit; }
+.qc__q:focus { outline: none; }
+.qc__why { margin: 0 0 14px; font-size: var(--fs-ui); line-height: 1.4; }
+.qc__row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.qc__row--floors { grid-template-columns: repeat(6, 1fr); }
+.qc__row button { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; min-height: 52px; padding: 8px 6px; border: 0; border-radius: 10px; background: var(--paper); color: var(--ink); font: 600 var(--fs-ui)/1.2 var(--sans); cursor: pointer; }
+.qc__row--floors button { font-size: var(--fs-h3); font-weight: 700; }
+.qc__row button:hover { background: var(--paper-2); }
+.qc__row svg { flex: none; width: 32px; height: 32px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; }
+.qc__foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 4px; font-size: var(--fs-sm); }
+.qc__foot button { min-height: 44px; padding: 0; border: 0; background: none; color: inherit; font: 600 var(--fs-ui)/1.2 var(--sans); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.qc button:focus-visible, .qc a:focus-visible { outline: 2px solid var(--paper); outline-offset: 2px; }
+.qc__hood { margin: 0 0 14px; font-size: var(--fs-ui); line-height: 1.35; }
+.qc__sq { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 8px; }
+.qc__sq i { width: 20px; height: 20px; border: 2px solid var(--paper); border-radius: 4px; }
+.qc__sq .on { background: var(--paper); }
+.qc__next { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 56px; padding: 9px 14px; border-radius: 10px; background: var(--paper); color: var(--ink); font: 600 var(--fs-ui)/1.3 var(--sans); text-decoration: none; }
+.qc__next:hover { background: var(--paper-2); }
+.qc__next small { display: block; color: var(--muted); font-weight: 400; font-size: var(--fs-sm); }
+.qc__next > span:last-child { white-space: nowrap; }
+@media (max-width: 600px) {
+  .qc__row:not(.qc__row--floors) { grid-template-columns: repeat(2, 1fr); }
+  .qc__row:not(.qc__row--floors) button { flex-direction: row; justify-content: flex-start; gap: 10px; padding: 8px 10px; text-align: left; }
+  .qc__row svg { width: 28px; height: 28px; }
+}
+@media print { .qc { display: none; } }
 
 .sacts { display: flex; gap: 10px; margin: 12px 0 4px; }
 .sacts .sbtn { flex: 1; justify-content: center; }

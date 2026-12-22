@@ -81,17 +81,25 @@ async function finish(env, sub, action, extra = {}) {
   await env.MEDIA.put(`_inbox/d/${day()}/${sub.id}.json`, JSON.stringify({ action, at, sub, ...extra }),
                       { httpMetadata: { contentType: "application/json" } });
   await env.MEDIA.delete(`_inbox/s/${sub.id}.json`);
-  // "Seen this site lately?": the same answer stays quiet for a while (suggest.js).
-  if (sub.seen) await mark(env, sub, { settled: sub.changes.status.to, at });
+  // Quick checks: the same answer stays quiet for a while (suggest.js).
+  if (sub.seen) {
+    const { settled, floors } = await read(env.MEDIA, `_inbox/seen/${sub.project}.json`) || {};
+    const to = (key) => (sub.changes[key] || {}).to;
+    await mark(env, sub, { settled: to("status") || settled, floors: to("stories") || floors, at });
+  }
 }
 
 const mark = (env, sub, what) => env.MEDIA.put(`_inbox/seen/${sub.project}.json`, JSON.stringify(what),
                                                { httpMetadata: { contentType: "application/json" } });
 
-// "2 said under construction, 1 said nothing yet"
-const SAID = { nothing: "nothing yet", construction: "under construction", open: "open" };
-const tally = (seen) => Object.keys(SEEN).filter((k) => seen[k]).sort((a, b) => seen[b] - seen[a])
-  .map((k) => `${seen[k]} said ${SAID[k]}`).join(", ");
+// "2 said going up, 1 said nothing yet, 2 said 3 stories"
+const SAID = { nothing: "nothing yet", digging: "digging", up: "going up", finished: "looks finished",
+               construction: "under construction", open: "open" };
+const ranked = (tally, keys) => keys.filter((k) => tally[k]).sort((a, b) => tally[b] - tally[a]);
+const tally = ({ seen, floors = {} }) => [
+  ...ranked(seen, Object.keys(SEEN)).map((k) => `${seen[k]} said ${SAID[k]}`),
+  ...ranked(floors, Object.keys(floors)).map((k) => `${floors[k]} said ${k === "6" ? "6 or more" : k} ${k === "1" ? "story" : "stories"}`),
+].join(", ");
 
 async function publish(env, sub, body, email) {
   if (!env.GITHUB_TOKEN) return json({ error: "The editor isn't set up yet: GITHUB_TOKEN is missing." }, 503);
@@ -130,7 +138,7 @@ async function publish(env, sub, body, email) {
     set.imageCredit = credit;
     set.imagePermission = "granted";
   }
-  const note = sub.seen ? `From readers who've seen the site: ${tally(sub.seen)}.` : `From a reader (${credit}), sent ${date}${sub.note ? `: ${sub.note}` : ""}${sub.source ? ` Source: ${sub.source}` : ""}`;
+  const note = sub.seen ? `From readers who've seen the site: ${tally(sub)}.` : `From a reader (${credit}), sent ${date}${sub.note ? `: ${sub.note}` : ""}${sub.source ? ` Source: ${sub.source}` : ""}`;
   const [edit, problems] = validate({ project: sub.project, set, was, note });
   if (!edit) return json({ error: problems.join(" "), problems }, 400);
   const saved = await saveEdit(env, edit, { by: email, name: sub.name || sub.project });
@@ -158,7 +166,7 @@ export async function onRequestPost({ request, env, data }) {
     }
     await env.MEDIA.put(`_inbox/s/${id}.json`, JSON.stringify(done.sub), { httpMetadata: { contentType: "application/json" } });
     await env.MEDIA.delete(key);
-    if (done.sub.seen) await mark(env, done.sub, { id });
+    if (done.sub.seen) await mark(env, done.sub, { ...await read(env.MEDIA, `_inbox/seen/${done.sub.project}.json`), id });
     return json({ ok: true });
   }
 

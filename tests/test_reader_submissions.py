@@ -28,7 +28,7 @@ const inbox = await import("./inbox.mjs");
 let ok = 0;
 const check = (cond, what) => { if (!cond) { console.log("FAIL: " + what); process.exit(1); } ok++; };
 
-const store = new Map();
+const store = new Map(), age = new Map();   // age: days since a key was saved, when not today
 const bucket = {
   async put(key, body) { store.set(key, typeof body === "string" ? new TextEncoder().encode(body) : new Uint8Array(body instanceof ArrayBuffer ? body : body.buffer ? body.buffer.slice(body.byteOffset, body.byteOffset + body.byteLength) : body)); },
   async get(key) {
@@ -38,7 +38,7 @@ const bucket = {
   },
   async head(key) { return store.has(key) ? {} : null; },
   async delete(keys) { for (const k of [].concat(keys)) store.delete(k); },
-  async list({ prefix, limit = 1000 }) { return { objects: [...store.keys()].filter((k) => k.startsWith(prefix)).sort().slice(0, limit).map((key) => ({ key })), truncated: false }; },
+  async list({ prefix, limit = 1000 }) { return { objects: [...store.keys()].filter((k) => k.startsWith(prefix)).sort().slice(0, limit).map((key) => ({ key, uploaded: new Date(Date.now() - (age.get(key) || 0) * 86400000) })), truncated: false }; },
 };
 let human = true, github = [];
 globalThis.fetch = async (url, init = {}) => {
@@ -153,7 +153,7 @@ await bucket.put("_inbox/p/20260101T000000Z-0000aaaa-1.jpg", "x");
 await sg.sweep(bucket, new Date("2026-06-01T12:00:00Z"));
 check(!store.has("_inbox/s/20260101T000000Z-0000aaaa.json") && !store.has("_inbox/p/20260101T000000Z-0000aaaa-1.jpg"), "waiting over 90 days: deleted");
 
-// Seen this site lately? (issue 441)
+// Quick checks (issue 452)
 store.clear(); github = [];
 let ipn = 10;
 const tap = (seen, status = "Pre-Application", ip = `203.0.113.${ipn++}`) => {
@@ -162,7 +162,7 @@ const tap = (seen, status = "Pre-Application", ip = `203.0.113.${ipn++}`) => {
   return sg.onRequestPost({ request: new Request(SITE + "/suggest", { method: "POST", headers: { origin: SITE, "cf-connecting-ip": ip }, body: form }), env });
 };
 const cards = async () => (await call("GET")).body.waiting;
-check((await tap("maybe")).status === 400 && (await tap("open", "Nonsense")).status === 400, "only the three answers, on a real stage");
+check((await tap("maybe")).status === 400 && (await tap("open", "Nonsense")).status === 400, "only the answers offered, on a real stage");
 check((await tap("nothing")).status === 200 && (await cards()).length === 0, "an answer that agrees with the site makes no card");
 await tap("construction"); await tap("construction", "Pre-Application", "203.0.113.200"); await tap("open", "Pre-Application", "203.0.113.200");
 await tap("nothing");
@@ -183,6 +183,36 @@ check(r.status === 200 && said.set.status === "Under Construction" && said.note 
 check(sg.seenStage("nothing", "Under Construction") === "Approved" && sg.seenStage("nothing", "Stalled") === "", "nothing yet only disagrees with under construction");
 await sg.sweep(bucket, new Date(Date.now() + 100 * 86400000));
 check(![...store.keys()].some((k) => k.startsWith("_inbox/seen/")), "its marks are swept too");
+
+store.clear(); github = [];
+const quick = async (fields, ip = `203.0.113.${ipn++}`) => {
+  const form = new FormData();
+  for (const [k, v] of Object.entries({ project: "city-b7", name: "717 W Spofford", status: "Under Construction", "cf-turnstile-response": "tok", ...fields })) form.append(k, v);
+  const res = await sg.onRequestPost({ request: new Request(SITE + "/suggest", { method: "POST", headers: { origin: SITE, "cf-connecting-ip": ip }, body: form }), env });
+  return { status: res.status, body: await res.json() };
+};
+check((await quick({ floors: "7" })).status === 400 && (await quick({ floors: "3", seen: "up" })).status === 400, "stories are 1 to 6, one question at a time");
+let q = await quick({ seen: "up" });
+check(q.status === 200 && JSON.stringify(q.body.checked) === '["city-b7"]' && (await cards()).length === 0, "an answer that agrees needs no review, and still counts as checked " + JSON.stringify(q.body));
+await quick({ seen: "nothing", part: "yes" });
+check((await cards()).length === 0, "nothing yet, where some homes are finished, doesn't undo the stage");
+await quick({ floors: "3" }, "203.0.113.201"); await quick({ floors: "3" }, "203.0.113.201"); await quick({ floors: "3" }); await quick({ floors: "2" });
+await quick({ seen: "finished" }, "203.0.113.201");
+c = await cards();
+check(c.length === 1 && c[0].floors[3] === 2 && c[0].floors[2] === 1 && c[0].seen.finished === 1, "both questions on one card, each once a day per visitor " + JSON.stringify(c));
+check(c[0].changes.stories.to === "3" && c[0].changes.status.to === "Complete", "suggests what most said to each");
+await quick({ project: "city-b8", status: "Pre-Application", seen: "digging" }); await quick({ project: "city-b8", status: "Pre-Application", seen: "up" });
+await quick({ project: "city-b8", status: "Pre-Application", seen: "finished" });
+check((await cards()).find((x) => x.project === "city-b8").changes.status.to === "Under Construction", "digging and going up count together");
+r = await call("POST", { action: "publish", id: c[0].id, set: { stories: "3" }, was: { stories: "" } });
+const tall = JSON.parse(Buffer.from(github.at(-1).body.content, "base64").toString());
+check(r.status === 200 && tall.set.stories === 3 && tall.note === "From readers who've seen the site: 1 said looks finished, 2 said 3 stories, 1 said 2 stories.", "published " + JSON.stringify(tall));
+await quick({ floors: "3" });
+check(!(await cards()).some((x) => x.project === "city-b7"), "a settled story count doesn't come straight back");
+age.set("_inbox/checked/city-b7", 91);
+check(!(await quick({ project: "city-b8", seen: "up" })).body.checked.includes("city-b7"), "checked means in the last 90 days");
+await sg.sweep(bucket, new Date(Date.now() + 86400000));
+check(!store.has("_inbox/checked/city-b7") && store.has("_inbox/checked/city-b8"), "and older ones are swept");
 console.log(`${ok} checks passed`);
 """
 
@@ -255,7 +285,8 @@ with sync_playwright() as pw:
     sent = []
     def suggest(route):
         sent.append(route.request.post_data_buffer)
-        route.fulfill(status=200, content_type="application/json", body='{"ok":true}')
+        who = re.search(rb'name="project"\r\n\r\n([^\r]+)', sent[-1])
+        route.fulfill(status=200, content_type="application/json", body=json.dumps({"ok": True, "checked": [who[1].decode()] if who else []}))
     pg.route(f"{SITE}/suggest", suggest)
     pg.goto(f"{SITE}/p/{pid}/")
     check(pg.locator("[data-suggest]").is_visible() and pg.locator(".pfoot__fix a").inner_text() == "Suggest an edit", "on: button, and the foot link opens the form")
@@ -314,26 +345,75 @@ with sync_playwright() as pw:
     wide = pg.evaluate("Math.max(...[...document.querySelectorAll('.pacts *')].map(e => e.getBoundingClientRect().right))")
     check(wide <= 390, f"the buttons fit a phone ({wide})")
 
-    # Seen this site lately? (issue 441): only on quiet projects; one tap sends it.
+    # Quick checks (issue 452): only what we don't know, one question at a time.
     data = json.load(open(os.path.join(site, "projects.json")))
-    a, c = [p for p in data["projects"] if p["status"] == "Pre-Application"][:2]
-    today = data["builtAt"][:10]
-    a["lastFiling"], c["lastFiling"] = f"{int(today[:4]) - 1}{today[4:8]}01", today
+    P, today = data["projects"], data["builtAt"][:10]
+    quiet, recent = [p for p in P if p["status"] == "Pre-Application"][:2]
+    quiet["lastFiling"], recent["lastFiling"] = f"{int(today[:4]) - 1}{today[4:8]}01", today
+    hoods = {}
+    for p in P:
+        if p["status"] == "Under Construction" and p.get("neighborhoodCouncil") and p.get("lat"):
+            hoods.setdefault(p["neighborhoodCouncil"], []).append(p)
+    hood, sites = max(hoods.items(), key=lambda kv: len(kv[1]))
+    a, near = sites[0], sites[1]
+    near["lat"], near["lng"] = a["lat"] + .001, a["lng"]
+    for p in (a, near):
+        p.pop("homesDone", None)
+        p.update(stories=None, projectType="Apartments", fields=[f for f in p["fields"] if f["label"] != "Stories"])
+    kinds = lambda p, **over: [q["k"] for q in pages.quick_checks({**p, **over}, today)]
+    check(kinds(quiet) == ["seen"] and kinds(recent) == [], "a planned project: asked only once it's gone quiet")
+    check(kinds(a) == ["seen", "floors"] and kinds(a, stories=3) == ["seen"], "under construction: stories only when we don't have them")
+    check(kinds(a, projectType="Short plat") == ["seen"] and kinds(a, status="Complete") == ["floors"] and kinds(a, status="Complete", stories=2) == [], "not of divided land; finished ones only their stories")
+    part = pages.quick_checks({**a, "homesDone": 1, "units": 5}, today)[0]
+    check(part.get("part") == 1 and "1 of 5 homes finished" in part["why"], "partly finished: asks about the rest")
     json.dump(data, open(os.path.join(site, "projects.json"), "w"))
-    pages.write_all(data["projects"], site, SITE, data.get("totals"))
-    pg.goto(f"{SITE}/p/{c['id']}/")
-    check(pg.locator("[data-seen]").count() == 0, "not asked on a project the city filed on lately")
+    pages.write_all(P, site, SITE, data.get("totals"))
+    pg.goto(f"{SITE}/p/{recent['id']}/")
+    check(pg.locator(".qc").count() == 0, "nothing to ask, no card")
     pg.goto(f"{SITE}/p/{a['id']}/")
-    check(pg.locator("[data-seen]").is_visible() and "Quiet for 1" in pg.inner_text(".track__fresh"), "asked on a quiet one, under how long it's been quiet")
+    check(pg.locator(".qc").is_visible() and "1 of 2" in pg.inner_text(".qc__top"), "the card asks")
+    check(pg.evaluate("getComputedStyle(document.querySelector('.qc')).position") == "relative", "in the page, not over it")
     check(pg.locator("script[src*=turnstile]").count() == 0, "the spam check waits for a tap")
+    fits = lambda: pg.evaluate("Math.max(...[...document.querySelectorAll('.qc *')].map(e => e.getBoundingClientRect().right))") <= 390
+    shot = lambda n: pg.locator(".qc").screenshot(path=os.path.join(REPO, "tests", ".shots", f"checks-{n}.png"))
+    check(fits(), "it fits a phone"); shot(1)
     n = len(sent)
-    pg.locator("[data-seen]").screenshot(path=os.path.join(REPO, "tests", ".shots", "seen-phone.png"))
-    pg.click("[data-say=construction]")
-    pg.wait_for_function("document.querySelector('.seen__note').textContent.startsWith('Thanks')")
-    check(len(sent) == n + 1 and b'name="seen"' in sent[-1] and b"construction" in sent[-1] and b"Pre-Application" in sent[-1], "the answer sent, once")
-    check(pg.get_attribute("[data-say=construction]", "aria-pressed") == "true" and pg.locator("[data-say=open]").is_disabled(), "it stays picked")
-    wide = pg.evaluate("Math.max(...[...document.querySelectorAll('.seen *')].map(e => e.getBoundingClientRect().right))")
-    check(wide <= 390, f"it fits a phone ({wide})")
+    pg.click(".qc [data-say=up]")
+    check("How many stories" in pg.inner_text(".qc__q") and pg.evaluate("document.activeElement.className") == "qc__q", "the next question at once, with focus")
+    check(fits(), "stories fit a phone"); shot(2)
+    pg.click(".qc [data-say='3']")
+    pg.wait_for_selector(".qc__next")
+    check(len(sent) == n + 2 and b'name="seen"' in sent[-2] and b'name="floors"' in sent[-1] and b"Under Construction" in sent[-1], "both answers sent, once each, in order")
+    check(f"1 of {len(sites)}" in pg.inner_text(".qc__hood") and hood in pg.inner_text(".qc__hood"), "the neighborhood's progress " + pg.inner_text(".qc__hood"))
+    check(pg.locator(".qc__sq i").count() == len(sites) and pg.locator(".qc__sq .on").count() == 1, "a square for each site")
+    check(near["name"] in pg.inner_text(".qc__next") and pg.get_attribute(".qc__next", "href") == f"/p/{near['id']}/", "the nearest site next")
+    check(fits(), "the thank-you fits a phone"); shot(3)
+    pg.reload()
+    pg.wait_for_selector("[data-suggest]:visible")
+    check(not pg.locator(".qc").is_visible(), "not asked again on this device")
+    pg.goto(f"{SITE}/p/{near['id']}/")
+    pg.click(".qc [data-say=digging]")
+    pg.wait_for_selector(".qc__foot [data-close]")
+    check(len(sent) == n + 3, "digging: no stories to count yet")
+    pg.evaluate("localStorage.removeItem('sip-checks')")
+    pg.reload()
+    pg.click(".qc [data-skip]")
+    check(not pg.locator(".qc").is_visible() and len(sent) == n + 3, "haven't seen it: it goes away, nothing sent")
+    pg.evaluate("localStorage.removeItem('sip-checks')")
+    pg.reload()
+    pg.evaluate("window.__f = window.fetch; window.fetch = () => Promise.resolve(new Response('{\"error\":\"The inbox is full right now.\"}', { status: 503 }))")
+    pg.click(".qc [data-say=digging]")
+    pg.wait_for_selector(".qc__foot button:has-text('Try again')")
+    check("inbox is full" in pg.inner_text(".qc__why"), "a failure says so")
+    pg.evaluate("window.fetch = window.__f")
+    pg.click(".qc__foot button")
+    pg.wait_for_selector(".qc__foot [data-close]")
+    check(len(sent) == n + 4, "and can be sent again")
+
+    # A story count a description gives is filled in by the build.
+    import build
+    check([build.stated_stories(t) for t in ("A new two-story fourplex.", "A three-story and a 4 story building.", "A four-story building with a five-story parking garage.",
+          "Replacing a one-story house.", "Fourplex.", None)] == [2, 4, 4, None, None, None], "stories read from descriptions")
 
     # /admin/'s From readers tab.
     admin = b.new_context(viewport={"width": 1280, "height": 900}).new_page()

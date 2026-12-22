@@ -1280,6 +1280,20 @@ def link_parcel_permits(projects, records, by_parcel, weekly, history, today=Non
     return notes
 
 
+NUMBER_WORDS = "one two three four five six seven eight nine ten eleven twelve".split()
+STATED_STORIES = re.compile(r"\b(\d{1,2}|" + "|".join(NUMBER_WORDS) + r")[- ]stor(?:y|ies)\b(?!\s+(?:parking|garage|addition))", re.I)
+
+
+def stated_stories(text):
+    """The stories a description gives, the tallest building's if several, or
+    None. Not from one that mentions an existing building, which may be the
+    one it's measuring."""
+    if not text or re.search(r"\b(existing|replac\w+|demoli\w+)\b", text, re.I):
+        return None
+    found = [int(w) if w.isdigit() else NUMBER_WORDS.index(w.lower()) + 1 for w in STATED_STORIES.findall(text)]
+    return max(found, default=0) or None
+
+
 def relocate(projects, place, warnings):
     """Projects whose location was cleared in the editor (edits.py): the pin
     goes to the address, by the city's locator then the county's parcels.
@@ -1518,6 +1532,14 @@ def main():
                                           hidden_out=hidden, history_out=edit_history, skipped_out=skipped,
                                           units_history=units_history, updates_out=unit_updates)
     relocate(projects, place_address, edit_warnings)
+    # Stories a description states and no other source gave (issue 452). After
+    # your edits, to read your descriptions too; a count you cleared stays blank.
+    for p in projects:
+        cleared = any("stories" in (h.get("set") or {}) for h in edit_history.get(p["id"], []))
+        n = None if p.get("stories") or cleared else stated_stories(p.get("description"))
+        if n:
+            p["stories"] = n
+            edits.set_detail(p, "stories", n)
     # Stages for projects you added permits to, from all of their buildings (finals.py).
     try:
         edit_warnings.extend(finals.stages(projects, records, exports, by_parcel, city, final_days))
