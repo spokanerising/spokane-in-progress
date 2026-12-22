@@ -4371,6 +4371,12 @@ html.vt-wait::view-transition-old(root), html.vt-wait::view-transition-new(root)
 .rail__hed { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; border-top: 2px solid var(--ink); padding-top: 8px; margin: 0 0 6px; }
 .rail__hed h2 { font-family: var(--display); font-weight: var(--display-weight); font-size: var(--fs-h3); margin: 0; }
 .rail__hed small { font-size: var(--fs-xs); color: var(--muted); }
+.monthcard { margin-bottom: 30px; }
+.monthcard p { margin: 8px 0 0 !important; font-size: var(--fs-sm); line-height: 1.4; color: var(--ink-2); }
+.monthcard .monthcard__hed { font: var(--display-weight) var(--fs-h3)/1.3 var(--display); }
+.monthcard__hed a { color: var(--ink); text-decoration: none; }
+.monthcard__hed a:hover { text-decoration: underline; }
+@media (max-width: 999.98px) { .monthcard { margin: 18px 0 8px; } .monthcard .wrapup__tiles { margin-bottom: 0; } }
 .wrapup { margin-bottom: 30px; }
 .wrapup__who { display: flex; align-items: center; gap: 8px; font-size: var(--fs-sm); margin: 0 0 8px !important; }
 .wrapup__who img { width: 28px; height: 28px; display: block; }

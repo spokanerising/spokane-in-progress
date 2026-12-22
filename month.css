@@ -1,0 +1,112 @@
+/* This month in housing (issue 60): /month/ and each month's page, written by
+   month.py. The same rules draw the newsletter's pictures (.mcard, .mshare). */
+.page--month .spage__cols--one { grid-template-columns: minmax(0, 760px); justify-content: center; }
+.mnav { display: flex; justify-content: space-between; gap: 12px; margin: 34px 0 0; padding-top: 12px; border-top: 1px solid var(--ink); font-size: var(--fs-ui); font-weight: 600; }
+.mnav a { display: inline-flex; align-items: center; min-height: 28px; color: var(--ink-2); text-decoration: none; }
+.mnav a:hover { color: var(--ink); text-decoration: underline; }
+.month__dek { margin: 0 0 14px; font: var(--deck-weight) var(--fs-intro)/1.4 var(--deck); color: var(--ink-2); }
+.month__dek b { color: var(--ink); font-weight: 600; }
+.month__by { margin: 0; padding-bottom: 18px; border-bottom: 1px solid var(--rule); font-size: var(--fs-ui); color: var(--muted); }
+.month__part { margin-top: 44px; }
+.month__part > h2 { margin: 0 0 14px; padding-top: 10px; border-top: 1px solid var(--ink); font: var(--display-weight) var(--fs-h2)/1.15 var(--display); letter-spacing: var(--ls-tight); }
+.month__part p { margin: 0 0 14px; font-size: var(--fs-lead); line-height: 1.6; }
+.month__part h3 { margin: 0 0 6px; font: 700 var(--fs-body)/1.3 var(--sans); }
+.month__part .month__sub { margin: 0 0 10px; font-size: var(--fs-ui); line-height: 1.4; color: var(--ink-2); }
+.month__part .month__note, .month__note { margin: 12px 0 0; font-size: var(--fs-ui); line-height: 1.45; color: var(--muted); }
+.month__src { margin-top: 44px; }
+.month__part .month__tag { margin-bottom: 8px; font-size: var(--fs-ui); color: var(--ink-2); }
+.month__tag i { display: inline-block; width: 10px; height: 10px; margin-right: 7px; border-radius: 50%; }
+.month__words { margin: 26px 0 0; padding-left: 16px; border-left: 3px solid var(--accent); }
+.month__words p { margin: 0 0 10px; font: var(--deck-weight) var(--fs-lead)/1.55 var(--deck); }
+.month__words p:last-child { margin: 0; }
+.nowrap { white-space: nowrap; }
+
+.mfigs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px 22px; margin: 24px 0 0; }
+.mfigs--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.mfigs > div { padding-top: 8px; border-top: 2px solid var(--ink); }
+.mfigs b { display: block; font: 800 var(--fs-num)/1 var(--sans); font-variant-numeric: lining-nums tabular-nums; }
+.mfigs > div > span { display: block; margin-top: 4px; font-size: var(--fs-ui); line-height: 1.35; color: var(--ink-2); }
+.mfigs small { display: block; margin-top: 3px; font-size: var(--fs-xs); color: var(--muted); }
+
+.mtwo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 40px; margin-top: 22px; }
+.mtwo figure { margin: 0; }
+.mtwo--parts { margin-top: 44px; }
+.mtwo--parts > .month__part { margin-top: 0; }
+.mtwo--parts > .month__part:only-child { grid-column: 1 / -1; }
+
+.mc { display: block; width: 100%; height: auto; overflow: visible; }
+.mc text { font: 400 11.5px var(--sans); fill: var(--ink-2); font-variant-numeric: tabular-nums; }
+.mc .mc__on { font-weight: 700; fill: var(--ink); }
+.mc .mc__ax { fill: var(--muted); }
+.mc__bar { fill: var(--other); }
+.mc__hot { fill: var(--chart); }
+.mc__base { stroke: var(--ink); }
+.mc__grid { stroke: var(--rule); }
+.mc__line { stroke: var(--chart); stroke-width: 2.5; stroke-linecap: round; }
+.mc__line--gap { stroke-dasharray: 1 6; }
+.mc__dot { fill: var(--chart); stroke: var(--paper); stroke-width: 1.5; }
+
+.page--month .smap__area { stroke: var(--other); stroke-width: 1; }
+.mknow { display: grid; grid-template-columns: minmax(0, 1fr) 200px; gap: 32px; }
+.mnew { display: grid; grid-template-columns: minmax(0, 1fr) 250px; gap: 32px; align-items: start; }
+.mlist { list-style: none; margin: 0; padding: 0; }
+.mlist li { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 12px; padding: 11px 0; border-top: 1px solid var(--rule); font-size: var(--fs-ui); line-height: 1.5; }
+.mlist li:first-child { padding-top: 2px; border-top: 0; }
+.mlist li > i { width: 20px; height: 20px; margin-top: 2px; border-radius: 50%; color: var(--paper); font: 700 11px/20px var(--sans); text-align: center; }
+.mlist li > i:empty { width: 10px; height: 10px; margin: 7px 5px 0; }
+.mlist a { font-size: var(--fs-body); font-weight: 600; }
+.mlist span { color: var(--muted); }
+
+.rk { list-style: none; margin: 0; padding: 0; font-size: var(--fs-ui); }
+.rk li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 10px; padding: 8px 0 9px; border-top: 1px solid var(--rule); line-height: 1.35; }
+.rk__n { font-weight: 600; }
+.rk__n a { color: var(--ink); }
+.rk small { display: block; font-size: var(--fs-sm); font-weight: 400; color: var(--muted); }
+.rk b { font-variant-numeric: tabular-nums; }
+.rk__b { grid-column: 1 / -1; }
+.rk__b i { display: block; height: 5px; background: var(--chart); }
+
+.mnext { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 10px 16px; margin: 0; font-size: var(--fs-lead); line-height: 1.5; }
+.mnext dt { font-size: var(--fs-body); font-weight: 700; }
+.mnext dd { margin: 0; }
+.mreads { list-style: none; margin: 0; padding: 0; }
+.mreads li { padding: 6px 0; }
+.mreads a, .mpast a { font: var(--display-weight) var(--fs-h3)/1.35 var(--display); }
+.mreads span, .mpast span { display: block; margin-top: 2px; font-size: var(--fs-sm); color: var(--muted); }
+.mpast { list-style: none; margin: 24px 0 0; padding: 0; }
+.mpast li { padding: 14px 0; border-top: 1px solid var(--rule); }
+
+@media (max-width: 699px) {
+  .mfigs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .mfigs--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  .mtwo, .mknow, .mnew { grid-template-columns: minmax(0, 1fr); }
+  .mknow__map { display: none; }
+  .mnew > div:last-child { order: -1; width: 250px; max-width: 100%; margin: 0 auto; }
+  .mnew > div:last-child:empty { display: none; }
+  .mnext { grid-template-columns: 90px minmax(0, 1fr); }
+}
+@media print { .mnav, .medit { display: none; } }
+
+/* The signed-in editor's box (month.js) */
+.medit { margin: 18px 0 0; padding: 14px 16px; border: 1px solid var(--rule); background: var(--paper-2); font-size: var(--fs-ui); }
+.medit__row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.medit label { display: block; margin: 14px 0 4px; font-weight: 600; }
+.medit input, .medit textarea { box-sizing: border-box; width: 100%; padding: 9px 10px; border: 1px solid var(--other); background: var(--surface); color: var(--ink); font: 400 var(--fs-body)/1.45 var(--sans); }
+.medit form .medit__row { margin-top: 12px; }
+.medit p { margin: 10px 0 0; line-height: 1.45; color: var(--ink-2); }
+
+/* The newsletter's pictures and the link preview, drawn by month.py --draw */
+.mcard { box-sizing: border-box; padding: 20px 24px; background: var(--paper); color: var(--ink); font-family: var(--sans); }
+.mcard > b { display: block; font: 600 24px/1.2 var(--display); }
+.mcard > p { margin: 5px 0 14px; font-size: 15px; color: var(--ink-2); }
+.mcard > small { display: block; margin-top: 14px; font-size: 12.5px; color: var(--muted); }
+.mcard .mc text { font-size: 15px; }
+.mcard svg { display: block; width: 100%; height: auto; }
+.mshare { box-sizing: border-box; display: flex; flex-direction: column; width: 1200px; height: 630px; padding: 58px 70px 48px; border-top: 14px solid var(--accent); background: var(--paper); color: var(--ink); font-family: var(--sans); }
+.mshare p { margin: 0 0 18px; font-size: 26px; font-weight: 700; color: var(--accent); }
+.mshare h1 { margin: 0; font: 600 66px/1.08 var(--display); letter-spacing: var(--ls-tight); }
+.mshare > div { display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px; margin-top: auto; }
+.mshare > div > div { padding-top: 14px; border-top: 4px solid var(--ink); }
+.mshare div b { display: block; font-size: 66px; font-weight: 800; line-height: 1; }
+.mshare div span { display: block; margin-top: 8px; font-size: 25px; color: var(--ink-2); }
+.mshare small { margin-top: 34px; font-size: 24px; font-weight: 600; }

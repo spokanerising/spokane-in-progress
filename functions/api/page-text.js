@@ -8,6 +8,11 @@
 //         One block of the About page: the element in about.html that carries
 //         data-edit="<key>" gets the new words, so the page stays plain HTML.
 //
+//       { page: "month", month: "2026-10", title, note }
+//         A month's own headline and note on This month in housing (month.js),
+//         kept in the same file under "month". Empty = the automatic headline,
+//         or no note.
+//
 // Each save reads the file from GitHub, changes the one thing, and writes it
 // back with the sha it read, so two saves at once can't silently undo each
 // other. The commit redeploys the site; no build is needed.
@@ -20,6 +25,7 @@ const CHARTS = /^[a-z][a-z0-9-]{0,30}$/;
 const KEYS = /^[a-z][a-z0-9-]{0,30}$/;
 const MAX = { title: 160, dek: 400, note: 800 };
 const MAX_HTML = 6000;
+const MAX_NOTE = 3000;   // a month's note
 // The About page's blocks are leaves: none holds another of its own kind.
 const BLOCK_TAGS = ["h1", "h2", "h3", "p", "li", "dt", "dd"];
 
@@ -138,6 +144,26 @@ export async function onRequestPost({ request, env }) {
       content = JSON.stringify(data, null, 2) + "\n";
       message = `Stats text: ${chart} ${field}${back ? " back to automatic" : ""}`;
       reply = { ok: true, stats };
+    } else if (body.page === "month") {
+      const month = String(body.month || "");
+      if (!/^20\d{2}-(0[1-9]|1[0-2])$/.test(month)) return json({ error: "Unknown month." }, 400);
+      if (typeof body.title !== "string" || typeof body.note !== "string") return json({ error: "That couldn't be read." }, 400);
+      const title = body.title.replace(/\s+/g, " ").trim();
+      const note = body.note.replace(/\r\n?/g, "\n").trim();
+      if (title.length > MAX.title) return json({ error: `Keep the headline to ${MAX.title} characters (it's ${title.length}).` }, 400);
+      if (note.length > MAX_NOTE) return json({ error: `Keep the note to ${MAX_NOTE} characters (it's ${note.length}).` }, 400);
+      path = STATS_PATH;
+      const file = await readFile(`https://api.github.com/repos/${repo}/contents/${path}`, branch, headers);
+      sha = file.sha;
+      let data = {};
+      try { data = file.text ? JSON.parse(file.text) : {}; } catch { return json({ error: "The saved words couldn't be read, so nothing was changed." }, 502); }
+      const months = (data.month && typeof data.month === "object") ? data.month : {};
+      const words = { ...(title ? { title } : {}), ...(note ? { note } : {}) };
+      if (title || note) months[month] = words; else delete months[month];
+      data.month = months;
+      content = JSON.stringify(data, null, 2) + "\n";
+      message = `This month in housing: words for ${month}`;
+      reply = { ok: true, words };
     } else if (body.page === "about") {
       const key = String(body.key || "");
       if (!KEYS.test(key)) return json({ error: "Unknown part of the page." }, 400);

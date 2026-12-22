@@ -20,6 +20,12 @@
 /p/:id/full
   X-Robots-Tag: noindex
 
+# The newsletter version of a month (month.py): for pasting, not for search results.
+/month/:id/newsletter
+  X-Robots-Tag: noindex
+/month/:id/newsletter.html
+  X-Robots-Tag: noindex
+
 # Share cards. A changed card gets a new name (card-<hash>.jpg).
 /p/*.jpg
   Cache-Control: public, max-age=31536000, immutable

@@ -498,6 +498,11 @@ def needed(root=ROOT):
     except Exception:
         pass
     try:
+        import month
+        todo += len(month.missing(root))
+    except Exception:
+        pass
+    try:
         have = json.load(open(os.path.join(root, "data", "site-card.json"))).get("inputs")
     except (OSError, ValueError):
         have = None
@@ -542,6 +547,12 @@ def run(root=ROOT, redraw_all=False, site_card=True, origin=None):
         wrapped.run(root)
     except Exception as err:
         wrapped_warn.append(f"Housing Wrapped images not drawn: {err}")
+    try:   # This month in housing: the same
+        import month
+        month.draw(root, redraw_all)
+        month.run(root)
+    except Exception as err:
+        wrapped_warn.append(f"This month in housing's pictures not drawn: {err}")
 
     import pages
     import prerender

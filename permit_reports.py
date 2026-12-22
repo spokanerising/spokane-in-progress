@@ -818,6 +818,11 @@ def main():
 
     if not args.file and not args.fetch:
         read_totals(problems)
+        try:   # the rest of each monthly report, for This month in housing (issue 60)
+            import month
+            month.read_reports(".", problems)
+        except Exception as error:
+            problems.append(f"This month in housing: the monthly reports could not be read ({error}).")
         if read_monthly(processed, problems):
             os.makedirs(STATE_DIR, exist_ok=True)
             with open(PROCESSED, "w", encoding="utf-8") as handle:

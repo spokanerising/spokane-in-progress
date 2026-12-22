@@ -60,6 +60,12 @@ if os.path.exists(os.path.join(REPO, "latest.html")):   # the Latest page (issue
 import wrapped  # noqa: E402
 wrapped.run(site)
 PAGES.insert(PAGES.index(next(x for x in PAGES if x[0] == "/admin/")), ("/wrapped.html", "document.querySelectorAll('#grid .wcard').length > 3"))
+# This month in housing (issue 60): its pages, from the test copy of the city's reports.
+import month  # noqa: E402
+for f, src in (("month-reports.json", "tests/fixtures"), ("housing-totals.json", "data")):
+    shutil.copy(os.path.join(REPO, src, f), os.path.join(site, "data", f))
+last_month = month.run(site, "2026-12-22")[-1]
+PAGES.insert(PAGES.index(next(x for x in PAGES if x[0] == "/admin/")), (f"/month/{last_month}/", "document.querySelector('.mfigs b')"))
 # The Zoning Atlas (issue 298), with an empty index (test_atlas_page.py loads real tiles).
 os.makedirs(os.path.join(site, "data", "capacity"), exist_ok=True)
 json.dump({"checked": "2026-12-09", "z": 15, "tiles": [], "totals": {"parcels": 0, "modeled": 0, "floorAreaSqFt": 0, "homes": [0, 0]}},

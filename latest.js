@@ -291,5 +291,30 @@
     } catch { signedIn = false; }
     if (signedIn) draw();
   }
+
+  // This month in housing (month.py, issue 60): the newest month's card. In the
+  // side column on wide screens; above the feed, shorter, on phones.
+  async function monthCard() {
+    const box = document.getElementById("monthcard"), side = document.querySelector(".latest__rail");
+    if (!box || !side) return;
+    let m;
+    try {
+      const res = await fetch("/data/month.json", { cache: "no-store" });
+      if (!res.ok) return;
+      m = await res.json();
+    } catch { return; }
+    if (!m || !m.title || !/^\/month\/\d{4}-\d{2}\/$/.test(m.url || "")) return;
+    box.innerHTML = `<div class="rail__hed"><h2>This month in housing</h2><small>${esc(m.label.split(" ")[0])}</small></div>
+      <p class="monthcard__hed"><a href="${m.url}">${esc(m.title)}</a></p>
+      <div class="wrapup__tiles">${(m.figures || []).map((f) => `<div><b>${esc(f.n)}</b><span>${esc(f.what)}</span></div>`).join("")}</div>
+      <p><a href="${m.url}">Read ${esc(m.label.split(" ")[0])}</a> · <a href="/month/">All months</a></p>`;
+    box.hidden = false;
+    const cols = document.querySelector(".latest__cols"), wide = matchMedia("(min-width: 1000px)");
+    const place = () => (wide.matches ? side.prepend(box) : cols.before(box));
+    place();
+    wide.addEventListener("change", place);
+  }
+
   start();
+  monthCard();
 })();

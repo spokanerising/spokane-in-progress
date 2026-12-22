@@ -60,7 +60,7 @@ with sync_playwright() as pw:
     wk = feed["week"]
     check(pg.locator("#wrapup").is_visible() and pg.locator(".latest__rail").bounding_box()["x"] > pg.locator("#feed").bounding_box()["x"] + 300,
           "wrap-up in a sidebar beside the feed")
-    tiles = pg.eval_on_selector_all(".wrapup__tiles b", "els => els.map(e => e.textContent)")
+    tiles = pg.eval_on_selector_all("#wrapup .wrapup__tiles b", "els => els.map(e => e.textContent)")
     check(tiles == [f"{wk['permitted']:,}", f"{wk['finished']:,}", f"{wk['proposals']:,}"], f"the week's numbers: {tiles}")
     check(pg.locator(".wrapup__chart i").count() == len(wk["filed"]), "a bar a month")
     if wk.get("sentence"):

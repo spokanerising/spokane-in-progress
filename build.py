@@ -60,6 +60,7 @@ import performance
 import stalls
 import changes
 import latest
+import month
 import wrapped
 import plats
 import houses
@@ -1715,6 +1716,9 @@ def main():
     # Housing Wrapped (/wrapped): data/wrapped.json and a page per
     # neighborhood. cards.py draws the share images after the build.
     soft("Housing Wrapped", wrapped.run, ".")
+    # This month in housing (/month/, issue 60): a page a month and its
+    # newsletter version. cards.py draws the pictures after the build.
+    soft("This month in housing", month.run, ".")
     # The numbers and terms on the home page, Stats and the Glossary, for
     # readers and crawlers without JavaScript (see prerender.py). Before the
     # pages, which write the sitemap's dates.
