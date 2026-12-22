@@ -366,7 +366,7 @@ def seen_box(p, today=""):
         return ""
     return ('<section class="seen" data-seen aria-labelledby="h-seen" hidden><h2 class="seen__hed" id="h-seen">Seen this site lately?</h2><div class="seen__row">'
             + "".join(f'<button type="button" data-say="{k}" aria-pressed="false">{label}</button>'
-                      for k, label in (("nothing", "Nothing yet"), ("construction", "Under construction"), ("open", "Open")))
+                      for k, label in (("nothing", "Nothing yet"), ("construction", branding.STAGE_LABEL["Under Construction"]), ("open", "Open")))
             + '</div><p class="seen__note" role="status">One tap, no account. Answers are checked before anything changes.</p>'
               '<div class="seen__check"></div></section>')
 
