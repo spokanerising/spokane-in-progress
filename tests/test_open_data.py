@@ -8,7 +8,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HERE)
 sys.path.insert(0, REPO)
 import open_data as O
-import prerender, projects_csv
+import houses, pages, prerender, projects_csv
 
 ok = 0
 def check(cond, msg):
@@ -49,6 +49,37 @@ check(all(a["url"].endswith(f"/{a['id']}/") for a in areas.values()), "area ids 
 wrong = copy.deepcopy(DATA["totals"])
 wrong["city"]["Applied"]["homes"] += 1
 check(any("Applied" in e for e in O.validate(files, wrong)), "a mismatch with the site is caught")
+
+# The same in every neighborhood and district, stage by stage, with houses, ADUs
+# and both kinds of stalled. The fixture has no stalled projects, so make some.
+mixed_st = copy.deepcopy(DATA)
+for i, x in enumerate([x for x in mixed_st["projects"] if x.get("units") and x.get("neighborhoodCouncil")][:6]):
+    x.update(status="Stalled", stalledFrom=("Pre-Application", "Applied")[i % 2])
+site_totals = houses.totals(mixed_st["projects"], HOMES, list(DATA["totals"]["city"]))
+mf = O.build(mixed_st, HOMES)
+check(O.validate(mf, site_totals) == [], f"stalled snapshot matches the site: {O.validate(mf, site_totals)[:3]}")
+mg = mf["summary.json"]["groups"]
+check(mg["stalledExploring"]["projects"] == mg["stalledApplied"]["projects"] == 3
+      and mg["stalledExploring"]["homes"] and mg["stalledApplied"]["homes"], "both kinds of stalled are there")
+mrows = list(csv.DictReader(io.StringIO(projects_csv.to_csv(mixed_st["projects"]))))
+csv_codes = {n: [c] for n, c in O.STAGE_CODES.items()} | {"Stalled": list(O.STALLED_CODES.values())}
+places = [("city", mf["summary.json"]["byStage"], mrows)]
+for a in mf["areas.json"]["areas"]:
+    col = "neighborhood_council" if a["kind"] == "neighborhoodCouncil" else "council_district"
+    name = a["name"].replace("District ", "") if col == "council_district" else a["name"]
+    places.append((a["id"], a["byStage"], [r for r in mrows if r[col].strip() == name]))
+for where, by, rs in places:
+    for name, codes in csv_codes.items():
+        rr = [r for r in rs if r["stage"] == name]
+        check(sum(by[c]["projects"] for c in codes) == len(rr)
+              and sum(by[c]["projectHomes"] for c in codes) == sum(int(r["units"] or 0) for r in rr),
+              f"{where} {name}: the same as projects.csv")
+# Each kind of slip is caught, even where the area's total homes still add up.
+hood = next(n for n, b in site_totals["hoods"].items() if b["Stalled"]["homes"])
+for field, stage_name in (("houses", "Under Construction"), ("adus", "Applied"), ("projectHomes", "Stalled")):
+    slip = copy.deepcopy(site_totals)
+    slip["hoods"][hood][stage_name][field] += 1
+    check(any(O.slug(hood) in e and stage_name in e for e in O.validate(mf, slip)), f"{hood}: a {field} slip is caught")
 
 # ---- only allowlisted fields -------------------------------------------------
 CANARY = "CANARY-7f3a"
@@ -140,22 +171,69 @@ mixed = copy.deepcopy(files)
 mixed["areas.json"]["snapshot"] = "other"
 check(any("mixed" in e for e in O.validate(mixed)), "mixed snapshots are caught")
 
-# ---- the v1 contract never loses a field ---------------------------------------
-V1 = {
-    "project": "id name address url stage stageSince stageSinceEstimated units unitsEstimated buildingType middleHousing "
-               "stories neighborhoodCouncil councilDistrict lat lng parcel firstFiled lastActivity revision",
-    "projectDetail": "description descriptionTidiedByAI cityDescription zoning lotAcres homesPerAcre milesToFrequentTransit people permits milestones incentives sources",
-    "home": "id kind stage address lat lng filed neighborhoodCouncil councilDistrict permitUrl",
-}
-sch = files["schema.json"]["definitions"]
-for kind, names in V1.items():
-    have = set(sch[kind]["properties"])
-    check(set(names.split()) <= have, f"{kind}: v1 fields still there")
-check(set(V1["project"].split()) <= set(sch["projectDetail"]["properties"]), "a detail has every list field")
-check(set(sch["byStage"]["required"]) >= {"exploring", "applied", "approved", "construction", "complete",
-                                         "stalled-exploring", "stalled-applied"}, "v1 stage codes stay")
-check(set(files) >= {"manifest.json", "summary.json", "projects.json", "areas.json", "homes.json", "ids.json",
-                     "schema.json", "changelog.json"}, "v1 files")
+# ---- the v1 contract: nothing a reader relies on goes away ---------------------
+FROZEN = os.path.join(HERE, "fixtures", "open-data-v1.json")
+KINDS = {type(None): "null", bool: "boolean", int: "integer", float: "number", str: "string", dict: "object", list: "array"}
+
+def contract(files):
+    """What a v1 reader can rely on: the record schemas (types, no prose), and
+    the top-level keys and types of each file."""
+    def bare(x):
+        if isinstance(x, dict):
+            return {k: bare(v) for k, v in x.items() if not (k == "description" and isinstance(v, str))}
+        return x
+    names = [k for k in files if "/" not in k] + [next(k for k in files if k.startswith("projects/"))]
+    return {"definitions": bare(files["schema.json"]["definitions"]),
+            "groups": O.GROUPS,
+            "files": {("projects/{id}.json" if "/" in k else k): {f: KINDS[type(v)] for f, v in files[k].items()}
+                      for k in sorted(names)}}
+
+def breaks(old, new, where=""):
+    """Every way new would break a reader written for old."""
+    out = []
+    if isinstance(old, dict) and isinstance(new, dict):
+        for k, v in old.items():
+            if k not in new:
+                out.append(f"{where}/{k} removed")
+            else:
+                out += breaks(v, new[k], f"{where}/{k}")
+    elif where.endswith("/type"):       # fewer types is safe, a new one (or null) isn't
+        listed = lambda x: set(x if isinstance(x, list) else [x])
+        extra = listed(new) - listed(old) - ({"integer"} if "number" in listed(old) else set())
+        if extra:
+            out.append(f"{where} may now be {sorted(extra)}")
+    elif where.endswith(("/required", "/enum")) and isinstance(old, list) and isinstance(new, list):
+        gone = [x for x in old if x not in new]
+        if gone:
+            out.append(f"{where} lost {gone}")
+    elif old != new:
+        out.append(f"{where} was {old}, now {new}")
+    return out
+
+now = contract(files)
+frozen = json.load(open(FROZEN, encoding="utf-8")) if os.path.exists(FROZEN) else {}
+check(breaks(frozen, now) == [], f"breaks v1 readers; it needs /open-data/v2/ (see POLICY): {breaks(frozen, now)[:5]}")
+if "--freeze" in sys.argv:
+    with open(FROZEN, "w", encoding="utf-8") as handle:
+        handle.write(json.dumps(now, indent=1, sort_keys=True) + "\n")
+    frozen = now
+check(frozen == now, "v1 grew: note it in open_data.CHANGELOG, then run python3 tests/test_open_data.py --freeze")
+
+def tampered(change):
+    c = copy.deepcopy(now)
+    change(c)
+    return breaks(now, c)
+props = lambda c, kind="project": c["definitions"][kind]["properties"]
+check(tampered(lambda c: props(c).pop("units")), "a removed field is caught")
+check(tampered(lambda c: props(c, "projectDetail")["permits"]["items"]["properties"].pop("filed")), "and one inside a list")
+check(tampered(lambda c: props(c)["units"].update(type="string")), "a changed type is caught")
+check(tampered(lambda c: props(c)["lat"].update(type=["number", "null"])), "a field that can newly be null is caught")
+check(tampered(lambda c: c["definitions"]["byStage"]["required"].remove("stalled-applied")), "a dropped stage is caught")
+check(tampered(lambda c: props(c)["stage"]["properties"]["code"]["enum"].remove("approved")), "a renamed code is caught")
+check(tampered(lambda c: c["files"]["ids.json"].pop("moved")), "a missing part of a file is caught")
+check(tampered(lambda c: c.update(groups={**O.GROUPS, "pipeline": ["applied"]})), "a changed meaning of pipeline is caught")
+check(not tampered(lambda c: props(c).update(extra={"type": "string"})), "a new field breaks nobody")
+check(set(props(now)) <= set(props(now, "projectDetail")), "a detail has every list field")
 man = files["manifest.json"]
 check(man["license"]["name"] == "CC BY 4.0" and man["generated"] == DATA["builtAt"] and man["sourceFreshness"], "manifest")
 check(files["changelog.json"]["versions"][0]["version"] == O.SCHEMA_VERSION == files["schema.json"]["version"], "changelog")
@@ -180,6 +258,38 @@ try:
     check(warns and "yesterday" in warns[0], "a bad build says so")
     check(open(os.path.join(out, "manifest.json")).read() == first, "and the last good snapshot stays")
     check(not os.path.exists(out + ".new"), "no half-written folder left")
+
+    # Stopped while still writing the new folder, then run again the next day.
+    renamed = copy.deepcopy(DATA)
+    gone_id, kept_id = DATA["projects"][0]["id"], DATA["projects"][1]["id"]
+    renamed["projects"] = renamed["projects"][1:]
+    renamed["totals"] = houses.totals(renamed["projects"], HOMES, list(DATA["totals"]["city"]))
+    json.dump(renamed, open(os.path.join(root, "projects.json"), "w"))
+    real_dump, calls = O.dump, []
+    size_checks = len(O.build(renamed, HOMES))      # validate() dumps each file once before any is written
+    def dies(obj):
+        calls.append(1)
+        if len(calls) > size_checks + 5:
+            raise KeyboardInterrupt
+        return real_dump(obj)
+    O.dump = dies
+    try:
+        O.write(root)
+        check(False, "the write was meant to stop")
+    except KeyboardInterrupt:
+        pass
+    finally:
+        O.dump = real_dump
+    check(os.path.isdir(out + ".new"), "it stopped partway through the new folder")
+    check(open(os.path.join(out, "manifest.json")).read() == first, "readers still have the whole last snapshot")
+    # The next run finishes the job, and reads the merge from the site's own redirects.
+    with open(os.path.join(root, "_redirects"), "w") as handle:
+        handle.write(f"{pages.REDIRECTS_START}\n/p/{gone_id}/* /p/{kept_id}/ 301\n")
+    check(O.write(root) == [] and not os.path.exists(out + ".new"), "the next run publishes and tidies up")
+    ids_now = json.load(open(os.path.join(out, "ids.json")))
+    check(ids_now["moved"] == {gone_id: kept_id} and gone_id not in ids_now["retired"], "a merged id forwards to its new project")
+    check(not os.path.exists(os.path.join(out, "projects", gone_id + ".json")), "and its old file is gone")
+    first = open(os.path.join(out, "manifest.json")).read()
 
     # Cut off between the two renames: v1 gone, v1.old there.
     os.rename(out, out + ".old")
