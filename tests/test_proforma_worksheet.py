@@ -235,7 +235,7 @@ def worksheet(case):
         collected = units * a["rentHome"] * 12 * (1 - a["vac"]) + have * a["parkFee"] * 12 * (1 - a["vac"]) * a.get("parkTake", 1)
         kS = a.get("opScale", 1)
         open_ = P["lotSqFt"] - foot - paved
-        ops = kS * (collected * a["opMgmt"] + a["opWsg"] * units + a["opRepairs"] * units + a["opTurnRate"] * a["opTurnCost"] * units
+        ops = kS * (collected * a["opMgmt"] + (a["opWsg"] * units if a.get("wsgBy") != "tenant" else 0) + a["opRepairs"] * units + a["opTurnRate"] * a["opTurnCost"] * units
                     + a["opIns"] * (build + park) + a["opElecFixed"] + (a["opElecHome"] * units if a.get("elecBy") != "tenant" else 0)
                     + a["opAdmin"] + a["opLand"] * max(0, open_) + a.get("opStorm", 0) * (foot + paved) / 43560)   # stormwater: per acre of roof and paving
         reserve = a["opReserve"] * units
