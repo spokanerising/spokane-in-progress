@@ -3448,6 +3448,10 @@
   ],
   "city-b26m0119pdev": [
    [
+    "2026-12-23",
+    "Pre-development conference held (B26M0119PDEV)"
+   ],
+   [
     "2026-12-05",
     "Added to the map"
    ],
@@ -7408,7 +7412,7 @@
   },
   "city-b26m0119pdev": {
    "permits": {
-    "B26M0119PDEV": "Agenda Sent"
+    "B26M0119PDEV": "Final"
    },
    "status": "Pre-Application",
    "units": 24

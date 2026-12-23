@@ -1,5 +1,5 @@
 {
- "built": "2026-12-22",
+ "built": "2026-12-23",
  "held": [],
  "mostCovered": [
   {
@@ -1536,7 +1536,7 @@
     "Millennium Monroe 2"
    ],
    "outlet": "The Spokesman-Review",
-   "photo": "https://thumb.spokesman.com/NnuKB6HQTBe2-DxGzlQb666TZRE=/2400x1260/smart/media.spokesman.com/photos/2026/12/03/64b0b57f55cb2.hires.jpg",
+   "photo": "https://thumb.spokesman.com/LvNiO-WSwjUWG9lVKFHg272SCE4=/2400x1260/smart/media.spokesman.com/photos/2026/12/17/64b0b57f55cb2.hires.jpg",
    "projects": [
     "city-d26-043inct"
    ],
@@ -4735,7 +4735,7 @@
   "days": 28,
   "filed": 0,
   "finished": 63,
-  "from": "2026-11-25",
+  "from": "2026-11-26",
   "permitted": 339,
   "proposals": 1,
   "stories": 2
@@ -4792,10 +4792,10 @@
    }
   ],
   "finished": 1,
-  "from": "2026-12-16",
+  "from": "2026-12-17",
   "permitted": 323,
   "proposals": 0,
   "sentence": "November’s 52 homes filed is below the monthly average of 94 since January.",
-  "to": "2026-12-22"
+  "to": "2026-12-23"
  }
 }
