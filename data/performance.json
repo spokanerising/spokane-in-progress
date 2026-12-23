@@ -1,5 +1,5 @@
 {
- "asOf": "2026-12-22",
+ "asOf": "2026-12-23",
  "backtest": {
   "checks": {
    "financing": {
@@ -4574,10 +4574,10 @@
    "5+": {
     "finished": 7,
     "hi": 15.9,
-    "lo": -8.0,
+    "lo": -7.9,
     "median": 16.3,
     "n": 88,
-    "p10": 8.3,
+    "p10": 8.4,
     "p90": 32.2
    }
   },
@@ -4692,14 +4692,14 @@
    "households": 8898,
    "newSales": 0,
    "opening": {
-    "12": 273,
-    "24": 479
+    "12": 272,
+    "24": 484
    },
    "pipelineHomes": 823,
    "pipelinePerHousehold": 0.0925,
    "pipelineProjects": 18,
    "renters": 6383,
-   "smallSales": 19,
+   "smallSales": 18,
    "thin": false,
    "trend": 0.038
   },
@@ -4711,8 +4711,8 @@
    "households": 8925,
    "newSales": 3,
    "opening": {
-    "12": 83,
-    "24": 153
+    "12": 87,
+    "24": 156
    },
    "pipelineHomes": 337,
    "pipelinePerHousehold": 0.0378,
@@ -4750,7 +4750,7 @@
    "newSales": 1,
    "opening": {
     "12": 18,
-    "24": 30
+    "24": 31
    },
    "pipelineHomes": 47,
    "pipelinePerHousehold": 0.0085,
@@ -4761,15 +4761,15 @@
    "trend": 0.0
   },
   "99205": {
-   "houseHi": 366000,
+   "houseHi": 366800,
    "houseLo": 265000,
-   "houseMedian": 318000,
-   "houseSales": 773,
+   "houseMedian": 317500,
+   "houseSales": 770,
    "households": 15496,
    "newSales": 2,
    "opening": {
     "12": 56,
-    "24": 86
+    "24": 87
    },
    "pipelineHomes": 177,
    "pipelinePerHousehold": 0.0114,
@@ -4783,12 +4783,12 @@
    "houseHi": 310000,
    "houseLo": 215000,
    "houseMedian": 270000,
-   "houseSales": 468,
+   "houseSales": 463,
    "households": 10049,
    "newSales": 0,
    "opening": {
     "12": 70,
-    "24": 108
+    "24": 107
    },
    "pipelineHomes": 153,
    "pipelinePerHousehold": 0.0152,
@@ -4801,12 +4801,12 @@
   "99208": {
    "houseHi": 555000,
    "houseLo": 360000,
-   "houseMedian": 446950,
-   "houseSales": 675,
+   "houseMedian": 448250,
+   "houseSales": 672,
    "households": 18193,
    "newSales": 0,
    "opening": {
-    "12": 51,
+    "12": 52,
     "24": 79
    },
    "pipelineHomes": 126,
@@ -4815,13 +4815,13 @@
    "renters": 5756,
    "smallSales": 9,
    "thin": false,
-   "trend": 0.016
+   "trend": 0.017
   },
   "99212": {
    "houseHi": 440000,
    "houseLo": 300000,
-   "houseMedian": 360000,
-   "houseSales": 215,
+   "houseMedian": 357500,
+   "houseSales": 213,
    "households": 928,
    "newSales": 0,
    "opening": null,
@@ -4831,7 +4831,7 @@
    "renters": 208,
    "smallSales": 6,
    "thin": false,
-   "trend": 0.02
+   "trend": 0.018
   },
   "99217": {
    "houseHi": 449990,
@@ -4841,8 +4841,8 @@
    "households": 10071,
    "newSales": 0,
    "opening": {
-    "12": 52,
-    "24": 97
+    "12": 53,
+    "24": 98
    },
    "pipelineHomes": 290,
    "pipelinePerHousehold": 0.0288,
@@ -4853,10 +4853,10 @@
    "trend": 0.024
   },
   "99218": {
-   "houseHi": 585000,
+   "houseHi": 590000,
    "houseLo": 405000,
-   "houseMedian": 476000,
-   "houseSales": 160,
+   "houseMedian": 477000,
+   "houseSales": 159,
    "households": 2577,
    "newSales": 0,
    "opening": null,
@@ -4870,14 +4870,14 @@
   },
   "99223": {
    "houseHi": 645000,
-   "houseLo": 390000,
+   "houseLo": 389900,
    "houseMedian": 496000,
-   "houseSales": 407,
+   "houseSales": 405,
    "households": 13869,
    "newSales": 1,
    "opening": {
     "12": 104,
-    "24": 170
+    "24": 171
    },
    "pipelineHomes": 253,
    "pipelinePerHousehold": 0.0182,
@@ -4889,14 +4889,14 @@
   },
   "99224": {
    "houseHi": 599900,
-   "houseLo": 407000,
-   "houseMedian": 484098,
-   "houseSales": 270,
+   "houseLo": 407095,
+   "houseMedian": 485000,
+   "houseSales": 269,
    "households": 12017,
    "newSales": 0,
    "opening": {
     "12": 71,
-    "24": 108
+    "24": 107
    },
    "pipelineHomes": 143,
    "pipelinePerHousehold": 0.0119,

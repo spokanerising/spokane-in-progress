@@ -26,7 +26,7 @@
    "within12": 0.857
   }
  },
- "asOf": "2026-12-22",
+ "asOf": "2026-12-23",
  "minGroup": 30,
  "preApplication": {
   "cohorts": [
@@ -136,9 +136,9 @@
    },
    "2": {
     "moved": 86,
-    "n": 258,
+    "n": 259,
     "published": true,
-    "rate": 0.333
+    "rate": 0.332
    },
    "3": {
     "moved": 71,
