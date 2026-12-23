@@ -1013,6 +1013,37 @@
   ],
   "tries": 1
  },
+ "https://kxly.com/news/money/anthropic-s-internal-ai-agents-capable-of-going-rogue-without-being-caught-study-finds/article_231effd5-e0dc-5f58-a6a6-af0f43bc7651.html": {
+  "addresses": [],
+  "addressesNoDir": [],
+  "capIds": [],
+  "claims": [],
+  "crime": false,
+  "date": "2026-12-23",
+  "devs": [],
+  "firstSeen": "2026-12-23",
+  "headline": "Anthropic’s internal AI agents capable of going rogue without being caught, study finds",
+  "housing": true,
+  "housingNear": [],
+  "image": "https://bloximages.newyork1.vip.townnews.com/kxly.com/content/tncms/custom/image/38113d50-603e-11ed-a31e-f38c773c2bba.jpg?resize=600%2C315",
+  "lead": {
+   "addresses": [],
+   "addressesNoDir": [],
+   "names": []
+  },
+  "link": "https://www.kxly.com/news/money/anthropic-s-internal-ai-agents-capable-of-going-rogue-without-being-caught-study-finds/article_231effd5-e0dc-5f58-a6a6-af0f43bc7651.html",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "KXLY",
+  "permits": [],
+  "read": "ok",
+  "scope": "article",
+  "spokane": false,
+  "streets": [
+   "smith"
+  ],
+  "tries": 1
+ },
  "https://kxly.com/news/national-and-world-news/israeli-defense-minister-orders-crackdown-on-extremist-settlers-in-west-bank/article_8242394b-82dd-5cd4-8295-eb9bd3df9dec.html": {
   "addresses": [],
   "addressesNoDir": [],
@@ -12512,6 +12543,20 @@
   ],
   "addressesNoDir": [],
   "capIds": [],
+  "claims": [
+   {
+    "addresses": [
+     "2607 s ray"
+    ],
+    "addressesNoDir": [],
+    "names": [],
+    "stage": "",
+    "units": [
+     2,
+     22
+    ]
+   }
+  ],
   "crime": false,
   "date": "2026-05-07",
   "devs": [],
@@ -12534,6 +12579,7 @@
   "outlet": "Spokane Journal of Business",
   "permits": [],
   "read": "ok",
+  "reread": "2026-12-23",
   "scope": "page",
   "spokane": true,
   "streets": [
@@ -12564,6 +12610,7 @@
   ],
   "addressesNoDir": [],
   "capIds": [],
+  "claims": [],
   "crime": false,
   "date": "2026-05-07",
   "devs": [],
@@ -12592,6 +12639,7 @@
   "outlet": "Spokane Journal of Business",
   "permits": [],
   "read": "ok",
+  "reread": "2026-12-23",
   "scope": "page",
   "spokane": true,
   "streets": [
@@ -12656,6 +12704,45 @@
   ],
   "addressesNoDir": [],
   "capIds": [],
+  "claims": [
+   {
+    "addresses": [
+     "7724 n austin"
+    ],
+    "addressesNoDir": [],
+    "names": [
+     "avey townhomes"
+    ],
+    "stage": "",
+    "units": [
+     3,
+     4,
+     24
+    ]
+   },
+   {
+    "addresses": [
+     "1517 s grand"
+    ],
+    "addressesNoDir": [],
+    "names": [],
+    "stage": "",
+    "units": [
+     6
+    ]
+   },
+   {
+    "addresses": [
+     "1611 w ninth"
+    ],
+    "addressesNoDir": [],
+    "names": [],
+    "stage": "",
+    "units": [
+     12
+    ]
+   }
+  ],
   "crime": false,
   "date": "2026-05-21",
   "devs": [
@@ -12684,6 +12771,7 @@
   "outlet": "Spokane Journal of Business",
   "permits": [],
   "read": "ok",
+  "reread": "2026-12-23",
   "scope": "page",
   "spokane": true,
   "streets": [
@@ -12745,6 +12833,7 @@
   ],
   "addressesNoDir": [],
   "capIds": [],
+  "claims": [],
   "crime": false,
   "date": "2026-05-21",
   "devs": [],
@@ -12770,6 +12859,7 @@
   "outlet": "Spokane Journal of Business",
   "permits": [],
   "read": "ok",
+  "reread": "2026-12-23",
   "scope": "page",
   "spokane": true,
   "streets": [
@@ -27112,6 +27202,7 @@
   ],
   "addressesNoDir": [],
   "capIds": [],
+  "claims": [],
   "crime": false,
   "date": "2026-12-06",
   "devs": [
@@ -27121,7 +27212,7 @@
   "headline": "The Dirt: Marijuana dispensary to replace Enterprise location",
   "housing": true,
   "housingNear": [],
-  "image": "https://thumb.spokesman.com/NnuKB6HQTBe2-DxGzlQb666TZRE=/2400x1260/smart/media.spokesman.com/photos/2026/12/03/64b0b57f55cb2.hires.jpg",
+  "image": "https://thumb.spokesman.com/LvNiO-WSwjUWG9lVKFHg272SCE4=/2400x1260/smart/media.spokesman.com/photos/2026/12/17/64b0b57f55cb2.hires.jpg",
   "lead": {
    "addresses": [
     "1508 e francis",
@@ -27136,6 +27227,7 @@
   "outlet": "The Spokesman-Review",
   "permits": [],
   "read": "ok",
+  "reread": "2026-12-23",
   "scope": "article",
   "spokane": true,
   "streets": [
@@ -27966,6 +28058,7 @@
   ],
   "addressesNoDir": [],
   "capIds": [],
+  "claims": [],
   "crime": false,
   "date": "2026-07-05",
   "devs": [],
@@ -27987,6 +28080,7 @@
   "outlet": "The Spokesman-Review",
   "permits": [],
   "read": "ok",
+  "reread": "2026-12-23",
   "scope": "article",
   "spokane": true,
   "streets": [
@@ -28142,6 +28236,7 @@
   ],
   "addressesNoDir": [],
   "capIds": [],
+  "claims": [],
   "crime": false,
   "date": "2026-07-19",
   "devs": [],
@@ -28163,6 +28258,7 @@
   "outlet": "The Spokesman-Review",
   "permits": [],
   "read": "ok",
+  "reread": "2026-12-23",
   "scope": "article",
   "spokane": true,
   "streets": [
@@ -28184,6 +28280,7 @@
   ],
   "addressesNoDir": [],
   "capIds": [],
+  "claims": [],
   "crime": false,
   "date": "2026-07-22",
   "devs": [
@@ -28207,6 +28304,7 @@
   "outlet": "The Spokesman-Review",
   "permits": [],
   "read": "ok",
+  "reread": "2026-12-23",
   "scope": "article",
   "spokane": true,
   "streets": [
@@ -28344,6 +28442,19 @@
   ],
   "addressesNoDir": [],
   "capIds": [],
+  "claims": [
+   {
+    "addresses": [
+     "648 s denver"
+    ],
+    "addressesNoDir": [],
+    "names": [],
+    "stage": "",
+    "units": [
+     6
+    ]
+   }
+  ],
   "crime": false,
   "date": "2026-06-07",
   "devs": [],
@@ -28365,6 +28476,7 @@
   "outlet": "The Spokesman-Review",
   "permits": [],
   "read": "ok",
+  "reread": "2026-12-23",
   "scope": "article",
   "spokane": true,
   "streets": [
@@ -29105,6 +29217,19 @@
   ],
   "addressesNoDir": [],
   "capIds": [],
+  "claims": [
+   {
+    "addresses": [
+     "3827 e rich"
+    ],
+    "addressesNoDir": [],
+    "names": [],
+    "stage": "",
+    "units": [
+     10
+    ]
+   }
+  ],
   "crime": false,
   "date": "2026-05-17",
   "devs": [
@@ -29134,6 +29259,7 @@
   "outlet": "The Spokesman-Review",
   "permits": [],
   "read": "ok",
+  "reread": "2026-12-23",
   "scope": "article",
   "spokane": true,
   "streets": [
@@ -29157,6 +29283,7 @@
   ],
   "addressesNoDir": [],
   "capIds": [],
+  "claims": [],
   "crime": false,
   "date": "2026-05-24",
   "devs": [],
@@ -29180,6 +29307,7 @@
   "outlet": "The Spokesman-Review",
   "permits": [],
   "read": "ok",
+  "reread": "2026-12-23",
   "scope": "article",
   "spokane": true,
   "streets": [
@@ -29276,6 +29404,7 @@
   ],
   "addressesNoDir": [],
   "capIds": [],
+  "claims": [],
   "crime": false,
   "date": "2026-05-31",
   "devs": [],
@@ -29301,6 +29430,7 @@
   "outlet": "The Spokesman-Review",
   "permits": [],
   "read": "ok",
+  "reread": "2026-12-23",
   "scope": "article",
   "spokane": true,
   "streets": [
@@ -29325,6 +29455,7 @@
   ],
   "addressesNoDir": [],
   "capIds": [],
+  "claims": [],
   "crime": false,
   "date": "2026-11-08",
   "devs": [],
@@ -29334,7 +29465,7 @@
   "housingNear": [
    "2813 e gordon"
   ],
-  "image": "https://thumb.spokesman.com/NnuKB6HQTBe2-DxGzlQb666TZRE=/2400x1260/smart/media.spokesman.com/photos/2026/12/03/64b0b57f55cb2.hires.jpg",
+  "image": "https://thumb.spokesman.com/LvNiO-WSwjUWG9lVKFHg272SCE4=/2400x1260/smart/media.spokesman.com/photos/2026/12/17/64b0b57f55cb2.hires.jpg",
   "lead": {
    "addresses": [
     "2002 n monroe"
@@ -29348,6 +29479,7 @@
   "outlet": "The Spokesman-Review",
   "permits": [],
   "read": "ok",
+  "reread": "2026-12-23",
   "scope": "article",
   "spokane": true,
   "streets": [
@@ -29503,6 +29635,7 @@
   ],
   "addressesNoDir": [],
   "capIds": [],
+  "claims": [],
   "crime": false,
   "date": "2026-11-19",
   "devs": [
@@ -29515,7 +29648,7 @@
    "152 s browne",
    "1601 n monroe"
   ],
-  "image": "https://thumb.spokesman.com/NnuKB6HQTBe2-DxGzlQb666TZRE=/2400x1260/smart/media.spokesman.com/photos/2026/12/03/64b0b57f55cb2.hires.jpg",
+  "image": "https://thumb.spokesman.com/LvNiO-WSwjUWG9lVKFHg272SCE4=/2400x1260/smart/media.spokesman.com/photos/2026/12/17/64b0b57f55cb2.hires.jpg",
   "lead": {
    "addresses": [
     "152 s browne"
@@ -29529,6 +29662,7 @@
   "outlet": "The Spokesman-Review",
   "permits": [],
   "read": "ok",
+  "reread": "2026-12-23",
   "scope": "article",
   "spokane": true,
   "streets": [
@@ -29665,6 +29799,7 @@
   ],
   "addressesNoDir": [],
   "capIds": [],
+  "claims": [],
   "crime": false,
   "date": "2026-11-29",
   "devs": [],
@@ -29686,6 +29821,7 @@
   "outlet": "The Spokesman-Review",
   "permits": [],
   "read": "ok",
+  "reread": "2026-12-23",
   "scope": "article",
   "spokane": true,
   "streets": [
@@ -29797,6 +29933,7 @@
   ],
   "addressesNoDir": [],
   "capIds": [],
+  "claims": [],
   "crime": false,
   "date": "2026-10-04",
   "devs": [
@@ -29820,6 +29957,7 @@
   "outlet": "The Spokesman-Review",
   "permits": [],
   "read": "ok",
+  "reread": "2026-12-23",
   "scope": "article",
   "spokane": true,
   "streets": [
@@ -29926,6 +30064,7 @@
   ],
   "addressesNoDir": [],
   "capIds": [],
+  "claims": [],
   "crime": false,
   "date": "2026-10-15",
   "devs": [
@@ -29955,6 +30094,7 @@
   "outlet": "The Spokesman-Review",
   "permits": [],
   "read": "ok",
+  "reread": "2026-12-23",
   "scope": "article",
   "spokane": true,
   "streets": [
@@ -30136,6 +30276,7 @@
   ],
   "addressesNoDir": [],
   "capIds": [],
+  "claims": [],
   "crime": false,
   "date": "2026-09-13",
   "devs": [],
@@ -30159,6 +30300,7 @@
   "outlet": "The Spokesman-Review",
   "permits": [],
   "read": "ok",
+  "reread": "2026-12-23",
   "scope": "article",
   "spokane": true,
   "streets": [
@@ -30234,6 +30376,7 @@
   ],
   "addressesNoDir": [],
   "capIds": [],
+  "claims": [],
   "crime": false,
   "date": "2026-09-20",
   "devs": [],
@@ -30259,6 +30402,7 @@
   "outlet": "The Spokesman-Review",
   "permits": [],
   "read": "ok",
+  "reread": "2026-12-23",
   "scope": "article",
   "spokane": true,
   "streets": [
@@ -30308,6 +30452,7 @@
   ],
   "addressesNoDir": [],
   "capIds": [],
+  "claims": [],
   "crime": false,
   "date": "2026-09-27",
   "devs": [],
@@ -30329,6 +30474,7 @@
   "outlet": "The Spokesman-Review",
   "permits": [],
   "read": "ok",
+  "reread": "2026-12-23",
   "scope": "article",
   "spokane": true,
   "streets": [
