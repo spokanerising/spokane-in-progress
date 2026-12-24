@@ -1,5 +1,5 @@
 {
- "built": "2026-12-23",
+ "built": "2026-12-24",
  "held": [],
  "mostCovered": [
   {
@@ -3214,7 +3214,7 @@
     "NEPDA Mixed-Use (Apartments over Daycare)"
    ],
    "outlet": "RANGE",
-   "photo": "https://storage.ghost.io/c/35/e7/35e7a6d5-1d7d-405c-9ee3-dce92dfd190f/content/images/size/w1200/2026/03/civics-2026--1-.jpg",
+   "photo": "https://storage.ghost.io/c/35/e7/35e7a6d5-1d7d-405c-9ee3-dce92dfd190f/content/images/2026/03/civics-2026--1-.jpg",
    "projects": [
     "city-b25m0010pdev"
    ],
@@ -4735,7 +4735,7 @@
   "days": 28,
   "filed": 0,
   "finished": 63,
-  "from": "2026-11-26",
+  "from": "2026-11-27",
   "permitted": 339,
   "proposals": 1,
   "stories": 2
@@ -4792,10 +4792,10 @@
    }
   ],
   "finished": 1,
-  "from": "2026-12-17",
+  "from": "2026-12-18",
   "permitted": 323,
   "proposals": 0,
   "sentence": "November’s 52 homes filed is below the monthly average of 94 since January.",
-  "to": "2026-12-23"
+  "to": "2026-12-24"
  }
 }
