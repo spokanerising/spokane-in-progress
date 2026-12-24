@@ -2032,6 +2032,19 @@
   ],
   "addressesNoDir": [],
   "capIds": [],
+  "claims": [
+   {
+    "addresses": [
+     "3011 e wellesley"
+    ],
+    "addressesNoDir": [],
+    "names": [],
+    "stage": "",
+    "units": [
+     25
+    ]
+   }
+  ],
   "crime": false,
   "date": "2026-03-16",
   "devs": [],
@@ -2041,7 +2054,7 @@
   "housingNear": [
    "3011 e wellesley"
   ],
-  "image": "https://storage.ghost.io/c/35/e7/35e7a6d5-1d7d-405c-9ee3-dce92dfd190f/content/images/size/w1200/2026/03/civics-2026--1-.jpg",
+  "image": "https://storage.ghost.io/c/35/e7/35e7a6d5-1d7d-405c-9ee3-dce92dfd190f/content/images/2026/03/civics-2026--1-.jpg",
   "lead": {
    "addresses": [],
    "addressesNoDir": [],
@@ -2053,6 +2066,7 @@
   "outlet": "RANGE",
   "permits": [],
   "read": "ok",
+  "reread": "2026-12-24",
   "scope": "article",
   "spokane": true,
   "streets": [
@@ -12033,6 +12047,7 @@
   ],
   "addressesNoDir": [],
   "capIds": [],
+  "claims": [],
   "crime": false,
   "date": "2026-02-12",
   "devs": [],
@@ -12063,6 +12078,7 @@
   "outlet": "Spokane Journal of Business",
   "permits": [],
   "read": "ok",
+  "reread": "2026-12-24",
   "scope": "page",
   "spokane": true,
   "streets": [
@@ -12128,6 +12144,41 @@
   ],
   "addressesNoDir": [],
   "capIds": [],
+  "claims": [
+   {
+    "addresses": [
+     "1801 e upriver"
+    ],
+    "addressesNoDir": [],
+    "names": [],
+    "stage": "",
+    "units": [
+     82
+    ]
+   },
+   {
+    "addresses": [
+     "1777 e upriver"
+    ],
+    "addressesNoDir": [],
+    "names": [],
+    "stage": "",
+    "units": [
+     31
+    ]
+   },
+   {
+    "addresses": [
+     "1841 e upriver"
+    ],
+    "addressesNoDir": [],
+    "names": [],
+    "stage": "",
+    "units": [
+     82
+    ]
+   }
+  ],
   "crime": false,
   "date": "2026-03-01",
   "devs": [],
@@ -12153,6 +12204,7 @@
   "outlet": "Spokane Journal of Business",
   "permits": [],
   "read": "ok",
+  "reread": "2026-12-24",
   "scope": "page",
   "spokane": true,
   "streets": [
@@ -12216,6 +12268,32 @@
   ],
   "addressesNoDir": [],
   "capIds": [],
+  "claims": [
+   {
+    "addresses": [
+     "307 w fourth"
+    ],
+    "addressesNoDir": [],
+    "names": [],
+    "stage": "",
+    "units": [
+     210
+    ]
+   },
+   {
+    "addresses": [
+     "700 n lincoln"
+    ],
+    "addressesNoDir": [],
+    "names": [
+     "falls tower"
+    ],
+    "stage": "",
+    "units": [
+     48
+    ]
+   }
+  ],
   "crime": false,
   "date": "2026-03-26",
   "devs": [],
@@ -12244,6 +12322,7 @@
   "outlet": "Spokane Journal of Business",
   "permits": [],
   "read": "ok",
+  "reread": "2026-12-24",
   "scope": "page",
   "spokane": true,
   "streets": [
@@ -12265,6 +12344,32 @@
   ],
   "addressesNoDir": [],
   "capIds": [],
+  "claims": [
+   {
+    "addresses": [],
+    "addressesNoDir": [],
+    "names": [
+     "excelsior"
+    ],
+    "stage": "",
+    "units": [
+     25
+    ]
+   },
+   {
+    "addresses": [
+     "2303 w northwest"
+    ],
+    "addressesNoDir": [],
+    "names": [
+     "excelsior"
+    ],
+    "stage": "",
+    "units": [
+     25
+    ]
+   }
+  ],
   "crime": false,
   "date": "2026-03-26",
   "devs": [],
@@ -12292,6 +12397,7 @@
   "outlet": "Spokane Journal of Business",
   "permits": [],
   "read": "ok",
+  "reread": "2026-12-24",
   "scope": "page",
   "spokane": true,
   "streets": [
@@ -26652,6 +26758,7 @@
   "outlet": "The Spokesman-Review",
   "permits": [],
   "read": "ok",
+  "reread": "2026-12-24",
   "scope": "article",
   "spokane": true,
   "streets": [
@@ -26753,6 +26860,7 @@
   "outlet": "The Spokesman-Review",
   "permits": [],
   "read": "ok",
+  "reread": "2026-12-24",
   "scope": "article",
   "spokane": true,
   "streets": [
@@ -26819,6 +26927,7 @@
   "outlet": "The Spokesman-Review",
   "permits": [],
   "read": "ok",
+  "reread": "2026-12-24",
   "scope": "article",
   "spokane": true,
   "streets": [
@@ -27441,6 +27550,7 @@
   "outlet": "The Spokesman-Review",
   "permits": [],
   "read": "ok",
+  "reread": "2026-12-24",
   "scope": "article",
   "spokane": true,
   "streets": [
@@ -27513,6 +27623,7 @@
   "outlet": "The Spokesman-Review",
   "permits": [],
   "read": "ok",
+  "reread": "2026-12-24",
   "scope": "article",
   "spokane": true,
   "streets": [
@@ -27760,6 +27871,7 @@
   "outlet": "The Spokesman-Review",
   "permits": [],
   "read": "ok",
+  "reread": "2026-12-24",
   "scope": "article",
   "spokane": true,
   "streets": [
@@ -27868,6 +27980,7 @@
   "outlet": "The Spokesman-Review",
   "permits": [],
   "read": "ok",
+  "reread": "2026-12-24",
   "scope": "article",
   "spokane": true,
   "streets": [
@@ -27960,6 +28073,7 @@
   "outlet": "The Spokesman-Review",
   "permits": [],
   "read": "ok",
+  "reread": "2026-12-24",
   "scope": "article",
   "spokane": true,
   "streets": [
@@ -28780,6 +28894,7 @@
   "outlet": "The Spokesman-Review",
   "permits": [],
   "read": "ok",
+  "reread": "2026-12-24",
   "scope": "article",
   "spokane": true,
   "streets": [
@@ -29038,6 +29153,7 @@
   "outlet": "The Spokesman-Review",
   "permits": [],
   "read": "ok",
+  "reread": "2026-12-24",
   "scope": "article",
   "spokane": true,
   "streets": [
@@ -29087,6 +29203,7 @@
   "outlet": "The Spokesman-Review",
   "permits": [],
   "read": "ok",
+  "reread": "2026-12-24",
   "scope": "article",
   "spokane": true,
   "streets": [

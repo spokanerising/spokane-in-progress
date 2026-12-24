@@ -1,1 +1,35 @@
-[]
+[
+ {
+  "date": "2026-03-26",
+  "field": "units",
+  "headline": "Excelsior Wellness makes progress on housing complex",
+  "link": "https://www.spokanejournal.com/articles/18074-excelsior-wellness-focuses-on-generational-housing",
+  "ours": 44,
+  "outlet": "Spokane Journal of Business",
+  "project": "city-b24m0009pdev",
+  "says": 25,
+  "url": "https://spokanejournal.com/articles/18074-excelsior-wellness-focuses-on-generational-housing"
+ },
+ {
+  "date": "2026-03-26",
+  "field": "units",
+  "headline": "Falls Tower, Koz to be occupied this year",
+  "link": "https://www.spokanejournal.com/articles/18066-two-housing-projects-near-down-to-be-occupied-this-year",
+  "ours": 36,
+  "outlet": "Spokane Journal of Business",
+  "project": "city-b2500821bldc",
+  "says": 48,
+  "url": "https://spokanejournal.com/articles/18066-two-housing-projects-near-down-to-be-occupied-this-year"
+ },
+ {
+  "date": "2026-03-16",
+  "field": "units",
+  "headline": "Urbanism and affordable housing at Spokane City Council",
+  "link": "https://www.rangemedia.co/urbanism-and-affordable-housing-at-spokane-city-council/",
+  "ours": 35,
+  "outlet": "RANGE",
+  "project": "city-b25m0010pdev",
+  "says": 25,
+  "url": "https://rangemedia.co/urbanism-and-affordable-housing-at-spokane-city-council"
+ }
+]
