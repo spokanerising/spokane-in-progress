@@ -26735,6 +26735,7 @@
   ],
   "addressesNoDir": [],
   "capIds": [],
+  "claims": [],
   "crime": false,
   "date": "2026-04-05",
   "devs": [],
@@ -26758,7 +26759,7 @@
   "outlet": "The Spokesman-Review",
   "permits": [],
   "read": "ok",
-  "reread": "2026-12-24",
+  "reread": "2026-12-25",
   "scope": "article",
   "spokane": true,
   "streets": [
@@ -26839,6 +26840,7 @@
   ],
   "addressesNoDir": [],
   "capIds": [],
+  "claims": [],
   "crime": false,
   "date": "2026-04-16",
   "devs": [],
@@ -26860,7 +26862,7 @@
   "outlet": "The Spokesman-Review",
   "permits": [],
   "read": "ok",
-  "reread": "2026-12-24",
+  "reread": "2026-12-25",
   "scope": "article",
   "spokane": true,
   "streets": [
@@ -26904,6 +26906,7 @@
   ],
   "addressesNoDir": [],
   "capIds": [],
+  "claims": [],
   "crime": false,
   "date": "2026-04-26",
   "devs": [],
@@ -26927,7 +26930,7 @@
   "outlet": "The Spokesman-Review",
   "permits": [],
   "read": "ok",
-  "reread": "2026-12-24",
+  "reread": "2026-12-25",
   "scope": "article",
   "spokane": true,
   "streets": [
@@ -27527,6 +27530,19 @@
   ],
   "addressesNoDir": [],
   "capIds": [],
+  "claims": [
+   {
+    "addresses": [
+     "225 s wall"
+    ],
+    "addressesNoDir": [],
+    "names": [],
+    "stage": "",
+    "units": [
+     36
+    ]
+   }
+  ],
   "crime": false,
   "date": "2026-02-01",
   "devs": [],
@@ -27550,7 +27566,7 @@
   "outlet": "The Spokesman-Review",
   "permits": [],
   "read": "ok",
-  "reread": "2026-12-24",
+  "reread": "2026-12-25",
   "scope": "article",
   "spokane": true,
   "streets": [
@@ -27597,6 +27613,7 @@
   ],
   "addressesNoDir": [],
   "capIds": [],
+  "claims": [],
   "crime": false,
   "date": "2026-02-08",
   "devs": [],
@@ -27623,7 +27640,7 @@
   "outlet": "The Spokesman-Review",
   "permits": [],
   "read": "ok",
-  "reread": "2026-12-24",
+  "reread": "2026-12-25",
   "scope": "article",
   "spokane": true,
   "streets": [
@@ -27844,6 +27861,7 @@
   ],
   "addressesNoDir": [],
   "capIds": [],
+  "claims": [],
   "crime": false,
   "date": "2026-02-27",
   "devs": [
@@ -27871,7 +27889,7 @@
   "outlet": "The Spokesman-Review",
   "permits": [],
   "read": "ok",
-  "reread": "2026-12-24",
+  "reread": "2026-12-25",
   "scope": "article",
   "spokane": true,
   "streets": [
@@ -27958,6 +27976,7 @@
   ],
   "addressesNoDir": [],
   "capIds": [],
+  "claims": [],
   "crime": false,
   "date": "2026-01-18",
   "devs": [],
@@ -27980,7 +27999,7 @@
   "outlet": "The Spokesman-Review",
   "permits": [],
   "read": "ok",
-  "reread": "2026-12-24",
+  "reread": "2026-12-25",
   "scope": "article",
   "spokane": true,
   "streets": [
@@ -28052,6 +28071,7 @@
   ],
   "addressesNoDir": [],
   "capIds": [],
+  "claims": [],
   "crime": false,
   "date": "2026-01-25",
   "devs": [],
@@ -28073,7 +28093,7 @@
   "outlet": "The Spokesman-Review",
   "permits": [],
   "read": "ok",
-  "reread": "2026-12-24",
+  "reread": "2026-12-25",
   "scope": "article",
   "spokane": true,
   "streets": [
@@ -28872,6 +28892,7 @@
   ],
   "addressesNoDir": [],
   "capIds": [],
+  "claims": [],
   "crime": false,
   "date": "2026-03-11",
   "devs": [
@@ -28894,7 +28915,7 @@
   "outlet": "The Spokesman-Review",
   "permits": [],
   "read": "ok",
-  "reread": "2026-12-24",
+  "reread": "2026-12-25",
   "scope": "article",
   "spokane": true,
   "streets": [
@@ -29130,6 +29151,7 @@
   ],
   "addressesNoDir": [],
   "capIds": [],
+  "claims": [],
   "crime": false,
   "date": "2026-03-29",
   "devs": [
@@ -29153,7 +29175,7 @@
   "outlet": "The Spokesman-Review",
   "permits": [],
   "read": "ok",
-  "reread": "2026-12-24",
+  "reread": "2026-12-25",
   "scope": "article",
   "spokane": true,
   "streets": [
@@ -29176,6 +29198,20 @@
   ],
   "addressesNoDir": [],
   "capIds": [],
+  "claims": [
+   {
+    "addresses": [
+     "6030 n ruby"
+    ],
+    "addressesNoDir": [],
+    "names": [],
+    "stage": "",
+    "units": [
+     3,
+     4
+    ]
+   }
+  ],
   "crime": false,
   "date": "2026-05-01",
   "devs": [
@@ -29203,7 +29239,7 @@
   "outlet": "The Spokesman-Review",
   "permits": [],
   "read": "ok",
-  "reread": "2026-12-24",
+  "reread": "2026-12-25",
   "scope": "article",
   "spokane": true,
   "streets": [
