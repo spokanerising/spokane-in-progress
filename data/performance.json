@@ -1,5 +1,5 @@
 {
- "asOf": "2026-12-25",
+ "asOf": "2026-12-26",
  "backtest": {
   "checks": {
    "financing": {
@@ -4692,8 +4692,8 @@
    "households": 8898,
    "newSales": 0,
    "opening": {
-    "12": 272,
-    "24": 472
+    "12": 270,
+    "24": 477
    },
    "pipelineHomes": 823,
    "pipelinePerHousehold": 0.0925,
@@ -4711,8 +4711,8 @@
    "households": 8925,
    "newSales": 3,
    "opening": {
-    "12": 85,
-    "24": 152
+    "12": 86,
+    "24": 157
    },
    "pipelineHomes": 337,
    "pipelinePerHousehold": 0.0378,
@@ -4768,7 +4768,7 @@
    "households": 15496,
    "newSales": 2,
    "opening": {
-    "12": 56,
+    "12": 55,
     "24": 85
    },
    "pipelineHomes": 177,
@@ -4787,8 +4787,8 @@
    "households": 10049,
    "newSales": 0,
    "opening": {
-    "12": 69,
-    "24": 106
+    "12": 70,
+    "24": 107
    },
    "pipelineHomes": 153,
    "pipelinePerHousehold": 0.0152,
@@ -4807,7 +4807,7 @@
    "newSales": 0,
    "opening": {
     "12": 52,
-    "24": 79
+    "24": 80
    },
    "pipelineHomes": 126,
    "pipelinePerHousehold": 0.0069,
@@ -4841,8 +4841,8 @@
    "households": 10071,
    "newSales": 0,
    "opening": {
-    "12": 52,
-    "24": 95
+    "12": 54,
+    "24": 98
    },
    "pipelineHomes": 290,
    "pipelinePerHousehold": 0.0288,
@@ -4877,7 +4877,7 @@
    "newSales": 1,
    "opening": {
     "12": 104,
-    "24": 171
+    "24": 170
    },
    "pipelineHomes": 253,
    "pipelinePerHousehold": 0.0182,
@@ -4895,8 +4895,8 @@
    "households": 12017,
    "newSales": 0,
    "opening": {
-    "12": 70,
-    "24": 108
+    "12": 71,
+    "24": 107
    },
    "pipelineHomes": 143,
    "pipelinePerHousehold": 0.0119,
