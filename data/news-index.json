@@ -771,6 +771,27 @@
   "streets": [],
   "tries": 0
  },
+ "https://krem.com/article/news/nation-world/deadly-stabbing-attack-apartment-complex-st-petersburg-florida/507-1dbafc97-6fc6-4df5-a338-16bf95c9eb3e": {
+  "addresses": [],
+  "addressesNoDir": [],
+  "capIds": [],
+  "crime": true,
+  "date": "2026-12-26",
+  "devs": [],
+  "firstSeen": "2026-12-26",
+  "headline": "Police: 4 dead, including 3 children, in stabbing at apartment complex in St. Petersburg, Florida",
+  "housing": true,
+  "housingNear": [],
+  "link": "https://www.krem.com/article/news/nation-world/deadly-stabbing-attack-apartment-complex-st-petersburg-florida/507-1dbafc97-6fc6-4df5-a338-16bf95c9eb3e",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "KREM",
+  "permits": [],
+  "read": "headline only",
+  "spokane": false,
+  "streets": [],
+  "tries": 0
+ },
  "https://krem.com/article/news/nation-world/home-alone-sequel-macaulay-culkin-development/507-288d3ca6-068a-491a-8830-dfcbe962ca44": {
   "addresses": [],
   "addressesNoDir": [],
