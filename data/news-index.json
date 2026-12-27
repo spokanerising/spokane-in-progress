@@ -1065,6 +1065,35 @@
   ],
   "tries": 1
  },
+ "https://kxly.com/news/national-and-world-news/3-young-children-and-a-woman-killed-in-florida-apartment-stabbing-police-say/article_cf869107-aa28-5065-b1bd-4fbd656ad21f.html": {
+  "addresses": [],
+  "addressesNoDir": [],
+  "capIds": [],
+  "claims": [],
+  "crime": true,
+  "date": "2026-12-26",
+  "devs": [],
+  "firstSeen": "2026-12-27",
+  "headline": "3 young children and a woman killed in Florida apartment stabbing, police say",
+  "housing": true,
+  "housingNear": [],
+  "image": "https://bloximages.newyork1.vip.townnews.com/kxly.com/content/tncms/custom/image/38113d50-603e-11ed-a31e-f38c773c2bba.jpg?resize=600%2C315",
+  "lead": {
+   "addresses": [],
+   "addressesNoDir": [],
+   "names": []
+  },
+  "link": "https://www.kxly.com/news/national-and-world-news/3-young-children-and-a-woman-killed-in-florida-apartment-stabbing-police-say/article_cf869107-aa28-5065-b1bd-4fbd656ad21f.html",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "KXLY",
+  "permits": [],
+  "read": "ok",
+  "scope": "article",
+  "spokane": false,
+  "streets": [],
+  "tries": 1
+ },
  "https://kxly.com/news/national-and-world-news/israeli-defense-minister-orders-crackdown-on-extremist-settlers-in-west-bank/article_8242394b-82dd-5cd4-8295-eb9bd3df9dec.html": {
   "addresses": [],
   "addressesNoDir": [],
@@ -27538,6 +27567,73 @@
    "northwest",
    "regal",
    "south"
+  ],
+  "tries": 1
+ },
+ "https://spokesman.com/stories/2026/dec/27/ferguson-sees-some-progress-but-not-sure-if-state-": {
+  "addresses": [],
+  "addressesNoDir": [],
+  "capIds": [],
+  "claims": [],
+  "crime": false,
+  "date": "2026-12-27",
+  "devs": [],
+  "firstSeen": "2026-12-27",
+  "headline": "Ferguson sees 'some progress' but not sure if state is on track to meet goal for new housing",
+  "housing": true,
+  "housingNear": [],
+  "image": "https://thumb.spokesman.com/R0q7PojrSBzqjSm4fbBgDERai-A=/2400x1260/smart/media.spokesman.com/photos/2026/12/25/6b24851e8ed4d.hires.jpg",
+  "lead": {
+   "addresses": [],
+   "addressesNoDir": [],
+   "names": []
+  },
+  "link": "https://www.spokesman.com/stories/2026/dec/27/ferguson-sees-some-progress-but-not-sure-if-state-/",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "The Spokesman-Review",
+  "permits": [],
+  "read": "ok",
+  "scope": "article",
+  "spokane": false,
+  "streets": [
+   "government"
+  ],
+  "tries": 1
+ },
+ "https://spokesman.com/stories/2026/dec/27/the-dirt-wsu-planning-to-renovate-spokane-science-": {
+  "addresses": [],
+  "addressesNoDir": [
+   "310 riverpoint"
+  ],
+  "capIds": [],
+  "claims": [],
+  "crime": false,
+  "date": "2026-12-27",
+  "devs": [],
+  "firstSeen": "2026-12-27",
+  "headline": "The Dirt: WSU planning to renovate Spokane science building; $50M Beacon Hill project planned",
+  "housing": true,
+  "housingNear": [],
+  "image": "https://thumb.spokesman.com/Bj2upfteN1PHTfnDu7MMeWDuKXM=/2400x1260/smart/media.spokesman.com/photos/2026/12/24/6b2d74c33eceb.hires.webp",
+  "lead": {
+   "addresses": [],
+   "addressesNoDir": [
+    "310 riverpoint"
+   ],
+   "names": []
+  },
+  "link": "https://www.spokesman.com/stories/2026/dec/27/the-dirt-wsu-planning-to-renovate-spokane-science-/",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "The Spokesman-Review",
+  "permits": [],
+  "read": "ok",
+  "scope": "article",
+  "spokane": true,
+  "streets": [
+   "riverpoint",
+   "scott"
   ],
   "tries": 1
  },
