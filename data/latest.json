@@ -1,5 +1,5 @@
 {
- "built": "2026-12-27",
+ "built": "2026-12-28",
  "held": [],
  "mostCovered": [
   {
@@ -2210,6 +2210,18 @@
   },
   {
    "date": "2026-07-15",
+   "homes": 2,
+   "id": "meters:city-b2517162bldr:2026-07-15",
+   "kind": "meters",
+   "name": "3196 E 10th Ave Duplex",
+   "neighborhood": "East Central",
+   "project": "city-b2517162bldr",
+   "source": "city",
+   "stage": "Complete",
+   "text": "Water meter installed at 3196 E 10th Ave Duplex, two homes in East Central, a late step in construction."
+  },
+  {
+   "date": "2026-07-15",
    "homes": 6,
    "id": "filed:city-b25m0035pdev:2026-07-15",
    "kind": "filed",
@@ -2304,6 +2316,18 @@
    "source": "council",
    "stage": "Applied",
    "text": "City Council approved a Parking 2 People contract for Millennium Monroe 2, 43 homes in Emerson/Garfield."
+  },
+  {
+   "date": "2026-06-14",
+   "homes": 2,
+   "id": "meters:city-b2603863bldr:2026-06-14",
+   "kind": "meters",
+   "name": "8522 N Orchard Ct Duplex",
+   "neighborhood": "Five Mile Prairie",
+   "project": "city-b2603863bldr",
+   "source": "city",
+   "stage": "Complete",
+   "text": "Water meter installed at 8522 N Orchard Ct Duplex, two homes in Five Mile Prairie, a late step in construction."
   },
   {
    "date": "2026-06-12",
@@ -4735,7 +4759,7 @@
   "days": 28,
   "filed": 0,
   "finished": 63,
-  "from": "2026-11-30",
+  "from": "2026-12-01",
   "permitted": 339,
   "proposals": 1,
   "stories": 1
@@ -4791,11 +4815,11 @@
     "month": "2026-12"
    }
   ],
-  "finished": 1,
-  "from": "2026-12-21",
-  "permitted": 323,
+  "finished": 0,
+  "from": "2026-12-22",
+  "permitted": 0,
   "proposals": 0,
   "sentence": "November’s 52 homes filed is below the monthly average of 94 since January.",
-  "to": "2026-12-27"
+  "to": "2026-12-28"
  }
 }
