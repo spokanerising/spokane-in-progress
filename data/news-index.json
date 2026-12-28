@@ -33,6 +33,27 @@
   ],
   "tries": 1
  },
+ "https://inlander.com/news/news-briefs-the-massive-reconciliation-bill-could-require-the-sale-of-public-lands-for-housing/article_1a3f30d4-cde9-5768-92a2-b768ecb83108.html": {
+  "addresses": [],
+  "addressesNoDir": [],
+  "capIds": [],
+  "crime": false,
+  "date": "2026-02-10",
+  "devs": [],
+  "firstSeen": "2026-12-28",
+  "headline": "",
+  "housing": false,
+  "housingNear": [],
+  "link": "https://www.inlander.com/news/news-briefs-the-massive-reconciliation-bill-could-require-the-sale-of-public-lands-for-housing/article_1a3f30d4-cde9-5768-92a2-b768ecb83108.html",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "The Inlander",
+  "permits": [],
+  "read": "failed: 429",
+  "spokane": false,
+  "streets": [],
+  "tries": 1
+ },
  "https://inlander.com/news/spokane-launches-the-state-s-first-official-land-bank-for-affordable-housing/article_ce407061-8bc9-4fdf-b17a-52a7acb78c2e.html": {
   "addresses": [],
   "addressesNoDir": [],
@@ -469,6 +490,43 @@
   ],
   "tries": 1
  },
+ "https://khq.com/news/syndicated/new-ai-guardrails-and-pet-custody-disputes-top-a-list-of-new-laws-taking-effect/article_c10ae56f-c7b9-52f2-9be2-d64f751dc3e7.html": {
+  "addresses": [],
+  "addressesNoDir": [],
+  "capIds": [],
+  "claims": [],
+  "crime": false,
+  "date": "2026-12-28",
+  "devs": [],
+  "firstSeen": "2026-12-28",
+  "headline": "New AI guardrails and pet-custody disputes top a list of new laws taking effect in US states",
+  "housing": true,
+  "housingNear": [],
+  "image": "https://bloximages.newyork1.vip.townnews.com/khq.com/content/tncms/custom/image/25213ec8-88d5-11ee-bbe6-a7582bd2bf06.jpg?resize=600%2C264",
+  "lead": {
+   "addresses": [],
+   "addressesNoDir": [],
+   "names": []
+  },
+  "link": "https://www.khq.com/news/syndicated/new-ai-guardrails-and-pet-custody-disputes-top-a-list-of-new-laws-taking-effect/article_c10ae56f-c7b9-52f2-9be2-d64f751dc3e7.html",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "KHQ",
+  "permits": [],
+  "read": "ok",
+  "scope": "article",
+  "spokane": false,
+  "streets": [
+   "government",
+   "grace",
+   "illinois",
+   "indiana",
+   "north",
+   "south",
+   "york"
+  ],
+  "tries": 1
+ },
  "https://khq.com/news/syndicated/study-suggests-kids-who-learn-words-fasters-get-head-start-in-life/article_94b02037-020f-59b6-92be-951a54f5a1c2.html": {
   "addresses": [],
   "addressesNoDir": [],
@@ -495,6 +553,43 @@
   "scope": "article",
   "spokane": false,
   "streets": [],
+  "tries": 1
+ },
+ "https://khq.com/news/syndicated/the-10-most-popular-cities-in-2026-for-renters-55-and-older/article_a78b463a-1bed-5174-b8ca-ae4687535e25.html": {
+  "addresses": [],
+  "addressesNoDir": [],
+  "capIds": [],
+  "claims": [],
+  "crime": false,
+  "date": "2026-12-28",
+  "devs": [],
+  "firstSeen": "2026-12-28",
+  "headline": "The 10 most popular cities in 2026 for renters 55 and older",
+  "housing": true,
+  "housingNear": [],
+  "image": "https://bloximages.newyork1.vip.townnews.com/khq.com/content/tncms/assets/v3/editorial/5/b0/5b0ffe2b-b07e-51f6-bf29-487137e05ed5/6b32921964f2e.image.jpg?crop=1080%2C567%2C0%2C76",
+  "lead": {
+   "addresses": [],
+   "addressesNoDir": [],
+   "names": []
+  },
+  "link": "https://www.khq.com/news/syndicated/the-10-most-popular-cities-in-2026-for-renters-55-and-older/article_a78b463a-1bed-5174-b8ca-ae4687535e25.html",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "KHQ",
+  "permits": [],
+  "read": "ok",
+  "scope": "article",
+  "spokane": false,
+  "streets": [
+   "atlantic",
+   "cleveland",
+   "grand",
+   "queen",
+   "rich",
+   "river",
+   "south"
+  ],
   "tries": 1
  },
  "https://khq.com/news/syndicated/these-new-housing-projects-for-indigenous-residents-put-the-clinic-under-the-same-roof/article_91e36f69-2a00-5b43-867f-42b82447bcc1.html": {
@@ -1113,6 +1208,38 @@
   "read": "failed: 429",
   "spokane": false,
   "streets": [],
+  "tries": 1
+ },
+ "https://kxly.com/news/national-and-world-news/suspect-in-florida-stabbing-that-killed-3-children-and-woman-had-filed-for-divorce-records/article_cf869107-aa28-5065-b1bd-4fbd656ad21f.html": {
+  "addresses": [],
+  "addressesNoDir": [],
+  "capIds": [],
+  "claims": [],
+  "crime": true,
+  "date": "2026-12-26",
+  "devs": [],
+  "firstSeen": "2026-12-28",
+  "headline": "Suspect in Florida stabbing that killed 3 children and woman had filed for divorce, records show",
+  "housing": true,
+  "housingNear": [],
+  "image": "https://bloximages.newyork1.vip.townnews.com/kxly.com/content/tncms/assets/v3/editorial/1/c3/1c3c0769-2d6d-5cf2-9d88-83d7f3da18d6/6b31cbc6d28c6.image.jpg?crop=1924%2C1010%2C0%2C33&resize=1200%2C630&order=crop%2Cresize",
+  "lead": {
+   "addresses": [],
+   "addressesNoDir": [],
+   "names": []
+  },
+  "link": "https://www.kxly.com/news/national-and-world-news/suspect-in-florida-stabbing-that-killed-3-children-and-woman-had-filed-for-divorce-records/article_cf869107-aa28-5065-b1bd-4fbd656ad21f.html",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "KXLY",
+  "permits": [],
+  "read": "ok",
+  "scope": "article",
+  "spokane": false,
+  "streets": [
+   "christmas",
+   "old"
+  ],
   "tries": 1
  },
  "https://kxly.com/news/national-and-world-news/waves-of-handmade-bombs-have-rocked-rome-and-it-is-unclear-who-is-behind-them/article_fb8b8461-8fd8-58d2-bcd9-f03a82b3c7e5.html": {
