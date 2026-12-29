@@ -2296,12 +2296,20 @@
   ],
   "city-b25m0016pdev": [
    [
+    "2026-12-29",
+    "Back under exploration: new pre-development conference filed"
+   ],
+   [
     "2026-12-05",
     "Stalled: no city filings in 18 months"
    ],
    [
     "2026-12-04",
     "Added to the map"
+   ],
+   [
+    "2026-12-01",
+    "Building permit filed (B2619225BLDC)"
    ],
    [
     "2025-03-03",
@@ -6573,9 +6581,10 @@
   "city-b25m0016pdev": {
    "permits": {
     "B2410184BLDC": "Final Inspection Done",
-    "B25M0016PDEV": "Final"
+    "B25M0016PDEV": "Final",
+    "B2619225BLDC": "Pending"
    },
-   "status": "Stalled",
+   "status": "Pre-Application",
    "units": 22
   },
   "city-b25m0017pdev": {

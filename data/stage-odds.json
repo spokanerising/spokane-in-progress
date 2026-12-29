@@ -1,22 +1,22 @@
 {
  "applied": {
-  "decided": 764,
+  "decided": 765,
   "issuedOfResolved": {
-   "moved": 531,
-   "n": 751,
+   "moved": 532,
+   "n": 752,
    "published": true,
    "rate": 0.707
   },
   "issuedShare": {
-   "moved": 531,
-   "n": 764,
+   "moved": 532,
+   "n": 765,
    "published": true,
    "rate": 0.695
   },
   "outcomes": {
    "applied": 1,
    "approved": 12,
-   "built": 424,
+   "built": 425,
    "dead": 220,
    "issued": 107
   },
@@ -26,7 +26,7 @@
    "within12": 0.857
   }
  },
- "asOf": "2026-12-28",
+ "asOf": "2026-12-29",
  "minGroup": 30,
  "preApplication": {
   "cohorts": [

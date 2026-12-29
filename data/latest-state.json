@@ -2620,8 +2620,8 @@
   "city-b25m0016pdev": {
    "docs": [],
    "permits": {},
-   "stalledFrom": "Pre-Application",
-   "status": "Stalled",
+   "stalledFrom": "",
+   "status": "Pre-Application",
    "units": 22
   },
   "city-b25m0017pdev": {
