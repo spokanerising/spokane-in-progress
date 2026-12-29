@@ -1242,6 +1242,38 @@
   ],
   "tries": 1
  },
+ "https://kxly.com/news/national-and-world-news/water-wind-up-radios-baked-beans-how-europe-is-pushing-its-citizens-to-prep-for/article_89e14fa0-b701-5e31-a6bb-82d669ca8b96.html": {
+  "addresses": [],
+  "addressesNoDir": [],
+  "capIds": [],
+  "claims": [],
+  "crime": false,
+  "date": "2026-12-29",
+  "devs": [],
+  "firstSeen": "2026-12-29",
+  "headline": "Water, wind-up radios, baked beans: How Europe is pushing its citizens to prep for crises",
+  "housing": true,
+  "housingNear": [],
+  "image": "https://bloximages.newyork1.vip.townnews.com/kxly.com/content/tncms/custom/image/38113d50-603e-11ed-a31e-f38c773c2bba.jpg?resize=600%2C315",
+  "lead": {
+   "addresses": [],
+   "addressesNoDir": [],
+   "names": []
+  },
+  "link": "https://www.kxly.com/news/national-and-world-news/water-wind-up-radios-baked-beans-how-europe-is-pushing-its-citizens-to-prep-for/article_89e14fa0-b701-5e31-a6bb-82d669ca8b96.html",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "KXLY",
+  "permits": [],
+  "read": "ok",
+  "scope": "article",
+  "spokane": false,
+  "streets": [
+   "government",
+   "york"
+  ],
+  "tries": 1
+ },
  "https://kxly.com/news/national-and-world-news/waves-of-handmade-bombs-have-rocked-rome-and-it-is-unclear-who-is-behind-them/article_fb8b8461-8fd8-58d2-bcd9-f03a82b3c7e5.html": {
   "addresses": [],
   "addressesNoDir": [],
@@ -2052,6 +2084,41 @@
   ],
   "tries": 1
  },
+ "https://my.spokanecity.org/news/releases/2026/12/28/winter-city-curbside-collections-available": {
+  "addresses": [
+   "808 w spokane"
+  ],
+  "addressesNoDir": [],
+  "capIds": [],
+  "claims": [],
+  "crime": false,
+  "date": "2026-12-28",
+  "devs": [],
+  "firstSeen": "2026-12-29",
+  "headline": "Winter City Curbside Collections Available",
+  "housing": false,
+  "housingNear": [],
+  "image": "https://static.spokanecity.org/photos/2015/06/11/clock-tower-and-pavilion/16x10/Full/clock-tower-and-pavilion.jpg",
+  "lead": {
+   "addresses": [],
+   "addressesNoDir": [],
+   "names": []
+  },
+  "link": "https://my.spokanecity.org/news/releases/2026/12/28/winter-city-curbside-collections-available/",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "City of Spokane",
+  "permits": [],
+  "read": "ok",
+  "scope": "page",
+  "spokane": true,
+  "streets": [
+   "christmas",
+   "falls",
+   "spokane"
+  ],
+  "tries": 1
+ },
  "https://rangemedia.co/are-you-there-god-its-me-budget": {
   "addresses": [],
   "addressesNoDir": [],
@@ -2112,6 +2179,47 @@
    "northwest"
   ],
   "tries": 1
+ },
+ "https://rangemedia.co/northcliff-spokane-police-joshua-musselman-anwar-peace": {
+  "addresses": [],
+  "addressesNoDir": [],
+  "capIds": [],
+  "claims": [],
+  "crime": false,
+  "date": "2026-12-29",
+  "devs": [],
+  "firstSeen": "2026-12-29",
+  "headline": "Apartment 305",
+  "housing": true,
+  "housingNear": [],
+  "image": "",
+  "lead": {
+   "addresses": [],
+   "addressesNoDir": [],
+   "names": []
+  },
+  "link": "https://www.rangemedia.co/northcliff-spokane-police-joshua-musselman-anwar-peace/",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "RANGE",
+  "permits": [],
+  "read": "ok",
+  "spokane": true,
+  "streets": [
+   "cliff",
+   "garland",
+   "hatch",
+   "haven",
+   "monroe",
+   "north",
+   "old",
+   "post",
+   "rifle",
+   "south",
+   "stone",
+   "wall"
+  ],
+  "tries": 0
  },
  "https://rangemedia.co/podcasts/pod-housing-conversation": {
   "addresses": [],
