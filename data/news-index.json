@@ -23567,6 +23567,33 @@
   ],
   "tries": 1
  },
+ "https://spokanepublicradio.org/2026-12-29/the-planned-development-of-new-energy-sources-could-harm-rare-arizona-desert-wilderness": {
+  "addresses": [],
+  "addressesNoDir": [],
+  "capIds": [],
+  "claims": [],
+  "crime": false,
+  "date": "2026-12-29",
+  "devs": [],
+  "firstSeen": "2026-12-30",
+  "headline": "The planned development of new energy sources could harm rare Arizona desert wilderness",
+  "housing": true,
+  "housingNear": [],
+  "lead": {
+   "addresses": [],
+   "addressesNoDir": [],
+   "names": []
+  },
+  "link": "https://www.spokanepublicradio.org/2026-12-29/the-planned-development-of-new-energy-sources-could-harm-rare-arizona-desert-wilderness",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "Spokane Public Radio",
+  "permits": [],
+  "read": "too short",
+  "spokane": false,
+  "streets": [],
+  "tries": 1
+ },
  "https://spokanepublicradio.org/regional-news/2026-12-18/ferguson-pitches-1-3b-to-build-more-housing": {
   "addresses": [],
   "addressesNoDir": [],
