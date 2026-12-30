@@ -1,5 +1,5 @@
 {
- "built": "2026-12-29",
+ "built": "2026-12-30",
  "held": [],
  "mostCovered": [
   {
@@ -3867,18 +3867,6 @@
    "source": "city",
    "stage": "Under Construction",
    "text": "Water meter installed at 717 W Spofford, five homes in Emerson/Garfield, a late step in construction."
-  },
-  {
-   "date": "2025-12-29",
-   "homes": 2,
-   "id": "filed:city-b2520929bldr:2025-12-29",
-   "kind": "filed",
-   "name": "2311 E Hartson Duplex",
-   "neighborhood": "East Central",
-   "project": "city-b2520929bldr",
-   "source": "city",
-   "stage": "Complete",
-   "text": "Building permit filed for 2311 E Hartson Duplex, two homes in East Central."
   }
  ],
  "projects": {
@@ -4759,7 +4747,7 @@
   "days": 28,
   "filed": 0,
   "finished": 63,
-  "from": "2026-12-02",
+  "from": "2026-12-03",
   "permitted": 339,
   "proposals": 1,
   "stories": 1
@@ -4816,10 +4804,10 @@
    }
   ],
   "finished": 0,
-  "from": "2026-12-23",
+  "from": "2026-12-24",
   "permitted": 0,
   "proposals": 0,
   "sentence": "November’s 52 homes filed is below the monthly average of 94 since January.",
-  "to": "2026-12-29"
+  "to": "2026-12-30"
  }
 }

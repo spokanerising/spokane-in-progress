@@ -6582,7 +6582,7 @@
    "permits": {
     "B2410184BLDC": "Final Inspection Done",
     "B25M0016PDEV": "Final",
-    "B2619225BLDC": "Pending"
+    "B2619225BLDC": "Plan Review"
    },
    "status": "Pre-Application",
    "units": 22
@@ -6640,7 +6640,7 @@
     "B2519686GRAD": "Final Inspection Done",
     "B25M0032PDEV": "Final",
     "B2608515BLDC": "Final Inspection Done",
-    "B2610370BLDC": "Issued"
+    "B2610370BLDC": "Final Inspection Done"
    },
    "status": "Complete",
    "units": 48
