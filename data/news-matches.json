@@ -1160,8 +1160,8 @@
    "B25M0086PDEV",
    "P2603027PDEV",
    "P2604865SEPL",
-   "P2604877WTAP",
    "P2604885WARE",
+   "P2604877WTAP",
    "P2605951SEPL"
   ],
   "project": "city-b25m0025pdev",
@@ -1182,8 +1182,8 @@
    "B25M0086PDEV",
    "P2603027PDEV",
    "P2604865SEPL",
-   "P2604877WTAP",
    "P2604885WARE",
+   "P2604877WTAP",
    "P2605951SEPL"
   ],
   "project": "city-b25m0025pdev",
@@ -1977,7 +1977,8 @@
    "P2607057WTAP",
    "P2607058WMTR",
    "B2618497PLMB",
-   "B2618498PLMB"
+   "B2618498PLMB",
+   "B2620405ELEC"
   ],
   "project": "city-b25m0112pdev",
   "tier": "strong",
@@ -2005,7 +2006,8 @@
    "P2607057WTAP",
    "P2607058WMTR",
    "B2618497PLMB",
-   "B2618498PLMB"
+   "B2618498PLMB",
+   "B2620405ELEC"
   ],
   "project": "city-b25m0112pdev",
   "roundup": true,
