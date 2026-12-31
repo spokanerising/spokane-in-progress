@@ -100,16 +100,21 @@
   "count": 11,
   "latestUrl": "https://static.spokanecity.org/documents/officialgazettes/2026/12/official-gazette-2026-12-16.pdf",
   "next": {
-   "date": "2026-12-23",
-   "url": "https://static.spokanecity.org/documents/officialgazettes/2026/12/official-gazette-2026-12-23.pdf"
+   "date": "2026-12-30",
+   "url": "https://static.spokanecity.org/documents/officialgazettes/2026/12/official-gazette-2026-12-30.pdf"
   },
-  "expected": "2026-12-23",
+  "expected": "2026-12-30",
   "overdue": true,
   "missing": [
    {
     "date": "2026-12-23",
     "label": "Dec. 23, 2026",
     "url": "https://static.spokanecity.org/documents/officialgazettes/2026/12/official-gazette-2026-12-23.pdf"
+   },
+   {
+    "date": "2026-12-30",
+    "label": "Dec. 30, 2026",
+    "url": "https://static.spokanecity.org/documents/officialgazettes/2026/12/official-gazette-2026-12-30.pdf"
    }
   ]
  }
