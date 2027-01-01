@@ -117,6 +117,38 @@
   ],
   "tries": 1
  },
+ "https://khq.com/national/trump-hits-copper-with-a-15-tariff-potentially-adding-to-inflationary-pressure-in-housing-and/article_d0b98e61-b3c8-54c8-918a-cf449e043c01.html": {
+  "addresses": [],
+  "addressesNoDir": [],
+  "capIds": [],
+  "claims": [],
+  "crime": false,
+  "date": "2026-12-31",
+  "devs": [],
+  "firstSeen": "2027-01-01",
+  "headline": "Trump hits copper with a 15% tariff, potentially adding to inflationary pressure in housing and tech",
+  "housing": true,
+  "housingNear": [],
+  "image": "https://bloximages.newyork1.vip.townnews.com/khq.com/content/tncms/custom/image/25213ec8-88d5-11ee-bbe6-a7582bd2bf06.jpg?resize=600%2C264",
+  "lead": {
+   "addresses": [],
+   "addressesNoDir": [],
+   "names": []
+  },
+  "link": "https://www.khq.com/national/trump-hits-copper-with-a-15-tariff-potentially-adding-to-inflationary-pressure-in-housing-and/article_d0b98e61-b3c8-54c8-918a-cf449e043c01.html",
+  "names": [],
+  "ourLinks": [],
+  "outlet": "KHQ",
+  "permits": [],
+  "read": "ok",
+  "scope": "article",
+  "spokane": false,
+  "streets": [
+   "government",
+   "main"
+  ],
+  "tries": 1
+ },
  "https://khq.com/news/body-found-in-ditch-south-of-mattawa-detectives-investigating/article_4bef0f5b-eb34-43c3-92a0-f6a23c4bd1a6.html": {
   "addresses": [],
   "addressesNoDir": [],
