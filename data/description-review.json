@@ -1,5 +1,12 @@
 [
  {
+  "id": "city-b2404395bldc",
+  "name": "S Freya Multifamily",
+  "ai": "A new three-story multifamily apartment building with 30 homes and a leasing office.",
+  "city": "S Freya Multi-Family New 3 Story 30 unit apartment building with leasing office.",
+  "since": "2027-01-01"
+ },
+ {
   "id": "city-b2402088bldc",
   "name": "HIFUMI-EN - Apartment -Building #2",
   "ai": "Two new three-story buildings with site improvements for 41 residential, assembly, and storage uses in one, and 47 residential, assembly, and storage uses in the other.",
@@ -879,13 +886,6 @@
   "name": "Riverview Heights",
   "ai": "A new four-story independent senior housing building with 82 homes.",
   "city": "New 4 story, 82 unit independent senior housing building.",
-  "since": "2026-12-05"
- },
- {
-  "id": "city-b2404395bldc",
-  "name": "S Freya Multifamily",
-  "ai": "A new three-story multifamily apartment building with 30 homes, a leasing office, and on/off site improvements.",
-  "city": "S Freya Multi-Family New 3 Story 30 unit apartment building with leasing office. S. Freya Multi-Family Construction of a 30-unit apartment building with on/off site improvements.",
   "since": "2026-12-05"
  },
  {

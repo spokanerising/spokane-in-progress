@@ -1,6 +1,6 @@
 {
  "about": "Market evidence for the Development Atlas (evidence.py). status: observed, proxy, scenario, or unsupported.",
- "built": "2026-12-31",
+ "built": "2027-01-01",
  "items": {
   "assume.build": {
    "observed": "2026-12-11",
@@ -76,34 +76,34 @@
   },
   "check.proforma": {
    "checks": {
-    "financing": 0.421,
-    "fit": 0.533,
-    "market": 0.569,
-    "resilience": 0.458,
-    "return": 0.456
+    "financing": 0.409,
+    "fit": 0.535,
+    "market": 0.563,
+    "resilience": 0.455,
+    "return": 0.453
    },
    "fits": "whether the pro forma tells projects that happen from ones that stall, as proposed",
    "geo": "City of Spokane",
-   "n": 70,
+   "n": 69,
    "notFor": "any one project; today's prices and zoning stand in for those when each was proposed",
-   "observed": "2026-12-31",
+   "observed": "2027-01-01",
    "resized": 11,
    "source": "Spokane in Progress projects, scored by proforma/backtest.js",
    "stalled": {
-    "medianMargin": -0.364,
-    "n": 44,
+    "medianMargin": -0.35,
+    "n": 43,
     "verdicts": {
-     "below": 43,
+     "below": 42,
      "meets": 1
     }
    },
    "stalledAt": {
     "Applied": 1,
-    "Pre-Application": 43
+    "Pre-Application": 42
    },
    "status": "observed",
    "unit": "chance a project that went ahead outscores one that stalled",
-   "value": 0.395,
+   "value": 0.381,
    "went": {
     "medianMargin": -0.447,
     "n": 26,
@@ -175,8 +175,8 @@
   "cost.sqft.four": {
    "fits": "the building itself, a sq. ft. of gross floor, at today's prices",
    "geo": "Spokane, with Washington and U.S. checks",
-   "hi": 233.7,
-   "lo": 164.3,
+   "hi": 234.6,
+   "lo": 164.9,
    "n": 3,
    "notFor": "a bid for any one building; design, fees, sales tax, site work and parking are added separately",
    "observed": "2026-02",
@@ -186,34 +186,34 @@
      "id": "contractors",
      "label": "Washington contractors' directory, 2026",
      "tier": "Spokane",
-     "value": 203.3,
+     "value": 204.1,
      "was": 195
     },
     {
      "id": "greenstone",
      "label": "Greenstone's founder, 2026",
      "tier": "Spokane",
-     "value": 233.7,
+     "value": 234.6,
      "was": 225
     },
     {
      "id": "icc-bvd",
      "label": "Building departments' valuation table, 2026",
      "tier": "U.S.",
-     "value": 164.3,
+     "value": 164.9,
      "was": 158.18
     }
    ],
    "status": "observed",
    "unit": "dollars a sq. ft.",
-   "value": 203,
+   "value": 204,
    "what": "What fourplexes cost to build a sq. ft., before design, fees, sales tax, site work, parking and land"
   },
   "cost.sqft.high": {
    "fits": "the building itself, a sq. ft. of gross floor, at today's prices",
    "geo": "Spokane, with Washington and U.S. checks",
-   "hi": 448.3,
-   "lo": 248.5,
+   "hi": 450.0,
+   "lo": 249.4,
    "n": 3,
    "notFor": "a bid for any one building; design, fees, sales tax, site work and parking are added separately",
    "observed": "2026-02",
@@ -223,34 +223,34 @@
      "id": "contractors",
      "label": "Washington contractors' directory, 2026",
      "tier": "Spokane",
-     "value": 448.3,
+     "value": 450.0,
      "was": 430
     },
     {
      "id": "icc-bvd",
      "label": "Building departments' valuation table, 2026",
      "tier": "U.S.",
-     "value": 248.5,
+     "value": 249.4,
      "was": 239.24
     },
     {
      "id": "dsp-cai",
      "label": "Downtown prototypes, 2025",
      "tier": "Spokane",
-     "value": 292.2,
+     "value": 293.3,
      "was": 275
     }
    ],
    "status": "observed",
    "unit": "dollars a sq. ft.",
-   "value": 292,
+   "value": 293,
    "what": "What high-rises cost to build a sq. ft., before design, fees, sales tax, site work, parking and land"
   },
   "cost.sqft.mid": {
    "fits": "the building itself, a sq. ft. of gross floor, at today's prices",
    "geo": "Spokane, with Washington and U.S. checks",
-   "hi": 292.2,
-   "lo": 227.8,
+   "hi": 293.3,
+   "lo": 228.7,
    "n": 3,
    "notFor": "a bid for any one building; design, fees, sales tax, site work and parking are added separately",
    "observed": "2026-02",
@@ -260,34 +260,34 @@
      "id": "contractors",
      "label": "Washington contractors' directory, 2026",
      "tier": "Spokane",
-     "value": 291.9,
+     "value": 293.0,
      "was": 280
     },
     {
      "id": "icc-bvd",
      "label": "Building departments' valuation table, 2026",
      "tier": "U.S.",
-     "value": 227.8,
+     "value": 228.7,
      "was": 219.34
     },
     {
      "id": "dsp-cai",
      "label": "Downtown prototypes, 2025",
      "tier": "Spokane",
-     "value": 292.2,
+     "value": 293.3,
      "was": 275
     }
    ],
    "status": "observed",
    "unit": "dollars a sq. ft.",
-   "value": 292,
+   "value": 293,
    "what": "What mid-rises cost to build a sq. ft., before design, fees, sales tax, site work, parking and land"
   },
   "cost.sqft.pod": {
    "fits": "the building itself, a sq. ft. of gross floor, at today's prices",
    "geo": "Spokane, with Washington and U.S. checks",
-   "hi": 415.4,
-   "lo": 196.0,
+   "hi": 417.0,
+   "lo": 196.7,
    "n": 3,
    "notFor": "a bid for any one building; design, fees, sales tax, site work and parking are added separately",
    "observed": "2026-02",
@@ -297,34 +297,34 @@
      "id": "contractors",
      "label": "Washington contractors' directory, 2026",
      "tier": "Spokane",
-     "value": 260.6,
+     "value": 261.6,
      "was": 250
     },
     {
      "id": "greenstone",
      "label": "Greenstone's founder, 2026",
      "tier": "Spokane",
-     "value": 415.4,
+     "value": 417.0,
      "was": 400
     },
     {
      "id": "icc-bvd",
      "label": "Building departments' valuation table, 2026",
      "tier": "U.S.",
-     "value": 196.0,
+     "value": 196.7,
      "was": 188.69
     }
    ],
    "status": "observed",
    "unit": "dollars a sq. ft.",
-   "value": 261,
+   "value": 262,
    "what": "What 5-over-1s cost to build a sq. ft., before design, fees, sales tax, site work, parking and land"
   },
   "cost.sqft.town": {
    "fits": "the building itself, a sq. ft. of gross floor, at today's prices",
    "geo": "Spokane, with Washington and U.S. checks",
-   "hi": 207.7,
-   "lo": 182.7,
+   "hi": 208.5,
+   "lo": 183.4,
    "n": 3,
    "notFor": "a bid for any one building; design, fees, sales tax, site work and parking are added separately",
    "observed": "2026-02",
@@ -334,34 +334,34 @@
      "id": "contractors",
      "label": "Washington contractors' directory, 2026",
      "tier": "Spokane",
-     "value": 203.3,
+     "value": 204.1,
      "was": 195
     },
     {
      "id": "greenstone",
      "label": "Greenstone's founder, 2026",
      "tier": "Spokane",
-     "value": 207.7,
+     "value": 208.5,
      "was": 200
     },
     {
      "id": "icc-bvd",
      "label": "Building departments' valuation table, 2026",
      "tier": "U.S.",
-     "value": 182.7,
+     "value": 183.4,
      "was": 175.92
     }
    ],
    "status": "observed",
    "unit": "dollars a sq. ft.",
-   "value": 203,
+   "value": 204,
    "what": "What townhomes cost to build a sq. ft., before design, fees, sales tax, site work, parking and land"
   },
   "cost.sqft.tri": {
    "fits": "the building itself, a sq. ft. of gross floor, at today's prices",
    "geo": "Spokane, with Washington and U.S. checks",
-   "hi": 203.3,
-   "lo": 164.3,
+   "hi": 204.1,
+   "lo": 164.9,
    "n": 3,
    "notFor": "a bid for any one building; design, fees, sales tax, site work and parking are added separately",
    "observed": "2026-02",
@@ -371,21 +371,21 @@
      "id": "contractors",
      "label": "Washington contractors' directory, 2026",
      "tier": "Spokane",
-     "value": 203.3,
+     "value": 204.1,
      "was": 195
     },
     {
      "id": "greenstone",
      "label": "Greenstone's founder, 2026",
      "tier": "Spokane",
-     "value": 181.8,
+     "value": 182.4,
      "was": 175
     },
     {
      "id": "icc-bvd",
      "label": "Building departments' valuation table, 2026",
      "tier": "U.S.",
-     "value": 164.3,
+     "value": 164.9,
      "was": 158.18
     }
    ],
@@ -397,8 +397,8 @@
   "cost.sqft.walk": {
    "fits": "the building itself, a sq. ft. of gross floor, at today's prices",
    "geo": "Spokane, with Washington and U.S. checks",
-   "hi": 311.6,
-   "lo": 172.0,
+   "hi": 312.8,
+   "lo": 172.7,
    "n": 5,
    "notFor": "a bid for any one building; design, fees, sales tax, site work and parking are added separately",
    "observed": "2026-02",
@@ -408,41 +408,41 @@
      "id": "contractors",
      "label": "Washington contractors' directory, 2026",
      "tier": "Spokane",
-     "value": 172.0,
+     "value": 172.7,
      "was": 165
     },
     {
      "id": "greenstone",
      "label": "Greenstone's founder, 2026",
      "tier": "Spokane",
-     "value": 311.6,
+     "value": 312.8,
      "was": 300
     },
     {
      "id": "icc-bvd",
      "label": "Building departments' valuation table, 2026",
      "tier": "U.S.",
-     "value": 172.0,
+     "value": 172.7,
      "was": 165.63
     },
     {
      "id": "wshfc-spokane",
      "label": "Spokane affordable projects, 2025",
      "tier": "Spokane",
-     "value": 212.7,
+     "value": 213.5,
      "was": 291.0
     },
     {
      "id": "journal",
      "label": "Spokane walk-ups in the news, 2025\u201326",
      "tier": "Spokane",
-     "value": 186.2,
+     "value": 186.9,
      "was": 235.0
     }
    ],
    "status": "observed",
    "unit": "dollars a sq. ft.",
-   "value": 186,
+   "value": 187,
    "what": "What walk-up apartments cost to build a sq. ft., before design, fees, sales tax, site work, parking and land"
   },
   "income": {
@@ -456,50 +456,50 @@
    "what": "Households by income"
   },
   "odds.built.large": {
-   "dropped": 0.286,
+   "dropped": 0.264,
    "fits": "the odds a project that files for a building permit gets built; one vote per project",
    "geo": "City of Spokane",
-   "homes": 918,
-   "n": 42,
+   "homes": 1429,
+   "n": 53,
    "notFor": "projects still in pre-application, or any one project's odds",
-   "observed": "2026-12-31",
+   "observed": "2027-01-01",
    "source": "City of Spokane building permits (Accela exports and the city's permit map), filed since 2020-01-01; projects tracked on Spokane in Progress",
    "status": "observed",
    "unit": "share of projects",
-   "value": 0.714,
+   "value": 0.679,
    "what": "Share of projects built after filing a building permit, buildings of 5+ homes",
    "years": [
     2020,
-    2023
+    2024
    ]
   },
   "odds.built.small": {
-   "dropped": 0.429,
+   "dropped": 0.361,
    "fits": "the odds a project that files for a building permit gets built; one vote per project",
    "geo": "City of Spokane",
-   "homes": 99,
-   "n": 35,
+   "homes": 168,
+   "n": 61,
    "notFor": "projects still in pre-application, or any one project's odds",
-   "observed": "2026-12-31",
+   "observed": "2027-01-01",
    "source": "City of Spokane building permits (Accela exports and the city's permit map), filed since 2020-01-01; projects tracked on Spokane in Progress",
    "status": "observed",
    "unit": "share of projects",
-   "value": 0.543,
+   "value": 0.607,
    "what": "Share of projects built after filing a building permit, buildings of 2-4 homes",
    "years": [
     2020,
-    2023
+    2024
    ]
   },
   "range.build.large": {
    "fits": "the spread from one project to the next: 10th to 90th percentile",
    "geo": "City of Spokane",
-   "hi": 16.1,
+   "hi": 16.2,
    "lo": -7.9,
    "median": 16.3,
    "n": 88,
    "notFor": "any one project's schedule; few large buildings have finished, so the Census national figure weighs on it",
-   "observed": "2026-12-31",
+   "observed": "2027-01-01",
    "source": "Spokane in Progress development performance model (performance.py), from the delivery forecast's fit to the city's permits",
    "status": "observed",
    "unit": "months off the median",
@@ -514,7 +514,7 @@
    "median": 10.7,
    "n": 51,
    "notFor": "any one project's schedule",
-   "observed": "2026-12-31",
+   "observed": "2027-01-01",
    "source": "Spokane in Progress development performance model (performance.py), from the delivery forecast's fit to the city's permits",
    "status": "observed",
    "unit": "months off the median",
@@ -529,7 +529,7 @@
    "lo": -0.023,
    "n": 121,
    "notFor": "a forecast: overlapping stretches from a decade of mostly rising rents",
-   "observed": "2026-12-31",
+   "observed": "2027-01-01",
    "source": "Spokane in Progress development performance model (performance.py): Zillow observed rent index, City of Spokane, after inflation",
    "span": [
     "2015-01",
@@ -548,7 +548,7 @@
    "lo": -0.05,
    "n": 40,
    "notFor": "a forecast: overlapping stretches from one housing cycle",
-   "observed": "2026-12-31",
+   "observed": "2027-01-01",
    "source": "Spokane in Progress development performance model (performance.py): county house sales, 12-month median, after inflation",
    "span": [
     "2021-12",
@@ -567,7 +567,7 @@
    "lo": -0.0049,
    "n": 78,
    "notFor": "a forecast: overlapping stretches from one rate cycle",
-   "observed": "2026-12-31",
+   "observed": "2027-01-01",
    "source": "Spokane in Progress development performance model (performance.py): 10-year Treasury, monthly mean",
    "span": [
     "2019-01",
@@ -586,7 +586,7 @@
    "median": 5.9,
    "n": 126,
    "notFor": "any one project's schedule; few large buildings have finished, so the Census national figure weighs on it",
-   "observed": "2026-12-31",
+   "observed": "2027-01-01",
    "source": "Spokane in Progress development performance model (performance.py), from the delivery forecast's fit to the city's permits",
    "status": "observed",
    "unit": "months off the median",
@@ -596,12 +596,12 @@
   "range.review.small": {
    "fits": "the spread from one project to the next: 10th to 90th percentile",
    "geo": "City of Spokane",
-   "hi": 7.5,
+   "hi": 7.6,
    "lo": -1.8,
    "median": 2.4,
    "n": 72,
    "notFor": "any one project's schedule",
-   "observed": "2026-12-31",
+   "observed": "2027-01-01",
    "source": "Spokane in Progress development performance model (performance.py), from the delivery forecast's fit to the city's permits",
    "status": "observed",
    "unit": "months off the median",
@@ -818,7 +818,7 @@
    "lo": 13.7,
    "n": 88,
    "notFor": "a guarantee for any one project; the range is the uncertainty in the median, not in a project",
-   "observed": "2026-12-31",
+   "observed": "2027-01-01",
    "projects": 24,
    "source": "Spokane in Progress delivery forecast (forecast.py): the city's building permits since 2024",
    "status": "observed",
@@ -835,7 +835,7 @@
    "lo": 9.4,
    "n": 51,
    "notFor": "a guarantee for any one project; the range is the uncertainty in the median, not in a project",
-   "observed": "2026-12-31",
+   "observed": "2027-01-01",
    "projects": 48,
    "source": "Spokane in Progress delivery forecast (forecast.py): the city's building permits since 2024",
    "status": "observed",
@@ -850,7 +850,7 @@
    "lo": 4.3,
    "n": 126,
    "notFor": "design and land-use time before filing, which no public record dates",
-   "observed": "2026-12-31",
+   "observed": "2027-01-01",
    "projects": 38,
    "source": "Spokane in Progress delivery forecast (forecast.py): the city's building permits since 2024",
    "status": "observed",
@@ -865,7 +865,7 @@
    "lo": 2.1,
    "n": 72,
    "notFor": "design and land-use time before filing, which no public record dates",
-   "observed": "2026-12-31",
+   "observed": "2027-01-01",
    "projects": 69,
    "source": "Spokane in Progress delivery forecast (forecast.py): the city's building permits since 2024",
    "status": "observed",
@@ -880,7 +880,7 @@
    "geo": "City of Spokane",
    "n": 12,
    "notFor": "a bid for any one building; it carries whatever else the pro forma gets wrong about these projects",
-   "observed": "2026-12-31",
+   "observed": "2027-01-01",
    "source": "Spokane in Progress projects that went ahead, scored by proforma/backtest.js",
    "status": "proxy",
    "unit": "times the building, design and operating costs",
@@ -908,7 +908,7 @@
    "lo": 240220,
    "n": 3,
    "notFor": "a new building's sale price or appraisal; assessed values lag the market",
-   "observed": "2026-12-31",
+   "observed": "2027-01-01",
    "source": "Spokane County Assessor (SCOUT) market values, via performance.py",
    "status": "proxy",
    "unit": "dollars a home",
@@ -922,7 +922,7 @@
    "lo": 196775,
    "n": 13,
    "notFor": "a new building's sale price or appraisal; assessed values lag the market",
-   "observed": "2026-12-31",
+   "observed": "2027-01-01",
    "source": "Spokane County Assessor (SCOUT) market values, via performance.py",
    "status": "proxy",
    "unit": "dollars a home",

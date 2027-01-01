@@ -1,5 +1,45 @@
 [
  {
+  "key": "EDIT-2026-12-20261222T065807Z-CITY-B24M0003PDEV-FIN001",
+  "kind": "orphan",
+  "source": "no project has that id or any of its permit numbers, so it changes nothing on the map",
+  "permits": [
+   "B24M0003PDEV"
+  ],
+  "name": "Edit for \"city-b24m0003pdev\"",
+  "address": "",
+  "units": null,
+  "estCost": null,
+  "date": "2026-12-22",
+  "status": "",
+  "description": "The 85 homes came from the January 2024 meeting; the city contract covers 105.",
+  "parcelId": "",
+  "reportUrl": "",
+  "url": "https://github.com/spokanerising/spokane-in-progress/blob/main/data/edits/2026/12/20261222T065807Z-city-b24m0003pdev-fin001.json",
+  "confidence": "hand",
+  "unsure": []
+ },
+ {
+  "key": "EDIT-2026-12-20261207T040529Z-CITY-B24M0003PDEV-F58780",
+  "kind": "orphan",
+  "source": "no project has that id or any of its permit numbers, so it changes nothing on the map",
+  "permits": [
+   "B24M0003PDEV"
+  ],
+  "name": "Edit for \"city-b24m0003pdev\"",
+  "address": "",
+  "units": null,
+  "estCost": null,
+  "date": "2026-12-07",
+  "status": "",
+  "description": "description",
+  "parcelId": "",
+  "reportUrl": "",
+  "url": "https://github.com/spokanerising/spokane-in-progress/blob/main/data/edits/2026/12/20261207T040529Z-city-b24m0003pdev-f58780.json",
+  "confidence": "hand",
+  "unsure": []
+ },
+ {
   "key": "EDIT-2026-12-20261204T021957Z-PLAT-YORK-DUPLEXES-078BD9",
   "kind": "orphan",
   "source": "no project has that id, and the edit lists no permit numbers, so it changes nothing on the map",

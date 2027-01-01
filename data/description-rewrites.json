@@ -3307,6 +3307,17 @@
   "reason": null,
   "source": "Mt Vernon Multi-Family 6-unit apartment building with associated onsite wet & dry utilities and storm drainage facilities."
  },
+ "dae33ab1a035c8eb9878": {
+  "at": "2027-01-01",
+  "model": "@cf/google/gemma-4-26b-a4b-it",
+  "name": null,
+  "output": "A new three-story multifamily apartment building with 30 homes and a leasing office.",
+  "projectName": "S Freya Multifamily",
+  "prompt": "3",
+  "raw": "NAME: S Freya Multi-Family\nTEXT: A new three-story multifamily apartment building with 30 homes and a leasing office.",
+  "reason": null,
+  "source": "S Freya Multi-Family New 3 Story 30 unit apartment building with leasing office."
+ },
  "db860011be73686fdf71": {
   "at": "2026-12-05",
   "model": "@cf/google/gemma-4-26b-a4b-it",
